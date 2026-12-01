@@ -81,12 +81,12 @@ const AudioCoordinator = (() => {
     }
 
     function init(backgroundMusic, initialMuted = false) {
-        music = null;
-        muted = false;
+        music = backgroundMusic || null;
+        muted = Boolean(initialMuted);
         if ('speechSynthesis' in window) {
             const synth = window.speechSynthesis;
-            nativeSpeak = synth.speak.bind(synth);
-            nativeCancel = synth.cancel.bind(synth);
+            if (!nativeSpeak) nativeSpeak = synth.speak.bind(synth);
+            if (!nativeCancel) nativeCancel = synth.cancel.bind(synth);
             try {
                 synth.speak = coordinatedSpeak;
                 synth.cancel = () => cancelSpeech();
@@ -97,11 +97,18 @@ const AudioCoordinator = (() => {
     }
 
     function requestMusicFromGesture() {
-        musicDesired = false;
+        musicDesired = Boolean(music);
+        safePlayMusic();
     }
 
     function setMuted(value) {
-        muted = false;
+        muted = Boolean(value);
+        if (muted) {
+            cancelSpeech({ resumeMusic: false });
+            if (music && !music.paused) music.pause();
+        } else {
+            safePlayMusic();
+        }
     }
 
     function speak(text, options = {}) {
@@ -124,14 +131,18 @@ const AudioCoordinator = (() => {
         utterance.onerror = options.onerror || null;
         utterance.onboundary = options.onboundary || null;
         const voices = window.speechSynthesis.getVoices();
-        const voice = options.voice || voices.find(item => /^ar([_-]|$)/i.test(item.lang));
+        const langPrefix = String(utterance.lang || 'ar').split(/[-_]/)[0].toLowerCase();
+        const langRegex = new RegExp(`^${langPrefix}([_-]|$)`, 'i');
+        const voice = options.voice
+            || voices.find(item => item.lang && item.lang.toLowerCase() === utterance.lang.toLowerCase())
+            || voices.find(item => item.lang && langRegex.test(item.lang));
         if (voice) utterance.voice = voice;
         coordinatedSpeak(utterance);
         return utterance;
     }
 
     function stopAllForNavigation() { cancelSpeech({ resumeMusic: false }); }
-    function isMuted() { return false; }
+    function isMuted() { return muted; }
 
     function startExternalSpeech() {
         const token = ++generation;

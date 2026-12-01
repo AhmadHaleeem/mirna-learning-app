@@ -508,8 +508,35 @@ const ProphetStory = (() => {
             });
 
             audioObj.addEventListener('error', (e) => {
-                console.warn('Audio playback error, falling back to local synthesis if needed:', e);
-                if (statusSpan) statusSpan.textContent = 'جارٍ تشغيل القارئ...';
+                console.warn('Audio playback error, falling back to local synthesis:', e);
+                isPlaying = false;
+                if (typeof Utils !== 'undefined' && typeof Utils.speakArabic === 'function') {
+                    isPlaying = true;
+                    if (playBtn) {
+                        playBtn.innerHTML = '⏸';
+                        playBtn.classList.add('playing');
+                    }
+                    if (audioCard) audioCard.classList.add('active-playback');
+                    if (statusSpan) statusSpan.textContent = 'قراءة صوتية تلقائية 🔊';
+                    Utils.speakArabic(page.text, {
+                        rate: 0.85,
+                        onEnd: () => {
+                            isPlaying = false;
+                            if (playBtn) {
+                                playBtn.innerHTML = '▶';
+                                playBtn.classList.remove('playing');
+                            }
+                            if (audioCard) audioCard.classList.remove('active-playback');
+                            if (statusSpan) statusSpan.textContent = 'اكتملت القراءة 🌟';
+                        }
+                    });
+                } else {
+                    if (playBtn) {
+                        playBtn.innerHTML = '▶';
+                        playBtn.classList.remove('playing');
+                    }
+                    if (statusSpan) statusSpan.textContent = 'اضغطي للتجربة مجددًا';
+                }
             });
         }
 
@@ -522,7 +549,7 @@ const ProphetStory = (() => {
             if (audioCard) audioCard.classList.add('active-playback');
             if (statusSpan) statusSpan.textContent = 'صوت القارئ يعمل 🎙️';
         }).catch((err) => {
-            console.error('Play prevented or error:', err);
+            console.warn('Play prevented or error:', err);
             isPlaying = false;
             if (playBtn) playBtn.innerHTML = '▶';
             if (statusSpan) statusSpan.textContent = 'اضغطي للتجربة مجددًا';
@@ -536,6 +563,11 @@ const ProphetStory = (() => {
                 audioObj.currentTime = 0;
             } catch (e) {}
             audioObj = null;
+        }
+        if (typeof Utils !== 'undefined' && typeof Utils.stopSpeech === 'function') {
+            Utils.stopSpeech();
+        } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
         }
         isPlaying = false;
     }

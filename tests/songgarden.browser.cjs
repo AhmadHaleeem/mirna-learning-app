@@ -19,7 +19,7 @@ const server = http.createServer((req, res) => {
     if (!file.startsWith(root + path.sep)) return res.writeHead(403).end();
     fs.readFile(file, (error, contents) => {
         if (error) return res.writeHead(404).end();
-        if (file.endsWith('/songGarden.js')) contents = Buffer.from(contents.toString().replace('    return { init, cleanup };',
+        if (file.endsWith('/songgarden.js')) contents = Buffer.from(contents.toString().replace('    return { init, cleanup };',
             '    window.__songTest = { progress: () => progress, state: () => state, audio: () => audio, recorder: () => recorder, stream: () => stream, blob: () => recordingBlob };\n    return { init, cleanup };'));
         const headers = { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Accept-Ranges': 'bytes' };
         if (req.headers.range) {
@@ -115,8 +115,9 @@ async function screenshot(name) {
 (async () => {
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     const port = server.address().port;
-    chrome = spawn(process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-        ['--headless=new', '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
+    const chromeBin = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => p && fs.existsSync(p));
+    chrome = spawn(chromeBin || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+        ['--headless=new', '--no-sandbox', '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
             '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore' });
     chrome.on('error', error => console.error(error));
     const activePort = path.join(profile, 'DevToolsActivePort');
@@ -232,5 +233,5 @@ async function screenshot(name) {
         if (chrome.exitCode === null) chrome.kill('SIGKILL');
     }
     await new Promise(resolve => server.close(resolve));
-    fs.rmSync(profile, { recursive: true, force: true });
+    try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) {}
 });

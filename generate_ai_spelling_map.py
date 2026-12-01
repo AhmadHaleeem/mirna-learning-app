@@ -105,7 +105,7 @@ js_content = f'''// ============================================================
     }}
 
     // ── 3. HIGH-FIDELITY OPENAI AI VOICE ENGINE (STUDIO VOICE) ────────────
-    const DEFAULT_OPENAI_KEY = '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';
+    const DEFAULT_OPENAI_KEY = '';
 
     let openAISettings = {{
         apiKey: localStorage.getItem('mirna_openai_api_key') || DEFAULT_OPENAI_KEY,
@@ -1406,7 +1406,9 @@ js_content = f'''// ============================================================
 }})();
 '''
 
-with open('/Users/ahmadabdelhaleem/test_content/mirna-learning-app copy/js/games/aiSpellingMap.js', 'w', encoding='utf-8') as f:
+import os
+out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'js', 'games', 'aispellingmap.js')
+with open(out_path, 'w', encoding='utf-8') as f:
     f.write(js_content)
 
-print('Updated js/games/aiSpellingMap.js successfully with 6 parts x 8 levels!')
+print('Updated js/games/aispellingmap.js successfully with 6 parts x 8 levels!')

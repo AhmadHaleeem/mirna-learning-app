@@ -1,8 +1,8 @@
 'use strict';
-// Run: node --test tests/geometryJourney.test.cjs
+// Run: node --test tests/geometryjourney.test.cjs
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const Journey = require('../js/games/geometryJourney.js');
+const Journey = require('../js/games/geometryjourney.js');
 const KEY = 'mirna_geometry_journey_v1';
 const DAY = 86400000;
 

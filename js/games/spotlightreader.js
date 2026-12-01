@@ -157,7 +157,22 @@ const SpotlightReader = (() => {
         isSpeaking: false,
         utterance: null,
         container: null,
+        timers: [],
     };
+
+    function _schedule(fn, ms) {
+        const id = setTimeout(() => {
+            state.timers = state.timers.filter(t => t !== id);
+            fn();
+        }, ms);
+        state.timers.push(id);
+        return id;
+    }
+
+    function _clearTimers() {
+        state.timers.forEach(id => clearTimeout(id));
+        state.timers = [];
+    }
 
     // ---- MAIN CONTAINER ----
     function getContainer() {
@@ -332,16 +347,26 @@ const SpotlightReader = (() => {
         const btn = document.getElementById('karaoke-listen-btn');
         if (state.isSpeaking) {
             stopSpeech();
-            btn.classList.remove('playing');
-            btn.textContent = '🔊 استمعي';
+            if (btn) {
+                btn.classList.remove('playing');
+                btn.textContent = '🔊 استمعي';
+            }
+            return;
+        }
+
+        stopSpeech();
+        if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+            const nextBtn = document.getElementById('karaoke-next-btn');
+            if (nextBtn) nextBtn.disabled = false;
             return;
         }
 
         state.isSpeaking = true;
-        btn.classList.add('playing');
-        btn.textContent = '⏹ إيقاف';
+        if (btn) {
+            btn.classList.add('playing');
+            btn.textContent = '⏹ إيقاف';
+        }
 
-        stopSpeech();
         state.utterance = new SpeechSynthesisUtterance(text);
         state.utterance.lang = 'ar-SA';
         state.utterance.rate = 0.75;
@@ -384,7 +409,7 @@ const SpotlightReader = (() => {
         window.speechSynthesis.speak(state.utterance);
 
         // Also unlock next after 2s in case speech API doesn't fire events
-        setTimeout(() => {
+        _schedule(() => {
             const nextBtn = document.getElementById('karaoke-next-btn');
             if (nextBtn) nextBtn.disabled = false;
         }, 2000);
@@ -420,7 +445,7 @@ const SpotlightReader = (() => {
                 Utils.showToast(`الإجابة الصحيحة: ${isCorrectAnswer ? 'نَعَمْ' : 'لَا'} 💡`);
             }
 
-            setTimeout(() => {
+            _schedule(() => {
                 if (isAfterLast) {
                     finishMode(story, 'karaoke');
                 } else {
@@ -532,7 +557,7 @@ const SpotlightReader = (() => {
                 Utils.playSound('correct-sound');
                 Utils.triggerConfetti();
                 Utils.showToast('ممتاز! الجملة صحيحة! 🎊', 'success');
-                setTimeout(() => {
+                _schedule(() => {
                     state.scrambleIndex++;
                     renderScrambleQuestion(story);
                 }, 800);
@@ -544,7 +569,7 @@ const SpotlightReader = (() => {
                 dropZone.offsetHeight;
                 dropZone.style.animation = '';
                 dropZone.classList.add('drag-over');
-                setTimeout(() => dropZone.classList.remove('drag-over'), 600);
+                _schedule(() => dropZone.classList.remove('drag-over'), 600);
             }
         });
 
@@ -608,7 +633,7 @@ const SpotlightReader = (() => {
                     btn.classList.add('correct');
                     Utils.playSound('correct-sound');
                     Utils.showToast(`🌟 "${v.word}" = ${v.meaning}`, 'success');
-                    setTimeout(() => {
+                    _schedule(() => {
                         state.vocabIndex++;
                         renderWotdQuestion(story);
                     }, 1200);
@@ -616,7 +641,7 @@ const SpotlightReader = (() => {
                     btn.classList.add('wrong');
                     allBtns[v.correct].classList.add('correct');
                     Utils.playSound('wrong-sound');
-                    setTimeout(() => {
+                    _schedule(() => {
                         state.vocabIndex++;
                         renderWotdQuestion(story);
                     }, 1800);
@@ -656,7 +681,7 @@ const SpotlightReader = (() => {
         }
         setProgress(progress);
 
-        if (app && app.addReward) app.addReward(starsEarned, xp);
+        if (typeof app !== 'undefined' && app.addReward) app.addReward(starsEarned, xp);
         Utils.triggerConfetti();
 
         const wrap = document.createElement('div');
@@ -681,8 +706,8 @@ const SpotlightReader = (() => {
     //  HELPERS
     // ====================================================
     function stopSpeech() {
-        if (window.speechSynthesis && window.speechSynthesis.speaking) {
-            window.speechSynthesis.cancel();
+        if (typeof window !== 'undefined' && window.speechSynthesis) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
         }
         state.isSpeaking = false;
         state.utterance = null;
@@ -692,16 +717,16 @@ const SpotlightReader = (() => {
     //  PUBLIC API
     // ====================================================
     function init() {
-        stopSpeech();
+        cleanup();
         showLobby();
     }
 
     function cleanup() {
+        _clearTimers();
         stopSpeech();
         // Remove any hanging overlay
-        const overlay = document.querySelector('.comprehension-overlay');
-        if (overlay) overlay.remove();
+        document.querySelectorAll('.comprehension-overlay').forEach(el => el.remove());
     }
 
-    return { init, cleanup };
+    return { init, cleanup, _toggleKaraokeSpeech: toggleKaraokeSpeech, _getState: () => state };
 })();

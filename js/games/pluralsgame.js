@@ -260,9 +260,34 @@ const PluralsGame = (() => {
         return { masteredWords: totalMastered, totalPlayed, unlockedKingdoms, maxStreak, perfectQuizzes };
     }
 
+    let _pendingTimers = [];
+
+    function _schedule(fn, ms) {
+        const id = setTimeout(() => {
+            _pendingTimers = _pendingTimers.filter(t => t !== id);
+            fn();
+        }, ms);
+        _pendingTimers.push(id);
+        return id;
+    }
+
+    function _clearPendingTimers() {
+        _pendingTimers.forEach(id => clearTimeout(id));
+        _pendingTimers = [];
+    }
+
+    function _readBadges() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY + '_badges') || '[]');
+            return Array.isArray(parsed) ? parsed : [];
+        } catch(e) {
+            return [];
+        }
+    }
+
     function checkBadges() {
         const gp = globalProgress();
-        const earned = JSON.parse(localStorage.getItem(STORAGE_KEY + '_badges') || '[]');
+        const earned = _readBadges();
         st.newBadges = [];
         BADGES.forEach(b => {
             if (!earned.includes(b.id) && b.cond(gp)) {
@@ -279,7 +304,7 @@ const PluralsGame = (() => {
 
     function currentKingdom() { return KINGDOMS.find(k => k.id === st.kingdomId) || KINGDOMS[0]; }
 
-    function render(html) { st.container.innerHTML = html; }
+    function render(html) { if (st.container) st.container.innerHTML = html; }
 
     function pctToStars(pct) { return pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0; }
 
@@ -309,22 +334,29 @@ const PluralsGame = (() => {
 
     // ── INIT ──────────────────────────────────────────────────────
     function init(container) {
+        cleanup();
         st.container = container;
         loadProgress();
         showMap();
     }
 
-    function cleanup() {}
+    function cleanup() {
+        _clearSpeedTimer();
+        _clearPendingTimers();
+        st.mode = 'map';
+    }
 
     // ═══════════════════════════════════════════════════════════════
     //  A D V E N T U R E   M A P
     // ═══════════════════════════════════════════════════════════════
     function showMap() {
+        _clearSpeedTimer();
+        _clearPendingTimers();
         st.mode = 'map';
         const gp         = globalProgress();
         const totalWords  = KINGDOMS.reduce((s, k) => s + k.words.length, 0);
         const masteredPct = Math.round((gp.masteredWords / totalWords) * 100);
-        const earnedBadges= JSON.parse(localStorage.getItem(STORAGE_KEY + '_badges') || '[]');
+        const earnedBadges= _readBadges();
         const totalStars  = KINGDOMS.reduce((s, k) => s + (st.progress[k.id]?.stars || 0), 0);
 
         render(`
@@ -643,7 +675,8 @@ const PluralsGame = (() => {
             try { Utils.playSound('wrong-sound'); } catch(e) {}
         }
 
-        setTimeout(() => {
+        _schedule(() => {
+            if (st.mode !== 'quiz') return;
             st.cardIdx++;
             if (st.lives <= 0) {
                 _showQuizResults(true); // died
@@ -820,12 +853,13 @@ const PluralsGame = (() => {
                 num.classList.toggle('danger', t <= 3);
             }
             if (t <= 0) {
-                clearInterval(_speedTimer);
+                _clearSpeedTimer();
                 // Time's up — count as wrong
                 st.lives--;
                 st.streak = 0;
                 try { Utils.playSound('wrong-sound'); } catch(e) {}
-                setTimeout(() => {
+                _schedule(() => {
+                    if (st.mode !== 'speed') return;
                     st.cardIdx++;
                     if (st.lives <= 0 || st.cardIdx >= st.total) {
                         _showSpeedResults();
@@ -838,7 +872,7 @@ const PluralsGame = (() => {
     }
 
     function _answerSpeed(btn, chosen, correct) {
-        if (_speedTimer) clearInterval(_speedTimer);
+        _clearSpeedTimer();
         const isRight = chosen === correct;
         document.querySelectorAll('#pg-speed-opts .pg-opt').forEach(b => b.disabled = true);
 
@@ -858,7 +892,8 @@ const PluralsGame = (() => {
             try { Utils.playSound('wrong-sound'); } catch(e) {}
         }
 
-        setTimeout(() => {
+        _schedule(() => {
+            if (st.mode !== 'speed') return;
             st.cardIdx++;
             if (st.lives <= 0 || st.cardIdx >= st.total) {
                 _showSpeedResults();
@@ -1019,7 +1054,7 @@ const PluralsGame = (() => {
             ms.wrongs++;
             try { Utils.playSound('wrong-sound'); } catch(e) {}
             _showMatch();
-            setTimeout(() => { ms.leftSel = null; ms.rightSel = null; _showMatch(); }, 800);
+            _schedule(() => { if (st.mode === 'match') { ms.leftSel = null; ms.rightSel = null; _showMatch(); } }, 800);
             return;
         }
         _showMatch();

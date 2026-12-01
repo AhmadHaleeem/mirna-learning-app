@@ -6,6 +6,20 @@
  */
 
 const FrenchClub = (() => {
+    const escAttr = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const pendingTimers = new Set();
+    function scheduleTimer(fn, ms) {
+        const id = setTimeout(() => {
+            pendingTimers.delete(id);
+            fn();
+        }, ms);
+        pendingTimers.add(id);
+        return id;
+    }
+    function clearAllPendingTimers() {
+        pendingTimers.forEach(id => clearTimeout(id));
+        pendingTimers.clear();
+    }
     // --- Audio Engine (SpeechSynthesis + Web Audio SFX) ---
     class FrenchAudioEngine {
         constructor() {
@@ -37,8 +51,8 @@ const FrenchClub = (() => {
                                    null;
             };
             updateVoice();
-            if (window.speechSynthesis.onvoiceschanged !== undefined) {
-                window.speechSynthesis.onvoiceschanged = updateVoice;
+            if (typeof window.speechSynthesis.addEventListener === 'function') {
+                window.speechSynthesis.addEventListener('voiceschanged', updateVoice);
             }
         }
 
@@ -1132,7 +1146,7 @@ const FrenchClub = (() => {
                         : `<button class="fc-unit-listen-all-btn" onclick="FrenchClub.lessonStep(1)"><span>التالي ←</span></button>`}
                 </div>
             </div>`;
-        if (autoplay) setTimeout(() => audio.speak(c.fr), 250);
+        if (autoplay) scheduleTimer(() => audio.speak(c.fr), 250);
     }
 
     function lessonStep(d) {
@@ -1185,7 +1199,7 @@ const FrenchClub = (() => {
                 </div>
                 <div id="fc-lq-feedback" style="min-height:26px;font-weight:800"></div>
             </div>`;
-        setTimeout(() => audio.speak(q.fr), 300);
+        scheduleTimer(() => audio.speak(q.fr), 300);
     }
 
     function replayQuiz() {
@@ -1201,7 +1215,7 @@ const FrenchClub = (() => {
             btn.classList.add('correct');
             if (!basics.tried) { basics.score++; addStar(1); }
             fb.innerHTML = `<span style="color:#34d399">✅ أحسنتِ! ${q.fr} = ${q.ar}</span>`;
-            audio.speak(q.fr, null, () => setTimeout(nextLessonQuestion, 600));
+            audio.speak(q.fr, null, () => scheduleTimer(nextLessonQuestion, 600));
         } else {
             basics.tried = true;
             audio.playWrong();
@@ -1268,6 +1282,7 @@ const FrenchClub = (() => {
     }
 
     function cleanup() {
+        clearAllPendingTimers();
         if (state.reciteTimer) {
             clearTimeout(state.reciteTimer);
             state.reciteTimer = null;
@@ -1393,7 +1408,7 @@ const FrenchClub = (() => {
             root.innerHTML = renderNumbersCountHTML();
         } else if (state.numbersSubTab === 'write') {
             root.innerHTML = renderNumbersWriteHTML();
-            setTimeout(setupTracingCanvas, 50);
+            scheduleTimer(setupTracingCanvas, 50);
         } else if (state.numbersSubTab === 'play') {
             root.innerHTML = renderNumbersPlayHTML();
             if (!state.numQuizList || state.numQuizList.length === 0) {
@@ -1478,7 +1493,7 @@ const FrenchClub = (() => {
                         </div>
 
                         <div class="fc-count-plate-actions">
-                            <button class="fc-voice-circle-btn" onclick="FrenchClub.speakText('${cur.fr}')" title="استمعي للنطق">
+                            <button class="fc-voice-circle-btn" data-speak="${escAttr(`${cur.fr}`)}" onclick="FrenchClub.speakText(this.dataset.speak)" title="استمعي للنطق">
                                 <span>🔊</span>
                             </button>
                             <div class="fc-count-progress-pill">
@@ -1546,7 +1561,7 @@ const FrenchClub = (() => {
                              onclick="FrenchClub.selectCountNum(${n.num})">
                             <div class="fc-num-card-top">
                                 <span class="fc-num-card-digit">${n.num}</span>
-                                <button class="fc-num-card-speak" onclick="event.stopPropagation(); FrenchClub.speakText('${n.fr}')" title="نطق">🔊</button>
+                                <button class="fc-num-card-speak" data-speak="${escAttr(`${n.fr}`)}" onclick="event.stopPropagation(); FrenchClub.speakText(this.dataset.speak)" title="نطق">🔊</button>
                             </div>
                             <div class="fc-num-card-fr">${n.fr}</div>
                             <div class="fc-num-card-tr">${n.tr}</div>
@@ -1596,7 +1611,7 @@ const FrenchClub = (() => {
         }
 
         if (state.tappedCountItems.length >= cur.num) {
-            setTimeout(() => {
+            scheduleTimer(() => {
                 audio.playChime([523, 659, 784, 1046]);
                 audio.speak(`Bravo Mirna ! ${cur.fr} ${cur.itemsPlural} !`);
                 addStar(1);
@@ -1710,7 +1725,7 @@ const FrenchClub = (() => {
                                 <h4 class="fc-studio-title">🎨 تتبّع ورَسْم الرقم: <span class="fc-studio-highlight">${cur.num}</span></h4>
                                 <p class="fc-studio-sub">تتبّعي الخط المنقّط بإصبعك أو القلم الذكي على الشاشة</p>
                             </div>
-                            <button class="fc-voice-circle-btn small" onclick="FrenchClub.speakText('${cur.fr}')" title="استمعي للنطق">
+                            <button class="fc-voice-circle-btn small" data-speak="${escAttr(`${cur.fr}`)}" onclick="FrenchClub.speakText(this.dataset.speak)" title="استمعي للنطق">
                                 <span>🔊</span>
                             </button>
                         </div>
@@ -1843,7 +1858,7 @@ const FrenchClub = (() => {
                                     <button class="fc-speed-toggle-btn" onclick="FrenchClub.resetSpelling()">
                                         <span>🔄 مسح وإعادة الحروف</span>
                                     </button>
-                                    <button class="fc-speed-toggle-btn" onclick="FrenchClub.speakText('${cur.fr}')">
+                                    <button class="fc-speed-toggle-btn" data-speak="${escAttr(`${cur.fr}`)}" onclick="FrenchClub.speakText(this.dataset.speak)">
                                         <span>🔊 استمعي للكلمة كاملة</span>
                                     </button>
                                 </div>
@@ -1895,7 +1910,7 @@ const FrenchClub = (() => {
             const spelled = state.spellingPlaced.map(p => p.letter).join('');
             if (spelled === targetWord) {
                 audio.playChime([523, 659, 784, 1046]);
-                setTimeout(() => {
+                scheduleTimer(() => {
                     audio.speak(`Bravo Mirna ! ${cur.fr} !`);
                     addStar(1);
                 }, 400);
@@ -2051,7 +2066,7 @@ const FrenchClub = (() => {
         const box = document.getElementById('fc-canvas-box');
         if (box) {
             box.classList.add('celebrate-pulse');
-            setTimeout(() => box.classList.remove('celebrate-pulse'), 1200);
+            scheduleTimer(() => box.classList.remove('celebrate-pulse'), 1200);
         }
     }
 
@@ -2220,7 +2235,7 @@ const FrenchClub = (() => {
 
             ${q.type === 'listen' ? `
                 <div class="fc-quiz-listen-section">
-                    <button class="fc-quiz-listen-big-btn" onclick="FrenchClub.speakText('${q.audioText}')" title="اضغطي للاستماع">
+                    <button class="fc-quiz-listen-big-btn" data-speak="${escAttr(`${q.audioText}`)}" onclick="FrenchClub.speakText(this.dataset.speak)" title="اضغطي للاستماع">
                         <span>🔊</span>
                     </button>
                     <div class="fc-listen-subtext">اضغطي لسماع الكلمة بالفرنسية 👆</div>
@@ -2254,7 +2269,7 @@ const FrenchClub = (() => {
         `;
 
         if (q.type === 'listen') {
-            setTimeout(() => {
+            scheduleTimer(() => {
                 audio.speak(q.audioText);
             }, 300);
         }
@@ -2292,7 +2307,7 @@ const FrenchClub = (() => {
             }
         }
 
-        setTimeout(() => {
+        scheduleTimer(() => {
             loadNumbersQuizQuestion(state.numQuizIndex + 1);
         }, 1600);
     }
@@ -2319,7 +2334,7 @@ const FrenchClub = (() => {
             root.innerHTML = renderLettersExploreHTML();
         } else if (state.lettersSubTab === 'write') {
             root.innerHTML = renderLettersWriteHTML();
-            setTimeout(setupLetterTracingCanvas, 50);
+            scheduleTimer(setupLetterTracingCanvas, 50);
         } else if (state.lettersSubTab === 'play') {
             root.innerHTML = renderLettersPlayHTML();
             if (!state.letterQuizList || state.letterQuizList.length === 0) {
@@ -2430,7 +2445,7 @@ const FrenchClub = (() => {
                     <!-- Dual Shape Badges: Big & Small -->
                     <div class="fc-spotlight-shapes-row" dir="ltr">
                         <!-- Big Letter Shape -->
-                        <div class="fc-let-shape-col" onclick="FrenchClub.speakText('${cur.letterUpper}. Majuscule.')" title="اضغطي للاستماع لشكل الحرف الكبير">
+                        <div class="fc-let-shape-col" data-speak="${escAttr(`${cur.letterUpper}. Majuscule.`)}" onclick="FrenchClub.speakText(this.dataset.speak)" title="اضغطي للاستماع لشكل الحرف الكبير">
                             <div class="fc-let-badge-big">${cur.letterUpper}</div>
                             <div class="fc-let-shape-sub">حرف كبير (Majuscule)</div>
                         </div>
@@ -2441,7 +2456,7 @@ const FrenchClub = (() => {
                         </div>
 
                         <!-- Small Letter Shape -->
-                        <div class="fc-let-shape-col" onclick="FrenchClub.speakText('${cur.letterLower}. Minuscule.')" title="اضغطي للاستماع لشكل الحرف الصغير">
+                        <div class="fc-let-shape-col" data-speak="${escAttr(`${cur.letterLower}. Minuscule.`)}" onclick="FrenchClub.speakText(this.dataset.speak)" title="اضغطي للاستماع لشكل الحرف الصغير">
                             <div class="fc-let-badge-small">${cur.letterLower}</div>
                             <div class="fc-let-shape-sub">حرف صغير (Minuscule)</div>
                         </div>
@@ -2463,7 +2478,7 @@ const FrenchClub = (() => {
                                 <div class="fc-example-fr-word">${cur.letterUpper} comme <b>${cur.wordFr}</b></div>
                                 <div class="fc-example-ar-word">${cur.wordAr}</div>
                             </div>
-                            <button class="fc-voice-circle-btn small" onclick="FrenchClub.speakText('${cur.exampleSentence}')" title="استمعي للجملة">
+                            <button class="fc-voice-circle-btn small" data-speak="${escAttr(`${cur.exampleSentence}`)}" onclick="FrenchClub.speakText(this.dataset.speak)" title="استمعي للجملة">
                                 <span>🔊</span>
                             </button>
                         </div>
@@ -2658,7 +2673,7 @@ const FrenchClub = (() => {
                                 </h4>
                                 <p class="fc-studio-sub">تتبّعي الحرف على أسطر الدفتر الفرنسي بإصبعك أو القلم الذكي</p>
                             </div>
-                            <button class="fc-voice-circle-btn small" onclick="FrenchClub.speakText('${activeChar}')" title="استمعي للنطق">
+                            <button class="fc-voice-circle-btn small" data-speak="${escAttr(`${activeChar}`)}" onclick="FrenchClub.speakText(this.dataset.speak)" title="استمعي للنطق">
                                 <span>🔊</span>
                             </button>
                         </div>
@@ -2762,7 +2777,7 @@ const FrenchClub = (() => {
 
                         <div class="fc-spelling-status-row" style="margin-top:auto;">
                             <div class="fc-spelling-actions-row">
-                                <button class="fc-speed-toggle-btn" onclick="FrenchClub.speakText('${cur.letterUpper}. ${cur.wordFr}.')">
+                                <button class="fc-speed-toggle-btn" data-speak="${escAttr(`${cur.letterUpper}. ${cur.wordFr}.`)}" onclick="FrenchClub.speakText(this.dataset.speak)">
                                     <span>🔊 نطق الحرف والكلمة</span>
                                 </button>
                                 <button class="fc-unit-listen-all-btn" onclick="FrenchClub.nextWriteLetter()">
@@ -2975,7 +2990,7 @@ const FrenchClub = (() => {
         const box = document.getElementById('fc-letter-canvas-box');
         if (box) {
             box.classList.add('celebrate-pulse');
-            setTimeout(() => box.classList.remove('celebrate-pulse'), 1200);
+            scheduleTimer(() => box.classList.remove('celebrate-pulse'), 1200);
         }
     }
 
@@ -3178,7 +3193,7 @@ const FrenchClub = (() => {
 
             ${q.type === 'listen' ? `
                 <div class="fc-quiz-listen-section">
-                    <button class="fc-quiz-listen-big-btn" onclick="FrenchClub.speakText('${q.audioText}')">
+                    <button class="fc-quiz-listen-big-btn" data-speak="${escAttr(`${q.audioText}`)}" onclick="FrenchClub.speakText(this.dataset.speak)">
                         <span class="fc-big-speaker">🔊</span>
                         <span>اضغطي للاستماع للحرف مرة أخرى</span>
                     </button>
@@ -3199,7 +3214,7 @@ const FrenchClub = (() => {
         `;
 
         if (q.type === 'listen') {
-            setTimeout(() => {
+            scheduleTimer(() => {
                 audio.speak(q.audioText);
             }, 300);
         }
@@ -3237,7 +3252,7 @@ const FrenchClub = (() => {
             }
         }
 
-        setTimeout(() => {
+        scheduleTimer(() => {
             loadLettersQuizQuestion(state.letterQuizIndex + 1);
         }, 1600);
     }
@@ -3277,7 +3292,7 @@ const FrenchClub = (() => {
                     ${UNIT1_ITEMS.slice(0, 3).map(item => `
                         <div class="fc-vocab-card ${item.gender === 'm' ? 'masculine' : 'feminine'}" 
                              id="card-${item.id}"
-                             onclick="FrenchClub.speakItem('${item.id}', '${item.fullFr}')">
+                             data-speak-id="${escAttr(`${item.id}`)}" data-speak="${escAttr(`${item.fullFr}`)}" onclick="FrenchClub.speakItem(this.dataset.speakId, this.dataset.speak)">
                             <span class="fc-card-emoji">${item.icon}</span>
                             <span class="fc-card-fr">${item.fullFr}</span>
                             <span class="fc-card-ar">${item.ar}</span>
@@ -3303,7 +3318,7 @@ const FrenchClub = (() => {
                     ${UNIT1_ITEMS.slice(3).map(item => `
                         <div class="fc-vocab-card ${item.gender === 'm' ? 'masculine' : 'feminine'}" 
                              id="card-${item.id}"
-                             onclick="FrenchClub.speakItem('${item.id}', '${item.fr}')">
+                             data-speak-id="${escAttr(`${item.id}`)}" data-speak="${escAttr(`${item.fr}`)}" onclick="FrenchClub.speakItem(this.dataset.speakId, this.dataset.speak)">
                             <span class="fc-card-emoji">${item.icon}</span>
                             <span class="fc-card-fr">${item.fr}</span>
                             <span class="fc-card-ar">${item.ar}</span>
@@ -3389,7 +3404,7 @@ const FrenchClub = (() => {
 
                 <div class="fc-dialogue-list">
                     ${UNIT2_CHARACTERS.map(char => `
-                        <div class="fc-dialogue-item" onclick="FrenchClub.speakText('${char.fr}')">
+                        <div class="fc-dialogue-item" data-speak="${escAttr(`${char.fr}`)}" onclick="FrenchClub.speakText(this.dataset.speak)">
                             <span class="fc-speaker-avatar">${char.avatar}</span>
                             <div class="fc-dialogue-text">
                                 <span class="fc-dialogue-speaker-name">${char.name}</span>
@@ -3416,7 +3431,7 @@ const FrenchClub = (() => {
 
                 <div class="fc-dialogue-list">
                     ${UNIT2_DIALOGUE.map(dlg => `
-                        <div class="fc-dialogue-item" onclick="FrenchClub.speakText('${dlg.fr}')">
+                        <div class="fc-dialogue-item" data-speak="${escAttr(`${dlg.fr}`)}" onclick="FrenchClub.speakText(this.dataset.speak)">
                             <span class="fc-speaker-avatar">${dlg.avatar}</span>
                             <div class="fc-dialogue-text">
                                 <span class="fc-dialogue-speaker-name">${dlg.speaker}</span>
@@ -3597,7 +3612,7 @@ const FrenchClub = (() => {
 
                 <div class="fc-dialogue-list">
                     ${UNIT3_INVITATION.map(dlg => `
-                        <div class="fc-dialogue-item" onclick="FrenchClub.speakText('${dlg.fr}')">
+                        <div class="fc-dialogue-item" data-speak="${escAttr(`${dlg.fr}`)}" onclick="FrenchClub.speakText(this.dataset.speak)">
                             <span class="fc-speaker-avatar">${dlg.avatar}</span>
                             <div class="fc-dialogue-text">
                                 <span class="fc-dialogue-speaker-name">${dlg.speaker}</span>
@@ -3650,7 +3665,7 @@ const FrenchClub = (() => {
 
                 <div class="fc-vocab-grid">
                     ${UNIT3_FOODS.map(food => `
-                        <div class="fc-vocab-card" onclick="FrenchClub.speakText('${food.fr}')">
+                        <div class="fc-vocab-card" data-speak="${escAttr(`${food.fr}`)}" onclick="FrenchClub.speakText(this.dataset.speak)">
                             <span class="fc-card-emoji">${food.icon}</span>
                             <span class="fc-card-fr">${food.fr}</span>
                             <span class="fc-card-ar">${food.ar}</span>
@@ -3674,7 +3689,7 @@ const FrenchClub = (() => {
 
                 <div class="fc-numbers-grid">
                     ${UNIT3_NUMBERS.map(item => `
-                        <div class="fc-number-card" onclick="FrenchClub.speakText('${item.fr}')">
+                        <div class="fc-number-card" data-speak="${escAttr(`${item.fr}`)}" onclick="FrenchClub.speakText(this.dataset.speak)">
                             <span class="fc-number-digit">${item.num}</span>
                             <span class="fc-number-fr">${item.fr}</span>
                             <span style="font-size: 0.95rem; color: #94a3b8; font-weight: 700;">${item.ar}</span>
@@ -3698,7 +3713,7 @@ const FrenchClub = (() => {
 
                 <div class="fc-months-grid">
                     ${UNIT3_MONTHS.map(m => `
-                        <div class="fc-month-card" onclick="FrenchClub.speakText('${m.fr}')">
+                        <div class="fc-month-card" data-speak="${escAttr(`${m.fr}`)}" onclick="FrenchClub.speakText(this.dataset.speak)">
                             <span class="fc-month-num">${m.id}</span>
                             <span class="fc-month-icon">${m.icon}</span>
                             <span class="fc-month-fr">${m.fr}</span>
@@ -3866,7 +3881,7 @@ const FrenchClub = (() => {
             if (placedEl) placedEl.textContent = `الأدوات في الحقيبة: ${state.bagItemsPlaced.length} / ٥`;
 
             audio.speak(`Bravo ! C'est ${itemFr} !`, null, () => {
-                setTimeout(nextBagTarget, 500);
+                scheduleTimer(nextBagTarget, 500);
             });
         } else {
             audio.playWrong();
@@ -3891,7 +3906,7 @@ const FrenchClub = (() => {
             addStar(1);
             if (feedbackEl) feedbackEl.innerHTML = `<span style="color: #34d399;">✅ ممتازة يا ميرنا! (${q.article} ${q.word}) - ${q.explanation}</span>`;
             audio.speak(`Très bien ! ${q.article} ${q.word}`);
-            setTimeout(() => {
+            scheduleTimer(() => {
                 state.articlesQuestionIndex++;
                 loadArticleQuestion();
             }, 1800);
@@ -3926,7 +3941,7 @@ const FrenchClub = (() => {
         }
 
         if (state.candlesRemaining <= 0) {
-            setTimeout(() => {
+            scheduleTimer(() => {
                 audio.playChime([523, 659, 784, 1046, 1318]);
                 if (typeof confetti === 'function') {
                     confetti({ particleCount: 90, spread: 100, origin: { y: 0.6 } });
@@ -4036,7 +4051,7 @@ const FrenchClub = (() => {
             audio.speak(`Attention, la bonne réponse est : ${q.options[q.correct]}`);
         }
 
-        setTimeout(() => {
+        scheduleTimer(() => {
             loadQuizQuestion(state.quizIndex + 1);
         }, 1800);
     }

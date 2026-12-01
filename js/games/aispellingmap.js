@@ -2887,17 +2887,28 @@
     // ── 3. HIGH-FIDELITY OPENAI AI VOICE ENGINE (STUDIO VOICE) ────────────
     const DEFAULT_OPENAI_KEY = '';
 
+    function safeReadStorage(key, fallback) {
+        try {
+            const v = localStorage.getItem(key);
+            return v !== null ? v : fallback;
+        } catch (e) {
+            return fallback;
+        }
+    }
+
     let openAISettings = {
-        apiKey: localStorage.getItem('mirna_openai_api_key') || DEFAULT_OPENAI_KEY,
-        model: localStorage.getItem('mirna_openai_model') || 'gpt-4o-mini-tts',
-        voice: localStorage.getItem('mirna_openai_voice') || 'marin',
-        enabled: localStorage.getItem('mirna_openai_enabled') !== 'false'
+        apiKey: safeReadStorage('mirna_openai_api_key', DEFAULT_OPENAI_KEY),
+        model: safeReadStorage('mirna_openai_model', 'gpt-4o-mini-tts'),
+        voice: safeReadStorage('mirna_openai_voice', 'marin'),
+        enabled: safeReadStorage('mirna_openai_enabled', 'true') !== 'false'
     };
 
     const audioBlobCache = new Map();
     let currentAudioElement = null;
+    let audioSessionToken = 0;
 
     function stopAllAudio() {
+        audioSessionToken++;
         if (currentAudioElement) {
             try {
                 currentAudioElement.pause();
@@ -2929,7 +2940,7 @@
     }
 
     async function streamOpenAIAudio(text) {
-        if (!openAISettings.enabled || !openAISettings.apiKey) {
+        if (!openAISettings.enabled || !openAISettings.apiKey || !openAISettings.apiKey.trim()) {
             throw new Error('OpenAI Voice disabled or missing key');
         }
 
@@ -2941,7 +2952,7 @@
         const response = await fetch('https://api.openai.com/v1/audio/speech', {
             method: 'POST',
             headers: {
-                'Authorization': `Bearer ${openAISettings.apiKey}`,
+                'Authorization': `Bearer ${openAISettings.apiKey.trim()}`,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
@@ -2965,11 +2976,13 @@
     const AIVoice = {
         speak: async (text, onEnd) => {
             stopAllAudio();
+            const myToken = audioSessionToken;
             state.isSpeaking = true;
             updateVoiceIndicator('loading');
 
             try {
                 const audioUrl = await streamOpenAIAudio(text);
+                if (myToken !== audioSessionToken) return;
                 updateVoiceIndicator('speaking');
                 const audio = new Audio(audioUrl);
                 currentAudioElement = audio;
@@ -2980,12 +2993,13 @@
                     if (onEnd) onEnd();
                 };
                 audio.onerror = () => {
+                    if (myToken !== audioSessionToken) return;
                     AIVoice.fallbackBrowserSpeech(text, onEnd);
                 };
 
                 await audio.play();
             } catch (err) {
-                console.warn('OpenAI TTS fallback to browser synthesis', err);
+                if (myToken !== audioSessionToken) return;
                 AIVoice.fallbackBrowserSpeech(text, onEnd);
             }
         },
@@ -4175,6 +4189,15 @@
 
         onVictoryDismiss: () => {
             onVictoryDismiss();
+        },
+
+        cleanup: () => {
+            stopAllAudio();
+            audioBlobCache.forEach(url => {
+                try { URL.revokeObjectURL(url); } catch (e) {}
+            });
+            audioBlobCache.clear();
+            document.querySelectorAll('.asm-victory-overlay, .ai-victory-overlay, .ai-spell-modal').forEach(el => el.remove());
         },
 
         getState: () => state,

@@ -3,8 +3,10 @@ const ReadingWord = {
     container: null,
     recognition: null,
     isRecording: false,
+    _feedbackTimer: null,
 
     init: (containerEl, challengeData) => {
+        ReadingWord.cleanup();
         ReadingWord.container = containerEl;
         ReadingWord.currentChallenge = challengeData;
         ReadingWord.setupRecognition();
@@ -28,17 +30,20 @@ const ReadingWord = {
                 console.error("Speech recognition error", event.error);
                 ReadingWord.stopRecording();
                 if (event.error === 'not-allowed') {
-                    alert("يرجى السماح باستخدام الميكروفون للعب هذه اللعبة.");
+                    if (typeof Utils !== 'undefined' && typeof Utils.showToast === 'function') {
+                        Utils.showToast("يرجى السماح باستخدام الميكروفون للعب هذه اللعبة.", 'error');
+                    }
                 } else {
-                    document.getElementById('transcript-text').textContent = "لم أسمعك جيداً، حاولي مرة أخرى.";
+                    const el = document.getElementById('transcript-text');
+                    if (el) el.textContent = "لم أسمعك جيداً، حاولي مرة أخرى.";
                 }
             };
 
             ReadingWord.recognition.onend = () => {
                 ReadingWord.stopRecording();
             };
-        } else {
-            alert("متصفحك لا يدعم التعرف على الصوت. يرجى استخدام Google Chrome.");
+        } else if (typeof Utils !== 'undefined' && typeof Utils.showToast === 'function') {
+            Utils.showToast("متصفحك لا يدعم التعرف على الصوت. يرجى استخدام Google Chrome.", 'error');
         }
     },
 
@@ -71,8 +76,10 @@ const ReadingWord = {
         } else {
             ReadingWord.recognition.start();
             ReadingWord.isRecording = true;
-            document.getElementById('mic-btn').classList.add('recording');
-            document.getElementById('transcript-text').textContent = "أنا أستمع لكِ...";
+            const micBtn = document.getElementById('mic-btn');
+            if (micBtn) micBtn.classList.add('recording');
+            const tx = document.getElementById('transcript-text');
+            if (tx) tx.textContent = "أنا أستمع لكِ...";
         }
     },
 
@@ -86,12 +93,14 @@ const ReadingWord = {
 
     handleTranscript: (transcript) => {
         const displayEl = document.getElementById('transcript-text');
-        displayEl.textContent = `سمعتك تقولين: "${transcript}"`;
-        displayEl.style.color = 'var(--text-main)';
+        if (displayEl) {
+            displayEl.textContent = `سمعتك تقولين: "${transcript}"`;
+            displayEl.style.color = 'var(--text-main)';
+        }
 
         // Simple normalization for Arabic text matching
         const normalize = (str) => {
-            return str.replace(/[أإآ]/g, 'ا')
+            return String(str || '').replace(/[أإآ]/g, 'ا')
                       .replace(/[ة]/g, 'ه')
                       .replace(/[\u064B-\u065F]/g, '') // Remove tashkeel
                       .replace(/\s+/g, '')
@@ -99,27 +108,41 @@ const ReadingWord = {
                       .toLowerCase();
         };
 
-        const targetText = normalize(ReadingWord.currentChallenge.text);
+        const targetText = normalize(ReadingWord.currentChallenge.text || ReadingWord.currentChallenge.word);
         const spokenText = normalize(transcript);
+        const minLen = Math.max(2, Math.ceil(targetText.length * 0.7));
+        const isMatch = spokenText.length > 0 && (
+            spokenText === targetText ||
+            spokenText.includes(targetText) ||
+            (spokenText.length >= minLen && targetText.includes(spokenText))
+        );
 
-        if (spokenText === targetText || spokenText.includes(targetText) || targetText.includes(spokenText)) {
-            setTimeout(() => {
+        if (ReadingWord._feedbackTimer) clearTimeout(ReadingWord._feedbackTimer);
+        if (isMatch) {
+            ReadingWord._feedbackTimer = setTimeout(() => {
+                ReadingWord._feedbackTimer = null;
                 Utils.showFeedback(true, 'قراءة ممتازة! الكلمة صحيحة تماماً.', () => {
                     app.challengeCompleted(1, 10); // 1 star, 10 XP for single words
                 });
             }, 1000);
         } else {
-            setTimeout(() => {
+            ReadingWord._feedbackTimer = setTimeout(() => {
+                ReadingWord._feedbackTimer = null;
                 Utils.showFeedback(false, 'اقتربتِ جداً! حاولي قراءة الكلمة مرة أخرى ببطء.', () => {
-                    displayEl.textContent = "";
+                    if (displayEl) displayEl.textContent = "";
                 });
             }, 1000);
         }
     },
 
     cleanup: () => {
-        if (ReadingWord.isRecording && ReadingWord.recognition) {
-            ReadingWord.recognition.stop();
+        if (ReadingWord._feedbackTimer) {
+            clearTimeout(ReadingWord._feedbackTimer);
+            ReadingWord._feedbackTimer = null;
         }
+        if (ReadingWord.isRecording && ReadingWord.recognition) {
+            try { ReadingWord.recognition.stop(); } catch (e) {}
+        }
+        ReadingWord.isRecording = false;
     }
 };

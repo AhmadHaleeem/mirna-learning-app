@@ -18,11 +18,56 @@ const ClockGame = {
     raceTimeLeft: 60,
     raceInterval: null,
     _genTimeout: null,
+    _active: false,
+    _timers: new Set(),
+    _dragHandlers: null,
+    _checkingSet: false,
     hourAngle: 0,
     minuteAngle: 0,
     targetHour: 12,
     targetMinute: 0,
     isDragging: null,
+
+    _schedule: (fn, ms) => {
+        const id = setTimeout(() => {
+            ClockGame._timers.delete(id);
+            if (!ClockGame._active) return;
+            fn();
+        }, ms);
+        ClockGame._timers.add(id);
+        return id;
+    },
+
+    _clearTimers: () => {
+        clearInterval(ClockGame.raceInterval);
+        ClockGame.raceInterval = null;
+        clearTimeout(ClockGame._genTimeout);
+        ClockGame._genTimeout = null;
+        ClockGame._timers.forEach(id => clearTimeout(id));
+        ClockGame._timers.clear();
+    },
+
+    _clearDragListeners: () => {
+        if (!ClockGame._dragHandlers) return;
+        const { onMove, onEnd } = ClockGame._dragHandlers;
+        document.removeEventListener('touchmove', onMove);
+        document.removeEventListener('touchend', onEnd);
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onEnd);
+        ClockGame._dragHandlers = null;
+        ClockGame.isDragging = null;
+    },
+
+    cleanup: () => {
+        ClockGame._active = false;
+        ClockGame._checkingSet = false;
+        ClockGame._clearTimers();
+        ClockGame._clearDragListeners();
+        document.querySelectorAll('.clock-fullscreen-overlay').forEach(el => el.remove());
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+    },
 
     // Quarter-hour definitions
     MINUTES: [
@@ -68,8 +113,11 @@ const ClockGame = {
 
     // ============================================================
     init: () => {
-        clearInterval(ClockGame.raceInterval);
-        clearTimeout(ClockGame._genTimeout);
+        ClockGame._clearTimers();
+        ClockGame._clearDragListeners();
+        document.querySelectorAll('.clock-fullscreen-overlay').forEach(el => el.remove());
+        ClockGame._active = true;
+        ClockGame._checkingSet = false;
         ClockGame.score = 0;
         ClockGame.streak = 0;
         ClockGame.questionsAnswered = 0;
@@ -81,6 +129,9 @@ const ClockGame = {
     //  TOP-LEVEL MODE SELECTOR
     // ============================================================
     renderModeSelector: () => {
+        ClockGame._clearTimers();
+        ClockGame._clearDragListeners();
+        ClockGame._checkingSet = false;
         const c = document.getElementById('view-clock-game');
         c.innerHTML = `
             <div style="max-width:700px;margin:0 auto;padding:10px 0 20px;">
@@ -309,7 +360,6 @@ const ClockGame = {
         `;
 
         ClockGame.drawClockFace();
-        if (ClockGame.mode === 'race') ClockGame.setupDragEvents();
     },
 
     // ============================================================
@@ -480,6 +530,11 @@ const ClockGame = {
     //  SET MODE CHECK
     // ============================================================
     checkAnswer: () => {
+        if (ClockGame._checkingSet) return;
+        ClockGame._checkingSet = true;
+        const checkBtn = document.getElementById('clock-check');
+        if (checkBtn) checkBtn.disabled = true;
+
         document.querySelectorAll('.clock-number.glow').forEach(el => el.classList.remove('glow'));
         document.getElementById('clock-container')?.classList.remove('wiggle');
 
@@ -499,7 +554,7 @@ const ClockGame = {
 
         // On wrong: animate hands to correct position so the child sees the answer
         if (!correct) {
-            setTimeout(() => {
+            ClockGame._schedule(() => {
                 ClockGame.hourAngle   = expectedHourAngle;
                 ClockGame.minuteAngle = expectedMinAngle;
                 ClockGame.updateHands(true);
@@ -519,6 +574,7 @@ const ClockGame = {
     //  HANDLE RESULT (shared by set/read/race)
     // ============================================================
     handleResult: (correct, timeText) => {
+        if (!ClockGame._active) return;
         if (correct) {
             ClockGame.streak++;
             const bonus = Math.min(ClockGame.streak, 3);
@@ -530,8 +586,8 @@ const ClockGame = {
                 // Animate hands spin
                 const hh = document.getElementById('hour-hand');
                 const mh = document.getElementById('minute-hand');
-                if (hh) { hh.classList.add('hands-spin'); setTimeout(() => hh.classList.remove('hands-spin'), 800); }
-                if (mh) { mh.classList.add('hands-spin'); setTimeout(() => mh.classList.remove('hands-spin'), 800); }
+                if (hh) { hh.classList.add('hands-spin'); ClockGame._schedule(() => hh.classList.remove('hands-spin'), 800); }
+                if (mh) { mh.classList.add('hands-spin'); ClockGame._schedule(() => mh.classList.remove('hands-spin'), 800); }
 
                 // Update progress dots
                 ClockGame.renderSetDots();
@@ -539,7 +595,7 @@ const ClockGame = {
                 if (badge) badge.textContent = `${ClockGame.setCompleted} / ${ClockGame.setTotal}`;
 
                 if (ClockGame.setCompleted >= ClockGame.setTotal) {
-                    setTimeout(ClockGame.showTierComplete, 900);
+                    ClockGame._schedule(ClockGame.showTierComplete, 900);
                     return;
                 }
 
@@ -550,8 +606,8 @@ const ClockGame = {
                 // Read/Race
                 const hh = document.getElementById('hour-hand');
                 const mh = document.getElementById('minute-hand');
-                if (hh) { hh.classList.add('hands-spin'); setTimeout(() => hh.classList.remove('hands-spin'), 800); }
-                if (mh) { mh.classList.add('hands-spin'); setTimeout(() => mh.classList.remove('hands-spin'), 800); }
+                if (hh) { hh.classList.add('hands-spin'); ClockGame._schedule(() => hh.classList.remove('hands-spin'), 800); }
+                if (mh) { mh.classList.add('hands-spin'); ClockGame._schedule(() => mh.classList.remove('hands-spin'), 800); }
 
                 Utils.showToast(ClockGame.streak >= 2 ? `🔥 سلسلة ${ClockGame.streak}! +${10 * bonus}` : `✅ ممتاز! +${10 * bonus}`, 'success');
                 ClockGame.speakTime(timeText); // Speak correct time in read/race modes
@@ -582,22 +638,26 @@ const ClockGame = {
 
         // Advance to next question
         const delay = correct ? 1600 : 2600;
+        clearTimeout(ClockGame._genTimeout);
         if (ClockGame.mode === 'set') {
             if (!correct) {
                 // Put the failed question back at a random later position (retry)
-                ClockGame._genTimeout = setTimeout(() => {
+                ClockGame._genTimeout = ClockGame._schedule(() => {
                     const retryPos = Math.floor(Math.random() * Math.max(1, ClockGame.setQueue.length)) + 1;
                     ClockGame.setQueue.splice(retryPos, 0, { hour: ClockGame.targetHour, minute: ClockGame.targetMinute });
+                    ClockGame._checkingSet = false;
                     ClockGame.generateChallenge();
                 }, delay);
             } else {
-                ClockGame._genTimeout = setTimeout(ClockGame.generateChallenge, delay);
+                ClockGame._genTimeout = ClockGame._schedule(() => {
+                    ClockGame._checkingSet = false;
+                    ClockGame.generateChallenge();
+                }, delay);
             }
         } else if (ClockGame.mode !== 'race') {
-            clearTimeout(ClockGame._genTimeout);
-            ClockGame._genTimeout = setTimeout(ClockGame.generateChallenge, delay);
+            ClockGame._genTimeout = ClockGame._schedule(ClockGame.generateChallenge, delay);
         } else {
-            setTimeout(ClockGame.generateChallenge, correct ? 1200 : 2000);
+            ClockGame._genTimeout = ClockGame._schedule(ClockGame.generateChallenge, correct ? 1200 : 2000);
         }
     },
 
@@ -605,12 +665,19 @@ const ClockGame = {
     //  TIER COMPLETE SCREEN
     // ============================================================
     showTierComplete: () => {
+        if (!ClockGame._active) return;
+        ClockGame._checkingSet = false;
+        if (typeof app !== 'undefined' && typeof app.addReward === 'function') {
+            app.addReward(3, 30);
+        }
         Utils.triggerConfetti();
         Utils.playSound('correct-sound');
         const tier = ClockGame.TIERS[ClockGame.setTier - 1];
         const nextTier = ClockGame.TIERS[ClockGame.setTier]; // undefined if last
 
+        document.querySelectorAll('.clock-fullscreen-overlay').forEach(el => el.remove());
         const wrap = document.createElement('div');
+        wrap.className = 'clock-fullscreen-overlay';
         wrap.style.cssText = `
             position:fixed;inset:0;
             background:linear-gradient(135deg, ${tier.color}cc, #1a1a2e);
@@ -625,16 +692,16 @@ const ClockGame = {
             <div style="font-size:1.1rem;opacity:0.7;">${ClockGame.setTotal} سؤال بنجاح ✓</div>
             <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
                 ${nextTier ? `
-                <button class="clock-check-btn" onclick="this.closest('div[style*=fixed]').remove(); ClockGame.startSetTier(${nextTier.id});">
+                <button class="clock-check-btn" onclick="this.closest('.clock-fullscreen-overlay').remove(); ClockGame.startSetTier(${nextTier.id});">
                     ${nextTier.icon} التالي: ${nextTier.name}
                 </button>` : `
-                <button class="clock-check-btn" onclick="this.closest('div[style*=fixed]').remove(); Utils.triggerConfetti();">
+                <button class="clock-check-btn" onclick="this.closest('.clock-fullscreen-overlay').remove(); Utils.triggerConfetti();">
                     🏆 أنهيتِ الكل!
                 </button>`}
-                <button class="clock-check-btn" style="background:rgba(255,255,255,0.15);box-shadow:none;" onclick="this.closest('div[style*=fixed]').remove(); ClockGame.startSetTier(${ClockGame.setTier});">
+                <button class="clock-check-btn" style="background:rgba(255,255,255,0.15);box-shadow:none;" onclick="this.closest('.clock-fullscreen-overlay').remove(); ClockGame.startSetTier(${ClockGame.setTier});">
                     🔄 مرة أخرى
                 </button>
-                <button class="clock-check-btn" style="background:rgba(255,255,255,0.1);box-shadow:none;" onclick="this.closest('div[style*=fixed]').remove(); ClockGame.renderSetTierSelector();">
+                <button class="clock-check-btn" style="background:rgba(255,255,255,0.1);box-shadow:none;" onclick="this.closest('.clock-fullscreen-overlay').remove(); ClockGame.renderSetTierSelector();">
                     📋 اختيار مستوى
                 </button>
             </div>
@@ -648,6 +715,11 @@ const ClockGame = {
     startRaceTimer: () => {
         clearInterval(ClockGame.raceInterval);
         ClockGame.raceInterval = setInterval(() => {
+            if (!ClockGame._active || ClockGame.mode !== 'race') {
+                clearInterval(ClockGame.raceInterval);
+                ClockGame.raceInterval = null;
+                return;
+            }
             ClockGame.raceTimeLeft--;
             const el  = document.getElementById('race-time');
             const bar = document.getElementById('race-bar');
@@ -655,16 +727,20 @@ const ClockGame = {
             if (bar) bar.style.width = (ClockGame.raceTimeLeft / 60 * 100) + '%';
             if (ClockGame.raceTimeLeft <= 0) {
                 clearInterval(ClockGame.raceInterval);
+                ClockGame.raceInterval = null;
                 ClockGame.endRace();
             }
         }, 1000);
     },
 
     endRace: () => {
+        if (!ClockGame._active) return;
         const stars = Math.min(3, Math.floor(ClockGame.score / 40));
-        if (app && app.addReward) app.addReward(stars, ClockGame.score * 3);
+        if (typeof app !== 'undefined' && app.addReward) app.addReward(stars, ClockGame.score * 3);
         Utils.triggerConfetti();
+        document.querySelectorAll('.clock-fullscreen-overlay').forEach(el => el.remove());
         const wrap = document.createElement('div');
+        wrap.className = 'clock-fullscreen-overlay';
         wrap.style.cssText = `position:fixed;inset:0;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:9999;text-align:center;color:white;padding:20px;font-family:'Cairo',sans-serif;`;
         wrap.innerHTML = `
             <div style="font-size:5rem;">⏱️</div>
@@ -672,8 +748,8 @@ const ClockGame = {
             <p style="font-size:1.5rem;opacity:0.85;">${ClockGame.questionsAnswered} سؤال | ⭐ ${ClockGame.score} نقطة</p>
             <div style="font-size:2.5rem;">${'⭐'.repeat(stars) || '—'}</div>
             <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
-                <button class="clock-check-btn" onclick="this.closest('[style*=fixed]').remove(); ClockGame.startMode('race');">مرة أخرى 🔄</button>
-                <button class="clock-check-btn" style="background:rgba(255,255,255,0.2);box-shadow:none;" onclick="this.closest('[style*=fixed]').remove(); ClockGame.init();">العودة 🏠</button>
+                <button class="clock-check-btn" onclick="this.closest('.clock-fullscreen-overlay').remove(); ClockGame.startMode('race');">مرة أخرى 🔄</button>
+                <button class="clock-check-btn" style="background:rgba(255,255,255,0.2);box-shadow:none;" onclick="this.closest('.clock-fullscreen-overlay').remove(); ClockGame.init();">العودة 🏠</button>
             </div>
         `;
         document.body.appendChild(wrap);
@@ -683,6 +759,7 @@ const ClockGame = {
     //  DRAG EVENTS
     // ============================================================
     setupDragEvents: () => {
+        ClockGame._clearDragListeners();
         const hourHand   = document.getElementById('hour-hand');
         const minuteHand = document.getElementById('minute-hand');
         const container  = document.getElementById('clock-container');
@@ -730,6 +807,7 @@ const ClockGame = {
             ClockGame.isDragging = null;
         };
 
+        ClockGame._dragHandlers = { onMove, onEnd };
         hourHand.addEventListener('touchstart',   (e) => { e.preventDefault(); ClockGame.isDragging = 'hour'; },   { passive: false });
         minuteHand.addEventListener('touchstart', (e) => { e.preventDefault(); ClockGame.isDragging = 'minute'; }, { passive: false });
         document.addEventListener('touchmove', onMove, { passive: false });
@@ -763,6 +841,10 @@ const ClockGame = {
     },
 
     speakTime: (text) => {
+        if (typeof Utils !== 'undefined' && Utils.speakArabic) {
+            Utils.speakArabic(text, { rate: 0.75, pitch: 1.1 });
+            return;
+        }
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
         const utt = new SpeechSynthesisUtterance(text);

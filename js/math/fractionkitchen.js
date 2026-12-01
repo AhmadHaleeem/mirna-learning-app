@@ -163,6 +163,8 @@ const FractionKitchen = (() => {
         c.appendChild(optGrid);
     }
 
+    let _advanceTimer = null;
+
     function checkFoodAnswer(level, correct) {
         if (state.answered) return;
         state.answered = true;
@@ -175,7 +177,8 @@ const FractionKitchen = (() => {
             Utils.playSound('correct-sound');
             state.score += 10;
             Utils.showToast(`🎉 ممتاز! ${level.desc}`, 'success');
-            setTimeout(advanceLevel, 1200);
+            clearTimeout(_advanceTimer);
+            _advanceTimer = setTimeout(() => { _advanceTimer = null; advanceLevel(); }, 1200);
         }
     }
 
@@ -191,7 +194,8 @@ const FractionKitchen = (() => {
             state.score += 10;
             Utils.playSound('correct-sound');
             Utils.showToast(`🎉 ممتاز! ${level.desc}`, 'success');
-            setTimeout(advanceLevel, 1000);
+            clearTimeout(_advanceTimer);
+            _advanceTimer = setTimeout(() => { _advanceTimer = null; advanceLevel(); }, 1000);
         } else {
             btn.classList.add('wrong');
             // Highlight correct
@@ -202,7 +206,8 @@ const FractionKitchen = (() => {
             });
             Utils.playSound('wrong-sound');
             Utils.showToast(`الصحيح: ${level.desc} 💡`);
-            setTimeout(advanceLevel, 1800);
+            clearTimeout(_advanceTimer);
+            _advanceTimer = setTimeout(() => { _advanceTimer = null; advanceLevel(); }, 1800);
         }
     }
 
@@ -213,16 +218,17 @@ const FractionKitchen = (() => {
 
     function renderFinish() {
         const c = getContainer();
+        if (!c) return;
         c.innerHTML = '';
         const starsEarned = Math.min(3, Math.floor(state.score / 25));
-        if (app && app.addReward) app.addReward(starsEarned, state.score * 2);
+        if (typeof app !== 'undefined' && app.addReward) app.addReward(starsEarned, state.score * 2);
         Utils.triggerConfetti();
 
         c.innerHTML = `
             <div class="fk-finish-screen">
                 <div style="font-size:5rem;">👩‍🍳</div>
                 <h2 style="font-size:2.5rem; color:#7b2c00; margin:16px 0;">طَبَّاخَةٌ بَارِعَة!</h2>
-                <p style="font-size:1.3rem; color:#888; margin-bottom:12px;">أَتْقَنْتِ الْكُسُورَ كُلَّهَا!</p>
+                <p style="font-size:1.3rem; color:#475569; margin-bottom:12px;">أَتْقَنْتِ الْكُسُورَ كُلَّهَا!</p>
                 <div style="font-size:2rem; margin:10px 0;">${'⭐'.repeat(starsEarned)}</div>
                 <p style="font-size:1.5rem; color:#e17055; font-weight:800; margin:10px 0;">النقاط: ${state.score}</p>
                 <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
@@ -233,7 +239,10 @@ const FractionKitchen = (() => {
         `;
     }
 
-    function cleanup() {}
+    function cleanup() {
+        clearTimeout(_advanceTimer);
+        _advanceTimer = null;
+    }
 
     return { init, cleanup };
 })();

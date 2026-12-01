@@ -55,6 +55,14 @@ const XoArena = (() => {
 
     let containerElement = null;
     let audioContext = null;
+    let botTimer = null;
+
+    function clearBotTimer() {
+        if (botTimer) {
+            clearTimeout(botTimer);
+            botTimer = null;
+        }
+    }
 
     // ── 3. AUDIO ENGINE ───────────────────────────────────────────────────
     function initAudio() {
@@ -144,6 +152,7 @@ const XoArena = (() => {
     }
 
     function resetGame(fullReset = false) {
+        clearBotTimer();
         const config = getGridConfig();
         const totalCells = config.size * config.size;
 
@@ -392,7 +401,13 @@ const XoArena = (() => {
             render();
 
             const delay = state.difficulty === 'master' ? 420 : 320;
-            setTimeout(() => {
+            clearBotTimer();
+            botTimer = setTimeout(() => {
+                botTimer = null;
+                if (!containerElement || state.isGameOver) {
+                    state.isBotThinking = false;
+                    return;
+                }
                 makeBotMove();
                 state.isBotThinking = false;
                 render();
@@ -433,6 +448,9 @@ const XoArena = (() => {
                 state.streak++;
                 playSound('win');
                 triggerConfetti();
+                if (typeof app !== 'undefined' && typeof app.addReward === 'function') {
+                    app.addReward(2, 20);
+                }
             } else {
                 state.scores.p2++;
                 state.streak = 0;
@@ -520,10 +538,13 @@ const XoArena = (() => {
 
         if (state.difficulty === 'easy') {
             // 85% Random, 15% Win
-            chosenMove = getWinningMove('P2') || available[Math.floor(Math.random() * available.length)];
+            const win = getWinningMove('P2');
+            chosenMove = (win !== null) ? win : available[Math.floor(Math.random() * available.length)];
         } else if (state.difficulty === 'medium') {
             // Take win if available, otherwise block opponent, otherwise center or random
-            chosenMove = getWinningMove('P2') || getWinningMove('P1');
+            const win = getWinningMove('P2');
+            const block = (win !== null) ? null : getWinningMove('P1');
+            chosenMove = (win !== null) ? win : block;
             if (chosenMove === null) {
                 const center = Math.floor(state.board.length / 2);
                 if (available.includes(center) && Math.random() < 0.6) {
@@ -550,16 +571,32 @@ const XoArena = (() => {
     function getWinningMove(player) {
         const gridConf = getGridConfig();
         const available = state.board.map((val, idx) => (val === null ? idx : null)).filter(v => v !== null);
+        const queue = (player === 'P1') ? state.p1Moves : state.p2Moves;
+        const willDissolve = Boolean(gridConf.isInfinite && queue.length >= gridConf.maxPieces);
+        const oldestIndex = willDissolve ? queue[0] : -1;
+        const savedOldest = willDissolve ? state.board[oldestIndex] : null;
 
+        if (willDissolve) {
+            state.board[oldestIndex] = null;
+        }
+
+        let found = null;
         for (const idx of available) {
             // Simulate move
             state.board[idx] = player;
             const res = checkWinner(state.board, gridConf.size, gridConf.winLen);
             state.board[idx] = null;
-            if (res && res.winner === player) return idx;
+            if (res && res.winner === player) {
+                found = idx;
+                break;
+            }
         }
 
-        return null;
+        if (willDissolve) {
+            state.board[oldestIndex] = savedOldest;
+        }
+
+        return found;
     }
 
     function getStrategicMove(botPlayer, humanPlayer, gridConf) {
@@ -702,6 +739,9 @@ const XoArena = (() => {
     }
 
     function cleanup() {
+        clearBotTimer();
+        state.isBotThinking = false;
+        containerElement = null;
         if (audioContext) {
             try { audioContext.close(); } catch (e) {}
             audioContext = null;
@@ -717,7 +757,9 @@ const XoArena = (() => {
         setTheme,
         newRound,
         resetScoreboard,
-        cleanup
+        cleanup,
+        _getWinningMove: getWinningMove,
+        _getState: () => state
     };
 })();
 

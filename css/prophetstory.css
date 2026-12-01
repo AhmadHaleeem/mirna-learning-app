@@ -562,7 +562,7 @@
 }
 
 /* Bottom Navigation Controls */
-.ps-nav-bar {
+#view-prophet-story .ps-nav-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -985,7 +985,7 @@
         height: 46px;
         font-size: 1.25rem;
     }
-    .ps-nav-bar {
+    #view-prophet-story .ps-nav-bar {
         flex-direction: column-reverse;
         gap: 10px;
     }

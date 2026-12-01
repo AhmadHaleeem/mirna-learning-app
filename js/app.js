@@ -36,10 +36,12 @@ const app = {
             level10: false,
             hunterFound: false,
         },
-        dailyChallenge: null,   // { gameKey, date }
+        dailyChallenge: null,   // { gameKey, date, completed }
+        activeGameKey: null,
     },
     isMuted: false,
     activeGameInstance: null,
+    _claimingDailyChest: false,
     
     mathState: {
         stars: 0
@@ -54,6 +56,8 @@ const app = {
         { key: 'readingWord', label: 'تحدي قراءة الكلمات',   icon: '⭐', action: () => app.loadCategoryMap('readingWord') },
         { key: 'fallingWords',label: 'الكلمات المتساقطة',     icon: '🌧️', action: () => app.loadCategoryMap('fallingWords') },
         { key: 'math',        label: 'عوالم الرياضيات',       icon: '🧮', action: () => app.loadMathMap() },
+        { key: 'verticalMath',label: 'الجمع والطرح الرأسي',  icon: '➕', action: () => app.startVerticalMath() },
+        { key: 'builder_num', label: 'بنّاءة الأرقام',        icon: '🧱', action: () => app.startNumberBuilder() },
         { key: 'islamic',     label: 'رحلة ميرنا الإيمانية', icon: '🕌', action: () => app.startIslamicQuiz() },
         { key: 'clock',       label: 'تعلم الساعة',           icon: '⏰', action: () => app.startClockGame() },
         { key: 'shop',        label: 'دُكّان ميرنا',           icon: '🛒', action: () => app.startMirnasShop() },
@@ -67,6 +71,8 @@ const app = {
         { key: 'listeningQuiz',  label: 'مسابقة الاستماع والقراءة', icon: '🎧',  action: () => app.startListeningQuiz() },
         { key: 'speedReading',   label: 'القارئة السريعة',         icon: '⚡',  action: () => app.startSpeedReading() },
         { key: 'dictation',      label: 'رحلة الإملاء العربية',    icon: '✍️',  action: () => app.startDictation() },
+        { key: 'arabicKingdom',  label: 'مملكة لغتي الجميلة',      icon: '📚',  action: () => app.loadArabicKingdom() },
+        { key: 'pastVerb',       label: 'مغامرة الفعل الماضي',     icon: '⏳',  action: () => app.startPastVerb() },
         { key: 'quranJourney',   label: 'رِحْلَةُ السُّوَرِ القَصِيرَة', icon: '📖',  action: () => app.startQuranJourney() },
         { key: 'quranDictation', label: 'إملاء سورة الشرح (الجديد)', icon: '🌟', action: () => app.startQuranDictation('alsharh') },
         { key: 'quranAlaq',      label: 'إملاء سورة العلق',         icon: '☽',   action: () => app.startQuranDictation('alalaq') },
@@ -99,41 +105,32 @@ const app = {
         app.state.lastLoginDate = Utils.storage.get('lastLoginDate', null);
         app.state.lastPlayedGame = Utils.storage.get('lastPlayedGame', null);
         app.state.avatar = Utils.storage.get('avatar', '👧🏽');
-        app.state.achievements = Utils.storage.get('achievements', app.state.achievements);
+        app.state.achievements = { ...app.state.achievements, ...(Utils.storage.get('achievements', {}) || {}) };
         app.state.dailyChallenge = Utils.storage.get('dailyChallenge', null);
 
         const savedUnlocked = Utils.storage.get('unlockedLevels', null);
-        if (savedUnlocked) {
-            app.state.unlockedLevels = savedUnlocked;
+        if (savedUnlocked && typeof savedUnlocked === 'object') {
+            app.state.unlockedLevels = { ...app.state.unlockedLevels, ...savedUnlocked };
         }
 
         const savedMathUnlocked = Utils.storage.get('unlockedMathWorlds', null);
-        if (savedMathUnlocked) {
+        if (savedMathUnlocked && typeof savedMathUnlocked === 'object') {
             app.state.unlockedMathWorlds = { ...app.state.unlockedMathWorlds, ...savedMathUnlocked };
         }
         
         app.mathState.stars = Utils.storage.get('mathStars', 0);
-        app.isMuted = false;
-        Utils.storage.set('isMuted', false);
+        app.isMuted = Boolean(Utils.storage.get('isMuted', false));
         app.state.userName = Utils.storage.get('userName', 'ميرنا');
 
-        AudioCoordinator.init(null, false);
-        AudioCoordinator.setMuted(false);
+        AudioCoordinator.init(document.getElementById('bg-music'), app.isMuted);
+        AudioCoordinator.setMuted(app.isMuted);
         LearningEngine.init();
 
         app.updateStreak();
         app.ensureDailyChallenge();
 
         if (!app.state.userName) {
-            // First time user, show welcome screen
-            document.getElementById('view-home').classList.remove('active');
-            document.getElementById('view-home').classList.add('hidden');
-            document.getElementById('view-welcome').classList.remove('hidden');
-            document.getElementById('view-welcome').classList.add('active');
-            
-            // Hide header temporarily
-            document.querySelector('.top-bar').style.display = 'none';
-            document.querySelector('.progress-container').style.display = 'none';
+            app.openProfileEditor();
         } else {
             app.updateUI();
             app.updateContinueBanner();
@@ -359,13 +356,14 @@ const app = {
         };
     },
 
-    trackLastPlayed: (gameKey, completeOnOpen = true) => {
+    trackLastPlayed: (gameKey, completeOnOpen = false) => {
+        app.state.activeGameKey = gameKey;
         const config = app.GAME_CONFIGS.find(g => g.key === gameKey);
         if (!config) return;
         app.state.lastPlayedGame = { key: config.key, label: config.label, icon: config.icon };
         Utils.storage.set('lastPlayedGame', app.state.lastPlayedGame);
 
-        // Check daily challenge
+        // Only complete on open if explicitly requested (rewards normally complete + double stars in addReward)
         const dc = app.state.dailyChallenge;
         if (completeOnOpen && dc && dc.gameKey === gameKey && !dc.completed) {
             app.completeDailyChallenge();
@@ -377,8 +375,32 @@ const app = {
         if (dc && dc.gameKey === gameKey && !dc.completed) app.completeDailyChallenge();
     },
 
+    openProfileEditor: () => {
+        if (app.activeGameInstance && typeof app.activeGameInstance.cleanup === 'function') {
+            app.activeGameInstance.cleanup();
+        }
+        app.activeGameInstance = null;
+        app.state.activeGameKey = null;
+        AudioCoordinator.stopAllForNavigation();
+
+        const topBar = document.querySelector('.top-bar');
+        const progress = document.querySelector('.progress-container');
+        if (topBar) topBar.style.display = 'none';
+        if (progress) progress.style.display = 'none';
+
+        const nameInput = document.getElementById('player-name-input');
+        if (nameInput && app.state.userName) {
+            nameInput.value = app.state.userName;
+        }
+        document.querySelectorAll('.avatar-picker-option').forEach(opt => {
+            opt.classList.toggle('selected', opt.textContent.trim() === app.state.avatar);
+        });
+        app.switchView('view-welcome');
+    },
+
     saveNameAndStart: () => {
-        const nameInput = document.getElementById('player-name-input').value.trim();
+        const nameInputEl = document.getElementById('player-name-input');
+        const nameInput = nameInputEl ? nameInputEl.value.trim() : '';
         if (!nameInput) {
             Utils.playSound('wrong-sound');
             return;
@@ -390,18 +412,17 @@ const app = {
         // Save selected avatar
         const selectedAvatar = document.querySelector('.avatar-picker-option.selected');
         if (selectedAvatar) {
-            app.state.avatar = selectedAvatar.textContent;
+            app.state.avatar = selectedAvatar.textContent.trim();
             Utils.storage.set('avatar', app.state.avatar);
         }
 
         // Restore header
-        document.querySelector('.top-bar').style.display = 'flex';
-        document.querySelector('.progress-container').style.display = 'block';
+        const topBar = document.querySelector('.top-bar');
+        const progress = document.querySelector('.progress-container');
+        if (topBar) topBar.style.display = 'flex';
+        if (progress) progress.style.display = 'block';
 
-        document.getElementById('view-welcome').classList.remove('active');
-        document.getElementById('view-welcome').classList.add('hidden');
-        document.getElementById('view-home').classList.remove('hidden');
-        document.getElementById('view-home').classList.add('active');
+        app.switchView('view-home');
 
         Utils.triggerConfetti();
         Utils.playSound('correct-sound');
@@ -431,13 +452,28 @@ const app = {
             });
         }
 
+        const editProfileBtn = document.getElementById('edit-profile-btn');
+        if (editProfileBtn) {
+            editProfileBtn.addEventListener('click', app.openProfileEditor);
+        }
+
         // Avatar picker on welcome screen
         document.querySelectorAll('.avatar-picker-option').forEach(opt => {
             opt.addEventListener('click', () => {
                 document.querySelectorAll('.avatar-picker-option').forEach(o => o.classList.remove('selected'));
                 opt.classList.add('selected');
-                app.state.avatar = opt.textContent;
+                app.state.avatar = opt.textContent.trim();
             });
+        });
+
+        // Keyboard accessibility (Enter / Space) for custom [role="button"] elements
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const target = e.target;
+            if (target && target.getAttribute && target.getAttribute('role') === 'button' && target.tagName !== 'BUTTON') {
+                e.preventDefault();
+                target.click();
+            }
         });
 
         // Dashboard open/close
@@ -478,8 +514,19 @@ const app = {
     },
 
     addReward: (starsEarned, xpEarned) => {
-        app.state.stars += starsEarned;
-        app.state.xp += xpEarned;
+        const baseStars = Math.max(0, Number(starsEarned) || 0);
+        const baseXp = Math.max(0, Number(xpEarned) || 0);
+        let finalStars = baseStars;
+
+        // Apply real 2x star bonus when earning stars in today's Daily Challenge game
+        const dc = app.state.dailyChallenge;
+        if (baseStars > 0 && dc && !dc.completed && app.state.activeGameKey && dc.gameKey === app.state.activeGameKey) {
+            finalStars = baseStars * 2;
+            app.completeDailyChallenge();
+        }
+
+        app.state.stars += finalStars;
+        app.state.xp += baseXp;
         
         const oldLevel = app.state.level;
         app.state.level = Math.floor(app.state.xp / 100) + 1;
@@ -496,7 +543,12 @@ const app = {
             Utils.showFeedback(true, `رائع! لقد وصلتِ إلى مستوى شخصية ${app.state.level}! 🎉`);
         }
 
-        // Check star achievements
+        // Check achievements
+        if (app.state.stars >= 1 && !app.state.achievements.first_star) {
+            app.state.achievements.first_star = true;
+            Utils.storage.set('achievements', app.state.achievements);
+            setTimeout(() => Utils.showToast('🌟 أول نجمة! بدأتِ رحلتكِ بنجاح!', 'achievement'), 400);
+        }
         if (app.state.stars >= 50 && !app.state.achievements.stars50) {
             app.state.achievements.stars50 = true;
             Utils.storage.set('achievements', app.state.achievements);
@@ -510,6 +562,12 @@ const app = {
         if (app.state.level >= 5 && !app.state.achievements.level5) {
             app.state.achievements.level5 = true;
             Utils.storage.set('achievements', app.state.achievements);
+            setTimeout(() => Utils.showToast('⚡ وصلتِ للمستوى ٥! استمري يا بطلة!', 'achievement'), 700);
+        }
+        if (app.state.level >= 10 && !app.state.achievements.level10) {
+            app.state.achievements.level10 = true;
+            Utils.storage.set('achievements', app.state.achievements);
+            setTimeout(() => Utils.showToast('🌟 وصلتِ للمستوى ١٠! إنجاز أسطوري!', 'achievement'), 800);
         }
     },
 
@@ -533,6 +591,7 @@ const app = {
             { key: 'stars50',     icon: '💎', label: '٥٠ نجمة' },
             { key: 'stars100',    icon: '👑', label: '١٠٠ نجمة' },
             { key: 'level5',      icon: '⚡', label: 'مستوى ٥' },
+            { key: 'level10',     icon: '🏆', label: 'مستوى ١٠' },
             { key: 'hunterFound', icon: '🔍', label: 'صياد الكلمات' },
         ];
 
@@ -666,6 +725,7 @@ const app = {
 
     // --- Listening Quiz ---
     startListeningQuiz: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('listeningQuiz');
         app.switchView('view-listening-quiz');
         const c = document.getElementById('listening-quiz-container');
@@ -676,6 +736,7 @@ const app = {
 
     // --- Speed Reading ---
     startSpeedReading: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('speedReading');
         app.switchView('view-speed-reading');
         const c = document.getElementById('speed-reading-container');
@@ -732,6 +793,8 @@ const app = {
 
     claimDailyChest: () => {
         const today = new Date().toDateString();
+        if (app._claimingDailyChest || Utils.storage.get('lastDailyChest', null) === today) return;
+        app._claimingDailyChest = true;
         Utils.storage.set('lastDailyChest', today);
 
         const streakBonus = Math.min(app.state.streak * 2, 20);
@@ -747,6 +810,7 @@ const app = {
         setTimeout(() => {
             const popup = document.getElementById('daily-chest-popup');
             if (popup) popup.remove();
+            app._claimingDailyChest = false;
         }, 800);
     },
 
@@ -767,20 +831,19 @@ const app = {
         });
     },
 
-    goToMap: () => {
-        document.getElementById('view-game').classList.remove('active');
-        document.getElementById('view-game').classList.add('hidden');
-        
-        document.getElementById('view-map').classList.remove('hidden');
-        document.getElementById('view-map').classList.add('active');
-        
-        document.getElementById('game-container').innerHTML = '';
-        
-        if (app.activeGameInstance && app.activeGameInstance.cleanup) {
-            app.activeGameInstance.cleanup();
+    _cleanupActiveGame: () => {
+        if (app.activeGameInstance && typeof app.activeGameInstance.cleanup === 'function') {
+            try { app.activeGameInstance.cleanup(); } catch (e) { console.warn('Game cleanup error:', e); }
         }
         app.activeGameInstance = null;
         AudioCoordinator.stopAllForNavigation();
+    },
+
+    goToMap: () => {
+        app._cleanupActiveGame();
+        const gc = document.getElementById('game-container');
+        if (gc) gc.innerHTML = '';
+        app.switchView('view-map');
     },
 
     switchView: (viewId) => {
@@ -798,21 +861,17 @@ const app = {
 
     goHome: () => {
         app.state.openedFromArabicKingdom = false;
+        app.state.activeGameKey = null;
         const globalTopBar = document.querySelector('.top-bar');
         if (globalTopBar) globalTopBar.style.display = 'flex';
         const globalProgress = document.querySelector('.progress-container');
         if (globalProgress) globalProgress.style.display = 'block';
 
+        app._cleanupActiveGame();
         app.switchView('view-home');
         app.updateContinueBanner();
         app.updateDailyChallengeCard();
-
-        if (app.activeGameInstance && typeof app.activeGameInstance.cleanup === 'function') {
-            app.activeGameInstance.cleanup();
-        }
-        app.activeGameInstance = null;
         app.state.currentCategory = null;
-        AudioCoordinator.stopAllForNavigation();
         LearningEngine.renderCoach();
     },
 
@@ -853,12 +912,9 @@ const app = {
     // --- Math Worlds Methods ---
 
     loadMathMap: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('math');
-        document.getElementById('view-home').classList.remove('active');
-        document.getElementById('view-home').classList.add('hidden');
-        document.getElementById('view-math-map').classList.remove('hidden');
-        document.getElementById('view-math-map').classList.add('active');
-
+        app.switchView('view-math-map');
         app.renderMathMap();
     },
 
@@ -877,30 +933,19 @@ const app = {
     },
 
     goToMathMap: () => {
+        app._cleanupActiveGame();
         app.switchView('view-math-map');
-
-        if (app.activeGameInstance && app.activeGameInstance.cleanup) {
-            app.activeGameInstance.cleanup();
-        }
-        app.activeGameInstance = null;
         app.renderMathMap();
     },
 
     startMathWorld: (worldId) => {
         if (!app.state.unlockedMathWorlds[worldId]) {
-            Utils.showFeedback(false, "هذا العالم مقفل حالياً. عليك إنهاء العوالم السابقة أولاً!");
+            Utils.showFeedback(false, "هذا العالم مقفل حالياً. عليكِ إنهاء العوالم السابقة أولاً!");
             return;
         }
 
-        document.getElementById('view-math-map').classList.remove('active');
-        document.getElementById('view-math-map').classList.add('hidden');
-        document.getElementById('view-math-game').classList.remove('hidden');
-        document.getElementById('view-math-game').classList.add('active');
-
-        if (app.activeGameInstance && app.activeGameInstance.cleanup) {
-            app.activeGameInstance.cleanup();
-        }
-        
+        app._cleanupActiveGame();
+        app.switchView('view-math-game');
         PremiumMath.init(worldId);
         app.activeGameInstance = PremiumMath;
     },
@@ -918,61 +963,43 @@ const app = {
     },
 
     resetProgress: () => {
-        if (confirm("هل أنت متأكد من مسح جميع التقدم والنجوم والعودة للمستوى الأول؟")) {
-            localStorage.clear();
+        if (confirm("هل أنتِ متأكدة من مسح جميع التقدم والنجوم والعودة للمستوى الأول؟")) {
+            Utils.storage.clearAppKeys();
             location.reload();
         }
     },
 
     // --- Islamic Quiz Methods ---
     startIslamicQuiz: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('islamic');
-        document.getElementById('view-home').classList.remove('active');
-        document.getElementById('view-home').classList.add('hidden');
-        document.getElementById('view-islamic-quiz').classList.remove('hidden');
-        document.getElementById('view-islamic-quiz').classList.add('active');
-        
+        app.switchView('view-islamic-quiz');
         IslamicQuiz.init();
+        app.activeGameInstance = IslamicQuiz;
     },
 
     exitIslamicQuiz: () => {
-        document.getElementById('view-islamic-quiz').classList.remove('active');
-        document.getElementById('view-islamic-quiz').classList.add('hidden');
-        document.getElementById('view-home').classList.remove('hidden');
-        document.getElementById('view-home').classList.add('active');
-        app.updateContinueBanner();
-        app.updateDailyChallengeCard();
-        AudioCoordinator.stopAllForNavigation();
+        app.goHome();
     },
 
     // --- Clock Game Methods ---
     startClockGame: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('clock');
-        document.getElementById('view-home').classList.remove('active');
-        document.getElementById('view-home').classList.add('hidden');
-        document.getElementById('view-clock-game').classList.remove('hidden');
-        document.getElementById('view-clock-game').classList.add('active');
-        
+        app.switchView('view-clock-game');
         ClockGame.init();
+        app.activeGameInstance = ClockGame;
     },
 
     exitClockGame: () => {
-        document.getElementById('view-clock-game').classList.remove('active');
-        document.getElementById('view-clock-game').classList.add('hidden');
-        document.getElementById('view-home').classList.remove('hidden');
-        document.getElementById('view-home').classList.add('active');
-        app.updateContinueBanner();
-        app.updateDailyChallengeCard();
-        AudioCoordinator.stopAllForNavigation();
+        app.goHome();
     },
 
     // --- Mirnas Shop Methods ---
     startMirnasShop: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('shop');
-        document.getElementById('view-home').classList.remove('active');
-        document.getElementById('view-home').classList.add('hidden');
-        document.getElementById('view-mirnas-shop').classList.remove('hidden');
-        document.getElementById('view-mirnas-shop').classList.add('active');
+        app.switchView('view-mirnas-shop');
 
         const container = document.getElementById('mirnas-shop-container');
         if (container) {
@@ -984,19 +1011,13 @@ const app = {
         app.activeGameInstance = MirnasShop;
     },
 
-
     exitMirnasShop: () => {
-        MirnasShop.cleanup();
-        document.getElementById('view-mirnas-shop').classList.remove('active');
-        document.getElementById('view-mirnas-shop').classList.add('hidden');
-        document.getElementById('view-home').classList.remove('hidden');
-        document.getElementById('view-home').classList.add('active');
-        app.updateContinueBanner();
-        app.updateDailyChallengeCard();
+        app.goHome();
     },
 
     // --- Smart AI Dictation / Spelling Map Methods ---
     startDictation: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('dictation', false);
         app.switchView('view-dictation');
         const container = document.getElementById('ai-spelling-container');
@@ -1024,6 +1045,7 @@ const app = {
 
     // --- Smart Sentence Map (خريطة الجمل الذكية) Methods ---
     startGrammarMap: (levelId) => {
+        app._cleanupActiveGame();
         app.state.currentCategory = 'grammar';
         app.trackLastPlayed('grammar', false);
         app.switchView('view-grammar');
@@ -1046,6 +1068,7 @@ const app = {
 
     // --- Quran Journey (Short Surahs - 19 Surahs) ---
     startQuranJourney: (surahId = null, verseIndex = null) => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('quranJourney');
         app.switchView('view-quran-journey');
         const container = document.getElementById('quran-journey-container');
@@ -1066,6 +1089,7 @@ const app = {
 
     // --- Quran Dictation (Surah Al-Sharh & Surah Al-Alaq) ---
     startQuranDictation: (surah = 'alsharh') => {
+        app._cleanupActiveGame();
         const gameKey = surah === 'alalaq' ? 'quranAlaq' : 'quranDictation';
         app.trackLastPlayed(gameKey);
         app.switchView('view-quran-dictation');
@@ -1087,6 +1111,7 @@ const app = {
 
     // --- Plurals & Singles Game ---
     startPluralsGame: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('pluralsGame');
         app.switchView('view-plurals-game');
         const container = document.getElementById('plurals-game-container');
@@ -1108,6 +1133,7 @@ const app = {
 
     // --- Prophet Stories (Mohammad ﷺ) ---
     startProphetStory: (initialPage = 1) => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('prophetStory');
         app.switchView('view-prophet-story');
         const container = document.getElementById('prophet-story-container');
@@ -1128,125 +1154,113 @@ const app = {
 
     // --- Magic Board Methods ---
     startMagicBoard: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('board');
-        document.getElementById('view-home').classList.remove('active');
-        document.getElementById('view-home').classList.add('hidden');
-        document.getElementById('view-magic-board').classList.remove('hidden');
-        document.getElementById('view-magic-board').classList.add('active');
-        
-        MagicBoard.init();
+        app.switchView('view-magic-board');
+        if (typeof MagicBoard !== 'undefined') {
+            MagicBoard.init();
+            app.activeGameInstance = MagicBoard;
+        }
     },
 
     exitMagicBoard: () => {
-        MagicBoard.cleanup();
-        document.getElementById('view-magic-board').classList.remove('active');
-        document.getElementById('view-magic-board').classList.add('hidden');
-        document.getElementById('view-home').classList.remove('hidden');
-        document.getElementById('view-home').classList.add('active');
-        app.updateContinueBanner();
-        app.updateDailyChallengeCard();
-        AudioCoordinator.stopAllForNavigation();
+        app.goHome();
     },
 
     // --- Magic Mosaic Methods ---
     startMagicMosaic: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('mosaic');
         app.switchView('view-magic-mosaic');
         if (typeof MagicMosaic !== 'undefined') {
             MagicMosaic.init();
+            app.activeGameInstance = MagicMosaic;
         }
     },
 
     exitMagicMosaic: () => {
-        if (typeof MagicMosaic !== 'undefined' && MagicMosaic.cleanup) {
-            MagicMosaic.cleanup();
-        }
         app.goHome();
     },
 
     // --- Shape Builder Methods ---
     startShapeBuilder: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('builder');
         app.switchView('view-shape-builder');
         if (typeof ShapeBuilder !== 'undefined') {
             ShapeBuilder.init();
+            app.activeGameInstance = ShapeBuilder;
         }
     },
 
     exitShapeBuilder: () => {
-        if (typeof ShapeBuilder !== 'undefined' && ShapeBuilder.cleanup) {
-            ShapeBuilder.cleanup();
-        }
         app.goHome();
     },
 
     // --- Spotlight Reader Methods (replaces Adventure Library) ---
     startSpotlightReader: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('spotlight');
         app.switchView('view-spotlight-reader');
         if (typeof SpotlightReader !== 'undefined') {
             SpotlightReader.init();
+            app.activeGameInstance = SpotlightReader;
         }
     },
 
     exitSpotlightReader: () => {
-        if (typeof SpotlightReader !== 'undefined' && SpotlightReader.cleanup) {
-            SpotlightReader.cleanup();
-        }
         app.goHome();
     },
 
     // --- Number Cannon Methods ---
     startNumberCannon: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('cannon');
         app.switchView('view-number-cannon');
         if (typeof NumberCannon !== 'undefined') {
             const container = document.getElementById('cannon-game-area');
             NumberCannon.init(container);
+            app.activeGameInstance = NumberCannon;
         }
     },
 
     exitNumberCannon: () => {
-        if (typeof NumberCannon !== 'undefined' && NumberCannon.cleanup) {
-            NumberCannon.cleanup();
-        }
         app.goToMathMap();
     },
 
     // --- Fraction Kitchen Methods ---
     startFractionKitchen: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('fractions');
         app.switchView('view-fraction-kitchen');
         if (typeof FractionKitchen !== 'undefined') {
             FractionKitchen.init();
+            app.activeGameInstance = FractionKitchen;
         }
     },
 
     exitFractionKitchen: () => {
-        if (typeof FractionKitchen !== 'undefined' && FractionKitchen.cleanup) {
-            FractionKitchen.cleanup();
-        }
         app.goToMathMap();
     },
 
     // --- Number Builder Methods ---
     startNumberBuilder: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('builder_num');
         app.switchView('view-number-builder');
         if (typeof NumberBuilder !== 'undefined') {
             NumberBuilder.init();
+            app.activeGameInstance = NumberBuilder;
         }
     },
 
     exitNumberBuilder: () => {
-        if (typeof NumberBuilder !== 'undefined' && NumberBuilder.cleanup) {
-            NumberBuilder.cleanup();
-        }
         app.goToMathMap();
     },
 
     // --- Vertical Math (SplashMath Addition & Subtraction) Methods ---
     startVerticalMath: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('verticalMath');
         app.switchView('view-vertical-math');
         if (typeof VerticalMath !== 'undefined') {
@@ -1256,15 +1270,12 @@ const app = {
     },
 
     exitVerticalMath: () => {
-        if (typeof VerticalMath !== 'undefined' && VerticalMath.cleanup) {
-            VerticalMath.cleanup();
-        }
-        app.activeGameInstance = null;
         app.goToMathMap();
     },
 
     // --- Place Value Master (مملكة الخانات والقيمة المكانية) Methods ---
     startPlaceValueGame: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('placeValue');
         const globalTopBar = document.querySelector('.top-bar');
         if (globalTopBar) globalTopBar.style.display = 'none';
@@ -1285,15 +1296,12 @@ const app = {
         const globalProgress = document.querySelector('.progress-container');
         if (globalProgress) globalProgress.style.display = 'block';
 
-        if (typeof PlaceValueMaster !== 'undefined' && PlaceValueMaster.cleanup) {
-            PlaceValueMaster.cleanup();
-        }
-        app.activeGameInstance = null;
         app.goToMathMap();
     },
 
     // --- Arabic Rules Master (واحة قواعد لغتي الجميلة: اللام الشمسية والقمرية والفعل الماضي) Methods ---
     startArabicRules: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('arabicRules');
         app.switchView('view-arabic-rules');
         if (typeof ArabicRulesMaster !== 'undefined') {
@@ -1303,10 +1311,7 @@ const app = {
     },
 
     exitArabicRules: () => {
-        if (typeof ArabicRulesMaster !== 'undefined' && ArabicRulesMaster.cleanup) {
-            ArabicRulesMaster.cleanup();
-        }
-        app.activeGameInstance = null;
+        app._cleanupActiveGame();
         if (app.state.openedFromArabicKingdom) {
             app.loadArabicKingdom();
         } else {
@@ -1316,6 +1321,7 @@ const app = {
 
     // --- Arabic Lab (مختبر قواعد لغتي التفاعلي: همزة الوصل والقطع، المرادفات، العكوس، وأدوات النصب) Methods ---
     startArabicLab: (tab, initialIndex = null) => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('arabicLab');
         app.switchView('view-arabic-lab');
         if (typeof ArabicLab !== 'undefined') {
@@ -1325,10 +1331,7 @@ const app = {
     },
 
     exitArabicLab: () => {
-        if (typeof ArabicLab !== 'undefined' && ArabicLab.cleanup) {
-            ArabicLab.cleanup();
-        }
-        app.activeGameInstance = null;
+        app._cleanupActiveGame();
         if (window.history && window.history.replaceState && window.location.search) {
             try {
                 const url = new URL(window.location.href);
@@ -1344,9 +1347,9 @@ const app = {
         }
     },
 
-
     // --- Arabic Kingdom (مملكة لغتي الجميلة والقراءة والقواعد) Methods ---
     loadArabicKingdom: () => {
+        app._cleanupActiveGame();
         app.state.openedFromArabicKingdom = true;
         app.trackLastPlayed('arabicKingdom');
         app.switchView('view-arabic-kingdom');
@@ -1359,6 +1362,7 @@ const app = {
     },
 
     exitMap: () => {
+        app._cleanupActiveGame();
         if (app.state.openedFromArabicKingdom) {
             app.loadArabicKingdom();
         } else {
@@ -1368,6 +1372,7 @@ const app = {
 
     // --- Past Verb Master (مملكة الفعل الماضي) Methods ---
     startPastVerb: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('pastVerb');
         app.switchView('view-past-verb');
         if (typeof PastVerbMaster !== 'undefined') {
@@ -1377,10 +1382,7 @@ const app = {
     },
 
     exitPastVerb: () => {
-        if (typeof PastVerbMaster !== 'undefined' && PastVerbMaster.cleanup) {
-            PastVerbMaster.cleanup();
-        }
-        app.activeGameInstance = null;
+        app._cleanupActiveGame();
         if (app.state.openedFromArabicKingdom) {
             app.loadArabicKingdom();
         } else {
@@ -1390,6 +1392,7 @@ const app = {
 
     // --- Arabic Past & Present Journey ---
     startArabicTenses: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('arabicTenses', false);
         app.switchView('view-arabic-tenses');
         if (typeof ArabicTenseJourney !== 'undefined') {
@@ -1399,8 +1402,7 @@ const app = {
     },
 
     exitArabicTenses: () => {
-        if (typeof ArabicTenseJourney !== 'undefined') ArabicTenseJourney.cleanup();
-        app.activeGameInstance = null;
+        app._cleanupActiveGame();
         if (app.state.openedFromArabicKingdom) {
             app.loadArabicKingdom();
         } else {
@@ -1410,6 +1412,7 @@ const app = {
 
     // --- Plural Factory (مصنع الجمع السحري) Methods ---
     startPluralFactory: () => {
+        app._cleanupActiveGame();
         app.state.openedFromArabicKingdom = true;
         app.trackLastPlayed('pluralFactory');
         app.switchView('view-plural-factory');
@@ -1421,15 +1424,13 @@ const app = {
     },
 
     exitPluralFactory: () => {
-        if (typeof PluralFactory !== 'undefined' && PluralFactory.cleanup) {
-            PluralFactory.cleanup();
-        }
-        app.activeGameInstance = null;
+        app._cleanupActiveGame();
         app.loadArabicKingdom();
     },
 
     // --- Word Hunt Methods ---
     startWordHunt: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('wordHunt');
         app.switchView('view-word-hunt');
         const container = document.getElementById('word-hunt-game-container');
@@ -1440,13 +1441,8 @@ const app = {
     },
 
     exitWordHunt: () => {
-        if (typeof WordHunt !== 'undefined' && WordHunt.cleanup) {
-            WordHunt.cleanup();
-        }
-        app.activeGameInstance = null;
-
-        // Hunter achievement
-        if (!app.state.achievements.hunterFound) {
+        const foundAny = typeof WordHunt !== 'undefined' && typeof WordHunt.hasFoundAnyWord === 'function' && WordHunt.hasFoundAnyWord();
+        if (foundAny && !app.state.achievements.hunterFound) {
             app.state.achievements.hunterFound = true;
             Utils.storage.set('achievements', app.state.achievements);
             Utils.showToast('🔍 حصلتِ على شارة الصياد!', 'achievement');
@@ -1454,26 +1450,9 @@ const app = {
         app.goHome();
     },
 
-    // --- Word Clinic Methods ---
-    startWordClinic: () => {
-        document.getElementById('view-home').classList.remove('active');
-        document.getElementById('view-home').classList.add('hidden');
-        document.getElementById('view-word-clinic').classList.remove('hidden');
-        document.getElementById('view-word-clinic').classList.add('active');
-        
-        WordClinic.init();
-    },
-
-    exitWordClinic: () => {
-        WordClinic.cleanup();
-        document.getElementById('view-word-clinic').classList.remove('active');
-        document.getElementById('view-word-clinic').classList.add('hidden');
-        document.getElementById('view-home').classList.remove('hidden');
-        document.getElementById('view-home').classList.add('active');
-    },
-
     // --- Science Oasis (واحة العلوم: كيف تعتني الحيوانات بصغارها) Methods ---
     startAnimalCare: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('animalCare');
         app.switchView('view-animal-care');
         if (typeof AnimalCareGame !== 'undefined') {
@@ -1492,6 +1471,7 @@ const app = {
 
     // --- Mirna's Magic Potion Lab (مختبر الجرعات السحرية) Methods ---
     startPotionLab: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('potionLab');
         app.switchView('view-potion-lab');
         if (typeof PotionLabGame !== 'undefined') {
@@ -1510,6 +1490,7 @@ const app = {
 
     // --- Mirna's Wonders Puzzle Studio (استوديو بازل العجائب) Methods ---
     startPuzzleStudio: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('puzzleStudio');
         app.switchView('view-puzzle-studio');
         const container = document.getElementById('puzzle-studio-container');
@@ -1530,6 +1511,7 @@ const app = {
 
     // --- Mirna's French Club (نادي اللغة الفرنسية لميرنا) Methods ---
     startFrenchClub: (tabParam = null) => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('frenchClub');
         app.switchView('view-french-club');
         if (typeof FrenchClub !== 'undefined') {
@@ -1548,6 +1530,7 @@ const app = {
 
     // --- Mirna's XO Arena (ساحة تحدي إكس-أو الذكية) Methods ---
     startXoArena: () => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('xoArena');
         const globalTopBar = document.querySelector('.top-bar');
         if (globalTopBar) globalTopBar.style.display = 'none';
@@ -1573,6 +1556,7 @@ const app = {
 
     // --- Mirna's English Champions Studio (استوديو أبطال الإنجليزية لميرنا) ---
     startEnglishStudio: (initialTab) => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('englishStudio');
         const globalTopBar = document.querySelector('.top-bar');
         if (globalTopBar) globalTopBar.style.display = 'none';
@@ -1598,6 +1582,7 @@ const app = {
 
     // --- Mirna's Arab World Explorer (أطلس العالم العربي وجواز سفر ميرنا) ---
     startArabWorld: (initialTab) => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('arabWorld');
         const globalTopBar = document.querySelector('.top-bar');
         if (globalTopBar) globalTopBar.style.display = 'none';
@@ -1627,6 +1612,7 @@ const app = {
 
     // --- Mirna's Word Problems & Division 3D Lab (مختبر حل المسائل والقسمة 3D) ---
     startWordProblems: (initialTab) => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('wordProblems', false);
         const globalTopBar = document.querySelector('.top-bar');
         if (globalTopBar) globalTopBar.style.display = 'none';
@@ -1656,6 +1642,7 @@ const app = {
 
     // --- Mirna's Magic Geometry Kingdom (مملكة الهندسة السحرية لميرنا: الأشكال والخطوط) ---
     startGeometryLab: (initialTab) => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('geometryLab', false);
         const globalTopBar = document.querySelector('.top-bar');
         if (globalTopBar) globalTopBar.style.display = 'none';
@@ -1698,6 +1685,7 @@ const app = {
 
     // --- Mirna's Science Exam Master (مختبر العلوم والمغناطيس العجيب: مراجعة امتحان الغد) ---
     startScienceExam: (initialTab) => {
+        app._cleanupActiveGame();
         app.trackLastPlayed('scienceExam', false);
         const globalTopBar = document.querySelector('.top-bar');
         if (globalTopBar) globalTopBar.style.display = 'none';

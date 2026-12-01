@@ -31,9 +31,21 @@ const GrammarFun = (() => {
     let containerElement = null;
     const audioBlobCache = new Map();
     let currentAudioElement = null;
+    let sharedAudioCtx = null;
+    let audioSessionToken = 0;
+
+    function safeGetStorage(key, fallback) {
+        try {
+            const val = localStorage.getItem(key);
+            return val !== null ? val : fallback;
+        } catch (e) {
+            return fallback;
+        }
+    }
 
     // ── 2. AUDIO & OPENAI SYNTHESIS ──────────────────────────────────────
     function stopAllAudio() {
+        audioSessionToken++;
         if (currentAudioElement) {
             try {
                 currentAudioElement.pause();
@@ -47,8 +59,11 @@ const GrammarFun = (() => {
     }
 
     async function streamOpenAIAudio(text) {
-        const apiKey = localStorage.getItem('mirna_openai_api_key') || OPEN_KEY;
-        const voice = localStorage.getItem('mirna_openai_voice') || 'marin';
+        const apiKey = (safeGetStorage('mirna_openai_api_key', OPEN_KEY) || '').trim();
+        if (!apiKey) {
+            throw new Error('OpenAI API key not configured');
+        }
+        const voice = safeGetStorage('mirna_openai_voice', 'marin') || 'marin';
         const cacheKey = `${voice}_${text.trim()}`;
 
         if (audioBlobCache.has(cacheKey)) {
@@ -81,21 +96,29 @@ const GrammarFun = (() => {
 
     async function speakSentence(text, onEnd) {
         stopAllAudio();
+        const myToken = audioSessionToken;
         try {
             const blobUrl = await streamOpenAIAudio(text);
+            if (myToken !== audioSessionToken) return;
             const audio = new Audio(blobUrl);
             currentAudioElement = audio;
             if (onEnd) audio.onended = onEnd;
             audio.play().catch(e => {
+                if (myToken !== audioSessionToken) return;
                 console.warn('Audio play prevented', e);
                 speakFallback(text, onEnd);
             });
         } catch (e) {
+            if (myToken !== audioSessionToken) return;
             speakFallback(text, onEnd);
         }
     }
 
     function speakFallback(text, onEnd) {
+        if (typeof Utils !== 'undefined' && typeof Utils.speakArabic === 'function') {
+            Utils.speakArabic(text, { rate: 0.88, onEnd });
+            return;
+        }
         if (!('speechSynthesis' in window)) return;
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'ar-SA';
@@ -105,10 +128,17 @@ const GrammarFun = (() => {
     }
 
     function playTone(type) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
+        if (typeof Utils !== 'undefined' && typeof Utils.isMuted === 'function' && Utils.isMuted()) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
         try {
-            const ctx = new AudioContext();
+            if (!sharedAudioCtx) {
+                sharedAudioCtx = new AudioContextClass();
+            }
+            if (sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume();
+            }
+            const ctx = sharedAudioCtx;
             const now = ctx.currentTime;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
@@ -757,6 +787,14 @@ const GrammarFun = (() => {
         nextLevel: () => nextLevel(),
         cleanup: () => {
             stopAllAudio();
+            audioBlobCache.forEach(url => {
+                try { URL.revokeObjectURL(url); } catch (e) {}
+            });
+            audioBlobCache.clear();
+            if (sharedAudioCtx) {
+                try { sharedAudioCtx.close(); } catch (e) {}
+                sharedAudioCtx = null;
+            }
         }
     };
 })();

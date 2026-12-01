@@ -4,16 +4,22 @@ const CACHE = 'mirna-song-fayhaa-v1';
 const ROOT = new URL('../', self.location.href);
 const ASSETS = [
     'songs/al-fayhaa.html',
-    'css/songGarden.css?v=20261124a',
-    'js/data/songGardenData.js?v=20261124a',
-    'js/games/songGarden.js?v=20261124a',
+    'css/songgarden.css?v=20261124a',
+    'js/data/songgardendata.js?v=20261124a',
+    'js/games/songgarden.js?v=20261124a',
     'audio/songs/al-fayhaa.m4a'
 ].map(path => new URL(path, ROOT).href);
 const PAGE = ASSETS[0];
 const AUDIO = ASSETS[4];
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+    if (typeof caches !== 'undefined' && typeof caches.keys === 'function') {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter(key => key.startsWith('mirna-song-fayhaa-') && key !== CACHE).map(key => caches.delete(key)));
+    }
+    await self.clients.claim();
+})()));
 
 self.addEventListener('message', event => {
     if (event.data?.type !== 'CACHE_SONG') return;

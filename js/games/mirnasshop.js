@@ -44,12 +44,30 @@ const MirnasShop = (() => {
         cartTotal: 0,
         timeLeft: 0,
         timerInterval: null,
+        pendingTimers: [],
+        roundLocked: false,
+        changeNeeded: 0,
+        paidWith: 0,
         score: 0,
         totalScore: 0,
         gameMode: 'lobby',  // 'lobby' | 'playing' | 'result'
         draggedCoin: null,
         draggedValue: 0,
     };
+
+    function _schedule(fn, ms) {
+        const id = setTimeout(() => {
+            st.pendingTimers = st.pendingTimers.filter(t => t !== id);
+            fn();
+        }, ms);
+        st.pendingTimers.push(id);
+        return id;
+    }
+
+    function _clearPendingTimers() {
+        st.pendingTimers.forEach(id => clearTimeout(id));
+        st.pendingTimers = [];
+    }
 
     function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
     function shuffle(arr) {
@@ -62,6 +80,7 @@ const MirnasShop = (() => {
 
     // ── INIT ──
     function init(container) {
+        cleanup();
         st.container = container;
         st.levelType = 0;
         st.roundsWon = 0;
@@ -71,6 +90,9 @@ const MirnasShop = (() => {
 
     function cleanup() {
         clearInterval(st.timerInterval);
+        st.timerInterval = null;
+        _clearPendingTimers();
+        st.roundLocked = false;
         document.removeEventListener('pointermove', onPointerMove);
         document.removeEventListener('pointerup',   onPointerUp);
         document.removeEventListener('pointercancel', onPointerUp);
@@ -80,8 +102,12 @@ const MirnasShop = (() => {
     // ── LOBBY ──
     function showLobby() {
         st.gameMode = 'lobby';
+        st.roundLocked = false;
         clearInterval(st.timerInterval);
+        st.timerInterval = null;
+        _clearPendingTimers();
         const c = st.container;
+        if (!c) return;
         c.innerHTML = '';
 
         const div = document.createElement('div');
@@ -112,12 +138,16 @@ const MirnasShop = (() => {
 
     // ── ROUND SETUP ──
     function startRound() {
+        _clearPendingTimers();
         st.gameMode = 'playing';
+        st.roundLocked = false;
         st.paidCoins = [];
         st.changeGiven = [];
+        st.changeNeeded = 0;
         st.cart = [];
         st.cartTotal = 0;
         clearInterval(st.timerInterval);
+        st.timerInterval = null;
 
         const type = LEVEL_TYPES[st.levelType].id;
         if (type === 'count')   setupCountRound();
@@ -181,7 +211,7 @@ const MirnasShop = (() => {
             headline: `${item.emoji} ${item.name}`,
             subline:  `دفعتِ: <strong>${st.paidWith}</strong> ليرة — السعر: <strong>${st.targetPrice}</strong> ليرة`,
             modeLabel: LEVEL_TYPES[st.levelType].icon + ' ' + LEVEL_TYPES[st.levelType].label,
-            basketLabel: `الفكّة الصحيحة = ${st.changeNeeded} ليرة`,
+            basketLabel: 'احسبي الفكّة وضعي النقود في السلة!',
             showChange: true,
         });
     }
@@ -277,23 +307,25 @@ const MirnasShop = (() => {
     }
 
     function _checkoutMulti() {
+        if (st.roundLocked) return;
         if (st.cart.length === 0) {
             showFeedback('السلة فارغة! اشتري شيئاً أولاً.', 'warning');
             return;
         }
-        // Success if they bought at least 2 items and didn't exceed budget
+        // Success if they bought at least 1 item and didn't exceed budget
         if (st.cartTotal > st.budget) {
             showFeedback('المبلغ تجاوز الميزانية!', 'error');
             return;
         }
+        st.roundLocked = true;
         const pts = 10 + st.cart.length * 5;
         st.score += pts;
         st.totalScore += pts;
         st.roundsWon++;
         Utils.triggerConfetti();
         showFeedback(`🎉 أحسنتِ! اشتريتِ ${st.cart.length} أشياء بـ ${st.cartTotal} ليرة`, 'success');
-        if (app && app.addReward) app.addReward(2, pts);
-        setTimeout(() => startRound(), 2500);
+        if (typeof app !== 'undefined' && app.addReward) app.addReward(2, pts);
+        _schedule(() => startRound(), 2500);
     }
 
     // ── EXACT CHANGE MODE — use fewest coins to hit exact price ──
@@ -568,6 +600,7 @@ const MirnasShop = (() => {
 
     // ── CONFIRM (count / change / exact modes) ──
     function _confirm() {
+        if (st.roundLocked) return;
         const total = st.paidCoins.reduce((s, v) => s + v, 0);
         const type = LEVEL_TYPES[st.levelType].id;
 
@@ -591,7 +624,17 @@ const MirnasShop = (() => {
         }
     }
 
+    function _syncWalletUI() {
+        COIN_VALUES.forEach(v => {
+            const countEl = document.getElementById(`ms-coin-count-${v}`);
+            if (countEl) countEl.textContent = `×${st.wallet[v] || 0}`;
+            const coinEl = document.getElementById(`ms-coin-${v}`);
+            if (coinEl) coinEl.style.opacity = st.wallet[v] > 0 ? '' : '0.3';
+        });
+    }
+
     function handleSuccess(bonus = 0) {
+        st.roundLocked = true;
         const pts = 10 + bonus;
         st.score += pts;
         st.totalScore += pts;
@@ -602,23 +645,31 @@ const MirnasShop = (() => {
         // For clock mode, spawn new round immediately
         if (LEVEL_TYPES[st.levelType].id === 'clock') {
             showFeedback(`✅ صحيح! +${pts} نقطة`, 'success');
-            st.paidCoins = [];
             st.targetPrice = rnd(5, 50);
             st.targetPrice = Math.round(st.targetPrice / 5) * 5 || 5;
-            st.wallet = makeWallet(1);
             const item = ITEMS[rnd(0, ITEMS.length - 1)];
-            setTimeout(() => {
+            _schedule(() => {
+                if (st.gameMode !== 'playing') return;
+                st.paidCoins = [];
+                st.changeGiven = [];
+                st.wallet = makeWallet(1);
+                _syncWalletUI();
+                const basket = document.getElementById('ms-basket');
+                if (basket) basket.innerHTML = '';
+                const pd = document.getElementById('ms-paid-display');
+                if (pd) { pd.textContent = '0 ليرة'; pd.classList.remove('ms-pd-match'); }
                 const hl = document.querySelector('.ms-item-headline');
                 if (hl) hl.textContent = `${item.emoji} السعر: ${st.targetPrice} ل`;
-                _clearBasket();
+                showFeedback('', '');
+                st.roundLocked = false;
             }, 600);
             return;
         }
 
         showFeedback(`🎉 ممتاز! +${pts} نقطة`, 'success');
-        if (app && app.addReward) app.addReward(2, pts);
+        if (typeof app !== 'undefined' && app.addReward) app.addReward(2, pts);
 
-        setTimeout(() => {
+        _schedule(() => {
             if (st.roundsWon >= 5) {
                 showLevelComplete();
             } else {

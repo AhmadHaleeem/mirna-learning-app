@@ -225,10 +225,18 @@ const NumberBuilder = (() => {
         if (eq) eq.innerHTML = getEquationHTML(state.hundreds, state.tens, state.ones, showHundreds);
     }
 
+    let _advancing = false;
+    let _advanceTimer = null;
+    let _flashTimer = null;
+
     function checkAnswer(target, showHundreds) {
+        if (_advancing) return;
         const built = state.hundreds * 100 + state.tens * 10 + state.ones;
 
         if (built === target) {
+            _advancing = true;
+            const checkBtn = document.getElementById('nb-check');
+            if (checkBtn) checkBtn.disabled = true;
             Utils.playSound('correct-sound');
             Utils.triggerConfetti();
             state.score += 15;
@@ -241,7 +249,10 @@ const NumberBuilder = (() => {
                 el.style.textShadow = '0 0 20px #00b894';
             }
 
-            setTimeout(() => {
+            clearTimeout(_advanceTimer);
+            _advanceTimer = setTimeout(() => {
+                _advanceTimer = null;
+                _advancing = false;
                 state.levelIndex++;
                 renderLevel();
             }, 1000);
@@ -257,22 +268,24 @@ const NumberBuilder = (() => {
             const el = document.getElementById('nb-target-display');
             if (el) {
                 el.style.color = '#ff7675';
-                setTimeout(() => { el.style.color = ''; }, 800);
+                clearTimeout(_flashTimer);
+                _flashTimer = setTimeout(() => { _flashTimer = null; el.style.color = ''; }, 800);
             }
         }
     }
 
     function renderFinish() {
         const c = getContainer();
+        if (!c) return;
         const starsEarned = Math.min(3, Math.floor(state.score / 60));
-        if (app && app.addReward) app.addReward(starsEarned, state.score * 2);
+        if (typeof app !== 'undefined' && app.addReward) app.addReward(starsEarned, state.score * 2);
         Utils.triggerConfetti();
 
         c.innerHTML = `
             <div style="text-align:center; padding: 40px 20px; background: linear-gradient(135deg, #e8e0ff, #d0c4ff); border-radius: 24px; width:100%;">
                 <div style="font-size:5rem;">🧱</div>
                 <h2 style="font-size:2.5rem; color:#4834d4; margin: 16px 0;">بنّاءة بارعة!</h2>
-                <p style="font-size:1.3rem; color:#888; margin-bottom:12px;">تعلمتِ قيمة المنازل بشكل رائع!</p>
+                <p style="font-size:1.3rem; color:#475569; margin-bottom:12px;">تعلمتِ قيمة المنازل بشكل رائع!</p>
                 <div style="font-size:2rem; margin:10px 0;">${'⭐'.repeat(starsEarned)}</div>
                 <p style="font-size:1.5rem; color:#6c5ce7; font-weight:800; margin:10px 0;">النقاط: ${state.score}</p>
                 <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
@@ -283,7 +296,13 @@ const NumberBuilder = (() => {
         `;
     }
 
-    function cleanup() {}
+    function cleanup() {
+        clearTimeout(_advanceTimer);
+        clearTimeout(_flashTimer);
+        _advanceTimer = null;
+        _flashTimer = null;
+        _advancing = false;
+    }
 
     return { init, cleanup };
 })();

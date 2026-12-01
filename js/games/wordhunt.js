@@ -5,7 +5,7 @@
 // ============================================================
 
 const WordHunt = (() => {
-    const GRID_SIZE = 5;
+    const MIN_GRID_SIZE = 6;
     const WORDS_PER_ROUND = 5;
 
     // Arabic filler letters
@@ -17,21 +17,27 @@ const WordHunt = (() => {
 
     let state = {
         container: null,
+        gridSize: MIN_GRID_SIZE,
         // Round management
         themeIndex: 0,         // which themed round we're on (0-4)
+        previewWords: [],      // words previewed in lobby for current round
         roundTargets: [],      // { word, placed: [{r,c}] }
         found: [],             // indices of found words
+        totalFoundCount: 0,    // words found across the session
         hintsLeft: 3,
         score: 0,
         totalScore: 0,
         timeLeft: 90,
         timerInterval: null,
+        roundCompleteTimer: null,
         isRunning: false,
         // Grid
         grid: [],              // 2D { letter, belongsTo: [{wordIdx,posIdx}] }
         // Drag state
         isDragging: false,
         dragPath: [],          // [{r,c}]
+        activeMoveHandler: null,
+        activeUpHandler: null,
         // Circumference
         circumference: 0,
     };
@@ -45,13 +51,30 @@ const WordHunt = (() => {
         return a;
     }
 
+    function detachDocDragListeners() {
+        if (state.activeMoveHandler) {
+            document.removeEventListener('mousemove', state.activeMoveHandler);
+            document.removeEventListener('touchmove', state.activeMoveHandler);
+            state.activeMoveHandler = null;
+        }
+        if (state.activeUpHandler) {
+            document.removeEventListener('mouseup', state.activeUpHandler);
+            document.removeEventListener('touchend', state.activeUpHandler);
+            state.activeUpHandler = null;
+        }
+    }
+
     // ──────────────────────────────────────────────────────────
     // GRID BUILDER — Real word-search placement
     // ──────────────────────────────────────────────────────────
     function buildGrid(words) {
+        const maxWordLen = words.reduce((mx, w) => Math.max(mx, Array.from(w).length), MIN_GRID_SIZE);
+        const gridSize = Math.max(MIN_GRID_SIZE, maxWordLen);
+        state.gridSize = gridSize;
+
         // Initialize empty grid
-        const grid = Array.from({ length: GRID_SIZE }, () =>
-            Array.from({ length: GRID_SIZE }, () => ({
+        const grid = Array.from({ length: gridSize }, () =>
+            Array.from({ length: gridSize }, () => ({
                 letter: '', belongsTo: []
             }))
         );
@@ -67,14 +90,14 @@ const WordHunt = (() => {
         ];
 
         words.forEach((word, wordIdx) => {
-            const letters = word.split('');
+            const letters = Array.from(word);
             let success = false;
             const attempts = [...shuffle(DIRS)];
 
-            for (let a = 0; a < 80 && !success; a++) {
+            for (let a = 0; a < 200 && !success; a++) {
                 const dir = attempts[a % attempts.length];
-                const r = Math.floor(Math.random() * GRID_SIZE);
-                const c = Math.floor(Math.random() * GRID_SIZE);
+                const r = Math.floor(Math.random() * gridSize);
+                const c = Math.floor(Math.random() * gridSize);
 
                 // Check if it fits
                 let fits = true;
@@ -82,7 +105,7 @@ const WordHunt = (() => {
                 for (let i = 0; i < letters.length; i++) {
                     const nr = r + dir.dr * i;
                     const nc = c + dir.dc * i;
-                    if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE) { fits = false; break; }
+                    if (nr < 0 || nr >= gridSize || nc < 0 || nc >= gridSize) { fits = false; break; }
                     // Allow overlap only if same letter
                     if (grid[nr][nc].letter !== '' && grid[nr][nc].letter !== letters[i]) { fits = false; break; }
                     path.push({ r: nr, c: nc });
@@ -99,29 +122,32 @@ const WordHunt = (() => {
             }
 
             if (!success) {
-                // Fallback: force-place anywhere by overwriting
-                const r = Math.floor(Math.random() * GRID_SIZE);
+                // Fallback: pick an empty or least-used row without truncating any letters
+                let bestRow = wordIdx % gridSize;
+                for (let rr = 0; rr < gridSize; rr++) {
+                    if (grid[rr].every(cell => cell.letter === '')) { bestRow = rr; break; }
+                }
                 const path = [];
                 for (let i = 0; i < letters.length; i++) {
-                    const c = Math.min(i, GRID_SIZE - 1);
-                    grid[r][c].letter = letters[i];
-                    grid[r][c].belongsTo.push({ wordIdx, posIdx: i });
-                    path.push({ r, c });
+                    const c = i;
+                    grid[bestRow][c].letter = letters[i];
+                    grid[bestRow][c].belongsTo.push({ wordIdx, posIdx: i });
+                    path.push({ r: bestRow, c });
                 }
                 placed.push({ word, path });
             }
         });
 
         // Fill remaining empty cells
-        for (let r = 0; r < GRID_SIZE; r++) {
-            for (let c = 0; c < GRID_SIZE; c++) {
+        for (let r = 0; r < gridSize; r++) {
+            for (let c = 0; c < gridSize; c++) {
                 if (!grid[r][c].letter) {
                     grid[r][c].letter = FILLER_LETTERS[Math.floor(Math.random() * FILLER_LETTERS.length)];
                 }
             }
         }
 
-        return { grid, placed };
+        return { grid, placed, gridSize };
     }
 
     // ──────────────────────────────────────────────────────────
@@ -133,6 +159,7 @@ const WordHunt = (() => {
 
         const themes = LevelsData.wordHuntThemes;
         const current = themes[state.themeIndex];
+        state.previewWords = shuffle(current.words).slice(0, WORDS_PER_ROUND);
 
         const wrap = document.createElement('div');
         wrap.className = 'wh-lobby';
@@ -155,7 +182,7 @@ const WordHunt = (() => {
             <div class="wh-lobby-words">
                 <div class="wh-lobby-words-label">ابحثي عن هذه الكلمات:</div>
                 <div class="wh-lobby-chips">
-                    ${shuffle(themes[state.themeIndex].words).slice(0, WORDS_PER_ROUND).map(w =>
+                    ${state.previewWords.map(w =>
                         `<span class="wh-lobby-chip">${w}</span>`
                     ).join('')}
                 </div>
@@ -176,7 +203,10 @@ const WordHunt = (() => {
         const themes = LevelsData.wordHuntThemes;
         const theme = themes[state.themeIndex];
 
-        const roundWords = shuffle(theme.words).slice(0, WORDS_PER_ROUND);
+        const roundWords = state.previewWords.length
+            ? [...state.previewWords]
+            : shuffle(theme.words).slice(0, WORDS_PER_ROUND);
+        state.previewWords = [];
 
         // Build grid
         const { grid, placed } = buildGrid(roundWords);
@@ -189,6 +219,8 @@ const WordHunt = (() => {
         state.score = 0;
         state.timeLeft = Math.max(60, 90 - state.themeIndex * 10); // gets shorter each round
         clearInterval(state.timerInterval);
+        clearTimeout(state.roundCompleteTimer);
+        state.roundCompleteTimer = null;
         state.hintsLeft = 3;
 
         renderRound(theme);
@@ -272,11 +304,11 @@ const WordHunt = (() => {
         // Grid
         const gridEl = document.createElement('div');
         gridEl.className = 'wh-grid';
-        gridEl.style.gridTemplateColumns = `repeat(${GRID_SIZE}, 1fr)`;
+        gridEl.style.gridTemplateColumns = `repeat(${state.gridSize}, 1fr)`;
         gridEl.id = 'wh-grid';
 
-        for (let r = 0; r < GRID_SIZE; r++) {
-            for (let c = 0; c < GRID_SIZE; c++) {
+        for (let r = 0; r < state.gridSize; r++) {
+            for (let c = 0; c < state.gridSize; c++) {
                 const cell = document.createElement('div');
                 cell.className = 'wh-cell';
                 cell.id = `wh-cell-${r}-${c}`;
@@ -319,29 +351,27 @@ const WordHunt = (() => {
             return { r: parseInt(target.dataset.r), c: parseInt(target.dataset.c) };
         }
 
-        // Bound handlers so we can remove them later
-        let onMoveHandler = null;
-        let onUpHandler   = null;
-
         function startDrag(x, y) {
             if (!state.isRunning) return;
+            detachDocDragListeners();
             state.isDragging = true;
             state.dragPath = [];
             const cell = getCellFromPoint(x, y);
             if (cell) addToDragPath(cell);
 
-            onMoveHandler = (e) => {
+            state.activeMoveHandler = (e) => {
                 if (!state.isDragging) return;
+                if (e.cancelable) e.preventDefault();
                 const cx = e.touches ? e.touches[0].clientX : e.clientX;
                 const cy = e.touches ? e.touches[0].clientY : e.clientY;
                 moveDrag(cx, cy);
             };
-            onUpHandler = () => endDrag();
+            state.activeUpHandler = () => endDrag();
 
-            document.addEventListener('mousemove',  onMoveHandler);
-            document.addEventListener('mouseup',    onUpHandler);
-            document.addEventListener('touchmove',  onMoveHandler, { passive: false });
-            document.addEventListener('touchend',   onUpHandler);
+            document.addEventListener('mousemove',  state.activeMoveHandler);
+            document.addEventListener('mouseup',    state.activeUpHandler);
+            document.addEventListener('touchmove',  state.activeMoveHandler, { passive: false });
+            document.addEventListener('touchend',   state.activeUpHandler);
         }
 
         function moveDrag(x, y) {
@@ -367,17 +397,7 @@ const WordHunt = (() => {
             checkDragPath();
             clearDragState();
 
-            // Clean up document-level listeners
-            if (onMoveHandler) {
-                document.removeEventListener('mousemove', onMoveHandler);
-                document.removeEventListener('touchmove', onMoveHandler);
-                onMoveHandler = null;
-            }
-            if (onUpHandler) {
-                document.removeEventListener('mouseup',  onUpHandler);
-                document.removeEventListener('touchend', onUpHandler);
-                onUpHandler = null;
-            }
+            detachDocDragListeners();
         }
 
         // Attach start events to grid only
@@ -433,6 +453,7 @@ const WordHunt = (() => {
         if (matchIdx !== -1) {
             // Correct!
             state.found.push(matchIdx);
+            state.totalFoundCount++;
             state.score += 10 + word.length * 2;
             highlightFoundWord(state.dragPath, matchIdx);
 
@@ -455,7 +476,13 @@ const WordHunt = (() => {
             });
 
             if (state.found.length === state.roundTargets.length) {
-                setTimeout(roundComplete, 700);
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+                state.isRunning = false;
+                state.roundCompleteTimer = setTimeout(() => {
+                    state.roundCompleteTimer = null;
+                    roundComplete();
+                }, 700);
             }
         } else {
             // Wrong — flash red briefly
@@ -480,9 +507,16 @@ const WordHunt = (() => {
 
         const gridRect = grid.getBoundingClientRect();
         const svgRect = svg.getBoundingClientRect();
-        const cellSize = gridRect.width / GRID_SIZE;
+        const cellSize = gridRect.width / state.gridSize;
 
         const points = path.map(({ r, c }) => {
+            const cellEl = document.getElementById(`wh-cell-${r}-${c}`);
+            if (cellEl) {
+                const rect = cellEl.getBoundingClientRect();
+                const cx = (rect.left - svgRect.left) + rect.width / 2;
+                const cy = (rect.top - svgRect.top) + rect.height / 2;
+                return `${cx},${cy}`;
+            }
             const cx = (gridRect.left - svgRect.left) + c * cellSize + cellSize / 2;
             const cy = (gridRect.top - svgRect.top) + r * cellSize + cellSize / 2;
             return `${cx},${cy}`;
@@ -668,12 +702,14 @@ const WordHunt = (() => {
     // PUBLIC API
     // ──────────────────────────────────────────────────────────
     function init(container) {
-        clearInterval(state.timerInterval);
+        cleanup();
         state.container = container;
         state.themeIndex = 0;
         state.totalScore = 0;
         state.score = 0;
         state.found = [];
+        state.totalFoundCount = 0;
+        state.previewWords = [];
         state.isDragging = false;
         state.dragPath = [];
         state.hintsLeft = 3;
@@ -682,10 +718,17 @@ const WordHunt = (() => {
 
     function cleanup() {
         clearInterval(state.timerInterval);
+        state.timerInterval = null;
+        clearTimeout(state.roundCompleteTimer);
+        state.roundCompleteTimer = null;
         state.isRunning = false;
-        document.removeEventListener('mousemove', () => {});
-        document.removeEventListener('mouseup', () => {});
+        state.isDragging = false;
+        detachDocDragListeners();
     }
 
-    return { init, cleanup, _startRound, _useHint, _nextRound, _finalResult, _restart };
+    function hasFoundAnyWord() {
+        return state.totalFoundCount > 0;
+    }
+
+    return { init, cleanup, _startRound, _useHint, _nextRound, _finalResult, _restart, hasFoundAnyWord, _buildGrid: buildGrid };
 })();

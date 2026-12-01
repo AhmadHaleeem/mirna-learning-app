@@ -383,8 +383,13 @@ const ArabicRulesMaster = (() => {
 
     // Initialize module
     function init() {
-        state.stars = parseInt(localStorage.getItem('mirna_ar_stars') || '0', 10);
-        state.score = parseInt(localStorage.getItem('mirna_ar_score') || '0', 10);
+        try {
+            state.stars = parseInt(localStorage.getItem('mirna_ar_stars') || '0', 10) || 0;
+            state.score = parseInt(localStorage.getItem('mirna_ar_score') || '0', 10) || 0;
+        } catch (e) {
+            state.stars = 0;
+            state.score = 0;
+        }
         state.currentMode = 'lam';
 
         // Shuffle Lam words
@@ -1698,19 +1703,18 @@ const ArabicRulesMaster = (() => {
     }
 
     function saveStats() {
-        localStorage.setItem('mirna_ar_stars', state.stars);
-        localStorage.setItem('mirna_ar_score', state.score);
+        try {
+            localStorage.setItem('mirna_ar_stars', state.stars);
+            localStorage.setItem('mirna_ar_score', state.score);
+        } catch (e) {}
 
         const starsEl = document.getElementById('ar-total-stars');
         const scoreEl = document.getElementById('ar-total-score');
         if (starsEl) starsEl.textContent = state.stars;
         if (scoreEl) scoreEl.textContent = state.score;
 
-        if (typeof app !== 'undefined' && app.state) {
-            app.state.stars = (app.state.stars || 0) + 1;
-            if (typeof Utils !== 'undefined' && Utils.storage) {
-                Utils.storage.set('stars', app.state.stars);
-            }
+        if (typeof app !== 'undefined' && typeof app.addReward === 'function') {
+            app.addReward(1, 5);
         }
     }
 

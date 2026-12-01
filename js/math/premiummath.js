@@ -139,7 +139,7 @@ const PremiumMath = {
     renderQuizQuestion: () => {
         if (PremiumMath.currentEqIndex >= PremiumMath.equations.length) {
             Utils.triggerConfetti();
-            Utils.playSound('chime-sound');
+            Utils.playLevelUp();
             PremiumMath.startPhase3();
             return;
         }
@@ -169,7 +169,7 @@ const PremiumMath = {
             const dist = correctAnswer + offset;
             if (dist > 0 && !answers.includes(dist)) answers.push(dist);
         }
-        answers.sort(() => Math.random() - 0.5);
+        answers = (typeof Utils !== 'undefined' && Utils.shuffle) ? Utils.shuffle(answers) : answers.sort(() => Math.random() - 0.5);
 
         const grid = document.getElementById('choices-grid');
         answers.forEach(ans => {
@@ -189,7 +189,9 @@ const PremiumMath = {
         if (ans === eq.a) {
             btn.classList.add('correct');
             Utils.playSound('correct-sound');
-            setTimeout(() => {
+            clearTimeout(PremiumMath._pendingTimer);
+            PremiumMath._pendingTimer = setTimeout(() => {
+                PremiumMath._pendingTimer = null;
                 PremiumMath.currentEqIndex++;
                 PremiumMath.renderQuizQuestion();
             }, 800);
@@ -215,12 +217,14 @@ const PremiumMath = {
     startPhase3: () => {
         PremiumMath.currentPhase = 3;
         PremiumMath.currentEqIndex = 0;
-        PremiumMath.equations.sort(() => Math.random() - 0.5); // Shuffle again
+        PremiumMath._submitting = false;
+        PremiumMath.equations = (typeof Utils !== 'undefined' && Utils.shuffle) ? Utils.shuffle(PremiumMath.equations) : PremiumMath.equations.sort(() => Math.random() - 0.5);
         PremiumMath.numpadInput = "";
         PremiumMath.renderNumpadQuestion();
     },
 
     renderNumpadQuestion: () => {
+        PremiumMath._submitting = false;
         if (PremiumMath.currentEqIndex >= PremiumMath.equations.length) {
             PremiumMath.finishSession();
             return;
@@ -259,6 +263,7 @@ const PremiumMath = {
     },
 
     numpadType: (val) => {
+        if (PremiumMath._submitting) return;
         if (val === 'CLEAR') {
             PremiumMath.numpadInput = "";
         } else if (val === 'DEL') {
@@ -268,34 +273,43 @@ const PremiumMath = {
                 PremiumMath.numpadInput += val;
             }
         }
-        document.getElementById('numpad-display').textContent = PremiumMath.numpadInput;
+        const display = document.getElementById('numpad-display');
+        if (display) display.textContent = PremiumMath.numpadInput;
     },
 
     numpadSubmit: () => {
-        if (PremiumMath.numpadInput === "") return;
+        if (PremiumMath._submitting || PremiumMath.numpadInput === "") return;
+        PremiumMath._submitting = true;
         
         const eq = PremiumMath.equations[PremiumMath.currentEqIndex];
-        const ans = parseInt(PremiumMath.numpadInput);
+        const ans = parseInt(PremiumMath.numpadInput, 10);
         const display = document.getElementById('numpad-display');
 
         if (ans === eq.a) {
-            display.style.background = '#55efc4';
-            display.style.color = 'white';
-            display.style.borderColor = '#00b894';
+            if (display) {
+                display.style.background = '#55efc4';
+                display.style.color = 'white';
+                display.style.borderColor = '#00b894';
+            }
             Utils.playSound('correct-sound');
             
-            setTimeout(() => {
+            clearTimeout(PremiumMath._pendingTimer);
+            PremiumMath._pendingTimer = setTimeout(() => {
+                PremiumMath._pendingTimer = null;
                 PremiumMath.currentEqIndex++;
                 PremiumMath.renderNumpadQuestion();
             }, 800);
         } else {
-            display.style.background = '#ff7675';
-            display.style.color = 'white';
-            display.style.borderColor = '#d63031';
+            if (display) {
+                display.style.background = '#ff7675';
+                display.style.color = 'white';
+                display.style.borderColor = '#d63031';
+            }
             Utils.playSound('wrong-sound');
             
-            setTimeout(() => {
-                const parts = eq.q.split('×');
+            clearTimeout(PremiumMath._pendingTimer);
+            PremiumMath._pendingTimer = setTimeout(() => {
+                PremiumMath._pendingTimer = null;
                 Utils.showFeedback(false, `إجابة قريبة! ${eq.q} تساوي ${eq.a}. لا بأس، حاولي مجدداً!`, () => {
                     PremiumMath.numpadInput = "";
                     PremiumMath.renderNumpadQuestion();
@@ -331,6 +345,9 @@ const PremiumMath = {
     },
 
     cleanup: () => {
+        clearTimeout(PremiumMath._pendingTimer);
+        PremiumMath._pendingTimer = null;
+        PremiumMath._submitting = false;
         PremiumMath.currentPhase = 1;
         const gameArea = document.getElementById('math-game-container');
         if (gameArea) gameArea.style.background = '';

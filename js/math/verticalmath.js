@@ -497,10 +497,16 @@ const VerticalMath = (() => {
                     ? Math.floor(100000 + Math.random() * 800000)
                     : Math.floor(20000 + Math.random() * 79000);
 
-                // Bottom number: 5-digit (10000..89999) or 6-digit (if num1 is 6-digit and sum < 1000000)
-                const num2 = (is6Digit && Math.random() < 0.3)
-                    ? Math.floor(100000 + Math.random() * Math.min(850000, 999999 - num1))
-                    : Math.floor(10000 + Math.random() * 85000);
+                // Bottom number: 5-digit or 6-digit, strictly guaranteed num1 + num2 <= 999999
+                const maxAllowedNum2 = Math.max(10000, 999999 - num1);
+                let num2;
+                if (is6Digit && maxAllowedNum2 > 100000 && Math.random() < 0.3) {
+                    const span6 = Math.min(750000, maxAllowedNum2 - 100000);
+                    num2 = Math.floor(100000 + Math.random() * span6);
+                } else {
+                    const span5 = Math.min(85000, Math.max(1, maxAllowedNum2 - 10000));
+                    num2 = Math.floor(10000 + Math.random() * span5);
+                }
 
                 const expectedCarries = computeTopRegroupValues(num1, num2, 'add');
                 const carryCount = Object.keys(expectedCarries).length;
@@ -574,9 +580,33 @@ const VerticalMath = (() => {
     // ============================================================
     // Initialization & Lifecycle
     // ============================================================
+    const vmPendingTimers = new Set();
+    function scheduleVmTimer(fn, ms) {
+        const id = setTimeout(() => {
+            vmPendingTimers.delete(id);
+            fn();
+        }, ms);
+        vmPendingTimers.add(id);
+        return id;
+    }
+
+    let vmResizeTimer = null;
+    function handleVmResize() {
+        if (state.scratchpadOpen && scratchpad.mode === 'draw') {
+            clearTimeout(vmResizeTimer);
+            vmResizeTimer = scheduleVmTimer(initScratchpad, 100);
+        }
+    }
+
     function init() {
-        state.userName = localStorage.getItem('mirna_name') || 'ميرنا 🌸';
-        state.stars = parseInt(localStorage.getItem('verticalMath_stars') || '0', 10);
+        try {
+            state.userName = localStorage.getItem('mirna_name') || 'ميرنا 🌸';
+            const parsedStars = parseInt(localStorage.getItem('verticalMath_stars') || '0', 10);
+            state.stars = Number.isFinite(parsedStars) && parsedStars >= 0 ? parsedStars : 0;
+        } catch (e) {
+            state.userName = 'ميرنا 🌸';
+            state.stars = 0;
+        }
         state.mode = 'addition'; // Always start with PLUS as requested!
         loadProblemsForMode('addition');
 
@@ -586,12 +616,24 @@ const VerticalMath = (() => {
         const globalProgress = document.querySelector('.progress-container');
         if (globalProgress) globalProgress.classList.add('vm-hidden-header');
 
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('resize', handleVmResize);
+            window.addEventListener('resize', handleVmResize);
+        }
+
         render();
     }
 
     function cleanup() {
-        if (window.speechSynthesis) {
-            window.speechSynthesis.cancel();
+        vmPendingTimers.forEach(id => clearTimeout(id));
+        vmPendingTimers.clear();
+        clearTimeout(vmResizeTimer);
+        vmResizeTimer = null;
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('resize', handleVmResize);
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
         }
         if (demoState && demoState.timer) {
             clearInterval(demoState.timer);
@@ -936,7 +978,7 @@ const VerticalMath = (() => {
 
         bindInputEvents();
         if (state.scratchpadOpen) {
-            setTimeout(initScratchpad, 60);
+            scheduleVmTimer(initScratchpad, 60);
         }
     }
 
@@ -1219,7 +1261,7 @@ const VerticalMath = (() => {
         render();
         if (state.showKeypad) {
             showToolbarToast('🔢 تم تفعيل لوحة الأرقام للأطفال أسفل المسائل', 'info');
-            setTimeout(() => {
+            scheduleVmTimer(() => {
                 const panel = document.getElementById('vm-keypad-panel');
                 if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }, 100);
@@ -1480,12 +1522,19 @@ const VerticalMath = (() => {
 
             // Increment stars
             state.stars += 1;
-            localStorage.setItem('verticalMath_stars', String(state.stars));
+            try { localStorage.setItem('verticalMath_stars', String(state.stars)); } catch (e) {}
 
-            // Sync with global app math stars & XP if available
-            if (typeof app !== 'undefined' && app.mathState) {
-                app.mathState.stars = (app.mathState.stars || 0) + 1;
-                if (app.addXP) app.addXP(25);
+            // Sync with global app math stars & rewards if available
+            if (typeof app !== 'undefined') {
+                if (app.mathState) {
+                    app.mathState.stars = (app.mathState.stars || 0) + 1;
+                    if (typeof Utils !== 'undefined' && Utils.storage) {
+                        Utils.storage.set('mathStars', app.mathState.stars);
+                    }
+                }
+                if (typeof app.addReward === 'function') {
+                    app.addReward(1, 25);
+                }
             }
 
             // Update DOM
@@ -1517,7 +1566,7 @@ const VerticalMath = (() => {
             // Check if all problems solved
             const allSolved = state.problems.every(prob => prob.isCorrect);
             if (allSolved) {
-                setTimeout(() => {
+                scheduleVmTimer(() => {
                     celebrateFullCompletion();
                 }, 600);
             }
@@ -1589,7 +1638,7 @@ const VerticalMath = (() => {
 
         updateSolvedCounter();
 
-        setTimeout(() => {
+        scheduleVmTimer(() => {
             if (btn) {
                 btn.innerHTML = '<span>🌟</span> التحقق من جميع المسائل';
                 btn.disabled = false;
@@ -1911,19 +1960,12 @@ const VerticalMath = (() => {
         canvas.onpointerup = onEnd;
         canvas.onpointercancel = onEnd;
 
-        // Touch Events fallback with passive: false to prevent scrolling on tablets/phones
-        canvas.ontouchstart = (e) => {
-            e.preventDefault();
-            onStart(e);
-        };
-        canvas.ontouchmove = (e) => {
-            e.preventDefault();
-            onMove(e);
-        };
-        canvas.ontouchend = (e) => {
-            e.preventDefault();
-            onEnd(e);
-        };
+        // Touch Events fallback only when PointerEvent is unavailable (avoids duplicate strokes on touch devices)
+        if (typeof window === 'undefined' || !('PointerEvent' in window)) {
+            canvas.ontouchstart = (e) => { e.preventDefault(); onStart(e); };
+            canvas.ontouchmove = (e) => { e.preventDefault(); onMove(e); };
+            canvas.ontouchend = (e) => { e.preventDefault(); onEnd(e); };
+        }
     }
 
     function toggleScratchpad() {
@@ -1935,10 +1977,10 @@ const VerticalMath = (() => {
                 el.classList.remove('hidden');
                 if (topBtn) topBtn.classList.add('active');
                 if (scratchpad.mode === 'draw') {
-                    setTimeout(initScratchpad, 50);
+                    scheduleVmTimer(initScratchpad, 50);
                 } else {
                     const ta = document.getElementById('vm-scratchpad-textarea');
-                    if (ta) setTimeout(() => ta.focus(), 60);
+                    if (ta) scheduleVmTimer(() => ta.focus(), 60);
                 }
             } else {
                 el.classList.add('hidden');
@@ -1963,7 +2005,7 @@ const VerticalMath = (() => {
             tabs.forEach((t, i) => {
                 if (i === 0) t.classList.add('active'); else t.classList.remove('active');
             });
-            setTimeout(initScratchpad, 40);
+            scheduleVmTimer(initScratchpad, 40);
         } else {
             if (canvasWrap) canvasWrap.classList.add('hidden');
             if (textWrap) textWrap.classList.remove('hidden');
@@ -1997,6 +2039,51 @@ const VerticalMath = (() => {
         state.scratchpadText = textarea.value;
     }
 
+    function safeEvaluateArithmetic(expr) {
+        const raw = String(expr || '').trim();
+        if (!raw || !/^[\d+\-*/().\s]+$/.test(raw)) return NaN;
+        const tokens = raw.match(/\d+(?:\.\d+)?|[+\-*/()]/g);
+        if (!tokens || !tokens.length) return NaN;
+        let pos = 0;
+        function parseExpr() {
+            let val = parseTerm();
+            while (pos < tokens.length && (tokens[pos] === '+' || tokens[pos] === '-')) {
+                const op = tokens[pos++];
+                const rhs = parseTerm();
+                val = op === '+' ? val + rhs : val - rhs;
+            }
+            return val;
+        }
+        function parseTerm() {
+            let val = parseFactor();
+            while (pos < tokens.length && (tokens[pos] === '*' || tokens[pos] === '/')) {
+                const op = tokens[pos++];
+                const rhs = parseFactor();
+                val = op === '*' ? val * rhs : (rhs === 0 ? NaN : val / rhs);
+            }
+            return val;
+        }
+        function parseFactor() {
+            const tok = tokens[pos];
+            if (tok === '+') { pos++; return parseFactor(); }
+            if (tok === '-') { pos++; return -parseFactor(); }
+            if (tok === '(') {
+                pos++;
+                const val = parseExpr();
+                if (tokens[pos] !== ')') return NaN;
+                pos++;
+                return val;
+            }
+            if (tok && /^\d/.test(tok)) {
+                pos++;
+                return Number(tok);
+            }
+            return NaN;
+        }
+        const result = parseExpr();
+        return pos === tokens.length ? result : NaN;
+    }
+
     function calculateScratchpad() {
         const textarea = document.getElementById('vm-scratchpad-textarea');
         if (!textarea) return;
@@ -2007,17 +2094,14 @@ const VerticalMath = (() => {
         }
         const lines = text.split('\n');
         const lastLine = lines[lines.length - 1];
-        // Clean out characters except digits and operators
         const cleaned = lastLine.replace(/[^\d+\-*/.()]/g, '');
         if (cleaned) {
-            try {
-                const res = Function(`'use strict'; return (${cleaned})`)();
-                if (!isNaN(res) && isFinite(res)) {
-                    textarea.value += `\n= ${res.toLocaleString('en-US')}`;
-                    textarea.scrollTop = textarea.scrollHeight;
-                    state.scratchpadText = textarea.value;
-                }
-            } catch (err) {}
+            const res = safeEvaluateArithmetic(cleaned);
+            if (!isNaN(res) && isFinite(res)) {
+                textarea.value += `\n= ${res.toLocaleString('en-US')}`;
+                textarea.scrollTop = textarea.scrollHeight;
+                state.scratchpadText = textarea.value;
+            }
         }
     }
 
@@ -2089,7 +2173,7 @@ const VerticalMath = (() => {
         }
         render();
         if (demoState.speechEnabled) {
-            setTimeout(speakDemoCurrentStep, 400);
+            scheduleVmTimer(speakDemoCurrentStep, 400);
         }
     }
 
@@ -2103,7 +2187,7 @@ const VerticalMath = (() => {
         }
         render();
         if (demoState.speechEnabled) {
-            setTimeout(speakDemoCurrentStep, 400);
+            scheduleVmTimer(speakDemoCurrentStep, 400);
         }
     }
 
@@ -2113,7 +2197,7 @@ const VerticalMath = (() => {
         demoState.stepIndex = stepIdx;
         render();
         if (demoState.speechEnabled) {
-            setTimeout(speakDemoCurrentStep, 300);
+            scheduleVmTimer(speakDemoCurrentStep, 300);
         }
     }
 
@@ -2495,13 +2579,7 @@ const VerticalMath = (() => {
         `;
     }
 
-    let vmResizeTimer = null;
-    window.addEventListener('resize', () => {
-        if (state.scratchpadOpen && scratchpad.mode === 'draw') {
-            clearTimeout(vmResizeTimer);
-            vmResizeTimer = setTimeout(initScratchpad, 100);
-        }
-    });
+
 
     // Public API
     return {
@@ -2543,7 +2621,9 @@ const VerticalMath = (() => {
         toggleDemoPlay,
         replayDemo,
         toggleDemoVoice,
-        speakDemoCurrentStep
+        speakDemoCurrentStep,
+        _generateDynamicProblem: generateDynamicProblem,
+        _safeEvaluateArithmetic: safeEvaluateArithmetic
     };
 
 })();

@@ -238,17 +238,25 @@ const FallingWords = (() => {
             state.wave = newWave;
             if (BOSS_WAVES.includes(state.wave)) {
                 showBossBanner(state.wave);
-                setTimeout(() => { renderTargetCard(challenge); setTimeout(() => startFalling(challenge), 2000); }, 2500);
+                setTimeout(() => {
+                    if (!state.gameActive) return;
+                    renderTargetCard(challenge);
+                    setTimeout(() => { if (state.gameActive) startFalling(challenge); }, 2000);
+                }, 2500);
             } else {
                 showWaveBanner(state.wave);
-                setTimeout(() => { renderTargetCard(challenge); setTimeout(() => startFalling(challenge), 1600); }, 1800);
+                setTimeout(() => {
+                    if (!state.gameActive) return;
+                    renderTargetCard(challenge);
+                    setTimeout(() => { if (state.gameActive) startFalling(challenge); }, 1600);
+                }, 1800);
             }
             return;
         }
 
         renderTargetCard(challenge);
         speakWord(challenge.word);
-        setTimeout(() => startFalling(challenge), 1200);
+        setTimeout(() => { if (state.gameActive) startFalling(challenge); }, 1200);
     }
 
     function renderTargetCard(challenge) {
@@ -760,9 +768,11 @@ const FallingWords = (() => {
     // END GAME
     // ──────────────────────────────────────────────────────────
     function endGame() {
+        if (!state.gameActive) return;
         state.gameActive = false;
         state.roundActive = false;
         clearInterval(state.timerInterval);
+        state.timerInterval = null;
 
         if (state.score > state.personalBest) {
             state.personalBest = state.score;
@@ -775,7 +785,7 @@ const FallingWords = (() => {
             ? (state.score >= 100 ? 3 : state.score >= 50 ? 2 : 1)
             : Math.min(3, isWin ? (state.score >= total * 25 ? 3 : state.score >= total * 12 ? 2 : 1) : 0);
 
-        if (app && app.addReward) app.addReward(starsEarned, state.score * 2);
+        if (typeof app !== 'undefined' && app.addReward) app.addReward(starsEarned, state.score * 2);
         if (isWin || state.mode === 'timeattack') Utils.triggerConfetti();
 
         const shell = document.getElementById('fw-shell');
@@ -803,10 +813,13 @@ const FallingWords = (() => {
         shell.appendChild(endDiv);
     }
 
+    let _voicesBound = false;
+
     // ──────────────────────────────────────────────────────────
     // PUBLIC / INLINE HANDLERS
     // ──────────────────────────────────────────────────────────
     function init(containerEl, challengeDataArray) {
+        cleanup();
         state.container = containerEl;
         // Load personal bests
         try {
@@ -815,8 +828,9 @@ const FallingWords = (() => {
         } catch(e) {}
 
         setupVoice();
-        if ('speechSynthesis' in window && window.speechSynthesis.getVoices().length === 0) {
-            window.speechSynthesis.onvoiceschanged = setupVoice;
+        if (!_voicesBound && 'speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+            _voicesBound = true;
+            window.speechSynthesis.addEventListener('voiceschanged', setupVoice);
         }
 
         // Store challenges for reuse in classic mode
@@ -834,6 +848,7 @@ const FallingWords = (() => {
         state.sortCollected = [];
         state.sortTarget = null;
         clearInterval(state.timerInterval);
+        state.timerInterval = null;
 
         const diff = DIFFICULTY[state.difficulty];
         state.lives = diff.lives;
@@ -873,7 +888,9 @@ const FallingWords = (() => {
 
     function _backToModes() {
         state.gameActive = false;
+        state.roundActive = false;
         clearInterval(state.timerInterval);
+        state.timerInterval = null;
         showModeSelect();
     }
 
@@ -881,6 +898,7 @@ const FallingWords = (() => {
         state.gameActive = false;
         state.roundActive = false;
         clearInterval(state.timerInterval);
+        state.timerInterval = null;
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 

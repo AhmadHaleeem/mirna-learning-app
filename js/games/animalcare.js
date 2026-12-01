@@ -473,9 +473,11 @@ const AnimalCareGame = (() => {
 
     // Initialize voice listener
     if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = () => {
-            bestArabicVoice = findBestArabicVoice();
-        };
+        if (typeof window.speechSynthesis.addEventListener === 'function') {
+            window.speechSynthesis.addEventListener('voiceschanged', () => {
+                bestArabicVoice = findBestArabicVoice();
+            });
+        }
         bestArabicVoice = findBestArabicVoice();
     }
 
@@ -579,17 +581,29 @@ const AnimalCareGame = (() => {
 
     const DEFAULT_OPENAI_KEY = '';
 
+    function safeReadStorage(key, fallback) {
+        try {
+            const v = localStorage.getItem(key);
+            return v !== null ? v : fallback;
+        } catch (e) {
+            return fallback;
+        }
+    }
+
     let openAISettings = {
-        apiKey: localStorage.getItem('mirna_openai_api_key') || DEFAULT_OPENAI_KEY,
-        model: localStorage.getItem('mirna_openai_model') || 'gpt-4o-mini-tts',
-        voice: localStorage.getItem('mirna_openai_voice') || 'marin',
-        enabled: localStorage.getItem('mirna_openai_enabled') !== 'false'
+        apiKey: safeReadStorage('mirna_openai_api_key', DEFAULT_OPENAI_KEY),
+        model: safeReadStorage('mirna_openai_model', 'gpt-4o-mini-tts'),
+        voice: safeReadStorage('mirna_openai_voice', 'marin'),
+        enabled: safeReadStorage('mirna_openai_enabled', 'true') !== 'false'
     };
 
     const audioBlobCache = new Map();
     let activeAudioObj = null;
+    let audioSessionToken = 0;
+    let confettiRafId = null;
 
     function stopAllAudio() {
+        audioSessionToken++;
         if (activeAudioObj) {
             try {
                 activeAudioObj.pause();
@@ -667,7 +681,9 @@ const AnimalCareGame = (() => {
     function playBrowserTTS(text) {
         if (!('speechSynthesis' in window)) return;
         setAudioStatusUI('playing-tts');
+        const myToken = audioSessionToken;
         setTimeout(() => {
+            if (myToken !== audioSessionToken) return;
             const utterance = new SpeechSynthesisUtterance(text);
             utterance.lang = 'ar-SA';
             utterance.rate = 0.85;
@@ -683,54 +699,38 @@ const AnimalCareGame = (() => {
     async function speakText(text, audioId = null) {
         if (!state.soundEnabled) return;
         stopAllAudio();
-
-        // 1. Try local audio file first
-        if (audioId) {
-            const localUrl = `audio/science/${audioId}.mp3`;
-            try {
-                const res = await fetch(localUrl, { method: 'HEAD' });
-                if (res.ok) {
-                    const aud = new Audio(localUrl);
-                    activeAudioObj = aud;
-                    setAudioStatusUI('playing-local');
-                    aud.onended = () => setAudioStatusUI(null);
-                    aud.onerror = () => {
-                        speakTextAfterLocalFail(text, audioId);
-                    };
-                    await aud.play();
-                    return;
-                }
-            } catch (e) {
-                // Not found locally, continue to next tier
-            }
-        }
-
         await speakTextAfterLocalFail(text, audioId);
     }
 
     async function speakTextAfterLocalFail(text, audioId) {
-        // 2. Try OpenAI live voice if enabled and key exists
-        if (openAISettings.enabled && openAISettings.apiKey) {
+        const myToken = audioSessionToken;
+        // Try OpenAI live voice if enabled and key exists
+        if (openAISettings.enabled && openAISettings.apiKey && openAISettings.apiKey.trim()) {
             try {
                 setAudioStatusUI('loading');
                 const blobUrl = await getOrCreateOpenAIAudio(text, audioId);
+                if (myToken !== audioSessionToken) return;
                 if (blobUrl) {
-                    stopAllAudio();
                     const aud = new Audio(blobUrl);
                     activeAudioObj = aud;
                     setAudioStatusUI('playing-ai');
                     aud.onended = () => setAudioStatusUI(null);
-                    aud.onerror = () => playBrowserTTS(text);
+                    aud.onerror = () => {
+                        if (myToken !== audioSessionToken) return;
+                        playBrowserTTS(text);
+                    };
                     await aud.play();
                     return;
                 }
             } catch (err) {
+                if (myToken !== audioSessionToken) return;
                 console.warn('OpenAI voice generation error:', err);
                 showToast('⚠️ تعذر تشغيل صوت OpenAI، تم التحويل للنطق المشكول', 'hint');
             }
         }
 
-        // 3. Fallback to Browser SpeechSynthesis (100% Arabic Tashkeel)
+        // Fallback to Browser SpeechSynthesis (100% Arabic Tashkeel)
+        if (myToken !== audioSessionToken) return;
         playBrowserTTS(text);
     }
 
@@ -925,11 +925,16 @@ const AnimalCareGame = (() => {
 
             frameCount++;
             if (frameCount < 190) {
-                requestAnimationFrame(render);
+                confettiRafId = requestAnimationFrame(render);
             } else {
+                confettiRafId = null;
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 canvas.style.display = 'none';
             }
+        }
+        if (confettiRafId) {
+            cancelAnimationFrame(confettiRafId);
+            confettiRafId = null;
         }
         render();
     }
@@ -1805,6 +1810,14 @@ const AnimalCareGame = (() => {
 
     function cleanup() {
         stopAllAudio();
+        if (confettiRafId) {
+            cancelAnimationFrame(confettiRafId);
+            confettiRafId = null;
+        }
+        audioBlobCache.forEach(url => {
+            try { URL.revokeObjectURL(url); } catch (e) {}
+        });
+        audioBlobCache.clear();
     }
 
     // Public API

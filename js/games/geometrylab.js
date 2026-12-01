@@ -32,6 +32,23 @@ const GeometryLab = (() => {
                 if (audioCtx.state === 'suspended') audioCtx.resume();
 
                 const now = audioCtx.currentTime;
+                if (type === 'fanfare') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                    notes.forEach((f, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'sine';
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.frequency.setValueAtTime(f, now + idx * 0.12);
+                        g.gain.setValueAtTime(0.25, now + idx * 0.12);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.4);
+                        o.start(now + idx * 0.12);
+                        o.stop(now + idx * 0.12 + 0.4);
+                    });
+                    return;
+                }
+
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.connect(gain);
@@ -55,20 +72,6 @@ const GeometryLab = (() => {
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
                     osc.start(now);
                     osc.stop(now + 0.35);
-                } else if (type === 'fanfare') {
-                    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
-                    notes.forEach((f, idx) => {
-                        const o = audioCtx.createOscillator();
-                        const g = audioCtx.createGain();
-                        o.type = 'sine';
-                        o.connect(g);
-                        g.connect(audioCtx.destination);
-                        o.frequency.setValueAtTime(f, now + idx * 0.12);
-                        g.gain.setValueAtTime(0.25, now + idx * 0.12);
-                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.4);
-                        o.start(now + idx * 0.12);
-                        o.stop(now + idx * 0.12 + 0.4);
-                    });
                 } else if (type === 'laser') {
                     osc.type = 'sawtooth';
                     osc.frequency.setValueAtTime(990, now);
@@ -474,6 +477,9 @@ const GeometryLab = (() => {
         state.rewarded.push(key);
         state.stars += stars;
         saveRewards();
+        if (typeof app !== 'undefined' && typeof app.addReward === 'function') {
+            app.addReward(stars, stars * 10);
+        }
     }
 
     function handleJourneyClick(event) {
@@ -481,13 +487,16 @@ const GeometryLab = (() => {
         if (button && domContainer.contains(button)) GeometryJourney.handle(button.dataset.gj, button.dataset.value);
     }
 
+    let shapeSvgCounter = 0;
+
     // ── 6. SVG SHAPE GENERATOR HELPER ─────────────────────────────────────
     function renderShapeSVG(type, width = 280, height = 110, animated = true) {
+        const uid = ++shapeSvgCounter;
         if (type === 'point') {
             return `
                 <svg width="${width}" height="${height}" viewBox="0 0 280 110" class="geo-svg-preview">
                     <defs>
-                        <radialGradient id="ptGlow" cx="50%" cy="50%" r="50%">
+                        <radialGradient id="ptGlow-${uid}" cx="50%" cy="50%" r="50%">
                             <stop offset="0%" stop-color="#ec4899" stop-opacity="1"/>
                             <stop offset="70%" stop-color="#db2777" stop-opacity="0.8"/>
                             <stop offset="100%" stop-color="#db2777" stop-opacity="0"/>
@@ -507,15 +516,15 @@ const GeometryLab = (() => {
             return `
                 <svg width="${width}" height="${height}" viewBox="0 0 280 110" class="geo-svg-preview">
                     <defs>
-                        <marker id="arrLeft" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <marker id="arrLeft-${uid}" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                             <path d="M 10 0 L 0 5 L 10 10 z" fill="#ef4444"/>
                         </marker>
-                        <marker id="arrRight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <marker id="arrRight-${uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                             <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
                         </marker>
                     </defs>
                     <!-- Main Line with arrows on both ends -->
-                    <line x1="25" y1="50" x2="255" y2="50" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" marker-start="url(#arrLeft)" marker-end="url(#arrRight)"/>
+                    <line x1="25" y1="50" x2="255" y2="50" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" marker-start="url(#arrLeft-${uid})" marker-end="url(#arrRight-${uid})"/>
                     <!-- Points on line -->
                     <circle cx="85" cy="50" r="5.5" fill="#ffffff" stroke="#ef4444" stroke-width="2.5"/>
                     <text x="85" y="76" font-size="13" font-weight="900" fill="#fca5a5" text-anchor="middle" font-family="Cairo">س</text>
@@ -533,12 +542,12 @@ const GeometryLab = (() => {
             return `
                 <svg width="${width}" height="${height}" viewBox="0 0 280 110" class="geo-svg-preview">
                     <defs>
-                        <marker id="rayArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <marker id="rayArr-${uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                             <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
                         </marker>
                     </defs>
                     <!-- Ray from Start Point to infinite arrow -->
-                    <line x1="45" y1="50" x2="255" y2="50" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" marker-end="url(#rayArr)"/>
+                    <line x1="45" y1="50" x2="255" y2="50" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" marker-end="url(#rayArr-${uid})"/>
                     
                     <!-- Fixed Start Point -->
                     <circle cx="45" cy="50" r="8" fill="#ffffff" stroke="#d97706" stroke-width="3.5"/>
@@ -576,17 +585,17 @@ const GeometryLab = (() => {
             return `
                 <svg width="${width}" height="${height}" viewBox="0 0 280 110" class="geo-svg-preview">
                     <defs>
-                        <marker id="angArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <marker id="angArr-${uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                             <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
                         </marker>
                     </defs>
                     <!-- Horizontal Ray -->
-                    <line x1="80" y1="85" x2="250" y2="85" stroke="#10b981" stroke-width="4" marker-end="url(#angArr)"/>
+                    <line x1="80" y1="85" x2="250" y2="85" stroke="#10b981" stroke-width="4" marker-end="url(#angArr-${uid})"/>
                     <circle cx="190" cy="85" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
                     <text x="190" y="103" font-size="12" font-weight="900" fill="#a7f3d0" text-anchor="middle" font-family="Cairo">و</text>
 
                     <!-- Slanted Ray -->
-                    <line x1="80" y1="85" x2="220" y2="18" stroke="#10b981" stroke-width="4" marker-end="url(#angArr)"/>
+                    <line x1="80" y1="85" x2="220" y2="18" stroke="#10b981" stroke-width="4" marker-end="url(#angArr-${uid})"/>
                     <circle cx="170" cy="42" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
                     <text x="160" y="32" font-size="12" font-weight="900" fill="#a7f3d0" text-anchor="middle" font-family="Cairo">ن</text>
 
@@ -1675,6 +1684,16 @@ const GeometryLab = (() => {
         state.rewarded = [];
         state.storageWarning = '';
         state.showCertificate = false;
+        state.quizIndex = 0;
+        state.quizScore = 0;
+        state.quizStreak = 0;
+        state.quizFeedback = null;
+        state.quizFinished = false;
+        state.examAnswers = { part1: {}, part2: {}, part3: {}, part4: {} };
+        state.examGraded = false;
+        state.examScore = 0;
+        state.examMessage = '';
+        state.showModelAnswers = false;
         try {
             const stars = Number(localStorage.getItem('mirna_geo_stars') || 0);
             if (Number.isSafeInteger(stars) && stars >= 0) state.stars = stars;
@@ -1688,6 +1707,9 @@ const GeometryLab = (() => {
         GeometryJourney.init({ render, speak: (text, onError) => sound.speak(text, onError), reward: stars => {
             state.stars += stars;
             saveRewards();
+            if (typeof app !== 'undefined' && typeof app.addReward === 'function') {
+                app.addReward(stars, stars * 10);
+            }
         } });
         if (domContainer) domContainer.addEventListener('click', handleJourneyClick);
         try {
@@ -1712,6 +1734,10 @@ const GeometryLab = (() => {
         if (domContainer) domContainer.removeEventListener('click', handleJourneyClick);
         GeometryJourney.cleanup();
         domContainer = null;
+        if (audioCtx) {
+            try { audioCtx.close(); } catch (e) {}
+            audioCtx = null;
+        }
         if ('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
         }

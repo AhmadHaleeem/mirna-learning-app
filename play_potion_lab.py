@@ -29,7 +29,10 @@ def run_server(port, directory):
         def log_message(self, format, *args):
             pass
 
-    with socketserver.TCPServer(("", port), QuietHandler) as httpd:
+    class ReusableTCPServer(socketserver.TCPServer):
+        allow_reuse_address = True
+
+    with ReusableTCPServer(("127.0.0.1", port), QuietHandler) as httpd:
         httpd.serve_forever()
 
 def main():

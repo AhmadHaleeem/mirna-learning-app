@@ -1650,11 +1650,20 @@ let state = {
 // Load unlocked levels from localStorage
 try {
     const saved = localStorage.getItem('mirna_potion_unlocked');
-    if (saved) state.unlockedLevels = Math.max(1, parseInt(saved, 10));
+    if (saved) {
+        const parsed = parseInt(saved, 10);
+        if (Number.isFinite(parsed) && parsed >= 1) state.unlockedLevels = parsed;
+    }
 } catch (e) {}
+
+let victoryTimer = null;
 
 // --- 5. Game Initialization & Level Loading ---
 function loadLevel(levelIndex) {
+    if (victoryTimer) {
+        clearTimeout(victoryTimer);
+        victoryTimer = null;
+    }
     state.currentLevelIndex = levelIndex;
     const levelData = LEVELS_DATA[levelIndex] || LEVELS_DATA[0];
 
@@ -1912,7 +1921,11 @@ function executePour(srcIdx, tgtIdx) {
     }
 
     if (checkWinCondition()) {
-        setTimeout(handleVictory, 400);
+        if (victoryTimer) clearTimeout(victoryTimer);
+        victoryTimer = setTimeout(() => {
+            victoryTimer = null;
+            if (checkWinCondition()) handleVictory();
+        }, 400);
     } else {
         updateDeadlockStatus();
     }
@@ -1958,6 +1971,10 @@ function nextLevel() {
 
 // --- 7. Auxiliary Logic Tools (Undo, Restart, Smart Hint) ---
 function undoMove() {
+    if (victoryTimer) {
+        clearTimeout(victoryTimer);
+        victoryTimer = null;
+    }
     if (state.moveHistory.length === 0) {
         audio.playError();
         return;
@@ -1977,10 +1994,13 @@ function restartLevel() {
 
 function giveHint() {
     audio.init();
+    const isSingleColor = (flask) => flask.length > 0 && flask.every(c => c === flask[0]);
     for (let i = 0; i < state.flasks.length; i++) {
         if (state.flasks[i].length === 0 || isFlaskComplete(state.flasks[i])) continue;
         for (let j = 0; j < state.flasks.length; j++) {
             if (i === j) continue;
+            // Skip pointless move: pouring a uniform-color flask into an empty flask
+            if (state.flasks[j].length === 0 && isSingleColor(state.flasks[i])) continue;
             if (canPour(i, j)) {
                 const elFrom = document.getElementById('flask-' + i);
                 const elTo = document.getElementById('flask-' + j);

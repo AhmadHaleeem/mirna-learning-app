@@ -287,7 +287,7 @@ const QuranJourney = (() => {
         <!-- Royal Hero Banner -->
         <section class="qj-hero" aria-labelledby="qj-title">
           <div class="qj-hero__art">
-            <img src="images/quran-world.svg" alt="مصحف شريف" onerror="this.src='icon.png'">
+            <img src="images/quran-world.svg" alt="مصحف شريف" onerror="this.onerror=null;this.style.display='none'">
           </div>
           <div class="qj-hero__content">
             <div class="qj-kicker">🕊️ رِحْلَةٌ هَادِئَةٌ آيَةً آيَة</div>

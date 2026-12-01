@@ -121,7 +121,10 @@ const NumberCannon = (() => {
         nextRound();
     }
 
+    let pendingTimer = null;
+
     function nextRound() {
+        if (!state.isRunning) return;
         if (state.round >= TOTAL_ROUNDS) { endGame(true); return; }
         if (state.lives <= 0) { endGame(false); return; }
 
@@ -134,6 +137,7 @@ const NumberCannon = (() => {
 
     function renderQuestion() {
         const gameArea = document.getElementById('cannon-game-area');
+        if (!gameArea) return;
         gameArea.innerHTML = '';
 
         // Sky
@@ -174,16 +178,23 @@ const NumberCannon = (() => {
 
     function startTimer() {
         clearInterval(state.timerInterval);
+        if (!state.isRunning) return;
         const bar = () => document.getElementById('cannon-time-bar');
         state.timeLeft = QUESTION_TIME;
 
         state.timerInterval = setInterval(() => {
+            if (!state.isRunning) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+                return;
+            }
             state.timeLeft--;
             const pct = (state.timeLeft / QUESTION_TIME) * 100;
             if (bar()) bar().style.width = pct + '%';
 
             if (state.timeLeft <= 0) {
                 clearInterval(state.timerInterval);
+                state.timerInterval = null;
                 timeUp();
             }
         }, 1000);
@@ -194,12 +205,14 @@ const NumberCannon = (() => {
         state.lives--;
         Utils.playSound('wrong-sound');
         Utils.showToast(`⏰ انتهى الوقت! الإجابة: ${state.currentQ.answer}`, 'error');
-        setTimeout(nextRound, 1000);
+        clearTimeout(pendingTimer);
+        pendingTimer = setTimeout(() => { pendingTimer = null; nextRound(); }, 1000);
     }
 
     function handleAnswer(btn, choice) {
         if (!state.isRunning) return;
         clearInterval(state.timerInterval);
+        state.timerInterval = null;
 
         const allBtns = document.querySelectorAll('.cannon-answer-btn');
         allBtns.forEach(b => b.style.pointerEvents = 'none');
@@ -223,10 +236,11 @@ const NumberCannon = (() => {
             if (livesEl) livesEl.innerHTML = `${'❤️'.repeat(Math.max(0, state.lives))}${'🖤'.repeat(Math.max(0, 3 - state.lives))}`;
         }
 
+        clearTimeout(pendingTimer);
         if (state.lives <= 0) {
-            setTimeout(() => endGame(false), 800);
+            pendingTimer = setTimeout(() => { pendingTimer = null; if (state.isRunning) endGame(false); }, 800);
         } else {
-            setTimeout(nextRound, 900);
+            pendingTimer = setTimeout(() => { pendingTimer = null; nextRound(); }, 900);
         }
     }
 
@@ -234,11 +248,15 @@ const NumberCannon = (() => {
     function endGame(won) {
         state.isRunning = false;
         clearInterval(state.timerInterval);
+        state.timerInterval = null;
+        clearTimeout(pendingTimer);
+        pendingTimer = null;
 
         const starsEarned = Math.min(3, Math.floor(state.score / 60));
-        if (app && app.addReward) app.addReward(starsEarned, state.score);
+        if (typeof app !== 'undefined' && app.addReward) app.addReward(starsEarned, state.score);
 
         const gameArea = document.getElementById('cannon-game-area');
+        if (!gameArea) return;
         gameArea.innerHTML = '';
 
         const sky = document.createElement('div');
@@ -270,14 +288,16 @@ const NumberCannon = (() => {
     }
 
     function init(container) {
+        cleanup();
         state.container = container;
-        state.isRunning = false;
-        clearInterval(state.timerInterval);
         showStart();
     }
 
     function cleanup() {
         clearInterval(state.timerInterval);
+        state.timerInterval = null;
+        clearTimeout(pendingTimer);
+        pendingTimer = null;
         state.isRunning = false;
     }
 

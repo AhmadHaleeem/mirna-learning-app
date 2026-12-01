@@ -79,6 +79,7 @@ const MagicBoard = {
         };
 
         MagicBoard.resizeCanvases();
+        window.removeEventListener('resize', MagicBoard.handleResize);
         window.addEventListener('resize', MagicBoard.handleResize);
 
         MagicBoard.setupEventListeners();
@@ -88,6 +89,8 @@ const MagicBoard = {
 
     // ============================================================
     cleanup: () => {
+        clearTimeout(MagicBoard._speakTimer);
+        MagicBoard._speakTimer = null;
         window.removeEventListener('resize', MagicBoard.handleResize);
         const dc = MagicBoard.elements.drawCanvas;
         if (dc) {
@@ -96,6 +99,9 @@ const MagicBoard = {
             dc.removeEventListener('pointerup',    MagicBoard.stopDrawing);
             dc.removeEventListener('pointercancel',MagicBoard.stopDrawing);
             dc.removeEventListener('pointerout',   MagicBoard.stopDrawing);
+        }
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
         }
     },
 
@@ -118,27 +124,32 @@ const MagicBoard = {
     buildProgressDots: () => {
         const area = MagicBoard.elements.progressDots;
         if (!area) return;
-        // Show max 10 dots to avoid overflow
         const total = Math.min(MagicBoard.WORDS.length, 10);
         area.innerHTML = '';
         for (let i = 0; i < total; i++) {
             const dot = document.createElement('div');
-            dot.className = 'mb-progress-dot' +
-                (i < MagicBoard.completedWords.length ? ' done' : '') +
-                (i === MagicBoard.currentWordIndex ? ' current' : '');
+            dot.className = 'mb-progress-dot';
             dot.id = `mb-dot-${i}`;
             area.appendChild(dot);
         }
+        MagicBoard.updateProgressDots();
     },
 
     updateProgressDots: () => {
         const total = Math.min(MagicBoard.WORDS.length, 10);
+        const pageStart = Math.floor(MagicBoard.currentWordIndex / total) * total;
         for (let i = 0; i < total; i++) {
             const dot = document.getElementById(`mb-dot-${i}`);
             if (!dot) continue;
+            const wordIdx = pageStart + i;
+            if (wordIdx >= MagicBoard.WORDS.length) {
+                dot.style.display = 'none';
+                continue;
+            }
+            dot.style.display = '';
             dot.className = 'mb-progress-dot' +
-                (i < MagicBoard.completedWords.length ? ' done' : '') +
-                (i === MagicBoard.currentWordIndex ? ' current' : '');
+                (MagicBoard.completedWords.includes(wordIdx) ? ' done' : '') +
+                (wordIdx === MagicBoard.currentWordIndex ? ' current' : '');
         }
     },
 
@@ -196,8 +207,12 @@ const MagicBoard = {
         if (MagicBoard.elements.btnClear) MagicBoard.elements.btnClear.style.display = '';
         if (MagicBoard.elements.btnNext)  MagicBoard.elements.btnNext.style.display  = 'none';
 
-        // Auto-speak
-        setTimeout(() => MagicBoard.speakWord(), 350);
+        // Auto-speak (tracked so cleanup cancels it)
+        clearTimeout(MagicBoard._speakTimer);
+        MagicBoard._speakTimer = setTimeout(() => {
+            MagicBoard._speakTimer = null;
+            MagicBoard.speakWord();
+        }, 350);
 
         // Update dots
         MagicBoard.updateProgressDots();
@@ -218,11 +233,21 @@ const MagicBoard = {
     // ============================================================
     setupEventListeners: () => {
         const dc = MagicBoard.elements.drawCanvas;
+        dc.removeEventListener('pointerdown', MagicBoard.startDrawing);
+        dc.removeEventListener('pointermove',  MagicBoard.draw);
+        dc.removeEventListener('pointerup',    MagicBoard.stopDrawing);
+        dc.removeEventListener('pointercancel',MagicBoard.stopDrawing);
+        dc.removeEventListener('pointerout',   MagicBoard.stopDrawing);
+
         dc.addEventListener('pointerdown', MagicBoard.startDrawing);
         dc.addEventListener('pointermove',  MagicBoard.draw);
         dc.addEventListener('pointerup',    MagicBoard.stopDrawing);
         dc.addEventListener('pointercancel',MagicBoard.stopDrawing);
         dc.addEventListener('pointerout',   MagicBoard.stopDrawing);
+
+        // Static toolbar/action buttons persist in DOM — bind only once!
+        if (MagicBoard._staticEventsBound) return;
+        MagicBoard._staticEventsBound = true;
 
         // Colors
         MagicBoard.elements.colorBtns.forEach(btn => {
@@ -246,7 +271,7 @@ const MagicBoard = {
             btn.addEventListener('click', () => {
                 MagicBoard.elements.sizeBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                MagicBoard.state.currentSize = parseInt(btn.dataset.size);
+                MagicBoard.state.currentSize = parseInt(btn.dataset.size, 10);
             });
         });
 
@@ -267,7 +292,9 @@ const MagicBoard = {
         // Next word
         MagicBoard.elements.btnNext?.addEventListener('click', () => {
             try { Utils.playSound('correct-sound'); } catch(e){}
-            MagicBoard.completedWords.push(MagicBoard.currentWordIndex);
+            if (!MagicBoard.completedWords.includes(MagicBoard.currentWordIndex)) {
+                MagicBoard.completedWords.push(MagicBoard.currentWordIndex);
+            }
             MagicBoard.currentWordIndex = (MagicBoard.currentWordIndex + 1) % MagicBoard.WORDS.length;
             MagicBoard.loadWord(MagicBoard.currentWordIndex);
         });

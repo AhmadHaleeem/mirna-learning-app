@@ -7,6 +7,20 @@
  */
 
 const EnglishStudio = (() => {
+    const escAttr = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const pendingTimers = new Set();
+    function scheduleTimer(fn, ms) {
+        const id = setTimeout(() => {
+            pendingTimers.delete(id);
+            fn();
+        }, ms);
+        pendingTimers.add(id);
+        return id;
+    }
+    function clearAllPendingTimers() {
+        pendingTimers.forEach(id => clearTimeout(id));
+        pendingTimers.clear();
+    }
     // ── 1. AUDIO & SOUND ENGINE ──────────────────────────────────────────
     class EnglishAudioEngine {
         constructor() {
@@ -37,8 +51,8 @@ const EnglishStudio = (() => {
                                     null;
             };
             updateVoice();
-            if (window.speechSynthesis.onvoiceschanged !== undefined) {
-                window.speechSynthesis.onvoiceschanged = updateVoice;
+            if (typeof window.speechSynthesis.addEventListener === 'function') {
+                window.speechSynthesis.addEventListener('voiceschanged', updateVoice);
             }
         }
 
@@ -1396,7 +1410,7 @@ const EnglishStudio = (() => {
                 <div class="es-tf-row ${rowState}">
                     <div class="es-tf-text-wrap">
                         <span class="es-tf-q">${item.question}</span>
-                        <button class="es-listen-btn-mini" onclick="EnglishStudio.speakText('${item.question}')" title="Listen to sentence">🔊</button>
+                        <button class="es-listen-btn-mini" data-speak="${escAttr(`${item.question}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)" title="Listen to sentence">🔊</button>
                         ${isGraded ? `<div class="es-tf-hint">${item.explanation}</div>` : ''}
                     </div>
                     <div class="es-tf-btn-group">
@@ -1446,7 +1460,7 @@ const EnglishStudio = (() => {
                             }).join(' <span class="es-sep">-</span> ')}
                         </span>
                         <span class="es-choose-text">${item.suffix}</span>
-                        <button class="es-listen-btn-mini" onclick="EnglishStudio.speakText('${item.fullSentence}')" title="Listen to full sentence">🔊</button>
+                        <button class="es-listen-btn-mini" data-speak="${escAttr(`${item.fullSentence}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)" title="Listen to full sentence">🔊</button>
                     </div>
                     ${isGraded ? `<div class="es-choose-hint">${item.explanation}</div>` : ''}
                 </div>
@@ -1471,7 +1485,7 @@ const EnglishStudio = (() => {
                             <div class="es-match-q-card ${cur ? (isCorrect ? 'match-correct' : 'match-wrong') : ''}">
                                 <div class="es-match-q-row">
                                     <span class="es-match-q-text">${q.text}</span>
-                                    <button class="es-listen-btn-mini" onclick="EnglishStudio.speakText('${q.text}')">🔊</button>
+                                    <button class="es-listen-btn-mini" data-speak="${escAttr(`${q.text}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)">🔊</button>
                                 </div>
                                 <div class="es-match-choice-chips">
                                     <span class="es-match-pick-label">Select answer letter:</span>
@@ -1492,7 +1506,7 @@ const EnglishStudio = (() => {
                 <div class="es-match-col es-match-answers">
                     <h4 class="es-match-col-title">Answers</h4>
                     ${data.answers.map(ans => `
-                        <div class="es-match-ans-card" onclick="EnglishStudio.speakText('${ans.text}')">
+                        <div class="es-match-ans-card" data-speak="${escAttr(`${ans.text}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)">
                             <span class="es-ans-letter-badge">${ans.letter}</span>
                             <div class="es-ans-text-group">
                                 <div class="es-ans-en">${ans.text}</div>
@@ -1538,7 +1552,7 @@ const EnglishStudio = (() => {
                     ${(isGraded || (cur && isCorrect)) ? `
                         <div class="es-vowel-full-reveal">
                             🎯 Full Word: <strong>${item.fullWord}</strong> 
-                            <button class="es-listen-btn-mini" onclick="EnglishStudio.speakText('${item.fullWord}')">🔊</button>
+                            <button class="es-listen-btn-mini" data-speak="${escAttr(`${item.fullWord}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)">🔊</button>
                         </div>
                     ` : ''}
                 </div>
@@ -1573,7 +1587,7 @@ const EnglishStudio = (() => {
                                 <div class="es-odd-word-card ${cardClass}" onclick="EnglishStudio.setSectionF(${row.id}, '${w.word}')">
                                     <div class="es-odd-card-emoji">${w.emoji}</div>
                                     <div class="es-odd-card-en">${w.word}</div>
-                                    <button class="es-listen-btn-mini" onclick="event.stopPropagation(); EnglishStudio.speakText('${w.word}')">🔊</button>
+                                    <button class="es-listen-btn-mini" data-speak="${escAttr(`${w.word}`)}" onclick="event.stopPropagation(); EnglishStudio.speakText(this.dataset.speak)">🔊</button>
                                 </div>
                             `;
                         }).join('')}
@@ -1638,7 +1652,7 @@ const EnglishStudio = (() => {
                     ${(isGraded || isFullyCorrect) ? `
                         <div class="es-body-word-reveal">
                             ✨ Complete Word: <strong>${item.name}</strong>
-                            <button class="es-listen-btn-mini" onclick="EnglishStudio.speakText('${item.name}')">🔊</button>
+                            <button class="es-listen-btn-mini" data-speak="${escAttr(`${item.name}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)">🔊</button>
                         </div>
                     ` : ''}
                 </div>
@@ -1659,14 +1673,14 @@ const EnglishStudio = (() => {
                 <div class="es-dictation-card ${val ? (isCorrect ? 'dict-correct' : 'dict-wrong') : ''}">
                     <div class="es-dict-avatar">${item.emoji}</div>
                     <div class="es-dict-desc">${item.boyDesc}</div>
-                    <button class="es-listen-btn" onclick="EnglishStudio.speakText('${item.action} ... ${item.sentence}')">
+                    <button class="es-listen-btn" data-speak="${escAttr(`${item.action} ... ${item.sentence}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)">
                         🔊 Listen to dictation
                     </button>
 
                     <!-- Text input box -->
                     <div class="es-dict-input-wrap">
                         <input type="text" class="es-dict-input ${val ? (isCorrect ? 'input-ok' : 'input-err') : ''}" 
-                                value="${userAnswers[item.id] || ''}" 
+                                value="${escAttr(userAnswers[item.id] || '')}" 
                                 placeholder="Type word here..." 
                                 oninput="EnglishStudio.setSectionEWord(${item.id}, this.value)">
                     </div>
@@ -1739,7 +1753,7 @@ const EnglishStudio = (() => {
                                 <div class="es-pcard-team-chip ${p.team === 'has got' ? 'chip-has' : 'chip-have'}">
                                     ${p.team === 'has got' ? '👑 S-Club (has)' : '🎈 Friends (have)'}
                                 </div>
-                                <button class="es-listen-btn-mini" onclick="event.stopPropagation(); EnglishStudio.speakText('${p.pronoun}. ${p.summary}')" title="Listen">🔊</button>
+                                <button class="es-listen-btn-mini" data-speak="${escAttr(`${p.pronoun}. ${p.summary}`)}" onclick="event.stopPropagation(); EnglishStudio.speakText(this.dataset.speak)" title="Listen">🔊</button>
                             </div>
                         `;
                     }).join('')}
@@ -1759,7 +1773,7 @@ const EnglishStudio = (() => {
                             </div>
                             <p class="es-pspotlight-desc">${activeCard.summary}</p>
                         </div>
-                        <button class="es-spotlight-audio-btn" onclick="EnglishStudio.speakText('${activeCard.pronoun}. ${activeCard.summary}. For example: ${activeCard.examples[0]}')">
+                        <button class="es-spotlight-audio-btn" data-speak="${escAttr(`${activeCard.pronoun}. ${activeCard.summary}. For example: ${activeCard.examples[0]}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)">
                             <span>🔊 Listen to ${activeCard.pronoun}</span>
                         </button>
                     </div>
@@ -1784,7 +1798,7 @@ const EnglishStudio = (() => {
                             <div class="es-pcol-title">📖 Real Sentences with "${activeCard.pronoun}":</div>
                             <div class="es-examples-list">
                                 ${activeCard.examples.map(ex => `
-                                    <div class="es-example-item" onclick="EnglishStudio.speakText('${ex}')">
+                                    <div class="es-example-item" data-speak="${escAttr(`${ex}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)">
                                         <span class="es-example-txt">${ex}</span>
                                         <button class="es-listen-btn-mini" title="Listen">🔊</button>
                                     </div>
@@ -2093,7 +2107,7 @@ const EnglishStudio = (() => {
                                     <div class="es-fb-headline">${state.scannerFeedback.title}</div>
                                     <div class="es-fb-formula">${state.scannerFeedback.formula}</div>
                                 </div>
-                                <button class="es-listen-btn-mini" onclick="EnglishStudio.speakText('${item.subject} ${item.correctVerb} ${item.restOfSentence}')" title="Listen">🔊</button>
+                                <button class="es-listen-btn-mini" data-speak="${escAttr(`${item.subject} ${item.correctVerb} ${item.restOfSentence}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)" title="Listen">🔊</button>
                             </div>
 
                             ${state.scannerFeedback.isCorrect ? `
@@ -2161,7 +2175,7 @@ const EnglishStudio = (() => {
                                 <div class="es-isare-card-verb">${item.verb.toUpperCase()}</div>
                                 <div class="es-isare-card-role">${item.role}</div>
                                 <div class="es-isare-card-secret">${item.secret}</div>
-                                <button class="es-listen-btn-mini" onclick="event.stopPropagation(); EnglishStudio.speakText('${item.verb}. ${item.rule}')" title="Listen">🔊</button>
+                                <button class="es-listen-btn-mini" data-speak="${escAttr(`${item.verb}. ${item.rule}`)}" onclick="event.stopPropagation(); EnglishStudio.speakText(this.dataset.speak)" title="Listen">🔊</button>
                             </div>
                         `;
                     }).join('')}
@@ -2178,7 +2192,7 @@ const EnglishStudio = (() => {
                             </div>
                             <p class="es-pspotlight-desc">${activeCard.rule} <strong>${activeCard.secret}</strong></p>
                         </div>
-                        <button class="es-spotlight-audio-btn" onclick="EnglishStudio.speakText('${activeCard.name}. ${activeCard.rule}. For example: ${activeCard.examples[0]}')">
+                        <button class="es-spotlight-audio-btn" data-speak="${escAttr(`${activeCard.name}. ${activeCard.rule}. For example: ${activeCard.examples[0]}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)">
                             <span>🔊 Listen to ${activeCard.verb.toUpperCase()}</span>
                         </button>
                     </div>
@@ -2201,7 +2215,7 @@ const EnglishStudio = (() => {
                             <div class="es-pcol-title">📖 Real Sentences with "${activeCard.verb.toUpperCase()}":</div>
                             <div class="es-examples-list">
                                 ${activeCard.examples.map(ex => `
-                                    <div class="es-example-item" onclick="EnglishStudio.speakText('${ex}')">
+                                    <div class="es-example-item" data-speak="${escAttr(`${ex}`)}" onclick="EnglishStudio.speakText(this.dataset.speak)">
                                         <span class="es-example-txt">${ex}</span>
                                         <button class="es-listen-btn-mini" title="Listen">🔊</button>
                                     </div>
@@ -3027,7 +3041,7 @@ const EnglishStudio = (() => {
                         <span>${item.object}</span>
                     </div>
 
-                    <button class="es-listen-btn" onclick="EnglishStudio.speak('${item.fullSentence}')">
+                    <button class="es-listen-btn" data-speak="${escAttr(`${item.fullSentence}`)}" onclick="EnglishStudio.speak(this.dataset.speak)">
                         <span>🔊 استمعي للجملة كاملة</span>
                     </button>
 
@@ -3122,7 +3136,7 @@ const EnglishStudio = (() => {
                                             <span>${pair.question}</span>
                                             ${isPaired ? `<span class="es-paired-badge">✓ (${pairedLetter})</span>` : ''}
                                         </div>
-                                        <button class="es-listen-btn" onclick="event.stopPropagation(); EnglishStudio.speak('${pair.question}')">🔊</button>
+                                        <button class="es-listen-btn" data-speak="${escAttr(`${pair.question}`)}" onclick="event.stopPropagation(); EnglishStudio.speak(this.dataset.speak)">🔊</button>
                                     </div>
                                 `;
                             }).join('')}
@@ -3144,7 +3158,7 @@ const EnglishStudio = (() => {
                                             <span>${item.answer}</span>
                                             ${isMatched ? `<span class="es-paired-badge">✓ سؤال ${matchedQIdx}</span>` : ''}
                                         </div>
-                                        <button class="es-listen-btn" onclick="event.stopPropagation(); EnglishStudio.speak('${item.answer}')">🔊</button>
+                                        <button class="es-listen-btn" data-speak="${escAttr(`${item.answer}`)}" onclick="event.stopPropagation(); EnglishStudio.speak(this.dataset.speak)">🔊</button>
                                     </div>
                                 `;
                             }).join('')}
@@ -3486,7 +3500,7 @@ const EnglishStudio = (() => {
         } else {
             sound.playChime('wrong');
             state.matcherWrongShake = answerLetter;
-            setTimeout(() => {
+            scheduleTimer(() => {
                 state.matcherWrongShake = null;
                 render();
             }, 500);
@@ -3946,7 +3960,7 @@ const EnglishStudio = (() => {
             });
 
             shell.appendChild(particle);
-            setTimeout(() => particle.remove(), 1300);
+            scheduleTimer(() => particle.remove(), 1300);
         }
     }
 
@@ -3982,9 +3996,11 @@ const EnglishStudio = (() => {
     }
 
     function cleanup() {
+        clearAllPendingTimers();
         if ('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
         }
+        if (container) container.innerHTML = '';
     }
 
     return {

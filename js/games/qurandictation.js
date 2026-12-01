@@ -215,6 +215,22 @@ const QuranDictation = (() => {
 
     let _audioEl      = null;  // shared <audio> element
     let _bgWasPlaying = false; // track bg music state
+    let _audioTimer   = null;  // active audio fallback timeout
+    let _uiTimers     = [];    // tracked UI timeouts
+
+    function _scheduleUI(fn, ms) {
+        const id = setTimeout(() => {
+            _uiTimers = _uiTimers.filter(t => t !== id);
+            fn();
+        }, ms);
+        _uiTimers.push(id);
+        return id;
+    }
+
+    function _clearUITimers() {
+        _uiTimers.forEach(id => clearTimeout(id));
+        _uiTimers = [];
+    }
 
     // ── HELPERS ──────────────────────────────────────────────────
     function getCurrentSurah() {
@@ -310,20 +326,26 @@ const QuranDictation = (() => {
         audio.src   = url;
 
         audio.oncanplay = () => audio.play().catch(() => ttsFallback(aya.full, markStopped));
-        audio.onended   = markStopped;
-        audio.onerror   = () => ttsFallback(aya.full, markStopped);
+        audio.onerror   = () => {
+            if (_audioTimer) { clearTimeout(_audioTimer); _audioTimer = null; }
+            ttsFallback(aya.full, markStopped);
+        };
+        audio.onended   = () => {
+            if (_audioTimer) { clearTimeout(_audioTimer); _audioTimer = null; }
+            markStopped();
+        };
 
         audio.load();
 
         // If it doesn't load within 3 s, fall back
-        const timeout = setTimeout(() => {
+        _audioTimer = setTimeout(() => {
+            _audioTimer = null;
             if (audio.readyState < 2) {
                 audio.oncanplay = null;
                 audio.onerror   = null;
                 ttsFallback(aya.full, markStopped);
             }
         }, 3000);
-        audio.onended = () => { clearTimeout(timeout); markStopped(); };
     }
 
     function playWord(word) {
@@ -332,19 +354,34 @@ const QuranDictation = (() => {
     }
 
     function stopAudio() {
-        try { _audioEl && _audioEl.pause(); } catch(e){}
-        speechSynthesis.cancel();
+        if (_audioTimer) {
+            clearTimeout(_audioTimer);
+            _audioTimer = null;
+        }
+        if (_audioEl) {
+            _audioEl.oncanplay = null;
+            _audioEl.onerror   = null;
+            _audioEl.onended   = null;
+            try { _audioEl.pause(); } catch(e){}
+        }
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch(e){}
+        }
     }
 
     function ttsFallback(text, onEnd) {
-        speechSynthesis.cancel();
+        if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+            if (typeof onEnd === 'function') onEnd();
+            return;
+        }
+        try { window.speechSynthesis.cancel(); } catch(e){}
         const u   = new SpeechSynthesisUtterance(text);
         u.lang    = 'ar-SA';
         u.rate    = 0.72;
         u.pitch   = 1.0;
         u.onend   = onEnd;
         u.onerror = onEnd;
-        speechSynthesis.speak(u);
+        try { window.speechSynthesis.speak(u); } catch(e) { if (typeof onEnd === 'function') onEnd(); }
     }
 
     function render(html) {
@@ -356,6 +393,7 @@ const QuranDictation = (() => {
 
     // ── INIT ─────────────────────────────────────────────────────
     function init(container, surahKey = 'alsharh') {
+        cleanup();
         st.container       = container;
         st.surahKey        = SURAH_REGISTRY[surahKey] ? surahKey : 'alsharh';
         resetSurahState();
@@ -380,6 +418,7 @@ const QuranDictation = (() => {
 
     function switchSurah(surahKey) {
         if (!SURAH_REGISTRY[surahKey]) return;
+        _clearUITimers();
         stopAudio();
         st.surahKey = surahKey;
         resetSurahState();
@@ -387,6 +426,7 @@ const QuranDictation = (() => {
     }
 
     function cleanup() {
+        _clearUITimers();
         stopAudio();
         restoreBgMusic();
     }
@@ -559,7 +599,7 @@ const QuranDictation = (() => {
             </div>
         </div>`);
 
-        setTimeout(() => _speakAya(), 600);
+        _scheduleUI(() => _speakAya(), 600);
     }
 
     function _speakAya()        { playAya(st.ayaIdx, 'qd-listen-btn'); }
@@ -569,7 +609,7 @@ const QuranDictation = (() => {
         $$('.qd-wbw-cell').forEach(c => c.classList.remove('active'));
         if (el) el.classList.add('active');
         playWord(w);
-        setTimeout(() => { if (el) el.classList.remove('active'); }, 1400);
+        _scheduleUI(() => { if (el) el.classList.remove('active'); }, 1400);
     }
     function _prevAya() {
         if (st.ayaIdx > 0) { st.ayaIdx--; showLearnAya(); }
@@ -703,7 +743,8 @@ const QuranDictation = (() => {
                 fb.textContent = '🌟 ممتاز! إجابة صحيحة تماماً!';
             }
             try { Utils.playSound('correct-sound'); } catch(e){}
-            setTimeout(() => {
+            _scheduleUI(() => {
+                if (st.phase !== 'complete') return;
                 if (st.ayaIdx < ayat.length-1) {
                     st.ayaIdx++;
                     showCompleteAya();
@@ -717,7 +758,7 @@ const QuranDictation = (() => {
                 fb.textContent = '💪 بعض الكلمات تحتاج لتعديل، حاولي مجدداً!';
             }
             try { Utils.playSound('wrong-sound'); } catch(e){}
-            setTimeout(_clearBlanks, 1900);
+            _scheduleUI(_clearBlanks, 1900);
         }
     }
 
@@ -771,7 +812,7 @@ const QuranDictation = (() => {
             </div>
         </div>`);
 
-        setTimeout(_speakWriteAya, 500);
+        _scheduleUI(_speakWriteAya, 500);
     }
 
     function _submitWrite() {
@@ -846,6 +887,7 @@ const QuranDictation = (() => {
     }
 
     function _playPaperAya(idx) {
+        stopAudio();
         const ayat = getCurrentAyat();
         const urls = getCurrentAudioUrls();
 
@@ -860,38 +902,32 @@ const QuranDictation = (() => {
         if (btn) btn.classList.add('speaking');
         if (ico) ico.textContent = '⏸';
 
-        const audio = getAudio();
-        audio.src   = urls[idx];
-        audio.oncanplay = () => audio.play().catch(() => ttsFallback(ayat[idx].full, () => {
-            if (btn) btn.classList.remove('speaking');
-            if (ico) ico.textContent = '🔊';
-        }));
-        audio.onended = () => {
+        const resetBtn = () => {
             if (btn) btn.classList.remove('speaking');
             if (ico) ico.textContent = '🔊';
         };
+
+        const audio = getAudio();
+        audio.src   = urls[idx];
+        audio.oncanplay = () => audio.play().catch(() => ttsFallback(ayat[idx].full, resetBtn));
         audio.onerror = () => {
-            ttsFallback(ayat[idx].full, () => {
-                if (btn) btn.classList.remove('speaking');
-                if (ico) ico.textContent = '🔊';
-            });
+            if (_audioTimer) { clearTimeout(_audioTimer); _audioTimer = null; }
+            ttsFallback(ayat[idx].full, resetBtn);
+        };
+        audio.onended = () => {
+            if (_audioTimer) { clearTimeout(_audioTimer); _audioTimer = null; }
+            resetBtn();
         };
         audio.load();
 
-        const timeout = setTimeout(() => {
+        _audioTimer = setTimeout(() => {
+            _audioTimer = null;
             if (audio.readyState < 2) {
-                audio.oncanplay = null; audio.onerror = null;
-                ttsFallback(ayat[idx].full, () => {
-                    if (btn) btn.classList.remove('speaking');
-                    if (ico) ico.textContent = '🔊';
-                });
+                audio.oncanplay = null;
+                audio.onerror = null;
+                ttsFallback(ayat[idx].full, resetBtn);
             }
         }, 3000);
-        audio.onended = () => {
-            clearTimeout(timeout);
-            if (btn) btn.classList.remove('speaking');
-            if (ico) ico.textContent = '🔊';
-        };
     }
 
     function _onPhotoUpload(event) {
