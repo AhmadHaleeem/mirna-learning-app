@@ -2885,7 +2885,7 @@
     }
 
     // ── 3. HIGH-FIDELITY OPENAI AI VOICE ENGINE (STUDIO VOICE) ────────────
-    const DEFAULT_OPENAI_KEY = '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';
+    const DEFAULT_OPENAI_KEY = '';
 
     let openAISettings = {
         apiKey: localStorage.getItem('mirna_openai_api_key') || DEFAULT_OPENAI_KEY,

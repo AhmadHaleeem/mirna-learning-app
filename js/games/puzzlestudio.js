@@ -9,7 +9,7 @@ const PuzzleStudio = (() => {
     'use strict';
 
     const STORAGE_KEY = 'mirna_puzzle_studio_v1';
-    const DEFAULT_OPENAI_KEY = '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';
+    const DEFAULT_OPENAI_KEY = '';
 
     // ── 1. GALLERY OF REAL PHOTOGRAPHS ────────────────────────────────────
     const PUZZLE_GALLERY = [
