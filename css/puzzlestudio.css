@@ -25,7 +25,7 @@
 }
 
 /* ── 2. TOP NAVIGATION BAR ──────────────────────────────────────────────── */
-.ps-nav-bar {
+#view-puzzle-studio .ps-nav-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1082,7 +1082,7 @@
         box-sizing: border-box;
         overflow-x: hidden;
     }
-    .ps-nav-bar {
+    #view-puzzle-studio .ps-nav-bar {
         padding: 8px 12px;
         border-radius: 14px;
     }

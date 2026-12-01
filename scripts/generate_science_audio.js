@@ -5,18 +5,16 @@
  *
  * Usage:
  *   OPENAI_API_KEY="sk-..." node scripts/generate_science_audio.js
- * Or:
- *   node scripts/generate_science_audio.js sk-...
  */
 
 const fs = require('fs');
 const path = require('path');
 
-const apiKey = process.argv[2] || process.env.OPENAI_API_KEY;
+const apiKey = process.env.OPENAI_API_KEY;
 
 if (!apiKey) {
-    console.error('\x1b[31m%s\x1b[0m', '❌ خطأ: يرجى تمرير مفتاح OpenAI API Key.');
-    console.log('طريقة التشغيل:\n  OPENAI_API_KEY="sk-..." node scripts/generate_science_audio.js\nأو:\n  node scripts/generate_science_audio.js sk-...');
+    console.error('\x1b[31m%s\x1b[0m', '❌ خطأ: يرجى تعيين متغير البيئة OPENAI_API_KEY.');
+    console.log('طريقة التشغيل:\n  OPENAI_API_KEY="sk-..." node scripts/generate_science_audio.js');
     process.exit(1);
 }
 

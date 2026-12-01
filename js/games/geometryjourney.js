@@ -54,8 +54,8 @@ const GeometryJourney = (() => {
         }
     }
 
-    function init(options) {
-        callbacks = options;
+    function init(options = {}) {
+        callbacks = options || {};
         progress = emptyProgress();
         state = { screen: 'home', session: null };
         storageError = '';
@@ -287,20 +287,23 @@ const GeometryJourney = (() => {
     }
 
     function handle(action, value = '') {
-        if (action === 'start' || action === 'review') return start(value, action === 'review');
-        if (action === 'home') { noteHelp(); state.screen = 'home'; return redraw(); }
+        if (action === 'start' || action === 'review') { state.audioError = ''; return start(value, action === 'review'); }
+        if (action === 'home') { noteHelp(); state.audioError = ''; state.screen = 'home'; return redraw(); }
         const session = state.session;
         if (!session) return;
         if (action === 'listen') {
+            state.audioError = '';
             const instruction = session.stage === 'check' ? currentQuestion().text :
                 session.stage === 'play' ? playInstruction() : `${lessonFor(session.skill).name}. ${lessonFor(session.skill).rule}`;
             const choices = session.stage === 'check' && currentQuestion().kind === 'property'
                 ? '. الخيارات: ' + currentQuestion().options.map(option => option.text).join('، ') : '';
-            callbacks.speak(instruction + choices, () => {
-                if (state.session !== session) return;
-                state.audioError = 'تعذّر تشغيل الصوت. يمكنكِ متابعة الرسوم والتعليمات المكتوبة مع ولي الأمر.';
-                callbacks.render();
-            });
+            if (typeof callbacks.speak === 'function') {
+                callbacks.speak(instruction + choices, () => {
+                    if (state.session !== session) return;
+                    state.audioError = 'تعذّر تشغيل الصوت. يمكنكِ متابعة الرسوم والتعليمات المكتوبة مع ولي الأمر.';
+                    if (typeof callbacks.render === 'function') callbacks.render();
+                });
+            }
             return;
         }
         if (action === 'try' && session.stage === 'watch') session.stage = 'play';

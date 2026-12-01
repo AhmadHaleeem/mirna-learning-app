@@ -103,8 +103,8 @@ const WordProblemsCoach = (() => {
             '÷': `${p.n2} × ${p.answer} = ${p.n1}`
         };
         p.check = p.remainder === undefined ? inverse[p.op] : `${p.n2} × ${p.answer} + ${p.remainder} = ${p.n1}`;
-        p.units = shuffle([...new Set([p.unit, 'ليرة', 'متراً', 'كتاباً', 'شجرة'])]).slice(0, 4);
-        if (!p.units.includes(p.unit)) p.units[0] = p.unit;
+        const distractorUnits = shuffle(['ليرة', 'متراً', 'كتاباً', 'شجرة'].filter(u => u !== p.unit)).slice(0, 3);
+        p.units = shuffle([p.unit, ...distractorUnits]);
         return p;
     }
 

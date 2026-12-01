@@ -1927,8 +1927,8 @@ const WordProblemsLab = (() => {
             animationsPaused = !animationsPaused;
             render();
         } else if (action === 'toggle-cheatsheet') {
-            WordProblemsCoach.useHelp();
             state.showCheatsheet = !state.showCheatsheet;
+            if (state.showCheatsheet) WordProblemsCoach.useHelp();
             render();
             container.querySelector('.wpl-close-btn')?.focus();
         } else if (action === 'close-cheatsheet') {
@@ -2202,6 +2202,7 @@ const WordProblemsLab = (() => {
                 render();
             } else {
                 clearInterval(state.autoDistributeTimer);
+                state.autoDistributeTimer = null;
                 speak(`اكتمل التوزيع العادل بالتساوي! ${d.total} تقسيم ${d.groups} يساوي ${d.each}!`);
                 celebrate();
             }
@@ -2239,7 +2240,12 @@ const WordProblemsLab = (() => {
             checkStep: `التحقق بالضرب: (${each} × ${state.studioGroups}) ${rem > 0 ? `+ ${rem}` : ''} = ${state.studioTotal} ✅`
         };
 
-        DIVISION_PROBLEMS.unshift(customProb);
+        // Replace previous custom problem instead of infinitely growing DIVISION_PROBLEMS
+        if (DIVISION_PROBLEMS[0] && String(DIVISION_PROBLEMS[0].id).startsWith('custom_')) {
+            DIVISION_PROBLEMS[0] = customProb;
+        } else {
+            DIVISION_PROBLEMS.unshift(customProb);
+        }
         state.divFilter = 'all';
         state.currentDivIndex = 0;
         state.mode = 'division';
@@ -2261,7 +2267,7 @@ const WordProblemsLab = (() => {
         if (!progress.solvedMental.includes(idx)) {
             progress.solvedMental.push(idx);
             saveProgress();
-            app.addReward(1, 5);
+            if (typeof app !== 'undefined' && typeof app.addReward === 'function') app.addReward(1, 5);
         }
         Utils.playSound('correct-sound');
         speak(`${m.q} يساوي ${m.a}`);
@@ -2277,7 +2283,7 @@ const WordProblemsLab = (() => {
                 progress.detectiveSolved.push(state.currentDetIndex);
                 progress.detectiveScore = progress.detectiveSolved.length;
                 saveProgress();
-                app.addReward(2, 5);
+                if (typeof app !== 'undefined' && typeof app.addReward === 'function') app.addReward(2, 5);
             }
             Utils.playSound('correct-sound');
             celebrate();

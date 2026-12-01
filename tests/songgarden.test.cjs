@@ -1,11 +1,11 @@
 'use strict';
-// Run: node --test tests/songGarden.test.cjs
+// Run: node --test tests/songgarden.test.cjs
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const Data = require('../js/data/songGardenData.js');
+const Data = require('../js/data/songgardendata.js');
 
 test('eleven complete sung phrases cover all three textbook sections', () => {
     assert.equal(Data.PHRASES.length, 11);

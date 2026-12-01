@@ -218,6 +218,10 @@ const PlaceValueMaster = (() => {
 
     // Speech helper for Arabic narration
     function speakArabic(text) {
+        if (typeof Utils !== 'undefined' && typeof Utils.speakArabic === 'function') {
+            Utils.speakArabic(text, { rate: 0.92, pitch: 1.05 });
+            return;
+        }
         if (!('speechSynthesis' in window)) return;
         try {
             window.speechSynthesis.cancel();
@@ -225,12 +229,6 @@ const PlaceValueMaster = (() => {
             utterance.lang = 'ar-SA';
             utterance.rate = 0.92;
             utterance.pitch = 1.05;
-
-            const voices = window.speechSynthesis.getVoices();
-            const arVoice = voices.find(v => v.lang.startsWith('ar') || v.lang.includes('Arabic'));
-            if (arVoice) {
-                utterance.voice = arVoice;
-            }
             window.speechSynthesis.speak(utterance);
         } catch (e) {
             console.warn('Speech synthesis error:', e);
@@ -245,11 +243,14 @@ const PlaceValueMaster = (() => {
         const globalProgress = document.querySelector('.progress-container');
         if (globalProgress) globalProgress.style.display = 'none';
 
-        state.stars = parseInt(localStorage.getItem('mirna_pv_stars') || '0', 10);
-        state.score = parseInt(localStorage.getItem('mirna_pv_score') || '0', 10);
-
-        // Load saved stage or start with 3 digits
-        const savedCount = parseInt(localStorage.getItem('mirna_pv_digit_count') || '3', 10);
+        let savedStars = 0, savedScore = 0, savedCount = 3;
+        try {
+            savedStars = parseInt(localStorage.getItem('mirna_pv_stars') || '0', 10);
+            savedScore = parseInt(localStorage.getItem('mirna_pv_score') || '0', 10);
+            savedCount = parseInt(localStorage.getItem('mirna_pv_digit_count') || '3', 10);
+        } catch (e) {}
+        state.stars = Number.isFinite(savedStars) && savedStars >= 0 ? savedStars : 0;
+        state.score = Number.isFinite(savedScore) && savedScore >= 0 ? savedScore : 0;
         state.digitCount = (savedCount >= 3 && savedCount <= 6) ? savedCount : 3;
 
         const stage = STAGES[state.digitCount];
@@ -274,7 +275,7 @@ const PlaceValueMaster = (() => {
     function setDigitCount(newCount) {
         if (!STAGES[newCount]) return;
         state.digitCount = newCount;
-        localStorage.setItem('mirna_pv_digit_count', newCount);
+        try { localStorage.setItem('mirna_pv_digit_count', String(newCount)); } catch (e) {}
 
         const stage = STAGES[newCount];
         state.labDigits = [...stage.presets[0].digits];
@@ -572,7 +573,7 @@ const PlaceValueMaster = (() => {
             <!-- Deep Inspection Spotlight Card -->
             <div class="pv-spotlight-card">
                 <div class="pv-spotlight-info">
-                    <div class="pv-spotlight-badge" style="background:${selectedPlace.colorClass};">
+                    <div class="pv-spotlight-badge ${selectedPlace.colorClass}">
                         ${selectedDigit}
                     </div>
                     <div class="pv-spotlight-text">
@@ -684,6 +685,51 @@ const PlaceValueMaster = (() => {
         return digits;
     }
 
+    function buildValueChoices(targetDigit, targetPlace, activePlaces, count) {
+        const correctVal = targetDigit * targetPlace.multiplier;
+        const shuffleFn = (typeof Utils !== 'undefined' && Utils.shuffle) ? Utils.shuffle : (a => [...a].sort(() => Math.random() - 0.5));
+        if (targetDigit === 0) {
+            // 0 in any place has value 0; distractors must be distinct non-zero place values
+            const distractorPool = shuffleFn(activePlaces.map(p => p.multiplier).filter(m => m > 0));
+            const distractors = [];
+            for (const m of distractorPool) {
+                if (!distractors.includes(m)) distractors.push(m);
+                if (distractors.length >= 3) break;
+            }
+            for (const fallback of [10, 100, 1000]) {
+                if (distractors.length >= 3) break;
+                if (!distractors.includes(fallback)) distractors.push(fallback);
+            }
+            const raw = [
+                { text: '0', subText: 'الصفر قيمته دائماً 0', isCorrect: true },
+                ...distractors.slice(0, 3).map(v => ({
+                    text: formatNumberWithCommas(v),
+                    subText: v === 1 ? 'واحد' : `${String(v).length - 1} أصفار`,
+                    isCorrect: false
+                }))
+            ];
+            return shuffleFn(raw);
+        }
+
+        const activeMultipliers = activePlaces.map(p => p.multiplier).filter(m => m !== targetPlace.multiplier);
+        const wrongMultipliers = shuffleFn(activeMultipliers).slice(0, Math.min(3, activeMultipliers.length));
+        while (wrongMultipliers.length < Math.min(3, count - 1)) {
+            const dummy = targetPlace.multiplier * 10;
+            if (!wrongMultipliers.includes(dummy) && dummy !== targetPlace.multiplier) {
+                wrongMultipliers.push(dummy);
+            } else break;
+        }
+        const allVals = shuffleFn([targetPlace.multiplier, ...wrongMultipliers]);
+        return allVals.map(m => {
+            const val = targetDigit * m;
+            return {
+                text: formatNumberWithCommas(val),
+                subText: m === 1 ? 'بلا أصفار' : `${String(m).length - 1} أصفار`,
+                isCorrect: m === targetPlace.multiplier
+            };
+        });
+    }
+
     function nextQuestion() {
         if (state.quiz.roundIndex >= state.quiz.totalRounds) {
             renderRoundCompletion();
@@ -739,29 +785,7 @@ const PlaceValueMaster = (() => {
             questionObj.correctAnswer = formatNumberWithCommas(correctVal);
             questionObj.explanation = `رائعة جداً! لأن الرقم (${targetDigit}) في خانة «${targetPlace.name}»، فإن قيمته هي ${formatNumberWithCommas(correctVal)} (${targetPlace.trick}).`;
 
-            // Candidate multipliers from active stage places
-            const activeMultipliers = activePlaces.map(p => p.multiplier).filter(m => m !== targetPlace.multiplier);
-            const wrongMultipliers = activeMultipliers.sort(() => Math.random() - 0.5).slice(0, Math.min(3, activeMultipliers.length));
-
-            // If we have fewer than 3 distractors, add safe adjacent multipliers
-            while (wrongMultipliers.length < Math.min(3, count - 1)) {
-                const dummy = targetPlace.multiplier * 10;
-                if (!wrongMultipliers.includes(dummy) && dummy !== targetPlace.multiplier) {
-                    wrongMultipliers.push(dummy);
-                } else break;
-            }
-
-            const allVals = [targetPlace.multiplier, ...wrongMultipliers].sort(() => Math.random() - 0.5);
-
-            questionObj.choices = allVals.map(m => {
-                const val = targetDigit * m;
-                const formatted = formatNumberWithCommas(val);
-                return {
-                    text: formatted,
-                    subText: m === 1 ? 'بلا أصفار' : `${String(m).length - 1} أصفار`,
-                    isCorrect: m === targetPlace.multiplier
-                };
-            });
+            questionObj.choices = buildValueChoices(targetDigit, targetPlace, activePlaces, count);
 
         } else if (state.currentMode === 'quiz_find') {
             questionObj.prompt = `انقري مباشرة على الرقم الموجود في خانة «${targetPlace.name}»! 🎯`;
@@ -895,7 +919,10 @@ const PlaceValueMaster = (() => {
                 }
             });
             feedback.className = 'pv-feedback-box wrong show';
-            feedback.innerHTML = `<span>💡</span> <strong>إجابة قريبة! الخانة الصحيحة هي «${q.targetPlace.name}» (${q.targetPlace.trick})</strong>`;
+            const correctMsg = state.currentMode === 'quiz_values'
+                ? `إجابة قريبة! القيمة المنزلية الصحيحة هي «${q.correctAnswer}» (${q.targetPlace.name})`
+                : `إجابة قريبة! الخانة الصحيحة هي «${q.targetPlace.name}» (${q.targetPlace.trick})`;
+            feedback.innerHTML = `<span>💡</span> <strong>${correctMsg}</strong>`;
             Utils.playSound('wrong-sound');
         }
 
@@ -1077,19 +1104,18 @@ const PlaceValueMaster = (() => {
     }
 
     function saveStats() {
-        localStorage.setItem('mirna_pv_stars', state.stars);
-        localStorage.setItem('mirna_pv_score', state.score);
+        try {
+            localStorage.setItem('mirna_pv_stars', String(state.stars));
+            localStorage.setItem('mirna_pv_score', String(state.score));
+        } catch (e) {}
 
         const starsEl = document.getElementById('pv-total-stars');
         const scoreEl = document.getElementById('pv-total-score');
         if (starsEl) starsEl.textContent = state.stars;
         if (scoreEl) scoreEl.textContent = state.score;
 
-        if (typeof app !== 'undefined' && app.state) {
-            app.state.stars = (app.state.stars || 0) + 1;
-            if (typeof Utils !== 'undefined' && Utils.storage) {
-                Utils.storage.set('stars', app.state.stars);
-            }
+        if (typeof app !== 'undefined' && typeof app.addReward === 'function') {
+            app.addReward(1, 10);
         }
     }
 
@@ -1109,7 +1135,8 @@ const PlaceValueMaster = (() => {
         handleChoice,
         handleDigitTap,
         onNextClick,
-        speakRule
+        speakRule,
+        _buildValueChoices: buildValueChoices
     };
 
 })();

@@ -369,47 +369,55 @@ const MagicMosaic = {
         }
     },
 
+    _timers: [],
+
     triggerWin: () => {
-        setTimeout(() => {
+        const t1 = setTimeout(() => {
             const board = document.getElementById('mosaic-board');
-            board.classList.add('won');
+            if (board) board.classList.add('won');
             
             Utils.triggerConfetti();
             Utils.playSound('correct-sound'); 
             
-            document.getElementById('mosaic-next-btn').classList.remove('hidden');
+            const nextBtn = document.getElementById('mosaic-next-btn');
+            if (nextBtn) nextBtn.classList.remove('hidden');
             
-            setTimeout(() => {
-                const modal = document.getElementById('feedback-modal');
-                if (modal && app && typeof app.showFeedback === 'function') {
-                    app.showFeedback(true, 'أَنْتِ عَبْقَرِيَّةٌ يَا مِيرْنَا! 🌟');
-                } else {
-                    alert('أَنْتِ عَبْقَرِيَّةٌ يَا مِيرْنَا! 🌟');
+            const t2 = setTimeout(() => {
+                if (typeof Utils !== 'undefined' && typeof Utils.showFeedback === 'function') {
+                    Utils.showFeedback(true, 'أَنْتِ عَبْقَرِيَّةٌ يَا مِيرْنَا! 🌟');
                 }
             }, 800);
+            MagicMosaic._timers.push(t2);
             
-            if (app && app.addReward) {
+            if (typeof app !== 'undefined' && app.addReward) {
                 app.addReward(5, 25);
             }
         }, 300);
+        MagicMosaic._timers.push(t1);
     },
 
     onNextLevelClick: () => {
         MagicMosaic.currentLevelIndex++;
         if (MagicMosaic.currentLevelIndex >= MagicMosaic.levels.length) {
             // Completed all levels!
-            setTimeout(() => {
-                if (app && typeof app.showFeedback === 'function') {
-                    app.showFeedback(true, 'أَنْهَيْتِ جَمِيعَ المُسْتَوَيَات! أَنْتِ بَطَلَة! 🏆');
+            const t = setTimeout(() => {
+                if (typeof Utils !== 'undefined' && typeof Utils.showFeedback === 'function') {
+                    Utils.showFeedback(true, 'أَنْهَيْتِ جَمِيعَ المُسْتَوَيَات! أَنْتِ بَطَلَة! 🏆', () => {
+                        if (typeof app !== 'undefined' && app.exitMagicMosaic) app.exitMagicMosaic();
+                    });
+                } else if (typeof app !== 'undefined' && app.exitMagicMosaic) {
+                    app.exitMagicMosaic();
                 }
-                app.exitMagicMosaic();
             }, 500);
+            MagicMosaic._timers.push(t);
         } else {
             MagicMosaic.loadLevel();
         }
     },
 
     cleanup: () => {
+        MagicMosaic._timers.forEach(id => clearTimeout(id));
+        MagicMosaic._timers = [];
         MagicMosaic.draggingPiece = null;
     }
 };

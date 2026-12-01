@@ -21,13 +21,10 @@ except ImportError:
 
 api_key = os.environ.get("OPENAI_API_KEY")
 if not api_key:
-    if len(sys.argv) > 1:
-        api_key = sys.argv[1]
-    else:
-        print("❌ الرجاء تحديد مفتاح OPENAI_API_KEY:")
-        print("  export OPENAI_API_KEY='sk-...'")
-        print("  python3 scripts/generate_science_audio.py")
-        sys.exit(1)
+    print("❌ الرجاء تحديد متغير البيئة OPENAI_API_KEY:")
+    print("  export OPENAI_API_KEY='sk-...'")
+    print("  python3 scripts/generate_science_audio.py")
+    sys.exit(1)
 
 client = AsyncOpenAI(api_key=api_key)
 output_dir = Path(__file__).resolve().parent.parent / "audio" / "science"

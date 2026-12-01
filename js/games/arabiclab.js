@@ -61,7 +61,7 @@ const ArabicLab = (() => {
     { word: 'ذَكِيٌّ', match: 'مَاهِرٌ', distractors: ['كَسُولٌ', 'بَطِيءٌ', 'ضَعِيفٌ'], sentence: 'مِيرْنَا تِلْمِيذَةٌ {WORD} فِي حَلِّ التَّمَارِينِ.', originalWord: 'ذَكِيَّةٌ', swappable: 'مَاهِرَةٌ' },
     { word: 'نَظِيفٌ', match: 'مُرَتَّبٌ', distractors: ['مُتَّسِخٌ', 'قَدِيمٌ', 'مُبَعْثَرٌ'], sentence: 'دَفْتَرُ وَاجِبَاتِي دَائِمًا {WORD}.', originalWord: 'نَظِيفٌ', swappable: 'مُرَتَّبٌ' },
     { word: 'صَدِيقٌ', match: 'صَاحِبٌ', distractors: ['عَدُوٌّ', 'غَرِيبٌ', 'خَصْمٌ'], sentence: 'الكِتَابُ هُوَ أَفْضَلُ {WORD} لِلتِّلْمِيذِ.', originalWord: 'صَدِيقٍ', swappable: 'صَاحِبٍ' },
-    { word: 'شُجَاعٌ', match: 'بَطَلٌ', distractors: ['جَبَانٌ', 'خَائِفٌ', 'هَارِبٌ'], sentence: 'وَقَفَ الجُنْدِيُّ {WORD} يَدْفَعُ عَنْ وَطَنِهِ.', originalWord: 'الشُّجَاعُ', swappable: 'البَطَلُ' },
+    { word: 'شُجَاعٌ', match: 'بَطَلٌ', distractors: ['جَبَانٌ', 'خَائِفٌ', 'هَارِبٌ'], sentence: 'وَقَفَ الجُنْدِيُّ {WORD} يُدَافِعُ عَنْ وَطَنِهِ.', originalWord: 'الشُّجَاعُ', swappable: 'البَطَلُ' },
     { word: 'أَكَلَ', match: 'تَنَاوَلَ', distractors: ['شَرِبَ', 'طَبَخَ', 'رَمَى'], sentence: '{WORD} الطِّفْلُ تُفَّاحَةً لَذِيذَةً فِي الصَّبَاحِ.', originalWord: 'أَكَلَ', swappable: 'تَنَاوَلَ' },
     { word: 'عَادَ', match: 'رَجَعَ', distractors: ['ذَهَبَ', 'سَافَرَ', 'تَأَخَّرَ'], sentence: '{WORD} أَبِي مِنَ العَمَلِ بِوَجْهٍ مُبْتَسِمٍ.', originalWord: 'عَادَ', swappable: 'رَجَعَ' },
     { word: 'أَعْطَى', match: 'مَنَحَ', distractors: ['أَخَذَ', 'مَنَعَ', 'أَمْسَكَ'], sentence: '{WORD} المُعَلِّمُ جَائِزَةً لِمِيرْنَا لِتَفَوُّقِهَا.', originalWord: 'أَعْطَى', swappable: 'مَنَحَ' },
@@ -79,7 +79,7 @@ const ArabicLab = (() => {
     { word: 'طَرِيقٌ', match: 'دَرْبٌ', distractors: ['جِدَارٌ', 'نَهْرٌ', 'جَبَلٌ'], sentence: 'سَارَتِ الحَافِلَةُ فِي {WORD} المَدْرَسَةِ.', originalWord: 'طَرِيقِ', swappable: 'دَرْبِ' }
   ];
 
-  // 3. Antonyms / Opposites (30 Rich Pairs with Visual Cues)
+  // 3. Antonyms / Opposites (20 Rich Pairs with Visual Cues)
   const ANTONYMS_DATA = [
     { word: 'حَارٌّ', opposite: 'بَارِدٌ', icon1: '🔥', icon2: '❄️', distractors: ['دَافِئٌ', 'شَدِيدٌ', 'لَذِيذٌ'] },
     { word: 'كَبِيرٌ', opposite: 'صَغِيرٌ', icon1: '🐘', icon2: '🐜', distractors: ['ضَخْمٌ', 'طَوِيلٌ', 'قَوِيٌّ'] },
@@ -115,11 +115,11 @@ const ArabicLab = (() => {
     { particle: 'أَنْ', stem: 'يَلْعَ', lastLetter: 'ب', before: 'يَلْعَبُ', after: 'أَنْ يَلْعَبَ', sentence: 'يَسُرُّنِي أَنْ يَلْعَبَ أَخِي مَعِي.', meaning: 'نصب الفعل بالفتحة لوجود أداة النصب (أَنْ)' },
     { particle: 'كَيْ', stem: 'يَنْجَ', lastLetter: 'ح', before: 'يَنْجَحُ', after: 'كَيْ يَنْجَحَ', sentence: 'يَجْتَهِدُ كَيْ يَنْجَحَ بِتَفَوُّقٍ.', meaning: 'بيان سبب الاجتهاد مع نصب الفعل بالفتحة' },
     { particle: 'كَيْ', stem: 'يَفُو', lastLetter: 'ز', before: 'يَفُوزُ', after: 'كَيْ يَفُوزَ', sentence: 'تَدَرَّبَ البَطَلُ كَيْ يَفُوزَ بِالمَرْكَزِ الأَوَّلِ.', meaning: 'بيان سبب التدريب مع نصب الفعل بالفتحة' },
-    { particle: 'أَنْ', stem: 'يَتَعَلَّ', lastLetter: 'م', before: 'يَتَعَلَّمُ', after: 'أَنْ يَتَعَلَّمَ', sentence: 'تَسْعَى مِيرْنَا أَنْ تَتَعَلَّمَ اللُّغَةَ العَرَبِيَّةَ.', meaning: 'نصب الفعل المضارع بالفتحة بعد (أَنْ)' },
+    { particle: 'أَنْ', stem: 'يَتَعَلَّ', lastLetter: 'م', before: 'يَتَعَلَّمُ', after: 'أَنْ يَتَعَلَّمَ', sentence: 'يَسْعَى التِّلْمِيذُ أَنْ يَتَعَلَّمَ اللُّغَةَ العَرَبِيَّةَ.', meaning: 'نصب الفعل المضارع بالفتحة بعد (أَنْ)' },
     { particle: 'لَنْ', stem: 'يَكْذِ', lastLetter: 'ب', before: 'يَكْذِبُ', after: 'لَنْ يَكْذِبَ', sentence: 'المُؤْمِنُ الصَّادِقُ لَنْ يَكْذِبَ أَبَدًا.', meaning: 'نفي الكذب مع نصب الفعل المضارع بالفتحة' },
     { particle: 'أَنْ', stem: 'أَحْفَ', lastLetter: 'ظ', before: 'أَحْفَظُ', after: 'أَنْ أَحْفَظَ', sentence: 'أُحِبُّ أَنْ أَحْفَظَ القُرْآنَ الكَرِيمَ.', meaning: 'نصب الفعل بالفتحة بعد أداة النصب (أَنْ)' },
     { particle: 'كَيْ', stem: 'يُسَافِ', lastLetter: 'ر', before: 'يُسَافِرُ', after: 'كَيْ يُسَافِرَ', sentence: 'اسْتَعَدَّ كَيْ يُسَافِرَ صَبَاحًا.', meaning: 'نصب الفعل بالفتحة بعد (كَيْ)' },
-    { particle: 'أَنْ', stem: 'تَصِ', lastLetter: 'ل', before: 'تَصِلُ', after: 'أَنْ تَصِلَ', sentence: 'تَسْتَطِيعِينَ أَنْ تَصِلِي إِلَى القِمَّةِ بِالاجْتِهَادِ.', meaning: 'نصب الفعل بالفتحة بعد (أَنْ)' }
+    { particle: 'أَنْ', stem: 'تَصِ', lastLetter: 'ل', before: 'تَصِلُ', after: 'أَنْ تَصِلَ', sentence: 'تَتَمَنَّى مِيرْنَا أَنْ تَصِلَ إِلَى القِمَّةِ بِالاجْتِهَادِ.', meaning: 'نصب الفعل بالفتحة بعد (أَنْ)' }
   ];
 
   const NASB_PARTICLE_SENTENCES = {
@@ -144,18 +144,18 @@ const ArabicLab = (() => {
       'لَنْ': { phrase: 'لَنْ يَفُوزَ', sentence: 'لَنْ يَفُوزَ مَنْ يَتَكَاسَلُ عَنِ التَّدْرِيبِ.' }
     },
     4: {
-      'أَنْ': { phrase: 'أَنْ يَتَعَلَّمَ', sentence: 'تَسْعَى مِيرْنَا أَنْ تَتَعَلَّمَ اللُّغَةَ العَرَبِيَّةَ.' },
+      'أَنْ': { phrase: 'أَنْ يَتَعَلَّمَ', sentence: 'يَسْعَى التِّلْمِيذُ أَنْ يَتَعَلَّمَ اللُّغَةَ العَرَبِيَّةَ.' },
       'لَنْ': { phrase: 'لَنْ يَتَعَلَّمَ', sentence: 'لَنْ يَتَعَلَّمَ مَنْ يَسْتَحْيِي مِنَ السُّؤَالِ.' },
       'كَيْ': { phrase: 'كَيْ يَتَعَلَّمَ', sentence: 'قَرَأَ الكُتُبَ كَيْ يَتَعَلَّمَ أَشْيَاءَ جَدِيدَةً.' }
     },
     5: {
       'لَنْ': { phrase: 'لَنْ يَكْذِبَ', sentence: 'المُؤْمِنُ الصَّادِقُ لَنْ يَكْذِبَ أَبَدًا.' },
       'أَنْ': { phrase: 'أَنْ يَكْذِبَ', sentence: 'المُسْلِمُ يَحْذَرُ أَنْ يَكْذِبَ فِي كَلَامِهِ.' },
-      'كَيْ': { phrase: 'كَيْ يَكْذِبَ', sentence: 'تَكَلَّمْ بِالصِّدْقِ كَيْ لَا تَنْدَمَ.' }
+      'كَيْ': { phrase: 'كَيْ لَا يَكْذِبَ', sentence: 'تَعَوَّدَ الصِّدْقَ كَيْ لَا يَكْذِبَ أَبَدًا.' }
     },
     6: {
       'أَنْ': { phrase: 'أَنْ أَحْفَظَ', sentence: 'أُحِبُّ أَنْ أَحْفَظَ القُرْآنَ الكَرِيمَ.' },
-      'لَنْ': { phrase: 'لَنْ أَحْفَظَ', sentence: 'لَنْ أَنْسَى مَا أَحْفَظُهُ بِالمُرَاجَعَةِ.' },
+      'لَنْ': { phrase: 'لَنْ أَحْفَظَ', sentence: 'لَنْ أَحْفَظَ الدَّرْسَ دُونَ تَرْكِيزٍ وَمُرَاجَعَةٍ.' },
       'كَيْ': { phrase: 'كَيْ أَحْفَظَ', sentence: 'أُرَدِّدُ الآيَاتِ كَيْ أَحْفَظَهَا جَيِّدًا.' }
     },
     7: {
@@ -164,7 +164,7 @@ const ArabicLab = (() => {
       'لَنْ': { phrase: 'لَنْ يُسَافِرَ', sentence: 'لَنْ يُسَافِرَ القِطَارُ قَبْلَ مَوْعِدِهِ.' }
     },
     8: {
-      'أَنْ': { phrase: 'أَنْ تَصِلَ', sentence: 'تَسْتَطِيعِينَ أَنْ تَصِلِي إِلَى القِمَّةِ بِالاجْتِهَادِ.' },
+      'أَنْ': { phrase: 'أَنْ تَصِلَ', sentence: 'تَتَمَنَّى مِيرْنَا أَنْ تَصِلَ إِلَى القِمَّةِ بِالاجْتِهَادِ.' },
       'لَنْ': { phrase: 'لَنْ تَصِلَ', sentence: 'لَنْ تَصِلَ الرِّسَالَةُ دُونَ عُنْوَانٍ.' },
       'كَيْ': { phrase: 'كَيْ تَصِلَ', sentence: 'اسْتَيْقَظَتْ بَاكِرًا كَيْ تَصِلَ فِي المَوْعِدِ.' }
     }
@@ -188,7 +188,7 @@ const ArabicLab = (() => {
 
   const JAZM_VERB_MUTATIONS = [
     { particle: 'لَمْ', stem: 'يَكْذِ', lastLetter: 'ب', before: 'يَكْذِبُ', after: 'لَمْ يَكْذِبْ', sentence: 'المُؤْمِنُ الصَّادِقُ لَمْ يَكْذِبْ أَبَدًا.', meaning: 'نفي الكذب مع جزم الفعل المضارع بالسكون' },
-    { particle: 'لا', stem: 'تُهْمِ', lastLetter: 'ل', before: 'تُهْمِلُ', after: 'لا تُهْمِلْ', sentence: 'يَا بَطَلَةُ، لا تُهْمِلْ وَاجِبَاتِكِ المَدْرَسِيَّةَ!', meaning: 'طلب النهي والامتناع عن الإهمال مع الجزم بالسكون' },
+    { particle: 'لا', stem: 'تُهْمِ', lastLetter: 'ل', before: 'تُهْمِلُ', after: 'لا تُهْمِلْ', sentence: 'يَا بَطَلُ، لا تُهْمِلْ وَاجِبَاتِكَ المَدْرَسِيَّةَ!', meaning: 'طلب النهي والامتناع عن الإهمال مع الجزم بالسكون' },
     { particle: 'لَمْ', stem: 'يَلْعَ', lastLetter: 'ب', before: 'يَلْعَبُ', after: 'لَمْ يَلْعَبْ', sentence: 'لَمْ يَلْعَبْ أَحْمَدُ فِي الشَّارِعِ أَثْنَاءَ المَطَرِ.', meaning: 'نفي اللعب مع جزم الفعل بالسكون' },
     { particle: 'لا', stem: 'تَتَأَخَّ', lastLetter: 'ر', before: 'تَتَأَخَّرُ', after: 'لا تَتَأَخَّرْ', sentence: 'لا تَتَأَخَّرْ عَنْ مَوْعِدِ حَافِلَةِ المَدْرَسَةِ.', meaning: 'طلب النهي عن التأخر مع الجزم بالسكون' },
     { particle: 'لَمْ', stem: 'يَقْطِ', lastLetter: 'ف', before: 'يَقْطِفُ', after: 'لَمْ يَقْطِفْ', sentence: 'الوَلَدُ المُهَذَّبُ لَمْ يَقْطِفْ أَزْهَارَ الحَدِيقَةِ.', meaning: 'نفي قطف الأزهار مع جزم الفعل المضارع بالسكون' },
@@ -207,7 +207,7 @@ const ArabicLab = (() => {
       'لا': { stem: 'تَكْذِ', phrase: 'لا تَكْذِبْ', sentence: 'يَا صَدِيقِي الصَّادِقَ، لا تَكْذِبْ فِي حَدِيثِكَ!' }
     },
     1: {
-      'لا': { stem: 'تُهْمِ', phrase: 'لا تُهْمِلْ', sentence: 'يَا بَطَلَةُ، لا تُهْمِلْ وَاجِبَاتِكِ المَدْرَسِيَّةَ!' },
+      'لا': { stem: 'تُهْمِ', phrase: 'لا تُهْمِلْ', sentence: 'يَا بَطَلُ، لا تُهْمِلْ وَاجِبَاتِكَ المَدْرَسِيَّةَ!' },
       'لَمْ': { stem: 'يُهْمِ', phrase: 'لَمْ يُهْمِلْ', sentence: 'التِّلْمِيذُ النَّشِيطُ لَمْ يُهْمِلْ مُرَاجَعَةَ دُرُوسِهِ.' }
     },
     2: {
@@ -465,8 +465,10 @@ const ArabicLab = (() => {
   function addReward(starsCount, scoreCount) {
     state.stars += starsCount;
     state.score += scoreCount;
-    localStorage.setItem('mirna_alab_stars', String(state.stars));
-    localStorage.setItem('mirna_alab_score', String(state.score));
+    try {
+      localStorage.setItem('mirna_alab_stars', String(state.stars));
+      localStorage.setItem('mirna_alab_score', String(state.score));
+    } catch (e) {}
 
     // Global App reward sync
     const appObj = (typeof window !== 'undefined' && window.app) || (typeof app !== 'undefined' ? app : null);
@@ -616,8 +618,21 @@ const ArabicLab = (() => {
   }
 
   // ── Station Completion Celebrations ───────────────────────────
+  let confettiRafId = null;
+  const pendingTimers = new Set();
+  function scheduleTimer(fn, ms) {
+    const id = setTimeout(() => {
+      pendingTimers.delete(id);
+      fn();
+    }, ms);
+    pendingTimers.add(id);
+    return id;
+  }
+
   function triggerStationCompletionConfetti() {
     if (typeof confetti !== 'function') return;
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (confettiRafId) { cancelAnimationFrame(confettiRafId); confettiRafId = null; }
     const duration = 2.2 * 1000;
     const end = Date.now() + duration;
     (function frame() {
@@ -636,7 +651,9 @@ const ArabicLab = (() => {
         colors: ['#f59e0b', '#ec4899', '#8b5cf6', '#10b981', '#06b6d4']
       });
       if (Date.now() < end) {
-        requestAnimationFrame(frame);
+        confettiRafId = requestAnimationFrame(frame);
+      } else {
+        confettiRafId = null;
       }
     })();
   }
@@ -660,7 +677,7 @@ const ArabicLab = (() => {
         title: 'مَا شَاءَ اللَّهُ يَا مِيرْنَا البَطَلَة! 👑🌟',
         subtitle: `أَتْمَمْتِ اخْتِبَارَ الوَاوِ السِّحْرِيِّ كَامِلاً (${HAMZA_WORDS.length} كَلِمَة) بِإِتْقَانٍ تَامّ!`,
         summary: 'أصبحتِ تميّزين بذكاء وفطنة بين همزة الوصل التي تسقط وتَعْبُر كالجسر في درج الكلام، وهمزة القطع الثابتة القوية التي تثبت وتُنطق دائماً! 🚀✨',
-        avatar: 'images/arabicLab/hamza_rocket.jpg',
+        avatar: 'images/arabiclab/hamza_rocket.jpg',
         speech: 'ما شاء الله تبارك الرحمن يا ميرنا! أتممتِ ثلاثين كلمة كاملة في اختبار همزة الوصل والقطع بنجاح وتفوق!',
         nextTab: 'synonyms',
         nextLabel: 'المَحَطَّةُ ٢: عَالَمُ المُرَادِفَات 💎'
@@ -671,7 +688,7 @@ const ArabicLab = (() => {
         title: 'أَلْفُ مَبْرُوك يَا بَطَلَةَ العَرَبِيَّةِ مِيرْنَا! 🌟💎',
         subtitle: `أَتْقَنْتِ جَمِيعَ مَرَادِفَاتِ وَتَوَائِمِ الكَلِمَاتِ (${SYNONYMS_DATA.length} كَلِمَة) بِامْتِيَاز!`,
         summary: 'اندماجٌ كريستالي رائع! لقد أثريتِ حصيلتك اللغوية بأجمل الكلمات المتطابقة في المعنى التي تجعل تعبيرك وقراءتك مدهشة ومميزة!',
-        avatar: 'images/arabicLab/synonym_twins.jpg',
+        avatar: 'images/arabiclab/synonym_twins.jpg',
         speech: 'مبارك يا أميرة المرادفات ميرنا! أتقنتِ جميع توائم الكلمات بامتياز باهر!',
         nextTab: 'antonyms',
         nextLabel: 'المَحَطَّةُ ٣: مِرْآةُ الأَضْدَاد 🪞'
@@ -682,7 +699,7 @@ const ArabicLab = (() => {
         title: 'إِبْدَاعٌ لَا نَظِيرَ لَهُ يَا مِيرْنَا! ❄️☀️',
         subtitle: `عَكَسْتِ جَمِيعَ كَلِمَاتِ مِرْآةِ الأَضْدَادِ (${ANTONYMS_DATA.length} كَلِمَة) بِنَجَاح!`,
         summary: 'المرآة السحرية ثلاثية الأبعاد تبتسم لإنجازك! استطعتِ تمييز الضد المعاكس لكل كلمة بكل سرعة وبراعة!',
-        avatar: 'images/arabicLab/antonym_mirror.jpg',
+        avatar: 'images/arabiclab/antonym_mirror.jpg',
         speech: 'إبداع رائع يا ميرنا! عكستِ جميع الأضداد في المرآة السحرية بنجاح!',
         nextTab: 'nasb',
         nextLabel: 'المَحَطَّةُ ٤: مُفَاعِلُ أَدَوَاتِ النَّصْب ⚡'
@@ -693,7 +710,7 @@ const ArabicLab = (() => {
         title: 'تَهَانِينَا يَا نَجْمَةَ النَّحْوِ مِيرْنَا! 👑⚡',
         subtitle: `أَتْقَنْتِ جَمِيعَ تَحْوِيلَاتِ أَدَوَاتِ النَّصْبِ (${NASB_VERB_MUTATIONS.length} أَفْعَال) وَنَصْبِهَا بِالفَتْحَة!`,
         summary: 'صواريخ النصب (أَنْ، لَنْ، كَيْ) حققت هدفها! أصبحتِ تعرفين كيف تطير الضمة وتستقر الفتحة على آخر الفعل المضارع كالقذيفة السريعة!',
-        avatar: 'images/arabicLab/nasb_cannon.jpg',
+        avatar: 'images/arabiclab/nasb_cannon.jpg',
         speech: 'تهانينا الحارة يا عبقرية النحو ميرنا! أتقنتِ مفاعل أدوات النصب بالكامل!',
         nextTab: 'jazm',
         nextLabel: 'المَحَطَّةُ ٥: أَدَوَاتُ الجَزْم (لَمْ وَ لا) ❄️'
@@ -704,7 +721,7 @@ const ArabicLab = (() => {
         title: 'أَلْفُ مَبْرُوك يَا بَطَلَةَ النَّحْوِ مِيرْنَا! 👑❄️',
         subtitle: `أَتْقَنْتِ جَمِيعَ تَحْوِيلَاتِ أَدَوَاتِ الجَزْمِ (لَمْ وَ لا النَّاهِيَة) بِالسُّكُونِ (${JAZM_VERB_MUTATIONS.length} أَفْعَال) بِامْتِيَاز!`,
         summary: 'شعاع التجميد السحري حقق هدفه! أصبحتِ تعرفين أن أداتي الجزم (لَمْ، لا) تجزمان الفعل المضارع وتثبتان السكون ( ْ ) الهادئ في آخره بدلاً من الضمة! ❄️🧊',
-        avatar: 'images/arabicLab/jazm_freeze.jpg',
+        avatar: 'images/arabiclab/jazm_freeze.jpg',
         speech: 'ألف مبارك يا بطلة النحو ميرنا! أتقنتِ أدوات الجزم لم ولا الناهية وجزمتِ الأفعال بالسكون ببراعة فائقة!',
         nextTab: 'hamza',
         nextLabel: '🔄 جَوْلَةٌ جَدِيدَةٌ فِي المَعْمَل ⚡'
@@ -714,7 +731,7 @@ const ArabicLab = (() => {
     const cfg = configs[stationKey] || configs.hamza;
 
     if (isNewCompletion) {
-      setTimeout(() => speakArabic(cfg.speech), 400);
+      scheduleTimer(() => speakArabic(cfg.speech), 400);
     }
 
     const allDone = Boolean(
@@ -822,7 +839,7 @@ const ArabicLab = (() => {
       <!-- 3D Hero Character Banner -->
       <div class="alab-3d-hero-banner banner-hamza">
         <div class="alab-3d-avatar-wrap">
-          <img src="images/arabicLab/hamza_rocket.jpg" alt="صاروخ الواو ثلاثي الأبعاد" class="alab-3d-avatar" />
+          <img src="images/arabiclab/hamza_rocket.jpg" alt="صاروخ الواو ثلاثي الأبعاد" class="alab-3d-avatar" />
           <span class="alab-3d-badge-pulse">🚀 3D</span>
         </div>
         <div class="alab-3d-dialog-bubble">
@@ -914,7 +931,7 @@ const ArabicLab = (() => {
     render();
 
     // Pronounce the word preceded by Waw
-    setTimeout(() => {
+    scheduleTimer(() => {
       speakArabic(item.soundWaw);
     }, state.isSlowMotion ? 700 : 250);
   }
@@ -972,7 +989,7 @@ const ArabicLab = (() => {
       <!-- 3D Hero Character Banner -->
       <div class="alab-3d-hero-banner banner-synonyms">
         <div class="alab-3d-avatar-wrap">
-          <img src="images/arabicLab/synonym_twins.jpg" alt="توأم المرادفات الكريستالي" class="alab-3d-avatar" />
+          <img src="images/arabiclab/synonym_twins.jpg" alt="توأم المرادفات الكريستالي" class="alab-3d-avatar" />
           <span class="alab-3d-badge-pulse">💎 3D</span>
         </div>
         <div class="alab-3d-dialog-bubble">
@@ -1086,7 +1103,7 @@ const ArabicLab = (() => {
       <!-- 3D Hero Character Banner -->
       <div class="alab-3d-hero-banner banner-antonyms">
         <div class="alab-3d-avatar-wrap">
-          <img src="images/arabicLab/antonym_mirror.jpg" alt="مرآة الأضداد السحرية" class="alab-3d-avatar" />
+          <img src="images/arabiclab/antonym_mirror.jpg" alt="مرآة الأضداد السحرية" class="alab-3d-avatar" />
           <span class="alab-3d-badge-pulse">🪞 3D</span>
         </div>
         <div class="alab-3d-dialog-bubble">
@@ -1154,7 +1171,7 @@ const ArabicLab = (() => {
     render();
     const item = ANTONYMS_DATA[state.antonyms.index % ANTONYMS_DATA.length];
     if (state.antonyms.flipped) {
-      setTimeout(() => speakArabic(`${item.word}، عكسها ${item.opposite}`), state.isSlowMotion ? 800 : 300);
+      scheduleTimer(() => speakArabic(`${item.word}، عكسها ${item.opposite}`), state.isSlowMotion ? 800 : 300);
     }
   }
 
@@ -1213,7 +1230,7 @@ const ArabicLab = (() => {
       <!-- 3D Hero Character Banner -->
       <div class="alab-3d-hero-banner banner-nasb">
         <div class="alab-3d-avatar-wrap">
-          <img src="images/arabicLab/nasb_cannon.jpg" alt="مدفع النصب الخارق ثلاثي الأبعاد" class="alab-3d-avatar" />
+          <img src="images/arabiclab/nasb_cannon.jpg" alt="مدفع النصب الخارق ثلاثي الأبعاد" class="alab-3d-avatar" />
           <span class="alab-3d-badge-pulse">⚡ 3D</span>
         </div>
         <div class="alab-3d-dialog-bubble">
@@ -1368,13 +1385,13 @@ const ArabicLab = (() => {
 
       const impactDelay = isSlow ? 950 : 350;
 
-      setTimeout(() => {
+      scheduleTimer(() => {
         // 3. Projectile hits verb: Damma flies off!
         playSoundEffect('pop');
         damma.classList.add('damma-flying');
         if (targetVerb) targetVerb.classList.add('verb-impact');
 
-        setTimeout(() => {
+        scheduleTimer(() => {
           // 4. Fatha stamps down squarely on top of the last letter!
           playSoundEffect('chime');
           fatha.classList.add('fatha-stamped');
@@ -1451,7 +1468,7 @@ const ArabicLab = (() => {
       <!-- 3D Hero Character Banner -->
       <div class="alab-3d-hero-banner banner-jazm">
         <div class="alab-3d-avatar-wrap">
-          <img src="images/arabicLab/jazm_freeze.jpg" alt="روبوت الصقيع وأدوات الجزم ثلاثي الأبعاد" class="alab-3d-avatar" />
+          <img src="images/arabiclab/jazm_freeze.jpg" alt="روبوت الصقيع وأدوات الجزم ثلاثي الأبعاد" class="alab-3d-avatar" />
           <span class="alab-3d-badge-pulse" style="background:#0ea5e9;">❄️ 3D</span>
         </div>
         <div class="alab-3d-dialog-bubble">
@@ -1606,13 +1623,13 @@ const ArabicLab = (() => {
 
       const impactDelay = isSlow ? 950 : 350;
 
-      setTimeout(() => {
+      scheduleTimer(() => {
         // 3. Projectile hits verb: Damma flies off!
         playSoundEffect('strike');
         damma.classList.add('damma-flying');
         if (targetVerb) targetVerb.classList.add('verb-frozen');
 
-        setTimeout(() => {
+        scheduleTimer(() => {
           // 4. Sukun stamps down squarely on top of the last letter!
           playSoundEffect('chime');
           sukun.classList.add('sukun-stamped');
@@ -1707,6 +1724,12 @@ const ArabicLab = (() => {
   }
 
   function cleanup() {
+    pendingTimers.forEach(id => clearTimeout(id));
+    pendingTimers.clear();
+    if (confettiRafId) {
+      cancelAnimationFrame(confettiRafId);
+      confettiRafId = null;
+    }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }

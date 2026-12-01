@@ -8,7 +8,7 @@
    5. 📖💡 الموسوعة المصورة لأسرار الماضي
    ============================================================ */
 
-:root {
+#view-past-verb {
     --pv-primary: #7c3aed;
     --pv-primary-dark: #5b21b6;
     --pv-primary-light: #f5f3ff;
@@ -21,7 +21,7 @@
 }
 
 /* Main Container */
-.pv-container {
+#view-past-verb .pv-container {
     width: 100%;
     max-width: 1050px;
     margin: 0 auto;
@@ -33,7 +33,7 @@
 }
 
 /* Top Navigation Bar */
-.pv-top-bar {
+#view-past-verb .pv-top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -42,7 +42,7 @@
     gap: 12px;
 }
 
-.pv-back-btn {
+#view-past-verb .pv-back-btn {
     background: white;
     color: #5b21b6;
     border: 2px solid #ddd6fe;
@@ -59,13 +59,13 @@
     font-family: inherit;
 }
 
-.pv-back-btn:hover {
+#view-past-verb .pv-back-btn:hover {
     background: #f5f3ff;
     border-color: #8b5cf6;
     transform: translateY(-2px);
 }
 
-.pv-stats-pill {
+#view-past-verb .pv-stats-pill {
     background: white;
     border: 2px solid #ddd6fe;
     border-radius: 20px;
@@ -76,7 +76,7 @@
     box-shadow: 0 4px 12px rgba(124, 58, 237, 0.1);
 }
 
-.pv-stat-item {
+#view-past-verb .pv-stat-item {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -85,14 +85,14 @@
     color: #1e293b;
 }
 
-.pv-stat-num {
+#view-past-verb .pv-stat-num {
     color: #7c3aed;
     font-size: 1.15rem;
     font-weight: 900;
 }
 
 /* Hero Header Card */
-.pv-hero-card {
+#view-past-verb .pv-hero-card {
     background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #fae8ff 100%);
     border: 2.5px solid #8b5cf6;
     border-radius: 24px;
@@ -103,7 +103,7 @@
     overflow: hidden;
 }
 
-.pv-hero-card::after {
+#view-past-verb .pv-hero-card::after {
     content: '⏳';
     position: absolute;
     left: -15px;
@@ -113,7 +113,7 @@
     pointer-events: none;
 }
 
-.pv-hero-title {
+#view-past-verb .pv-hero-title {
     color: #4c1d95;
     font-size: 1.6rem;
     font-weight: 900;
@@ -124,7 +124,7 @@
     flex-wrap: wrap;
 }
 
-.pv-hero-badge {
+#view-past-verb .pv-hero-badge {
     background: linear-gradient(135deg, #8b5cf6, #ec4899);
     color: white;
     font-size: 0.82rem;
@@ -134,7 +134,7 @@
     box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
 }
 
-.pv-hero-desc {
+#view-past-verb .pv-hero-desc {
     color: #475569;
     font-size: 0.98rem;
     margin: 0;
@@ -143,7 +143,7 @@
 }
 
 /* Mode Switcher Tabs */
-.pv-modes-bar {
+#view-past-verb .pv-modes-bar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 10px;
@@ -152,7 +152,7 @@
     box-sizing: border-box;
 }
 
-.pv-mode-tab {
+#view-past-verb .pv-mode-tab {
     background: white;
     border: 2px solid #e2e8f0;
     border-radius: 18px;
@@ -170,13 +170,13 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
-.pv-mode-tab:hover {
+#view-past-verb .pv-mode-tab:hover {
     border-color: #8b5cf6;
     background: #fdf4ff;
     transform: translateY(-2px);
 }
 
-.pv-mode-tab.active {
+#view-past-verb .pv-mode-tab.active {
     background: linear-gradient(135deg, #7c3aed, #6d28d9);
     border-color: #4c1d95;
     color: white;
@@ -184,22 +184,22 @@
     transform: translateY(-2px);
 }
 
-.pv-mode-tab-icon {
+#view-past-verb .pv-mode-tab-icon {
     font-size: 1.55rem;
 }
 
-.pv-mode-tab-title {
+#view-past-verb .pv-mode-tab-title {
     font-size: 0.88rem;
     font-weight: 800;
     line-height: 1.25;
 }
 
-.pv-mode-tab.active .pv-mode-tab-title {
+#view-past-verb .pv-mode-tab.active .pv-mode-tab-title {
     color: white;
 }
 
 /* Main Workspace Card */
-.pv-main-card {
+#view-past-verb .pv-main-card {
     background: white;
     border: 2px solid #e2e8f0;
     border-radius: 26px;
@@ -212,13 +212,13 @@
 /* ============================================================
    1. TIME MACHINE HUNTER ARENA (آلة الزمن وصائدة الأفعال)
    ============================================================ */
-.pv-hunter-shell {
+#view-past-verb .pv-hunter-shell {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.pv-hunter-header {
+#view-past-verb .pv-hunter-header {
     background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
     border: 2px solid #d8b4fe;
     border-radius: 20px;
@@ -230,7 +230,7 @@
     gap: 10px;
 }
 
-.pv-hunter-title {
+#view-past-verb .pv-hunter-title {
     margin: 0;
     font-size: 1.3rem;
     font-weight: 900;
@@ -240,14 +240,14 @@
     gap: 8px;
 }
 
-.pv-hunter-desc {
+#view-past-verb .pv-hunter-desc {
     margin: 4px 0 0;
     font-size: 0.92rem;
     color: #64748b;
 }
 
 /* The Grand Time Machine Showcase */
-.pv-time-machine-pod {
+#view-past-verb .pv-time-machine-pod {
     background: linear-gradient(135deg, #2e1065 0%, #3b0764 50%, #1e1b4b 100%);
     border: 3.5px solid #a855f7;
     border-radius: 28px;
@@ -259,7 +259,7 @@
     box-shadow: 0 12px 35px rgba(124, 58, 237, 0.35);
 }
 
-.pv-time-machine-pod::before {
+#view-past-verb .pv-time-machine-pod::before {
     content: '';
     position: absolute;
     top: -50%;
@@ -276,7 +276,7 @@
     to { transform: rotate(360deg); }
 }
 
-.pv-time-machine-badge {
+#view-past-verb .pv-time-machine-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -290,7 +290,7 @@
     backdrop-filter: blur(4px);
 }
 
-.pv-machine-target-word {
+#view-past-verb .pv-machine-target-word {
     font-family: 'Amiri', 'Cairo', serif;
     font-size: 3.2rem;
     font-weight: 800;
@@ -300,7 +300,7 @@
     margin: 8px 0 14px;
 }
 
-.pv-machine-audio-btn {
+#view-past-verb .pv-machine-audio-btn {
     background: rgba(255, 255, 255, 0.2);
     border: 1.5px solid rgba(255, 255, 255, 0.4);
     color: white;
@@ -315,20 +315,20 @@
     align-items: center;
     gap: 6px;
 }
-.pv-machine-audio-btn:hover {
+#view-past-verb .pv-machine-audio-btn:hover {
     background: rgba(255, 255, 255, 0.35);
     transform: scale(1.04);
 }
 
 /* Two Action Decision Buttons */
-.pv-hunter-actions {
+#view-past-verb .pv-hunter-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
     margin-top: 10px;
 }
 
-.pv-decision-btn {
+#view-past-verb .pv-decision-btn {
     border-radius: 22px;
     padding: 20px 18px;
     display: flex;
@@ -343,60 +343,60 @@
     background: white;
 }
 
-.pv-decision-btn.btn-is-past {
+#view-past-verb .pv-decision-btn.btn-is-past {
     border: 3px solid #8b5cf6;
 }
-.pv-decision-btn.btn-is-past:hover:not(:disabled) {
+#view-past-verb .pv-decision-btn.btn-is-past:hover:not(:disabled) {
     background: #f5f3ff;
     border-color: #6d28d9;
     transform: translateY(-3px) scale(1.02);
     box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
 }
 
-.pv-decision-btn.btn-not-past {
+#view-past-verb .pv-decision-btn.btn-not-past {
     border: 3px solid #64748b;
 }
-.pv-decision-btn.btn-not-past:hover:not(:disabled) {
+#view-past-verb .pv-decision-btn.btn-not-past:hover:not(:disabled) {
     background: #f8fafc;
     border-color: #334155;
     transform: translateY(-3px) scale(1.02);
     box-shadow: 0 8px 24px rgba(71, 85, 105, 0.2);
 }
 
-.pv-decision-emoji {
+#view-past-verb .pv-decision-emoji {
     font-size: 2.5rem;
 }
 
-.pv-decision-title {
+#view-past-verb .pv-decision-title {
     font-size: 1.35rem;
     font-weight: 900;
 }
-.pv-decision-btn.btn-is-past .pv-decision-title { color: #5b21b6; }
-.pv-decision-btn.btn-not-past .pv-decision-title { color: #1e293b; }
+#view-past-verb .pv-decision-btn.btn-is-past .pv-decision-title { color: #5b21b6; }
+#view-past-verb .pv-decision-btn.btn-not-past .pv-decision-title { color: #1e293b; }
 
-.pv-decision-hint {
+#view-past-verb .pv-decision-hint {
     font-size: 0.85rem;
     font-weight: 700;
     color: #64748b;
 }
 
-.pv-decision-btn.correct {
+#view-past-verb .pv-decision-btn.correct {
     background: #ecfdf5 !important;
     border-color: #10b981 !important;
     transform: scale(1.03);
     box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35) !important;
 }
-.pv-decision-btn.correct .pv-decision-title { color: #065f46 !important; }
+#view-past-verb .pv-decision-btn.correct .pv-decision-title { color: #065f46 !important; }
 
-.pv-decision-btn.wrong {
+#view-past-verb .pv-decision-btn.wrong {
     background: #fff1f2 !important;
     border-color: #f43f5e !important;
     animation: pvShake 0.4s ease;
 }
-.pv-decision-btn.wrong .pv-decision-title { color: #be123c !important; }
+#view-past-verb .pv-decision-btn.wrong .pv-decision-title { color: #be123c !important; }
 
 /* Feedback Pill */
-.pv-feedback-box {
+#view-past-verb .pv-feedback-box {
     border-radius: 18px;
     padding: 16px 20px;
     display: none;
@@ -408,15 +408,15 @@
     line-height: 1.6;
     animation: popIn 0.3s ease;
 }
-.pv-feedback-box.show {
+#view-past-verb .pv-feedback-box.show {
     display: flex;
 }
-.pv-feedback-box.correct {
+#view-past-verb .pv-feedback-box.correct {
     background: #ecfdf5;
     border: 2px solid #10b981;
     color: #065f46;
 }
-.pv-feedback-box.wrong {
+#view-past-verb .pv-feedback-box.wrong {
     background: #fff1f2;
     border: 2px solid #f43f5e;
     color: #9f1239;
@@ -425,20 +425,20 @@
 /* ============================================================
    2. TRANSFORMATION LAB (+تْ) (مختبر التحويل السحري)
    ============================================================ */
-.pv-lab-shell {
+#view-past-verb .pv-lab-shell {
     display: flex;
     flex-direction: column;
     gap: 22px;
 }
 
-.pv-lab-header {
+#view-past-verb .pv-lab-header {
     background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%);
     border: 2px solid #f0abfc;
     border-radius: 20px;
     padding: 18px 22px;
 }
 
-.pv-lab-title {
+#view-past-verb .pv-lab-title {
     margin: 0 0 6px;
     font-size: 1.35rem;
     font-weight: 900;
@@ -448,14 +448,14 @@
     gap: 8px;
 }
 
-.pv-lab-desc {
+#view-past-verb .pv-lab-desc {
     margin: 0;
     font-size: 0.95rem;
     color: #475569;
     line-height: 1.6;
 }
 
-.pv-workbench-stage {
+#view-past-verb .pv-workbench-stage {
     background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
     border: 3px dashed #c084fc;
     border-radius: 26px;
@@ -464,7 +464,7 @@
     position: relative;
 }
 
-.pv-transformation-flow {
+#view-past-verb .pv-transformation-flow {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -473,7 +473,7 @@
     margin: 18px 0;
 }
 
-.pv-stage-card {
+#view-past-verb .pv-stage-card {
     background: white;
     border: 2.5px solid #d8b4fe;
     border-radius: 20px;
@@ -486,22 +486,22 @@
     min-width: 170px;
 }
 
-.pv-stage-card.boy-card {
+#view-past-verb .pv-stage-card.boy-card {
     border-color: #60a5fa;
     background: #eff6ff;
 }
-.pv-stage-card.girl-card {
+#view-past-verb .pv-stage-card.girl-card {
     border-color: #ec4899;
     background: #fdf2f8;
 }
 
-.pv-stage-role {
+#view-past-verb .pv-stage-role {
     font-size: 0.85rem;
     font-weight: 800;
     color: #64748b;
 }
 
-.pv-stage-word {
+#view-past-verb .pv-stage-word {
     font-family: 'Amiri', 'Cairo', serif;
     font-size: 2.2rem;
     font-weight: 800;
@@ -509,7 +509,7 @@
 }
 
 /* Magic Wand Button */
-.pv-magic-wand-btn {
+#view-past-verb .pv-magic-wand-btn {
     background: linear-gradient(135deg, #ec4899, #8b5cf6);
     color: white;
     border: none;
@@ -525,12 +525,12 @@
     align-items: center;
     gap: 10px;
 }
-.pv-magic-wand-btn:hover {
+#view-past-verb .pv-magic-wand-btn:hover {
     transform: translateY(-3px) scale(1.04);
     box-shadow: 0 12px 30px rgba(236, 72, 153, 0.5);
 }
 
-.pv-magic-result-panel {
+#view-past-verb .pv-magic-result-panel {
     background: #fdf4ff;
     border: 2px solid #e879f9;
     border-radius: 20px;
@@ -539,7 +539,7 @@
     animation: popIn 0.35s ease;
 }
 
-.pv-sentence-quote {
+#view-past-verb .pv-sentence-quote {
     font-family: 'Amiri', 'Cairo', serif;
     font-size: 1.8rem;
     font-weight: 800;
@@ -547,7 +547,7 @@
     margin: 8px 0;
 }
 
-.pv-rule-highlight-pill {
+#view-past-verb .pv-rule-highlight-pill {
     display: inline-block;
     background: white;
     border: 1.5px solid #d946ef;
@@ -562,13 +562,13 @@
 /* ============================================================
    3. CONJUGATION THEATER (مسرح تصريف الضمائر)
    ============================================================ */
-.pv-conj-shell {
+#view-past-verb .pv-conj-shell {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.pv-conj-header-bar {
+#view-past-verb .pv-conj-header-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -580,7 +580,7 @@
     padding: 14px 20px;
 }
 
-.pv-verb-select {
+#view-past-verb .pv-verb-select {
     padding: 10px 18px;
     border-radius: 14px;
     border: 2px solid #8b5cf6;
@@ -594,13 +594,13 @@
     box-shadow: 0 2px 8px rgba(139, 92, 246, 0.15);
 }
 
-.pv-conj-grid {
+#view-past-verb .pv-conj-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
 }
 
-.pv-conj-card {
+#view-past-verb .pv-conj-card {
     background: white;
     border: 2.5px solid #e2e8f0;
     border-radius: 20px;
@@ -611,21 +611,21 @@
     cursor: pointer;
     position: relative;
 }
-.pv-conj-card:hover {
+#view-past-verb .pv-conj-card:hover {
     border-color: #8b5cf6;
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(139, 92, 246, 0.15);
     background: #faf5ff;
 }
 
-.pv-conj-pronoun {
+#view-past-verb .pv-conj-pronoun {
     font-size: 0.95rem;
     font-weight: 800;
     color: #64748b;
     margin-bottom: 6px;
 }
 
-.pv-conj-verb-text {
+#view-past-verb .pv-conj-verb-text {
     font-family: 'Amiri', 'Cairo', serif;
     font-size: 2rem;
     font-weight: 800;
@@ -633,7 +633,7 @@
     line-height: 1.3;
 }
 
-.pv-conj-note-pill {
+#view-past-verb .pv-conj-note-pill {
     display: inline-block;
     background: #f1f5f9;
     padding: 3px 10px;
@@ -645,7 +645,7 @@
 }
 
 /* Fill-in-the-Blank Play Area */
-.pv-fill-blank-arena {
+#view-past-verb .pv-fill-blank-arena {
     background: linear-gradient(135deg, #fffbeb, #fef3c7);
     border: 2px solid #f59e0b;
     border-radius: 22px;
@@ -654,14 +654,14 @@
     text-align: center;
 }
 
-.pv-blank-prompt {
+#view-past-verb .pv-blank-prompt {
     font-size: 1.1rem;
     font-weight: 800;
     color: #78350f;
     margin-bottom: 12px;
 }
 
-.pv-blank-sentence {
+#view-past-verb .pv-blank-sentence {
     font-family: 'Amiri', 'Cairo', serif;
     font-size: 2.1rem;
     font-weight: 800;
@@ -669,7 +669,7 @@
     margin-bottom: 16px;
 }
 
-.pv-blank-slot {
+#view-past-verb .pv-blank-slot {
     display: inline-block;
     min-width: 120px;
     border-bottom: 3px dashed #d97706;
@@ -677,14 +677,14 @@
     padding: 0 10px;
 }
 
-.pv-blank-choices {
+#view-past-verb .pv-blank-choices {
     display: flex;
     justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
 }
 
-.pv-blank-choice-btn {
+#view-past-verb .pv-blank-choice-btn {
     background: white;
     border: 2px solid #fcd34d;
     color: #92400e;
@@ -697,7 +697,7 @@
     transition: all 0.2s ease;
     box-shadow: 0 3px 10px rgba(0,0,0,0.05);
 }
-.pv-blank-choice-btn:hover {
+#view-past-verb .pv-blank-choice-btn:hover {
     background: #fef3c7;
     border-color: #f59e0b;
     transform: translateY(-2px);
@@ -706,13 +706,13 @@
 /* ============================================================
    4. 20-QUESTION PRO CHALLENGE (تحدي بطلة الماضي الـ 20)
    ============================================================ */
-.pv-quiz-shell {
+#view-past-verb .pv-quiz-shell {
     max-width: 760px;
     margin: 0 auto;
     text-align: center;
 }
 
-.pv-quiz-progress {
+#view-past-verb .pv-quiz-progress {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -724,7 +724,7 @@
     gap: 8px;
 }
 
-.pv-quiz-progress-bar {
+#view-past-verb .pv-quiz-progress-bar {
     width: 100%;
     height: 10px;
     background: #e2e8f0;
@@ -733,14 +733,14 @@
     overflow: hidden;
 }
 
-.pv-quiz-progress-fill {
+#view-past-verb .pv-quiz-progress-fill {
     height: 100%;
     background: linear-gradient(90deg, #ec4899, #8b5cf6, #10b981);
     border-radius: 10px;
     transition: width 0.3s ease;
 }
 
-.pv-question-box {
+#view-past-verb .pv-question-box {
     background: linear-gradient(135deg, #faf5ff, #f3e8ff);
     border: 2px solid #c084fc;
     border-radius: 24px;
@@ -753,7 +753,7 @@
     box-shadow: 0 6px 18px rgba(139, 92, 246, 0.08);
 }
 
-.pv-target-sentence {
+#view-past-verb .pv-target-sentence {
     display: inline-block;
     background: white;
     border: 2.5px solid #8b5cf6;
@@ -766,14 +766,14 @@
     box-shadow: 0 4px 12px rgba(139, 92, 246, 0.12);
 }
 
-.pv-quiz-choices-grid {
+#view-past-verb .pv-quiz-choices-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
     margin-bottom: 20px;
 }
 
-.pv-quiz-choice-btn {
+#view-past-verb .pv-quiz-choice-btn {
     background: white;
     border: 2.5px solid #cbd5e1;
     border-radius: 18px;
@@ -786,7 +786,7 @@
     transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     box-shadow: 0 4px 12px rgba(0,0,0,0.04);
 }
-.pv-quiz-choice-btn:hover:not(:disabled) {
+#view-past-verb .pv-quiz-choice-btn:hover:not(:disabled) {
     background: #faf5ff;
     border-color: #8b5cf6;
     color: #4c1d95;
@@ -794,7 +794,7 @@
     box-shadow: 0 8px 18px rgba(139, 92, 246, 0.15);
 }
 
-.pv-quiz-choice-btn.correct {
+#view-past-verb .pv-quiz-choice-btn.correct {
     background: #ecfdf5 !important;
     border-color: #10b981 !important;
     color: #065f46 !important;
@@ -802,7 +802,7 @@
     box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35) !important;
 }
 
-.pv-quiz-choice-btn.wrong {
+#view-past-verb .pv-quiz-choice-btn.wrong {
     background: #fff1f2 !important;
     border-color: #f43f5e !important;
     color: #be123c !important;
@@ -812,13 +812,13 @@
 /* ============================================================
    5. ILLUSTRATED ENCYCLOPEDIA (الموسوعة المصورة لأسرار الماضي)
    ============================================================ */
-.pv-encyclopedia-grid {
+#view-past-verb .pv-encyclopedia-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
 }
 
-.pv-rule-card {
+#view-past-verb .pv-rule-card {
     background: white;
     border: 2.5px solid #d8b4fe;
     border-radius: 22px;
@@ -826,13 +826,13 @@
     box-shadow: 0 6px 20px rgba(124, 58, 237, 0.05);
     transition: all 0.25s ease;
 }
-.pv-rule-card:hover {
+#view-past-verb .pv-rule-card:hover {
     border-color: #8b5cf6;
     transform: translateY(-3px);
     box-shadow: 0 10px 25px rgba(124, 58, 237, 0.12);
 }
 
-.pv-rule-header {
+#view-past-verb .pv-rule-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -841,7 +841,7 @@
     border-bottom: 2px dashed #f3e8ff;
 }
 
-.pv-rule-title {
+#view-past-verb .pv-rule-title {
     margin: 0;
     font-size: 1.25rem;
     font-weight: 900;
@@ -851,7 +851,7 @@
     gap: 8px;
 }
 
-.pv-rule-points {
+#view-past-verb .pv-rule-points {
     margin: 0;
     padding-right: 20px;
     color: #334155;
@@ -860,7 +860,7 @@
     line-height: 1.8;
 }
 
-.pv-rule-example-pill {
+#view-past-verb .pv-rule-example-pill {
     background: #f5f3ff;
     border: 1.5px solid #c4b5fd;
     border-radius: 14px;
@@ -890,109 +890,109 @@
 
 /* Tablet (Samsung Galaxy Tab A9+ Portrait: 800px) */
 @media (min-width: 601px) and (max-width: 850px) {
-    .pv-container {
+    #view-past-verb .pv-container {
         max-width: 760px;
         padding: 12px 14px 90px;
     }
 
-    .pv-modes-bar {
+    #view-past-verb .pv-modes-bar {
         grid-template-columns: repeat(5, 1fr);
         gap: 6px;
     }
 
-    .pv-mode-tab {
+    #view-past-verb .pv-mode-tab {
         padding: 8px 4px;
     }
 
-    .pv-mode-tab-icon {
+    #view-past-verb .pv-mode-tab-icon {
         font-size: 1.35rem;
     }
 
-    .pv-mode-tab-title {
+    #view-past-verb .pv-mode-tab-title {
         font-size: 0.74rem;
     }
 
-    .pv-conj-grid {
+    #view-past-verb .pv-conj-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 10px;
     }
 
-    .pv-encyclopedia-grid {
+    #view-past-verb .pv-encyclopedia-grid {
         grid-template-columns: 1fr;
     }
 }
 
 /* Mobile Phones (<= 600px) */
 @media (max-width: 600px) {
-    .pv-container {
+    #view-past-verb .pv-container {
         padding: 8px 8px 95px;
     }
 
-    .pv-hero-card {
+    #view-past-verb .pv-hero-card {
         padding: 16px 14px;
         border-radius: 18px;
         margin-bottom: 16px;
     }
 
-    .pv-hero-title {
+    #view-past-verb .pv-hero-title {
         font-size: 1.25rem;
     }
 
-    .pv-modes-bar {
+    #view-past-verb .pv-modes-bar {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
         margin-bottom: 16px;
     }
 
-    .pv-mode-tab:last-child {
+    #view-past-verb .pv-mode-tab:last-child {
         grid-column: span 2;
     }
 
-    .pv-mode-tab {
+    #view-past-verb .pv-mode-tab {
         padding: 10px 6px;
         border-radius: 14px;
     }
 
-    .pv-main-card {
+    #view-past-verb .pv-main-card {
         padding: 16px 12px;
         border-radius: 18px;
     }
 
-    .pv-machine-target-word {
+    #view-past-verb .pv-machine-target-word {
         font-size: 2.2rem;
     }
 
-    .pv-hunter-actions {
+    #view-past-verb .pv-hunter-actions {
         grid-template-columns: 1fr;
         gap: 10px;
     }
 
-    .pv-transformation-flow {
+    #view-past-verb .pv-transformation-flow {
         flex-direction: column;
         gap: 10px;
     }
 
-    .pv-stage-card {
+    #view-past-verb .pv-stage-card {
         width: 100%;
         box-sizing: border-box;
     }
 
-    .pv-conj-grid {
+    #view-past-verb .pv-conj-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
     }
 
-    .pv-quiz-choices-grid {
+    #view-past-verb .pv-quiz-choices-grid {
         grid-template-columns: 1fr;
         gap: 10px;
     }
 
-    .pv-target-sentence {
+    #view-past-verb .pv-target-sentence {
         font-size: 1.6rem;
         padding: 4px 14px;
     }
 
-    .pv-encyclopedia-grid {
+    #view-past-verb .pv-encyclopedia-grid {
         grid-template-columns: 1fr;
     }
 }

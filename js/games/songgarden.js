@@ -1,7 +1,7 @@
 /* The same small, dependency-free activity runs in the app and on the shareable offline page. */
 const SongGarden = (() => {
     'use strict';
-    const Data = typeof SongGardenData !== 'undefined' ? SongGardenData : require('../data/songGardenData.js');
+    const Data = typeof SongGardenData !== 'undefined' ? SongGardenData : require('../data/songgardendata.js');
     const { PHRASES, SECTIONS, KEY } = Data;
     const ar = value => String(value).replace(/\d/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]);
     const esc = value => String(value ?? '').replace(/[&<>"']/g, char =>

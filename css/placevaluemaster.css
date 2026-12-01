@@ -3,7 +3,7 @@
    Interactive Learning for: آحاد، عشرات، مئات، آحاد الألوف، عشرات الألوف، مئات الألوف
    ============================================================ */
 
-:root {
+#view-place-value {
     --pv-ones: #f97316;              /* آحاد - برتقالي مشرق */
     --pv-tens: #10b981;              /* عشرات - أخضر زمردي */
     --pv-hundreds: #0284c7;          /* مئات - أزرق بحري */
@@ -17,8 +17,8 @@
 
 /* Container */
 #view-place-value .pv-container,
-#place-value-container .pv-container,
-.pv-container {
+#view-place-value #place-value-container .pv-container,
+#view-place-value .pv-container {
     width: 100%;
     max-width: 1160px !important;
     margin: 0 auto;
@@ -30,7 +30,7 @@
 }
 
 /* Top Navigation Bar */
-.pv-top-bar {
+#view-place-value .pv-top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -39,7 +39,7 @@
     gap: 12px;
 }
 
-.pv-back-btn {
+#view-place-value .pv-back-btn {
     background: white;
     color: #4338ca;
     border: 2px solid #c7d2fe;
@@ -56,13 +56,13 @@
     font-family: inherit;
 }
 
-.pv-back-btn:hover {
+#view-place-value .pv-back-btn:hover {
     background: #eef2ff;
     transform: translateY(-2px);
     border-color: #818cf8;
 }
 
-.pv-stats-pill {
+#view-place-value .pv-stats-pill {
     background: white;
     border: 2px solid #fed7aa;
     border-radius: 20px;
@@ -73,7 +73,7 @@
     box-shadow: 0 4px 12px rgba(249, 115, 22, 0.1);
 }
 
-.pv-stat-item {
+#view-place-value .pv-stat-item {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -82,14 +82,14 @@
     color: #1e293b;
 }
 
-.pv-stat-num {
+#view-place-value .pv-stat-num {
     color: #ea580c;
     font-size: 1.15rem;
     font-weight: 900;
 }
 
 /* Hero Header Card */
-.pv-hero-card {
+#view-place-value .pv-hero-card {
     background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 50%, #eff6ff 100%);
     border: 2.5px solid #a5b4fc;
     border-radius: 24px;
@@ -101,7 +101,7 @@
     text-align: center;
 }
 
-.pv-hero-card::before {
+#view-place-value .pv-hero-card::before {
     content: '';
     position: absolute;
     top: -40px;
@@ -113,7 +113,7 @@
     pointer-events: none;
 }
 
-.pv-hero-title {
+#view-place-value .pv-hero-title {
     font-size: 1.65rem;
     font-weight: 900;
     color: #312e81;
@@ -125,7 +125,7 @@
     flex-wrap: wrap;
 }
 
-.pv-hero-badge {
+#view-place-value .pv-hero-badge {
     background: linear-gradient(135deg, #f59e0b, #d97706);
     color: white;
     font-size: 0.78rem;
@@ -135,7 +135,7 @@
     box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
 }
 
-.pv-hero-desc {
+#view-place-value .pv-hero-desc {
     color: #475569;
     font-size: 0.98rem;
     margin: 0;
@@ -143,7 +143,7 @@
 }
 
 /* Stage / Digits Selector Bar (محدد مرحلة الخانات: 3، 4، 5، 6) */
-.pv-stage-selector-bar {
+#view-place-value .pv-stage-selector-bar {
     background: #ffffff;
     border: 2.5px solid #e0e7ff;
     border-radius: 20px;
@@ -157,7 +157,7 @@
     box-shadow: 0 4px 14px rgba(99, 102, 241, 0.06);
 }
 
-.pv-stage-label {
+#view-place-value .pv-stage-label {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -166,7 +166,7 @@
     color: #312e81;
 }
 
-.pv-stage-buttons {
+#view-place-value .pv-stage-buttons {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
@@ -174,7 +174,7 @@
     justify-content: flex-end;
 }
 
-.pv-stage-btn {
+#view-place-value .pv-stage-btn {
     background: #f8fafc;
     border: 2px solid #cbd5e1;
     border-radius: 14px;
@@ -189,13 +189,13 @@
     color: #334155;
 }
 
-.pv-stage-btn:hover {
+#view-place-value .pv-stage-btn:hover {
     border-color: #6366f1;
     background: #eef2ff;
     transform: translateY(-2px);
 }
 
-.pv-stage-btn.active {
+#view-place-value .pv-stage-btn.active {
     background: linear-gradient(135deg, #4f46e5, #4338ca);
     border-color: #3730a3;
     color: white;
@@ -203,34 +203,34 @@
     transform: translateY(-2px);
 }
 
-.pv-stage-icon {
+#view-place-value .pv-stage-icon {
     font-size: 1.25rem;
 }
 
-.pv-stage-text {
+#view-place-value .pv-stage-text {
     display: flex;
     flex-direction: column;
     text-align: right;
     line-height: 1.25;
 }
 
-.pv-stage-title {
+#view-place-value .pv-stage-title {
     font-size: 0.95rem;
     font-weight: 900;
 }
 
-.pv-stage-sub {
+#view-place-value .pv-stage-sub {
     font-size: 0.72rem;
     font-weight: 700;
     color: #64748b;
 }
 
-.pv-stage-btn.active .pv-stage-sub {
+#view-place-value .pv-stage-btn.active .pv-stage-sub {
     color: #e0e7ff;
 }
 
 /* Mode Switcher Tabs */
-.pv-modes-bar {
+#view-place-value .pv-modes-bar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
@@ -239,7 +239,7 @@
     box-sizing: border-box;
 }
 
-.pv-mode-tab {
+#view-place-value .pv-mode-tab {
     background: white;
     border: 2px solid #e2e8f0;
     border-radius: 16px;
@@ -257,13 +257,13 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.04);
 }
 
-.pv-mode-tab:hover {
+#view-place-value .pv-mode-tab:hover {
     border-color: #818cf8;
     background: #f8fafc;
     transform: translateY(-2px);
 }
 
-.pv-mode-tab.active {
+#view-place-value .pv-mode-tab.active {
     background: linear-gradient(135deg, #4f46e5, #4338ca);
     border-color: #3730a3;
     color: white;
@@ -271,22 +271,22 @@
     transform: translateY(-2px);
 }
 
-.pv-mode-tab-icon {
+#view-place-value .pv-mode-tab-icon {
     font-size: 1.4rem;
 }
 
-.pv-mode-tab-title {
+#view-place-value .pv-mode-tab-title {
     font-size: 0.88rem;
     font-weight: 800;
     line-height: 1.25;
 }
 
-.pv-mode-tab.active .pv-mode-tab-title {
+#view-place-value .pv-mode-tab.active .pv-mode-tab-title {
     color: white;
 }
 
 /* Main Workspace Card */
-.pv-main-card {
+#view-place-value .pv-main-card {
     background: white;
     border: 2.5px solid #e2e8f0;
     border-radius: 24px;
@@ -300,7 +300,7 @@
 /* ============================================================
    1. LAB & MAGIC ABACUS (المختبر التفاعلي والمنازل السحرية)
    ============================================================ */
-.pv-lab-header {
+#view-place-value .pv-lab-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -309,7 +309,7 @@
     gap: 12px;
 }
 
-.pv-lab-title-group h3 {
+#view-place-value .pv-lab-title-group h3 {
     margin: 0 0 4px;
     font-size: 1.3rem;
     font-weight: 900;
@@ -319,20 +319,20 @@
     gap: 8px;
 }
 
-.pv-lab-title-group p {
+#view-place-value .pv-lab-title-group p {
     margin: 0;
     color: #64748b;
     font-size: 0.9rem;
     font-weight: 600;
 }
 
-.pv-lab-actions {
+#view-place-value .pv-lab-actions {
     display: flex;
     gap: 10px;
     align-items: center;
 }
 
-.pv-btn-random {
+#view-place-value .pv-btn-random {
     background: linear-gradient(135deg, #f59e0b, #d97706);
     color: white;
     border: none;
@@ -349,12 +349,12 @@
     box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
 }
 
-.pv-btn-random:hover {
+#view-place-value .pv-btn-random:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(245, 158, 11, 0.35);
 }
 
-.pv-btn-voice {
+#view-place-value .pv-btn-voice {
     background: #eef2ff;
     color: #4338ca;
     border: 1.5px solid #c7d2fe;
@@ -370,13 +370,13 @@
     font-family: inherit;
 }
 
-.pv-btn-voice:hover {
+#view-place-value .pv-btn-voice:hover {
     background: #e0e7ff;
     transform: translateY(-2px);
 }
 
 /* Families Split Banner (عائلة الألوف vs عائلة الوحدات) */
-.pv-families-banner {
+#view-place-value .pv-families-banner {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
@@ -386,33 +386,33 @@
     direction: ltr; /* Largest place on LEFT, Ones on RIGHT */
 }
 
-.pv-families-banner.banner-cols-3 {
+#view-place-value .pv-families-banner.banner-cols-3 {
     grid-template-columns: 1fr;
     max-width: 580px;
     margin-left: auto;
     margin-right: auto;
 }
 
-.pv-families-banner.banner-cols-4 {
+#view-place-value .pv-families-banner.banner-cols-4 {
     grid-template-columns: 1fr 3fr;
     max-width: 720px;
     margin-left: auto;
     margin-right: auto;
 }
 
-.pv-families-banner.banner-cols-5 {
+#view-place-value .pv-families-banner.banner-cols-5 {
     grid-template-columns: 2fr 3fr;
     max-width: 860px;
     margin-left: auto;
     margin-right: auto;
 }
 
-.pv-families-banner.banner-cols-6 {
+#view-place-value .pv-families-banner.banner-cols-6 {
     grid-template-columns: 1fr 1fr;
     width: 100%;
 }
 
-.pv-family-header-card {
+#view-place-value .pv-family-header-card {
     border-radius: 16px;
     padding: 10px 14px;
     text-align: center;
@@ -420,19 +420,19 @@
     border: 2px dashed;
 }
 
-.pv-family-header-card.family-thousands {
+#view-place-value .pv-family-header-card.family-thousands {
     background: linear-gradient(135deg, #faf5ff, #f3e8ff);
     border-color: #c084fc;
     color: #6b21a8;
 }
 
-.pv-family-header-card.family-units {
+#view-place-value .pv-family-header-card.family-units {
     background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
     border-color: #38bdf8;
     color: #0369a1;
 }
 
-.pv-family-name {
+#view-place-value .pv-family-name {
     font-size: 1.05rem;
     font-weight: 900;
     display: flex;
@@ -442,14 +442,14 @@
     margin-bottom: 2px;
 }
 
-.pv-family-sub {
+#view-place-value .pv-family-sub {
     font-size: 0.78rem;
     font-weight: 700;
     opacity: 0.85;
 }
 
 /* Abacus Board Wrapper for Smooth Responsive Scrolling */
-.pv-abacus-board-wrapper {
+#view-place-value .pv-abacus-board-wrapper {
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -458,7 +458,7 @@
 }
 
 /* The Abacus Board (supports 3, 4, 5, or 6 columns) */
-.pv-abacus-board {
+#view-place-value .pv-abacus-board {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: 8px;
@@ -468,32 +468,32 @@
     box-sizing: border-box;
 }
 
-.pv-abacus-board.cols-3 {
+#view-place-value .pv-abacus-board.cols-3 {
     grid-template-columns: repeat(3, 1fr);
     max-width: 580px;
     margin-left: auto;
     margin-right: auto;
 }
 
-.pv-abacus-board.cols-4 {
+#view-place-value .pv-abacus-board.cols-4 {
     grid-template-columns: repeat(4, 1fr);
     max-width: 720px;
     margin-left: auto;
     margin-right: auto;
 }
 
-.pv-abacus-board.cols-5 {
+#view-place-value .pv-abacus-board.cols-5 {
     grid-template-columns: repeat(5, 1fr);
     max-width: 860px;
     margin-left: auto;
     margin-right: auto;
 }
 
-.pv-abacus-board.cols-6 {
+#view-place-value .pv-abacus-board.cols-6 {
     grid-template-columns: repeat(6, 1fr);
 }
 
-.pv-column-slot {
+#view-place-value .pv-column-slot {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -507,26 +507,26 @@
     box-sizing: border-box;
 }
 
-.pv-column-slot:hover {
+#view-place-value .pv-column-slot:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(0,0,0,0.08);
 }
 
-.pv-column-slot.selected {
+#view-place-value .pv-column-slot.selected {
     box-shadow: 0 0 0 3px #6366f1, 0 10px 25px rgba(99, 102, 241, 0.25);
     background: #ffffff;
     transform: translateY(-4px) scale(1.02);
 }
 
 /* Specific place color accents */
-.pv-col-ht { border-top: 5px solid var(--pv-hundredthousands); }
-.pv-col-tt { border-top: 5px solid var(--pv-tenthousands); }
-.pv-col-th { border-top: 5px solid var(--pv-thousands); }
-.pv-col-h  { border-top: 5px solid var(--pv-hundreds); }
-.pv-col-t  { border-top: 5px solid var(--pv-tens); }
-.pv-col-o  { border-top: 5px solid var(--pv-ones); }
+#view-place-value .pv-col-ht { border-top: 5px solid var(--pv-hundredthousands); }
+#view-place-value .pv-col-tt { border-top: 5px solid var(--pv-tenthousands); }
+#view-place-value .pv-col-th { border-top: 5px solid var(--pv-thousands); }
+#view-place-value .pv-col-h  { border-top: 5px solid var(--pv-hundreds); }
+#view-place-value .pv-col-t  { border-top: 5px solid var(--pv-tens); }
+#view-place-value .pv-col-o  { border-top: 5px solid var(--pv-ones); }
 
-.pv-col-label {
+#view-place-value .pv-col-label {
     font-size: 0.78rem;
     font-weight: 900;
     color: #475569;
@@ -540,7 +540,7 @@
     direction: rtl;
 }
 
-.pv-stepper-btn {
+#view-place-value .pv-stepper-btn {
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -558,16 +558,16 @@
     outline: none;
 }
 
-.pv-stepper-btn:hover {
+#view-place-value .pv-stepper-btn:hover {
     background: #e2e8f0;
     transform: scale(1.1);
 }
 
-.pv-stepper-btn:active {
+#view-place-value .pv-stepper-btn:active {
     transform: scale(0.92);
 }
 
-.pv-digit-display {
+#view-place-value .pv-digit-display {
     font-size: 2.3rem;
     font-weight: 900;
     color: #0f172a;
@@ -580,20 +580,20 @@
     transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.pv-column-slot.selected .pv-digit-display {
+#view-place-value .pv-column-slot.selected .pv-digit-display {
     transform: scale(1.15);
 }
 
 /* Color-coded digit fonts */
-.pv-col-ht .pv-digit-display { color: #d97706; }
-.pv-col-tt .pv-digit-display { color: #db2777; }
-.pv-col-th .pv-digit-display { color: #7c3aed; }
-.pv-col-h  .pv-digit-display { color: #0284c7; }
-.pv-col-t  .pv-digit-display { color: #059669; }
-.pv-col-o  .pv-digit-display { color: #ea580c; }
+#view-place-value .pv-col-ht .pv-digit-display { color: #d97706; }
+#view-place-value .pv-col-tt .pv-digit-display { color: #db2777; }
+#view-place-value .pv-col-th .pv-digit-display { color: #7c3aed; }
+#view-place-value .pv-col-h  .pv-digit-display { color: #0284c7; }
+#view-place-value .pv-col-t  .pv-digit-display { color: #059669; }
+#view-place-value .pv-col-o  .pv-digit-display { color: #ea580c; }
 
 /* Visual Discs / Chips representation */
-.pv-discs-container {
+#view-place-value .pv-discs-container {
     display: flex;
     flex-wrap: wrap-reverse;
     justify-content: center;
@@ -606,7 +606,7 @@
     align-content: flex-start;
 }
 
-.pv-disc {
+#view-place-value .pv-disc {
     width: 11px;
     height: 11px;
     border-radius: 50%;
@@ -620,14 +620,14 @@
     100% { transform: scale(1); opacity: 1; }
 }
 
-.pv-col-ht .pv-disc { background: var(--pv-hundredthousands); }
-.pv-col-tt .pv-disc { background: var(--pv-tenthousands); }
-.pv-col-th .pv-disc { background: var(--pv-thousands); }
-.pv-col-h  .pv-disc { background: var(--pv-hundreds); }
-.pv-col-t  .pv-disc { background: var(--pv-tens); }
-.pv-col-o  .pv-disc { background: var(--pv-ones); }
+#view-place-value .pv-col-ht .pv-disc { background: var(--pv-hundredthousands); }
+#view-place-value .pv-col-tt .pv-disc { background: var(--pv-tenthousands); }
+#view-place-value .pv-col-th .pv-disc { background: var(--pv-thousands); }
+#view-place-value .pv-col-h  .pv-disc { background: var(--pv-hundreds); }
+#view-place-value .pv-col-t  .pv-disc { background: var(--pv-tens); }
+#view-place-value .pv-col-o  .pv-disc { background: var(--pv-ones); }
 
-.pv-col-subvalue {
+#view-place-value .pv-col-subvalue {
     font-size: 0.68rem;
     font-weight: 800;
     color: #64748b;
@@ -644,7 +644,7 @@
 }
 
 /* Deep Inspection Spotlight Card (بطاقة الفحص المعمق) */
-.pv-spotlight-card {
+#view-place-value .pv-spotlight-card {
     background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
     color: white;
     border-radius: 20px;
@@ -664,7 +664,7 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-.pv-spotlight-info {
+#view-place-value .pv-spotlight-info {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -672,7 +672,7 @@
     min-width: 260px;
 }
 
-.pv-spotlight-badge {
+#view-place-value .pv-spotlight-badge {
     width: 62px;
     height: 62px;
     border-radius: 18px;
@@ -686,21 +686,21 @@
     flex-shrink: 0;
 }
 
-.pv-spotlight-text h4 {
+#view-place-value .pv-spotlight-text h4 {
     margin: 0 0 4px;
     font-size: 1.15rem;
     font-weight: 900;
     color: #fde047;
 }
 
-.pv-spotlight-text p {
+#view-place-value .pv-spotlight-text p {
     margin: 0;
     font-size: 0.92rem;
     color: #e0e7ff;
     line-height: 1.4;
 }
 
-.pv-spotlight-trick {
+#view-place-value .pv-spotlight-trick {
     background: rgba(255,255,255,0.12);
     border: 1px solid rgba(255,255,255,0.25);
     border-radius: 14px;
@@ -710,12 +710,12 @@
     max-width: 380px;
 }
 
-.pv-spotlight-trick strong {
+#view-place-value .pv-spotlight-trick strong {
     color: #38bdf8;
 }
 
 /* Expanded Form Live Equation Bar (الصيغة التحليلية الممتدة) */
-.pv-expanded-box {
+#view-place-value .pv-expanded-box {
     background: #f8fafc;
     border: 2px solid #e2e8f0;
     border-radius: 18px;
@@ -724,14 +724,14 @@
     text-align: center;
 }
 
-.pv-expanded-label {
+#view-place-value .pv-expanded-label {
     font-size: 0.85rem;
     font-weight: 800;
     color: #64748b;
     margin-bottom: 8px;
 }
 
-.pv-expanded-equation {
+#view-place-value .pv-expanded-equation {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -743,7 +743,7 @@
     direction: ltr;
 }
 
-.pv-exp-chunk {
+#view-place-value .pv-exp-chunk {
     padding: 4px 8px;
     border-radius: 8px;
     background: white;
@@ -751,12 +751,12 @@
     border: 1.5px solid transparent;
 }
 
-.pv-exp-plus {
+#view-place-value .pv-exp-plus {
     color: #94a3b8;
     font-weight: 800;
 }
 
-.pv-exp-total {
+#view-place-value .pv-exp-total {
     background: #1e1b4b;
     color: #fde047;
     padding: 5px 12px;
@@ -767,13 +767,13 @@
 /* ============================================================
    2. QUIZ & DETECTIVE CHALLENGES (التحديات التفاعلية)
    ============================================================ */
-.pv-quiz-card {
+#view-place-value .pv-quiz-card {
     text-align: center;
     max-width: 720px;
     margin: 0 auto;
 }
 
-.pv-quiz-progress {
+#view-place-value .pv-quiz-progress {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -783,7 +783,7 @@
     font-size: 0.92rem;
 }
 
-.pv-quiz-progress-bar {
+#view-place-value .pv-quiz-progress-bar {
     width: 100%;
     height: 8px;
     background: #e2e8f0;
@@ -792,14 +792,14 @@
     overflow: hidden;
 }
 
-.pv-quiz-progress-fill {
+#view-place-value .pv-quiz-progress-fill {
     height: 100%;
     background: linear-gradient(90deg, #6366f1, #10b981);
     border-radius: 10px;
     transition: width 0.3s ease;
 }
 
-.pv-question-bubble {
+#view-place-value .pv-question-bubble {
     background: linear-gradient(135deg, #f8fafc, #f1f5f9);
     border: 2px solid #cbd5e1;
     border-radius: 20px;
@@ -812,7 +812,7 @@
 }
 
 /* Big Interactive Number Display in Question */
-.pv-big-number-row {
+#view-place-value .pv-big-number-row {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -827,7 +827,7 @@
     box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
 }
 
-.pv-big-digit {
+#view-place-value .pv-big-digit {
     width: 52px;
     height: 64px;
     display: flex;
@@ -844,7 +844,7 @@
     user-select: none;
 }
 
-.pv-big-digit.target-highlight {
+#view-place-value .pv-big-digit.target-highlight {
     background: #fef08a;
     border-color: #eab308;
     color: #854d0e;
@@ -858,7 +858,7 @@
     to { box-shadow: 0 0 25px rgba(234, 179, 8, 0.8), 0 0 40px rgba(234, 179, 8, 0.3); }
 }
 
-.pv-comma-separator {
+#view-place-value .pv-comma-separator {
     font-size: 2rem;
     font-weight: 900;
     color: #94a3b8;
@@ -866,25 +866,25 @@
 }
 
 /* Clickable Digit Mode (Target Tap) */
-.pv-big-digit.clickable {
+#view-place-value .pv-big-digit.clickable {
     cursor: pointer;
 }
 
-.pv-big-digit.clickable:hover {
+#view-place-value .pv-big-digit.clickable:hover {
     background: #eef2ff;
     border-color: #6366f1;
     transform: translateY(-4px);
 }
 
 /* Choices Grid */
-.pv-choices-grid {
+#view-place-value .pv-choices-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
     margin-bottom: 24px;
 }
 
-.pv-choice-btn {
+#view-place-value .pv-choice-btn {
     background: white;
     border: 2.5px solid #cbd5e1;
     border-radius: 16px;
@@ -904,7 +904,7 @@
     gap: 4px;
 }
 
-.pv-choice-btn:hover:not(:disabled) {
+#view-place-value .pv-choice-btn:hover:not(:disabled) {
     background: #f8fafc;
     border-color: #6366f1;
     color: #4338ca;
@@ -912,11 +912,11 @@
     box-shadow: 0 8px 18px rgba(99, 102, 241, 0.18);
 }
 
-.pv-choice-btn:active:not(:disabled) {
+#view-place-value .pv-choice-btn:active:not(:disabled) {
     transform: translateY(0);
 }
 
-.pv-choice-btn.correct {
+#view-place-value .pv-choice-btn.correct {
     background: #ecfdf5 !important;
     border-color: #10b981 !important;
     color: #047857 !important;
@@ -924,7 +924,7 @@
     transform: scale(1.04);
 }
 
-.pv-choice-btn.wrong {
+#view-place-value .pv-choice-btn.wrong {
     background: #fff1f2 !important;
     border-color: #f43f5e !important;
     color: #be123c !important;
@@ -937,13 +937,13 @@
     75% { transform: translateX(6px); }
 }
 
-.pv-choice-sub {
+#view-place-value .pv-choice-sub {
     font-size: 0.8rem;
     font-weight: 700;
     color: #64748b;
 }
 
-.pv-feedback-box {
+#view-place-value .pv-feedback-box {
     min-height: 48px;
     padding: 12px 18px;
     border-radius: 14px;
@@ -958,23 +958,23 @@
     transition: opacity 0.25s;
 }
 
-.pv-feedback-box.show {
+#view-place-value .pv-feedback-box.show {
     opacity: 1;
 }
 
-.pv-feedback-box.correct {
+#view-place-value .pv-feedback-box.correct {
     background: #ecfdf5;
     border: 1.5px solid #a7f3d0;
     color: #065f46;
 }
 
-.pv-feedback-box.wrong {
+#view-place-value .pv-feedback-box.wrong {
     background: #fff1f2;
     border: 1.5px solid #fecdd3;
     color: #9f1239;
 }
 
-.pv-next-btn {
+#view-place-value .pv-next-btn {
     background: linear-gradient(135deg, #10b981, #059669);
     color: white;
     border: none;
@@ -991,7 +991,7 @@
     gap: 8px;
 }
 
-.pv-next-btn:hover {
+#view-place-value .pv-next-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
 }
@@ -999,14 +999,14 @@
 /* ============================================================
    3. GOLDEN RULES & REFERENCE GUIDE (القواعد الذهبية وجدول الخانات)
    ============================================================ */
-.pv-rules-grid {
+#view-place-value .pv-rules-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
     margin-bottom: 24px;
 }
 
-.pv-rule-card {
+#view-place-value .pv-rule-card {
     border-radius: 20px;
     padding: 18px 20px;
     background: white;
@@ -1015,18 +1015,18 @@
     transition: transform 0.2s;
 }
 
-.pv-rule-card:hover {
+#view-place-value .pv-rule-card:hover {
     transform: translateY(-3px);
 }
 
-.pv-rule-card.rule-ht { border-color: var(--pv-hundredthousands); background: linear-gradient(135deg, #ffffff, #fffbeb); }
-.pv-rule-card.rule-tt { border-color: var(--pv-tenthousands); background: linear-gradient(135deg, #ffffff, #fdf2f8); }
-.pv-rule-card.rule-th { border-color: var(--pv-thousands); background: linear-gradient(135deg, #ffffff, #faf5ff); }
-.pv-rule-card.rule-h  { border-color: var(--pv-hundreds); background: linear-gradient(135deg, #ffffff, #f0f9ff); }
-.pv-rule-card.rule-t  { border-color: var(--pv-tens); background: linear-gradient(135deg, #ffffff, #f0fdf4); }
-.pv-rule-card.rule-o  { border-color: var(--pv-ones); background: linear-gradient(135deg, #ffffff, #fff7ed); }
+#view-place-value .pv-rule-card.rule-ht { border-color: var(--pv-hundredthousands); background: linear-gradient(135deg, #ffffff, #fffbeb); }
+#view-place-value .pv-rule-card.rule-tt { border-color: var(--pv-tenthousands); background: linear-gradient(135deg, #ffffff, #fdf2f8); }
+#view-place-value .pv-rule-card.rule-th { border-color: var(--pv-thousands); background: linear-gradient(135deg, #ffffff, #faf5ff); }
+#view-place-value .pv-rule-card.rule-h  { border-color: var(--pv-hundreds); background: linear-gradient(135deg, #ffffff, #f0f9ff); }
+#view-place-value .pv-rule-card.rule-t  { border-color: var(--pv-tens); background: linear-gradient(135deg, #ffffff, #f0fdf4); }
+#view-place-value .pv-rule-card.rule-o  { border-color: var(--pv-ones); background: linear-gradient(135deg, #ffffff, #fff7ed); }
 
-.pv-rule-header {
+#view-place-value .pv-rule-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1035,7 +1035,7 @@
     padding-bottom: 8px;
 }
 
-.pv-rule-place-title {
+#view-place-value .pv-rule-place-title {
     font-size: 1.2rem;
     font-weight: 900;
     display: flex;
@@ -1043,7 +1043,7 @@
     gap: 8px;
 }
 
-.pv-rule-family-tag {
+#view-place-value .pv-rule-family-tag {
     font-size: 0.75rem;
     font-weight: 800;
     padding: 2px 8px;
@@ -1052,14 +1052,14 @@
     border: 1px solid rgba(0,0,0,0.15);
 }
 
-.pv-rule-body p {
+#view-place-value .pv-rule-body p {
     margin: 4px 0;
     font-size: 0.92rem;
     color: #334155;
     font-weight: 600;
 }
 
-.pv-rule-zeros {
+#view-place-value .pv-rule-zeros {
     background: rgba(255,255,255,0.7);
     padding: 6px 10px;
     border-radius: 8px;
@@ -1072,7 +1072,7 @@
     gap: 6px;
 }
 
-.pv-golden-tips-box {
+#view-place-value .pv-golden-tips-box {
     background: linear-gradient(135deg, #fef3c7, #fde68a);
     border: 2px solid #f59e0b;
     border-radius: 20px;
@@ -1080,7 +1080,7 @@
     margin-top: 20px;
 }
 
-.pv-golden-tips-title {
+#view-place-value .pv-golden-tips-title {
     font-size: 1.15rem;
     font-weight: 900;
     color: #92400e;
@@ -1090,7 +1090,7 @@
     gap: 8px;
 }
 
-.pv-golden-tips-list {
+#view-place-value .pv-golden-tips-list {
     margin: 0;
     padding-right: 20px;
     color: #78350f;
@@ -1106,13 +1106,13 @@
 /* 1. Samsung Galaxy Tab A9+ Landscape (~1200px - 1280px) & Laptops */
 @media (min-width: 901px) and (max-width: 1300px) {
     #view-place-value .pv-container,
-    #place-value-container .pv-container {
+    #view-place-value #place-value-container .pv-container {
         max-width: 1140px !important;
         padding: 16px 20px 85px;
     }
 
     #view-place-value .pv-modes-bar,
-    #place-value-container .pv-modes-bar {
+    #view-place-value #place-value-container .pv-modes-bar {
         display: grid !important;
         grid-template-columns: repeat(5, 1fr) !important;
         gap: 10px !important;
@@ -1120,92 +1120,92 @@
     }
 
     #view-place-value .pv-mode-tab,
-    #place-value-container .pv-mode-tab {
+    #view-place-value #place-value-container .pv-mode-tab {
         grid-column: auto !important;
         padding: 12px 10px;
         min-height: 70px;
     }
 
-    .pv-mode-tab-icon {
+    #view-place-value .pv-mode-tab-icon {
         font-size: 1.45rem;
     }
 
-    .pv-mode-tab-title {
+    #view-place-value .pv-mode-tab-title {
         font-size: 0.92rem;
     }
 
-    .pv-abacus-board {
+    #view-place-value .pv-abacus-board {
         gap: 10px;
     }
 
-    .pv-column-slot {
+    #view-place-value .pv-column-slot {
         padding: 14px 8px;
         border-radius: 20px;
     }
 
-    .pv-col-label {
+    #view-place-value .pv-col-label {
         font-size: 0.88rem;
         min-height: 36px;
     }
 
-    .pv-stepper-btn {
+    #view-place-value .pv-stepper-btn {
         width: 38px;
         height: 38px;
         font-size: 1.25rem;
     }
 
-    .pv-digit-display {
+    #view-place-value .pv-digit-display {
         font-size: 2.6rem;
         margin: 8px 0;
     }
 
-    .pv-discs-container {
+    #view-place-value .pv-discs-container {
         min-height: 52px;
         max-height: 66px;
         gap: 3.5px;
     }
 
-    .pv-disc {
+    #view-place-value .pv-disc {
         width: 13px;
         height: 13px;
     }
 
-    .pv-col-subvalue {
+    #view-place-value .pv-col-subvalue {
         font-size: 0.78rem;
         padding: 3px 6px;
     }
 
-    .pv-spotlight-card {
+    #view-place-value .pv-spotlight-card {
         padding: 20px 26px;
     }
 
-    .pv-spotlight-badge {
+    #view-place-value .pv-spotlight-badge {
         width: 66px;
         height: 66px;
         font-size: 2.4rem;
     }
 
-    .pv-big-number-row {
+    #view-place-value .pv-big-number-row {
         gap: 8px;
         padding: 16px 24px;
     }
 
-    .pv-big-digit {
+    #view-place-value .pv-big-digit {
         width: 56px;
         height: 70px;
         font-size: 2.8rem;
     }
 
-    .pv-comma-separator {
+    #view-place-value .pv-comma-separator {
         font-size: 2.4rem;
     }
 
-    .pv-choices-grid {
+    #view-place-value .pv-choices-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 14px;
     }
 
-    .pv-choice-btn {
+    #view-place-value .pv-choice-btn {
         padding: 16px 12px;
         font-size: 1.2rem;
         min-height: 68px;
@@ -1215,41 +1215,41 @@
 /* 2. Samsung Galaxy Tab A9+ Portrait (~800px) & Mid-size Tablets */
 @media (min-width: 641px) and (max-width: 900px) {
     #view-place-value .pv-container,
-    #place-value-container .pv-container {
+    #view-place-value #place-value-container .pv-container {
         max-width: 820px !important;
         padding: 14px 16px 90px;
     }
 
-    .pv-hero-card {
+    #view-place-value .pv-hero-card {
         padding: 18px 20px;
         border-radius: 20px;
         margin-bottom: 18px;
     }
 
-    .pv-hero-title {
+    #view-place-value .pv-hero-title {
         font-size: 1.45rem;
     }
 
-    .pv-stage-selector-bar {
+    #view-place-value .pv-stage-selector-bar {
         padding: 12px 14px;
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
     }
 
-    .pv-stage-label {
+    #view-place-value .pv-stage-label {
         font-size: 1rem;
         justify-content: center;
     }
 
-    .pv-stage-buttons {
+    #view-place-value .pv-stage-buttons {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 6px;
         width: 100%;
     }
 
-    .pv-stage-btn {
+    #view-place-value .pv-stage-btn {
         padding: 8px 6px;
         justify-content: center;
         text-align: center;
@@ -1258,16 +1258,16 @@
         min-height: 52px;
     }
 
-    .pv-stage-title {
+    #view-place-value .pv-stage-title {
         font-size: 0.85rem;
     }
 
-    .pv-stage-sub {
+    #view-place-value .pv-stage-sub {
         display: none;
     }
 
     #view-place-value .pv-modes-bar,
-    #place-value-container .pv-modes-bar {
+    #view-place-value #place-value-container .pv-modes-bar {
         display: grid !important;
         grid-template-columns: repeat(5, 1fr) !important;
         gap: 6px !important;
@@ -1275,100 +1275,100 @@
     }
 
     #view-place-value .pv-mode-tab,
-    #place-value-container .pv-mode-tab {
+    #view-place-value #place-value-container .pv-mode-tab {
         grid-column: auto !important;
         padding: 10px 4px;
         min-height: 62px;
         border-radius: 14px;
     }
 
-    .pv-mode-tab-icon {
+    #view-place-value .pv-mode-tab-icon {
         font-size: 1.25rem;
     }
 
-    .pv-mode-tab-title {
+    #view-place-value .pv-mode-tab-title {
         font-size: 0.82rem;
     }
 
-    .pv-main-card {
+    #view-place-value .pv-main-card {
         padding: 20px 16px;
         border-radius: 20px;
     }
 
-    .pv-abacus-board {
+    #view-place-value .pv-abacus-board {
         gap: 6px;
     }
 
-    .pv-column-slot {
+    #view-place-value .pv-column-slot {
         padding: 10px 4px;
         border-radius: 16px;
     }
 
-    .pv-col-label {
+    #view-place-value .pv-col-label {
         font-size: 0.78rem;
         min-height: 32px;
     }
 
-    .pv-stepper-btn {
+    #view-place-value .pv-stepper-btn {
         width: 32px;
         height: 32px;
         font-size: 1.1rem;
     }
 
-    .pv-digit-display {
+    #view-place-value .pv-digit-display {
         font-size: 2.05rem;
         margin: 4px 0;
     }
 
-    .pv-discs-container {
+    #view-place-value .pv-discs-container {
         min-height: 44px;
         max-height: 54px;
         gap: 3px;
     }
 
-    .pv-disc {
+    #view-place-value .pv-disc {
         width: 10px;
         height: 10px;
     }
 
-    .pv-col-subvalue {
+    #view-place-value .pv-col-subvalue {
         font-size: 0.68rem;
         padding: 2px 4px;
     }
 
-    .pv-spotlight-card {
+    #view-place-value .pv-spotlight-card {
         padding: 16px 20px;
         gap: 14px;
     }
 
-    .pv-spotlight-badge {
+    #view-place-value .pv-spotlight-badge {
         width: 56px;
         height: 56px;
         font-size: 2rem;
     }
 
-    .pv-big-number-row {
+    #view-place-value .pv-big-number-row {
         gap: 6px;
         padding: 12px 18px;
     }
 
-    .pv-big-digit {
+    #view-place-value .pv-big-digit {
         width: 48px;
         height: 60px;
         font-size: 2.3rem;
         border-radius: 12px;
     }
 
-    .pv-comma-separator {
+    #view-place-value .pv-comma-separator {
         font-size: 1.8rem;
     }
 
-    .pv-choices-grid {
+    #view-place-value .pv-choices-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
     }
 
-    .pv-choice-btn {
+    #view-place-value .pv-choice-btn {
         padding: 14px 10px;
         font-size: 1.1rem;
         min-height: 60px;
@@ -1378,57 +1378,57 @@
 /* 3. Mobile Phones (<= 640px) */
 @media (max-width: 640px) {
     #view-place-value .pv-container,
-    #place-value-container .pv-container {
+    #view-place-value #place-value-container .pv-container {
         padding: 8px 8px 85px !important;
     }
 
-    .pv-top-bar {
+    #view-place-value .pv-top-bar {
         margin-bottom: 12px;
         gap: 8px;
     }
 
-    .pv-back-btn {
+    #view-place-value .pv-back-btn {
         padding: 8px 12px;
         font-size: 0.85rem;
         border-radius: 12px;
     }
 
-    .pv-stats-pill {
+    #view-place-value .pv-stats-pill {
         padding: 6px 12px;
         gap: 8px;
         border-radius: 16px;
     }
 
-    .pv-stat-item {
+    #view-place-value .pv-stat-item {
         font-size: 0.88rem;
     }
 
-    .pv-stat-num {
+    #view-place-value .pv-stat-num {
         font-size: 1.05rem;
     }
 
-    .pv-hero-card {
+    #view-place-value .pv-hero-card {
         padding: 14px 12px;
         border-radius: 16px;
         margin-bottom: 12px;
     }
 
-    .pv-hero-title {
+    #view-place-value .pv-hero-title {
         font-size: 1.18rem;
         gap: 6px;
     }
 
-    .pv-hero-badge {
+    #view-place-value .pv-hero-badge {
         font-size: 0.72rem;
         padding: 2px 8px;
     }
 
-    .pv-hero-desc {
+    #view-place-value .pv-hero-desc {
         font-size: 0.82rem;
         line-height: 1.4;
     }
 
-    .pv-stage-selector-bar {
+    #view-place-value .pv-stage-selector-bar {
         padding: 10px 10px;
         flex-direction: column;
         align-items: stretch;
@@ -1437,19 +1437,19 @@
         border-radius: 16px;
     }
 
-    .pv-stage-label {
+    #view-place-value .pv-stage-label {
         font-size: 0.92rem;
         justify-content: center;
     }
 
-    .pv-stage-buttons {
+    #view-place-value .pv-stage-buttons {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 6px;
         width: 100%;
     }
 
-    .pv-stage-btn {
+    #view-place-value .pv-stage-btn {
         padding: 8px 8px;
         border-radius: 12px;
         min-height: 46px;
@@ -1457,22 +1457,22 @@
         gap: 6px;
     }
 
-    .pv-stage-icon {
+    #view-place-value .pv-stage-icon {
         font-size: 1.15rem;
     }
 
-    .pv-stage-title {
+    #view-place-value .pv-stage-title {
         font-size: 0.82rem;
         font-weight: 800;
     }
 
-    .pv-stage-sub {
+    #view-place-value .pv-stage-sub {
         display: none;
     }
 
     /* Balanced 3+2 Grid for the 5 Tabs on Phones */
     #view-place-value .pv-modes-bar,
-    #place-value-container .pv-modes-bar {
+    #view-place-value #place-value-container .pv-modes-bar {
         display: grid !important;
         grid-template-columns: repeat(6, 1fr) !important;
         gap: 6px !important;
@@ -1481,7 +1481,7 @@
     }
 
     #view-place-value .pv-mode-tab,
-    #place-value-container .pv-mode-tab {
+    #view-place-value #place-value-container .pv-mode-tab {
         padding: 8px 4px !important;
         min-height: 52px !important;
         border-radius: 12px !important;
@@ -1491,36 +1491,36 @@
     #view-place-value .pv-mode-tab:nth-child(1),
     #view-place-value .pv-mode-tab:nth-child(2),
     #view-place-value .pv-mode-tab:nth-child(3),
-    #place-value-container .pv-mode-tab:nth-child(1),
-    #place-value-container .pv-mode-tab:nth-child(2),
-    #place-value-container .pv-mode-tab:nth-child(3) {
+    #view-place-value #place-value-container .pv-mode-tab:nth-child(1),
+    #view-place-value #place-value-container .pv-mode-tab:nth-child(2),
+    #view-place-value #place-value-container .pv-mode-tab:nth-child(3) {
         grid-column: span 2 !important; /* Row 1: 3 tabs */
     }
 
     #view-place-value .pv-mode-tab:nth-child(4),
     #view-place-value .pv-mode-tab:nth-child(5),
-    #place-value-container .pv-mode-tab:nth-child(4),
-    #place-value-container .pv-mode-tab:nth-child(5) {
+    #view-place-value #place-value-container .pv-mode-tab:nth-child(4),
+    #view-place-value #place-value-container .pv-mode-tab:nth-child(5) {
         grid-column: span 3 !important; /* Row 2: 2 tabs, perfectly full-width */
     }
 
-    .pv-mode-tab-icon {
+    #view-place-value .pv-mode-tab-icon {
         font-size: 1.15rem;
     }
 
-    .pv-mode-tab-title {
+    #view-place-value .pv-mode-tab-title {
         font-size: 0.74rem;
         font-weight: 800;
         line-height: 1.2;
     }
 
-    .pv-main-card {
+    #view-place-value .pv-main-card {
         padding: 14px 10px;
         border-radius: 18px;
         margin-bottom: 16px;
     }
 
-    .pv-lab-header {
+    #view-place-value .pv-lab-header {
         flex-direction: column;
         align-items: stretch;
         text-align: center;
@@ -1528,18 +1528,18 @@
         margin-bottom: 12px;
     }
 
-    .pv-lab-title-group h3 {
+    #view-place-value .pv-lab-title-group h3 {
         font-size: 1.12rem;
         justify-content: center;
         gap: 6px;
     }
 
-    .pv-lab-title-group p {
+    #view-place-value .pv-lab-title-group p {
         font-size: 0.8rem;
         line-height: 1.35;
     }
 
-    .pv-lab-actions {
+    #view-place-value .pv-lab-actions {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -1547,8 +1547,8 @@
         width: 100%;
     }
 
-    .pv-btn-random,
-    .pv-btn-voice {
+    #view-place-value .pv-btn-random,
+    #view-place-value .pv-btn-voice {
         flex: 1 1 125px;
         max-width: 155px;
         padding: 8px 8px;
@@ -1556,59 +1556,59 @@
         justify-content: center;
     }
 
-    .pv-preset-select {
+    #view-place-value .pv-preset-select {
         width: 100%;
         font-size: 0.82rem;
         padding: 8px 10px;
         text-align: center;
     }
 
-    .pv-families-banner {
+    #view-place-value .pv-families-banner {
         gap: 6px;
         margin-bottom: 10px;
     }
 
-    .pv-family-header-card {
+    #view-place-value .pv-family-header-card {
         padding: 6px 6px;
         border-radius: 12px;
     }
 
-    .pv-family-name {
+    #view-place-value .pv-family-name {
         font-size: 0.78rem;
         gap: 4px;
         line-height: 1.2;
     }
 
-    .pv-family-sub {
+    #view-place-value .pv-family-sub {
         font-size: 0.65rem;
         line-height: 1.15;
     }
 
     /* Abacus Board on Mobile: Smooth scrolling & non-cramped touch columns */
-    .pv-abacus-board-wrapper {
+    #view-place-value .pv-abacus-board-wrapper {
         width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         padding-bottom: 6px;
     }
 
-    .pv-abacus-board {
+    #view-place-value .pv-abacus-board {
         gap: 4px;
         margin-bottom: 12px;
     }
 
-    .pv-abacus-board.cols-6 {
+    #view-place-value .pv-abacus-board.cols-6 {
         grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 3px;
     }
 
-    .pv-column-slot {
+    #view-place-value .pv-column-slot {
         padding: 8px 1px;
         border-radius: 12px;
         min-width: 0;
     }
 
-    .pv-col-label {
+    #view-place-value .pv-col-label {
         font-size: 0.68rem;
         font-weight: 800;
         min-height: 28px;
@@ -1616,7 +1616,7 @@
         text-align: center;
     }
 
-    .pv-stepper-btn {
+    #view-place-value .pv-stepper-btn {
         width: 28px;
         height: 28px;
         font-size: 1rem;
@@ -1624,25 +1624,25 @@
         border-width: 1px;
     }
 
-    .pv-digit-display {
+    #view-place-value .pv-digit-display {
         font-size: 1.65rem;
         margin: 3px 0;
         font-weight: 900;
     }
 
-    .pv-discs-container {
+    #view-place-value .pv-discs-container {
         min-height: 34px;
         max-height: 44px;
         gap: 2px;
         padding: 2px;
     }
 
-    .pv-disc {
+    #view-place-value .pv-disc {
         width: 8px;
         height: 8px;
     }
 
-    .pv-col-subvalue {
+    #view-place-value .pv-col-subvalue {
         font-size: 0.56rem;
         font-weight: 800;
         padding: 2px 2px;
@@ -1651,7 +1651,7 @@
     }
 
     /* Spotlight Card on Mobile */
-    .pv-spotlight-card {
+    #view-place-value .pv-spotlight-card {
         display: flex;
         flex-direction: column;
         align-items: stretch;
@@ -1661,7 +1661,7 @@
         margin-bottom: 14px;
     }
 
-    .pv-spotlight-info {
+    #view-place-value .pv-spotlight-info {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -1670,7 +1670,7 @@
         width: 100%;
     }
 
-    .pv-spotlight-badge {
+    #view-place-value .pv-spotlight-badge {
         width: 48px;
         height: 48px;
         font-size: 1.7rem;
@@ -1678,17 +1678,17 @@
         flex-shrink: 0;
     }
 
-    .pv-spotlight-text h4 {
+    #view-place-value .pv-spotlight-text h4 {
         font-size: 1rem;
         margin-bottom: 2px;
     }
 
-    .pv-spotlight-text p {
+    #view-place-value .pv-spotlight-text p {
         font-size: 0.82rem;
         line-height: 1.35;
     }
 
-    .pv-spotlight-trick {
+    #view-place-value .pv-spotlight-trick {
         width: 100%;
         max-width: none;
         font-size: 0.82rem;
@@ -1698,18 +1698,18 @@
     }
 
     /* Expanded Equation Bar on Mobile */
-    .pv-expanded-box {
+    #view-place-value .pv-expanded-box {
         padding: 10px 8px;
         border-radius: 14px;
         margin-bottom: 14px;
     }
 
-    .pv-expanded-label {
+    #view-place-value .pv-expanded-label {
         font-size: 0.78rem;
         margin-bottom: 6px;
     }
 
-    .pv-expanded-equation {
+    #view-place-value .pv-expanded-equation {
         font-size: 0.95rem;
         gap: 4px;
         flex-wrap: wrap;
@@ -1717,23 +1717,23 @@
         line-height: 1.8;
     }
 
-    .pv-exp-chunk {
+    #view-place-value .pv-exp-chunk {
         padding: 2px 6px;
         font-size: 0.88rem;
     }
 
-    .pv-exp-total {
+    #view-place-value .pv-exp-total {
         font-size: 1rem;
         padding: 3px 8px;
     }
 
     /* Challenge & Quiz Elements on Mobile */
-    .pv-quiz-progress {
+    #view-place-value .pv-quiz-progress {
         font-size: 0.82rem;
         margin-bottom: 10px;
     }
 
-    .pv-question-bubble {
+    #view-place-value .pv-question-bubble {
         font-size: 1.05rem;
         padding: 12px 14px;
         border-radius: 16px;
@@ -1741,7 +1741,7 @@
         line-height: 1.45;
     }
 
-    .pv-big-number-row {
+    #view-place-value .pv-big-number-row {
         gap: 4px;
         padding: 8px 10px;
         margin: 12px auto 18px;
@@ -1749,42 +1749,42 @@
         box-sizing: border-box;
     }
 
-    .pv-big-digit {
+    #view-place-value .pv-big-digit {
         width: clamp(34px, 12vw, 44px);
         height: clamp(44px, 15vw, 56px);
         font-size: clamp(1.4rem, 6vw, 2rem);
         border-radius: 10px;
     }
 
-    .pv-comma-separator {
+    #view-place-value .pv-comma-separator {
         font-size: 1.4rem;
         margin: 0;
     }
 
-    .pv-choices-grid {
+    #view-place-value .pv-choices-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
         margin-bottom: 14px;
     }
 
-    .pv-choice-btn {
+    #view-place-value .pv-choice-btn {
         padding: 10px 6px;
         min-height: 52px;
         font-size: 0.96rem;
         border-radius: 12px;
     }
 
-    .pv-choice-sub {
+    #view-place-value .pv-choice-sub {
         font-size: 0.72rem;
     }
 
-    .pv-feedback-box {
+    #view-place-value .pv-feedback-box {
         font-size: 0.92rem;
         padding: 10px 12px;
         min-height: 42px;
     }
 
-    .pv-next-btn {
+    #view-place-value .pv-next-btn {
         font-size: 1rem;
         padding: 12px 24px;
         width: 100%;
@@ -1792,26 +1792,26 @@
     }
 
     /* Golden Rules on Mobile */
-    .pv-rules-grid {
+    #view-place-value .pv-rules-grid {
         grid-template-columns: 1fr;
         gap: 10px;
     }
 
-    .pv-rule-card {
+    #view-place-value .pv-rule-card {
         padding: 12px 14px;
         border-radius: 14px;
     }
 
-    .pv-golden-tips-box {
+    #view-place-value .pv-golden-tips-box {
         padding: 14px 14px;
         border-radius: 16px;
     }
 
-    .pv-golden-tips-title {
+    #view-place-value .pv-golden-tips-title {
         font-size: 1.05rem;
     }
 
-    .pv-golden-tips-list {
+    #view-place-value .pv-golden-tips-list {
         font-size: 0.82rem;
         line-height: 1.6;
         padding-right: 16px;
@@ -1821,61 +1821,61 @@
 /* 4. Extra Small Phones (<= 380px) */
 @media (max-width: 380px) {
     #view-place-value .pv-container,
-    #place-value-container .pv-container {
+    #view-place-value #place-value-container .pv-container {
         padding: 6px 4px 80px !important;
     }
 
-    .pv-hero-title {
+    #view-place-value .pv-hero-title {
         font-size: 1.08rem;
     }
 
-    .pv-back-text {
+    #view-place-value .pv-back-text {
         display: none; /* Keep back button concise on very small screens */
     }
 
-    .pv-stage-title {
+    #view-place-value .pv-stage-title {
         font-size: 0.75rem;
     }
 
-    .pv-mode-tab-title {
+    #view-place-value .pv-mode-tab-title {
         font-size: 0.68rem;
     }
 
-    .pv-big-digit {
+    #view-place-value .pv-big-digit {
         width: 34px;
         height: 44px;
         font-size: 1.4rem;
     }
 
-    .pv-comma-separator {
+    #view-place-value .pv-comma-separator {
         font-size: 1.2rem;
     }
 
-    .pv-choice-btn {
+    #view-place-value .pv-choice-btn {
         font-size: 0.88rem;
         padding: 8px 4px;
         min-height: 48px;
     }
 
-    .pv-column-slot {
+    #view-place-value .pv-column-slot {
         min-width: 0;
         padding: 5px 1px;
     }
 
-    .pv-col-subvalue {
+    #view-place-value .pv-col-subvalue {
         font-size: 0.52rem;
         padding: 1px 1px;
     }
 
-    .pv-col-label {
+    #view-place-value .pv-col-label {
         font-size: 0.62rem;
     }
 
-    .pv-digit-display {
+    #view-place-value .pv-digit-display {
         font-size: 1.45rem;
     }
 
-    .pv-stepper-btn {
+    #view-place-value .pv-stepper-btn {
         width: 26px;
         height: 26px;
         font-size: 0.9rem;

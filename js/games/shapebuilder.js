@@ -85,11 +85,41 @@ const ShapeBuilder = {
     sidesTotal:        10,
     selectedColor:     null,
     _container:        null,
+    _timers:           [],
+    _active:           false,
+
+    _schedule: (fn, ms) => {
+        const id = setTimeout(() => {
+            ShapeBuilder._timers = ShapeBuilder._timers.filter(t => t !== id);
+            if (!ShapeBuilder._active) return;
+            fn();
+        }, ms);
+        ShapeBuilder._timers.push(id);
+        return id;
+    },
+
+    _clearTimers: () => {
+        ShapeBuilder._timers.forEach(id => clearTimeout(id));
+        ShapeBuilder._timers = [];
+    },
+
+    cleanup: () => {
+        ShapeBuilder._active = false;
+        ShapeBuilder._clearTimers();
+        if (typeof Utils !== 'undefined' && typeof Utils.stopSpeech === 'function') {
+            Utils.stopSpeech();
+        } else if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        document.querySelectorAll('.shkl-result-overlay, .shkl-streak-toast').forEach(el => el.remove());
+    },
 
     // ============================================================
     //  ENTRY — called by app.startShapeBuilder()
     // ============================================================
     init: () => {
+        ShapeBuilder.cleanup();
+        ShapeBuilder._active = true;
         // Find the container inside the section
         const section = document.getElementById('view-shape-builder');
         if (!section) return;
@@ -113,6 +143,7 @@ const ShapeBuilder = {
     //  MODE SELECTOR
     // ============================================================
     renderModeSelector: () => {
+        ShapeBuilder._clearTimers();
         ShapeBuilder.currentMode = null;
         const c = ShapeBuilder._container;
         c.innerHTML = `
@@ -211,7 +242,7 @@ const ShapeBuilder = {
         `;
 
         // Auto-speak on card load
-        setTimeout(() => ShapeBuilder.speak(s.ar), 400);
+        ShapeBuilder._schedule(() => ShapeBuilder.speak(s.ar), 400);
     },
 
     meetNav: (dir) => {
@@ -224,6 +255,7 @@ const ShapeBuilder = {
     //  MODE 2 — QUIZ: صوِّري الشكل
     // ============================================================
     initQuiz: () => {
+        ShapeBuilder._clearTimers();
         ShapeBuilder.quizRound = 0;
         ShapeBuilder.quizScore = 0;
         ShapeBuilder.quizLives = 3;
@@ -250,6 +282,7 @@ const ShapeBuilder = {
         const options = [correct, ...distractors].sort(() => Math.random() - 0.5);
 
         const c = ShapeBuilder._container;
+        if (!c) return;
         c.innerHTML = `
             <div class="shkl-shell" style="
                 background: linear-gradient(160deg, #e17055, #fdcb6e);
@@ -294,6 +327,7 @@ const ShapeBuilder = {
     },
 
     answerQuiz: (chosen, correct, btnEl) => {
+        if (btnEl && btnEl.classList.contains('disabled')) return;
         // Disable all
         document.querySelectorAll('.shkl-quiz-opt').forEach(o => o.classList.add('disabled'));
 
@@ -302,7 +336,7 @@ const ShapeBuilder = {
             ShapeBuilder.quizScore += 15;
             Utils.playSound('correct-sound');
             ShapeBuilder.showStreakToast('✅ ممتاز!');
-            setTimeout(ShapeBuilder.nextQuizRound, 1200);
+            ShapeBuilder._schedule(ShapeBuilder.nextQuizRound, 1200);
         } else {
             btnEl.classList.add('wrong');
             ShapeBuilder.quizLives--;
@@ -313,9 +347,9 @@ const ShapeBuilder = {
                 if (o.dataset.id === correct) o.classList.add('correct');
             });
             if (ShapeBuilder.quizLives <= 0) {
-                setTimeout(ShapeBuilder.showQuizResult, 1500);
+                ShapeBuilder._schedule(ShapeBuilder.showQuizResult, 1500);
             } else {
-                setTimeout(ShapeBuilder.nextQuizRound, 1600);
+                ShapeBuilder._schedule(ShapeBuilder.nextQuizRound, 1600);
             }
         }
     },
@@ -323,6 +357,9 @@ const ShapeBuilder = {
     showQuizResult: () => {
         const score = ShapeBuilder.quizScore;
         const stars = ShapeBuilder.quizWrong === 0 ? 3 : ShapeBuilder.quizWrong <= 3 ? 2 : 1;
+        if (typeof app !== 'undefined' && typeof app.addReward === 'function') {
+            app.addReward(stars, Math.max(15, Math.round(score / 5)));
+        }
         Utils.triggerConfetti();
         const wrap = document.createElement('div');
         wrap.className = 'shkl-result-overlay';
@@ -343,6 +380,7 @@ const ShapeBuilder = {
     //  MODE 3 — SIDES COUNT: العدِّي الأضلاع
     // ============================================================
     initSides: () => {
+        ShapeBuilder._clearTimers();
         ShapeBuilder.sidesScore = 0;
         ShapeBuilder.sidesRound = 0;
         ShapeBuilder.nextSidesRound();
@@ -363,8 +401,10 @@ const ShapeBuilder = {
         const options = [s.sides, ...wrongCounts].sort((a, b) => a - b);
 
         const toAr = n => ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'][n] ?? n;
+        const questionText = s.id === 'star' ? 'كم عدد رؤوس هذه النجمة؟' : 'كم عدد أضلاع هذا الشكل؟';
 
         const c = ShapeBuilder._container;
+        if (!c) return;
         c.innerHTML = `
             <div class="shkl-shell" style="
                 background: linear-gradient(160deg, #4834d4, #a29bfe);
@@ -385,7 +425,7 @@ const ShapeBuilder = {
                             ${ShapeBuilder.svgShape(s.id, s.color, 160)}
                         </svg>
                         <div class="shkl-shape-name" style="font-size:2rem;">${s.ar}</div>
-                        <div class="shkl-sides-q">كم عدد أضلاع هذا الشكل؟</div>
+                        <div class="shkl-sides-q">${questionText}</div>
                     </div>
 
                     <div class="shkl-sides-btns" id="shkl-sides-btns">
@@ -402,6 +442,7 @@ const ShapeBuilder = {
     },
 
     answerSides: (chosen, correct, btnEl) => {
+        if (btnEl && btnEl.disabled) return;
         document.querySelectorAll('.shkl-sides-btn').forEach(b => b.disabled = true);
 
         if (chosen === correct) {
@@ -409,19 +450,22 @@ const ShapeBuilder = {
             ShapeBuilder.sidesScore += 10;
             Utils.playSound('correct-sound');
             ShapeBuilder.showStreakToast('✅ صح!');
-            setTimeout(ShapeBuilder.nextSidesRound, 1100);
+            ShapeBuilder._schedule(ShapeBuilder.nextSidesRound, 1100);
         } else {
             btnEl.classList.add('wrong');
             Utils.playSound('wrong-sound');
             document.querySelectorAll('.shkl-sides-btn').forEach(b => {
                 if (parseInt(b.dataset.n) === correct) b.classList.add('correct');
             });
-            setTimeout(ShapeBuilder.nextSidesRound, 1600);
+            ShapeBuilder._schedule(ShapeBuilder.nextSidesRound, 1600);
         }
     },
 
     showSidesResult: () => {
         const stars = ShapeBuilder.sidesScore >= 90 ? 3 : ShapeBuilder.sidesScore >= 60 ? 2 : 1;
+        if (typeof app !== 'undefined' && typeof app.addReward === 'function') {
+            app.addReward(stars, Math.max(15, Math.round(ShapeBuilder.sidesScore / 4)));
+        }
         Utils.triggerConfetti();
         const wrap = document.createElement('div');
         wrap.className = 'shkl-result-overlay';
@@ -442,6 +486,7 @@ const ShapeBuilder = {
     //  MODE 4 — COLORING: لوِّني الشكل
     // ============================================================
     initColor: () => {
+        ShapeBuilder._clearTimers();
         ShapeBuilder.selectedColor = ShapeBuilder.COLORS[0].hex;
         ShapeBuilder.colorShapeIndex = Math.floor(Math.random() * ShapeBuilder.SHAPES.length);
         ShapeBuilder.renderColor();
@@ -453,6 +498,7 @@ const ShapeBuilder = {
         const s = ShapeBuilder.SHAPES[ShapeBuilder.colorShapeIndex];
         const fillColor = ShapeBuilder.selectedColor || '#dfe6e9';
         const c = ShapeBuilder._container;
+        if (!c) return;
         c.innerHTML = `
             <div class="shkl-shell" style="
                 background: linear-gradient(160deg, #00b894, #00cec9);
@@ -502,7 +548,7 @@ const ShapeBuilder = {
         if (nameTag && col) nameTag.textContent = `اللون: ${col.ar}`;
 
         // Auto-speak
-        setTimeout(() => ShapeBuilder.speak(s.ar), 400);
+        ShapeBuilder._schedule(() => ShapeBuilder.speak(s.ar), 400);
     },
 
     selectColor: (hex, ar) => {
@@ -621,6 +667,10 @@ const ShapeBuilder = {
     //  TTS
     // ============================================================
     speak: (text) => {
+        if (typeof Utils !== 'undefined' && typeof Utils.speakArabic === 'function') {
+            Utils.speakArabic(text, { rate: 0.82, pitch: 1.1 });
+            return;
+        }
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
         const utt = new SpeechSynthesisUtterance(text);
@@ -636,6 +686,6 @@ const ShapeBuilder = {
         t.className = 'shkl-streak-toast';
         t.textContent = msg;
         document.body.appendChild(t);
-        setTimeout(() => t.remove(), 1900);
+        ShapeBuilder._schedule(() => t.remove(), 1900);
     },
 };

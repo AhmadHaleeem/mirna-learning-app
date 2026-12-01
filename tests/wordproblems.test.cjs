@@ -1,8 +1,8 @@
 'use strict';
-// Run: node --test tests/wordProblems.test.cjs
+// Run: node --test tests/wordproblems.test.cjs
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const Coach = require('../js/math/wordProblemsCoach.js');
+const Coach = require('../js/math/wordproblemscoach.js');
 
 function seeded(seed) {
     return () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };

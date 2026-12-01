@@ -11,16 +11,50 @@ function getSharedAudioContext() {
 }
 
 const Utils = {
-    // Play a sound by ID (with instant Web Audio synthesized chime)
+    isMuted: () => typeof AudioCoordinator !== 'undefined' && typeof AudioCoordinator.isMuted === 'function' && AudioCoordinator.isMuted(),
+
+    // Safe HTML escaping to prevent attribute breakout / XSS in templates
+    escapeHtml: (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[ch])),
+
+    // Unbiased Fisher-Yates shuffle (returns a new shuffled copy)
+    shuffle: (items) => {
+        const arr = Array.from(items || []);
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    },
+
+    // Shared Arabic normalizer (strips diacritics/tatweel, unifies hamza/taa-marbuta/alif-maqsura)
+    normalizeArabic: (text) => String(text || '')
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .trim(),
+
+    // Play a sound by ID (instant Web Audio synthesized chime, respecting mute state)
     playSound: (id) => {
+        if (Utils.isMuted()) return;
         if (id === 'correct-sound') {
             Utils.playCorrectTone();
-        } else if (id === 'wrong-sound') {
+            return;
+        }
+        if (id === 'wrong-sound') {
             Utils.playWrongTone();
+            return;
         }
         try {
             const audio = document.getElementById(id);
-            if (audio) {
+            if (audio && audio.src) {
                 audio.currentTime = 0;
                 const p = audio.play();
                 if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -30,6 +64,7 @@ const Utils = {
 
     // Cheerful, instant success chime via Web Audio API
     playCorrectTone: () => {
+        if (Utils.isMuted()) return;
         try {
             const ctx = getSharedAudioContext();
             if (!ctx) return;
@@ -59,6 +94,7 @@ const Utils = {
 
     // Gentle soft tone for wrong answers via Web Audio API
     playWrongTone: () => {
+        if (Utils.isMuted()) return;
         try {
             const ctx = getSharedAudioContext();
             if (!ctx) return;
@@ -80,6 +116,7 @@ const Utils = {
 
     // Play a quick tick/click sound via Web Audio API (no external CDN needed)
     playTick: () => {
+        if (Utils.isMuted()) return;
         try {
             const ctx = getSharedAudioContext();
             if (!ctx) return;
@@ -100,6 +137,7 @@ const Utils = {
 
     // Play a level-up fanfare via Web Audio API
     playLevelUp: () => {
+        if (Utils.isMuted()) return;
         try {
             const ctx = getSharedAudioContext();
             if (!ctx) return;
@@ -128,9 +166,18 @@ const Utils = {
         ...options,
     }),
 
-    // Trigger Confetti Effect
+    _confettiInterval: null,
+
+    // Trigger Confetti Effect (respecting prefers-reduced-motion)
     triggerConfetti: () => {
+        if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
         if (typeof confetti === 'function') {
+            if (Utils._confettiInterval) {
+                clearInterval(Utils._confettiInterval);
+                Utils._confettiInterval = null;
+            }
             const duration = 3000;
             const animationEnd = Date.now() + duration;
             const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 2000 };
@@ -139,16 +186,18 @@ const Utils = {
                 return Math.random() * (max - min) + min;
             }
 
-            const interval = setInterval(function() {
+            Utils._confettiInterval = setInterval(function() {
                 const timeLeft = animationEnd - Date.now();
 
                 if (timeLeft <= 0) {
-                    return clearInterval(interval);
+                    clearInterval(Utils._confettiInterval);
+                    Utils._confettiInterval = null;
+                    return;
                 }
 
                 const particleCount = 50 * (timeLeft / duration);
                 confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
-                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } } ));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
             }, 250);
         }
     },
@@ -172,6 +221,32 @@ const Utils = {
                 console.warn(`تعذر حفظ البيانات: ${key}`, error);
                 return false;
             }
+        },
+        remove: (key) => {
+            try {
+                localStorage.removeItem(`mirna_app_${key}`);
+                return true;
+            } catch (error) {
+                console.warn(`تعذر حذف البيانات: ${key}`, error);
+                return false;
+            }
+        },
+        clearAppKeys: () => {
+            try {
+                const prefixes = ['mirna_', 'fw_pb_', 'plurals_game_', 'verticalMath_', 'dictation_scores', 'quran_dict_'];
+                const keysToRemove = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k && prefixes.some(p => k.startsWith(p))) {
+                        keysToRemove.push(k);
+                    }
+                }
+                keysToRemove.forEach(k => localStorage.removeItem(k));
+                return true;
+            } catch (error) {
+                console.warn('تعذر مسح بيانات التطبيق', error);
+                return false;
+            }
         }
     },
 
@@ -182,6 +257,10 @@ const Utils = {
         const title = document.getElementById('feedback-title');
         const msgEl = document.getElementById('feedback-message');
         const btn = document.getElementById('feedback-btn');
+        if (!modal || !icon || !title || !msgEl || !btn) {
+            if (onContinue) onContinue();
+            return;
+        }
 
         if (isCorrect) {
             icon.textContent = '🌟';

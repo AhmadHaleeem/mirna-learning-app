@@ -9,7 +9,7 @@ const path = require('node:path');
 const os = require('node:os');
 const { spawn } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
-const chromePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const chromePath = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => p && fs.existsSync(p)) || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const types = { '.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
 const server = http.createServer((req, res) => {
@@ -19,8 +19,8 @@ const server = http.createServer((req, res) => {
     fs.readFile(file, (err, contents) => {
         if (err) { res.writeHead(404).end(); return; }
         // Expose private state ONLY in test-server responses, never in production files.
-        if (file.endsWith('/wordProblemsCoach.js')) contents = Buffer.from(contents.toString().replace('return { init, cleanup, render,', 'window.__coachTest = { current, getState: () => state, getProgress: () => progress };\n    return { init, cleanup, render,'));
-        if (file.endsWith('/wordProblemsLab.js')) contents = Buffer.from(contents.toString().replace('    return {\n        init,', '    window.__labTest = { getState: () => state, DETECTIVE_QUESTIONS };\n    return {\n        init,'));
+        if (file.endsWith('/wordproblemscoach.js')) contents = Buffer.from(contents.toString().replace('return { init, cleanup, render,', 'window.__coachTest = { current, getState: () => state, getProgress: () => progress };\n    return { init, cleanup, render,'));
+        if (file.endsWith('/wordproblemslab.js')) contents = Buffer.from(contents.toString().replace('    return {\n        init,', '    window.__labTest = { getState: () => state, DETECTIVE_QUESTIONS };\n    return {\n        init,'));
         res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
         res.end(contents);
     });
@@ -284,7 +284,7 @@ async function checkLayout(width, height, tab = 'journey', question = false) {
     if (cdp) cdp.ws.close();
     if (chrome) { chrome.kill('SIGTERM'); await sleep(500); }
     server.close();
-    fs.rmSync(profile,{recursive:true,force:true});
+    try { fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100}); } catch (e) {}
 });
 
 

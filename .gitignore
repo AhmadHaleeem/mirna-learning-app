@@ -1,0 +1,24 @@
+# IDE & Editor files
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node / Build
+node_modules/
+dist/
+
+# Scratch / Local dumps
+scratch/
+scratch_*
+*.log
+.env
+.env.*

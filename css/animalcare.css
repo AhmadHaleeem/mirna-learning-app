@@ -3,7 +3,7 @@
    Specialized for Mirna (Grade 3 Primary)
    ============================================================ */
 
-:root {
+#view-animal-care {
     --sci-primary: #10b981;
     --sci-primary-dark: #059669;
     --sci-primary-light: #ecfdf5;
@@ -26,7 +26,7 @@
 }
 
 /* Container */
-.science-oasis-wrapper {
+#view-animal-care .science-oasis-wrapper {
     max-width: 1200px;
     margin: 0 auto;
     padding: 16px 20px 60px;
@@ -38,7 +38,7 @@
 }
 
 /* Header Top Bar */
-.sci-top-bar {
+#view-animal-care .sci-top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -52,13 +52,13 @@
     gap: 12px;
 }
 
-.sci-top-right {
+#view-animal-care .sci-top-right {
     display: flex;
     align-items: center;
     gap: 14px;
 }
 
-.sci-back-btn {
+#view-animal-care .sci-back-btn {
     background: #f1f5f9;
     color: #334155;
     border: 1.5px solid #cbd5e1;
@@ -73,17 +73,17 @@
     gap: 6px;
 }
 
-.sci-back-btn:hover {
+#view-animal-care .sci-back-btn:hover {
     background: #e2e8f0;
     transform: translateX(3px);
 }
 
-.sci-title-group {
+#view-animal-care .sci-title-group {
     display: flex;
     flex-direction: column;
 }
 
-.sci-main-title {
+#view-animal-care .sci-main-title {
     margin: 0;
     font-size: 1.35rem;
     font-weight: 900;
@@ -93,7 +93,7 @@
     gap: 8px;
 }
 
-.sci-sub-badge {
+#view-animal-care .sci-sub-badge {
     font-size: 0.85rem;
     font-weight: 700;
     color: #059669;
@@ -105,13 +105,13 @@
     width: fit-content;
 }
 
-.sci-top-left {
+#view-animal-care .sci-top-left {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.sci-star-badge {
+#view-animal-care .sci-star-badge {
     background: linear-gradient(135deg, #fef3c7, #fde68a);
     border: 2px solid #f59e0b;
     color: #b45309;
@@ -125,7 +125,7 @@
     box-shadow: 0 4px 10px rgba(245, 158, 11, 0.18);
 }
 
-.sci-sound-btn {
+#view-animal-care .sci-sound-btn {
     background: #ecfdf5;
     color: #047857;
     border: 1.5px solid #a7f3d0;
@@ -140,11 +140,11 @@
     gap: 6px;
 }
 
-.sci-sound-btn:hover {
+#view-animal-care .sci-sound-btn:hover {
     background: #d1fae5;
 }
 
-.sci-voice-studio-btn {
+#view-animal-care .sci-voice-studio-btn {
     background: linear-gradient(135deg, #6366f1, #8b5cf6);
     color: white;
     border: none;
@@ -160,18 +160,18 @@
     box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
 }
 
-.sci-voice-studio-btn:hover {
+#view-animal-care .sci-voice-studio-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(99, 102, 241, 0.38);
     background: linear-gradient(135deg, #4f46e5, #7c3aed);
 }
 
-.sci-voice-studio-btn.active-ai {
+#view-animal-care .sci-voice-studio-btn.active-ai {
     background: linear-gradient(135deg, #059669, #10b981);
     box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
 }
 
-.sci-voice-status-pill {
+#view-animal-care .sci-voice-status-pill {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -182,7 +182,7 @@
     background: rgba(255, 255, 255, 0.25);
 }
 
-.sci-voice-live-badge {
+#view-animal-care .sci-voice-live-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -194,25 +194,25 @@
     animation: sciPulseGlow 1.5s infinite;
 }
 
-.sci-voice-live-badge.loading {
+#view-animal-care .sci-voice-live-badge.loading {
     background: #fef3c7;
     color: #b45309;
     border: 1px solid #fcd34d;
 }
 
-.sci-voice-live-badge.ai {
+#view-animal-care .sci-voice-live-badge.ai {
     background: #eff6ff;
     color: #1d4ed8;
     border: 1.5px solid #93c5fd;
 }
 
-.sci-voice-live-badge.studio {
+#view-animal-care .sci-voice-live-badge.studio {
     background: #ecfdf5;
     color: #047857;
     border: 1.5px solid #6ee7b7;
 }
 
-.sci-voice-live-badge.tts {
+#view-animal-care .sci-voice-live-badge.tts {
     background: #fdf2f8;
     color: #be185d;
     border: 1.5px solid #fbcfe8;
@@ -224,7 +224,7 @@
 }
 
 /* Hero Welcome Banner */
-.sci-hero-banner {
+#view-animal-care .sci-hero-banner {
     background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 50%, #fdf4ff 100%);
     border: 2.5px solid #a7f3d0;
     border-radius: 24px;
@@ -235,7 +235,7 @@
     box-shadow: var(--sci-shadow);
 }
 
-.sci-hero-glow {
+#view-animal-care .sci-hero-glow {
     position: absolute;
     top: -50px;
     left: -50px;
@@ -246,7 +246,7 @@
     pointer-events: none;
 }
 
-.sci-hero-content {
+#view-animal-care .sci-hero-content {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -256,14 +256,14 @@
     z-index: 1;
 }
 
-.sci-hero-text h1 {
+#view-animal-care .sci-hero-text h1 {
     margin: 0 0 8px 0;
     font-size: 1.65rem;
     font-weight: 900;
     color: #065f46;
 }
 
-.sci-hero-text p {
+#view-animal-care .sci-hero-text p {
     margin: 0;
     font-size: 1.05rem;
     line-height: 1.6;
@@ -271,14 +271,14 @@
     max-width: 680px;
 }
 
-.sci-hero-actions {
+#view-animal-care .sci-hero-actions {
     display: flex;
     gap: 10px;
     align-items: center;
     flex-wrap: wrap;
 }
 
-.sci-btn-listen-welcome {
+#view-animal-care .sci-btn-listen-welcome {
     background: white;
     border: 2px solid #10b981;
     color: #047857;
@@ -294,13 +294,13 @@
     gap: 8px;
 }
 
-.sci-btn-listen-welcome:hover {
+#view-animal-care .sci-btn-listen-welcome:hover {
     background: #ecfdf5;
     transform: translateY(-2px);
 }
 
 /* Nav Tabs */
-.sci-nav-tabs {
+#view-animal-care .sci-nav-tabs {
     display: flex;
     gap: 10px;
     margin-bottom: 24px;
@@ -308,7 +308,7 @@
     padding-bottom: 6px;
 }
 
-.sci-tab-btn {
+#view-animal-care .sci-tab-btn {
     background: white;
     border: 2px solid #e2e8f0;
     border-radius: 16px;
@@ -325,13 +325,13 @@
     box-shadow: 0 2px 5px rgba(0,0,0,0.03);
 }
 
-.sci-tab-btn:hover {
+#view-animal-care .sci-tab-btn:hover {
     color: #0f172a;
     border-color: #cbd5e1;
     transform: translateY(-2px);
 }
 
-.sci-tab-btn.active {
+#view-animal-care .sci-tab-btn.active {
     background: linear-gradient(135deg, #10b981, #059669);
     border-color: #059669;
     color: white;
@@ -339,12 +339,12 @@
 }
 
 /* View Sections */
-.sci-view-panel {
+#view-animal-care .sci-view-panel {
     display: none;
     animation: sciFadeIn 0.3s ease;
 }
 
-.sci-view-panel.active {
+#view-animal-care .sci-view-panel.active {
     display: block;
 }
 
@@ -354,7 +354,7 @@
 }
 
 /* Section Header */
-.sci-section-heading {
+#view-animal-care .sci-section-heading {
     background: white;
     padding: 18px 24px;
     border-radius: 20px;
@@ -368,7 +368,7 @@
     gap: 12px;
 }
 
-.sci-heading-info h2 {
+#view-animal-care .sci-heading-info h2 {
     margin: 0 0 4px 0;
     font-size: 1.35rem;
     font-weight: 900;
@@ -378,13 +378,13 @@
     gap: 8px;
 }
 
-.sci-heading-info p {
+#view-animal-care .sci-heading-info p {
     margin: 0;
     font-size: 0.95rem;
     color: #64748b;
 }
 
-.sci-progress-badge {
+#view-animal-care .sci-progress-badge {
     background: #f1f5f9;
     border: 2px solid #cbd5e1;
     color: #334155;
@@ -397,14 +397,14 @@
 /* ============================================================
    Game 1: Categorization Boxes (لعبة تصنيف البطاقات الأربعة)
    ============================================================ */
-.sci-categories-grid {
+#view-animal-care .sci-categories-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin-bottom: 24px;
 }
 
-.sci-category-box {
+#view-animal-care .sci-category-box {
     background: white;
     border-radius: 20px;
     padding: 18px 14px;
@@ -417,49 +417,49 @@
     position: relative;
 }
 
-.sci-category-box.drag-over {
+#view-animal-care .sci-category-box.drag-over {
     transform: scale(1.02);
     border-style: solid;
     box-shadow: 0 12px 28px rgba(0,0,0,0.12);
 }
 
 /* Pastel theme for each box */
-.sci-box-mom {
+#view-animal-care .sci-box-mom {
     background: var(--sci-mom-bg);
     border-color: var(--sci-mom-border);
 }
-.sci-box-mom .sci-cat-title { color: var(--sci-mom-text); }
-.sci-box-mom .sci-cat-icon { background: #ffe4e6; }
+#view-animal-care .sci-box-mom .sci-cat-title { color: var(--sci-mom-text); }
+#view-animal-care .sci-box-mom .sci-cat-icon { background: #ffe4e6; }
 
-.sci-box-dad {
+#view-animal-care .sci-box-dad {
     background: var(--sci-dad-bg);
     border-color: var(--sci-dad-border);
 }
-.sci-box-dad .sci-cat-title { color: var(--sci-dad-text); }
-.sci-box-dad .sci-cat-icon { background: #dbeafe; }
+#view-animal-care .sci-box-dad .sci-cat-title { color: var(--sci-dad-text); }
+#view-animal-care .sci-box-dad .sci-cat-icon { background: #dbeafe; }
 
-.sci-box-both {
+#view-animal-care .sci-box-both {
     background: var(--sci-both-bg);
     border-color: var(--sci-both-border);
 }
-.sci-box-both .sci-cat-title { color: var(--sci-both-text); }
-.sci-box-both .sci-cat-icon { background: #ede9fe; }
+#view-animal-care .sci-box-both .sci-cat-title { color: var(--sci-both-text); }
+#view-animal-care .sci-box-both .sci-cat-icon { background: #ede9fe; }
 
-.sci-box-self {
+#view-animal-care .sci-box-self {
     background: var(--sci-self-bg);
     border-color: var(--sci-self-border);
 }
-.sci-box-self .sci-cat-title { color: var(--sci-self-text); }
-.sci-box-self .sci-cat-icon { background: #d1fae5; }
+#view-animal-care .sci-box-self .sci-cat-title { color: var(--sci-self-text); }
+#view-animal-care .sci-box-self .sci-cat-icon { background: #d1fae5; }
 
-.sci-cat-header {
+#view-animal-care .sci-cat-header {
     display: flex;
     align-items: center;
     gap: 8px;
     margin-bottom: 8px;
 }
 
-.sci-cat-icon {
+#view-animal-care .sci-cat-icon {
     width: 38px;
     height: 38px;
     border-radius: 12px;
@@ -469,27 +469,27 @@
     font-size: 1.3rem;
 }
 
-.sci-cat-title {
+#view-animal-care .sci-cat-title {
     font-size: 1.1rem;
     font-weight: 900;
     margin: 0;
 }
 
-.sci-cat-desc {
+#view-animal-care .sci-cat-desc {
     font-size: 0.8rem;
     color: #475569;
     margin: 0 0 12px 0;
     line-height: 1.4;
 }
 
-.sci-cat-items {
+#view-animal-care .sci-cat-items {
     display: flex;
     flex-direction: column;
     gap: 10px;
     flex-grow: 1;
 }
 
-.sci-cat-placeholder {
+#view-animal-care .sci-cat-placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -504,7 +504,7 @@
 }
 
 /* Animal Cards Deck */
-.sci-cards-deck-wrapper {
+#view-animal-care .sci-cards-deck-wrapper {
     background: white;
     border-radius: 22px;
     padding: 20px 24px;
@@ -513,7 +513,7 @@
     margin-bottom: 24px;
 }
 
-.sci-deck-header {
+#view-animal-care .sci-deck-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -522,7 +522,7 @@
     gap: 10px;
 }
 
-.sci-deck-title {
+#view-animal-care .sci-deck-title {
     margin: 0;
     font-size: 1.15rem;
     font-weight: 900;
@@ -532,7 +532,7 @@
     gap: 8px;
 }
 
-.sci-deck-hint {
+#view-animal-care .sci-deck-hint {
     font-size: 0.88rem;
     color: #64748b;
     background: #f8fafc;
@@ -541,14 +541,14 @@
     border: 1px solid #e2e8f0;
 }
 
-.sci-cards-grid {
+#view-animal-care .sci-cards-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 14px;
 }
 
 /* Individual Animal Card */
-.sci-animal-card {
+#view-animal-care .sci-animal-card {
     background: #f8fafc;
     border: 2px solid #cbd5e1;
     border-radius: 18px;
@@ -562,36 +562,36 @@
     user-select: none;
 }
 
-.sci-animal-card:active {
+#view-animal-care .sci-animal-card:active {
     cursor: grabbing;
 }
 
-.sci-animal-card:hover {
+#view-animal-care .sci-animal-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 20px rgba(0,0,0,0.08);
     border-color: #94a3b8;
 }
 
-.sci-animal-card.selected-for-move {
+#view-animal-care .sci-animal-card.selected-for-move {
     border-color: #2563eb;
     background: #eff6ff;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
     transform: scale(1.03);
 }
 
-.sci-animal-top {
+#view-animal-care .sci-animal-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.sci-animal-avatar {
+#view-animal-care .sci-animal-avatar {
     font-size: 2.2rem;
     line-height: 1;
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
 }
 
-.sci-speak-btn {
+#view-animal-care .sci-speak-btn {
     background: white;
     border: 1.5px solid #cbd5e1;
     border-radius: 50%;
@@ -606,28 +606,28 @@
     color: #475569;
 }
 
-.sci-speak-btn:hover {
+#view-animal-care .sci-speak-btn:hover {
     background: #ecfdf5;
     border-color: #10b981;
     color: #059669;
     transform: scale(1.1);
 }
 
-.sci-animal-name {
+#view-animal-care .sci-animal-name {
     margin: 0;
     font-size: 1.1rem;
     font-weight: 800;
     color: #0f172a;
 }
 
-.sci-animal-fact {
+#view-animal-care .sci-animal-fact {
     margin: 0;
     font-size: 0.85rem;
     color: #475569;
     line-height: 1.45;
 }
 
-.sci-animal-period {
+#view-animal-care .sci-animal-period {
     font-size: 0.78rem;
     font-weight: 800;
     color: #047857;
@@ -641,7 +641,7 @@
 }
 
 /* Quick destination buttons for touch tablets */
-.sci-card-assign-row {
+#view-animal-care .sci-card-assign-row {
     display: flex;
     gap: 4px;
     margin-top: 6px;
@@ -649,7 +649,7 @@
     border-top: 1px dashed #e2e8f0;
 }
 
-.sci-assign-btn {
+#view-animal-care .sci-assign-btn {
     flex: 1;
     border: none;
     border-radius: 8px;
@@ -662,18 +662,18 @@
     text-align: center;
 }
 
-.sci-assign-mom { background: #ffe4e6; color: #be123c; }
-.sci-assign-dad { background: #dbeafe; color: #1d4ed8; }
-.sci-assign-both { background: #ede9fe; color: #6d28d9; }
-.sci-assign-self { background: #d1fae5; color: #047857; }
+#view-animal-care .sci-assign-mom { background: #ffe4e6; color: #be123c; }
+#view-animal-care .sci-assign-dad { background: #dbeafe; color: #1d4ed8; }
+#view-animal-care .sci-assign-both { background: #ede9fe; color: #6d28d9; }
+#view-animal-care .sci-assign-self { background: #d1fae5; color: #047857; }
 
-.sci-assign-btn:hover {
+#view-animal-care .sci-assign-btn:hover {
     filter: brightness(0.95);
     transform: translateY(-1px);
 }
 
 /* Placed Animal Card inside Category */
-.sci-placed-card {
+#view-animal-care .sci-placed-card {
     background: white;
     border-radius: 14px;
     padding: 10px 12px;
@@ -691,33 +691,33 @@
     100% { transform: scale(1); opacity: 1; }
 }
 
-.sci-placed-info {
+#view-animal-care .sci-placed-info {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.sci-placed-emoji {
+#view-animal-care .sci-placed-emoji {
     font-size: 1.5rem;
 }
 
-.sci-placed-text {
+#view-animal-care .sci-placed-text {
     display: flex;
     flex-direction: column;
 }
 
-.sci-placed-name {
+#view-animal-care .sci-placed-name {
     font-size: 0.95rem;
     font-weight: 800;
     color: #1e293b;
 }
 
-.sci-placed-detail {
+#view-animal-care .sci-placed-detail {
     font-size: 0.75rem;
     color: #64748b;
 }
 
-.sci-undo-btn {
+#view-animal-care .sci-undo-btn {
     background: #f1f5f9;
     border: none;
     border-radius: 50%;
@@ -732,7 +732,7 @@
     transition: all 0.15s;
 }
 
-.sci-undo-btn:hover {
+#view-animal-care .sci-undo-btn:hover {
     background: #fee2e2;
     color: #ef4444;
 }
@@ -740,7 +740,7 @@
 /* ============================================================
    Game 2: Smart Time Ruler (مسطرة الزمن الذكية)
    ============================================================ */
-.sci-ruler-container {
+#view-animal-care .sci-ruler-container {
     background: white;
     border-radius: 24px;
     padding: 26px 28px;
@@ -749,31 +749,31 @@
     margin-bottom: 24px;
 }
 
-.sci-ruler-intro {
+#view-animal-care .sci-ruler-intro {
     margin-bottom: 24px;
     text-align: center;
 }
 
-.sci-ruler-intro h3 {
+#view-animal-care .sci-ruler-intro h3 {
     margin: 0 0 6px 0;
     font-size: 1.35rem;
     font-weight: 900;
     color: #065f46;
 }
 
-.sci-ruler-intro p {
+#view-animal-care .sci-ruler-intro p {
     margin: 0;
     font-size: 0.98rem;
     color: #64748b;
 }
 
 /* Slider Track */
-.sci-slider-wrapper {
+#view-animal-care .sci-slider-wrapper {
     position: relative;
     margin: 40px 10px 50px;
 }
 
-.sci-timeline-slider {
+#view-animal-care .sci-timeline-slider {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
@@ -785,7 +785,7 @@
     box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
 }
 
-.sci-timeline-slider::-webkit-slider-thumb {
+#view-animal-care .sci-timeline-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
     width: 34px;
@@ -798,11 +798,11 @@
     transition: all 0.15s;
 }
 
-.sci-timeline-slider::-webkit-slider-thumb:hover {
+#view-animal-care .sci-timeline-slider::-webkit-slider-thumb:hover {
     transform: scale(1.15);
 }
 
-.sci-timeline-slider::-moz-range-thumb {
+#view-animal-care .sci-timeline-slider::-moz-range-thumb {
     width: 34px;
     height: 34px;
     border-radius: 50%;
@@ -814,14 +814,14 @@
 }
 
 /* Milestones along slider */
-.sci-ruler-milestones {
+#view-animal-care .sci-ruler-milestones {
     display: flex;
     justify-content: space-between;
     margin-top: 14px;
     position: relative;
 }
 
-.sci-milestone-point {
+#view-animal-care .sci-milestone-point {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -831,24 +831,24 @@
     text-align: center;
 }
 
-.sci-milestone-point:hover {
+#view-animal-care .sci-milestone-point:hover {
     transform: translateY(-2px);
 }
 
-.sci-milestone-point.active .ms-label {
+#view-animal-care .sci-milestone-point.active .ms-label {
     color: #065f46;
     font-weight: 900;
     transform: scale(1.08);
 }
 
-.sci-milestone-point.active .ms-dot {
+#view-animal-care .sci-milestone-point.active .ms-dot {
     background: #10b981;
     border-color: #047857;
     transform: scale(1.25);
     box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
 }
 
-.ms-dot {
+#view-animal-care .ms-dot {
     width: 14px;
     height: 14px;
     border-radius: 50%;
@@ -858,20 +858,20 @@
     transition: all 0.2s;
 }
 
-.ms-label {
+#view-animal-care .ms-label {
     font-size: 0.88rem;
     font-weight: 700;
     color: #475569;
     transition: all 0.2s;
 }
 
-.ms-sub {
+#view-animal-care .ms-sub {
     font-size: 0.72rem;
     color: #94a3b8;
 }
 
 /* Active Milestone Showcase */
-.sci-milestone-display-card {
+#view-animal-care .sci-milestone-display-card {
     background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%);
     border: 2px solid #86efac;
     border-radius: 20px;
@@ -880,7 +880,7 @@
     box-shadow: var(--sci-shadow);
 }
 
-.sci-ms-card-header {
+#view-animal-care .sci-ms-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -889,13 +889,13 @@
     gap: 10px;
 }
 
-.sci-ms-title-group {
+#view-animal-care .sci-ms-title-group {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.sci-ms-badge {
+#view-animal-care .sci-ms-badge {
     background: #10b981;
     color: white;
     font-size: 0.95rem;
@@ -904,20 +904,20 @@
     border-radius: 999px;
 }
 
-.sci-ms-subtitle {
+#view-animal-care .sci-ms-subtitle {
     margin: 0;
     font-size: 1.15rem;
     font-weight: 800;
     color: #1e293b;
 }
 
-.sci-ms-animals-grid {
+#view-animal-care .sci-ms-animals-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 16px;
 }
 
-.sci-ms-animal-item {
+#view-animal-care .sci-ms-animal-item {
     background: white;
     border: 2px solid #bbf7d0;
     border-radius: 18px;
@@ -929,21 +929,21 @@
     transition: all 0.2s;
 }
 
-.sci-ms-animal-item:hover {
+#view-animal-care .sci-ms-animal-item:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(0,0,0,0.06);
 }
 
-.sci-ms-animal-emoji {
+#view-animal-care .sci-ms-animal-emoji {
     font-size: 2.4rem;
     line-height: 1;
 }
 
-.sci-ms-animal-content {
+#view-animal-care .sci-ms-animal-content {
     flex: 1;
 }
 
-.sci-ms-animal-name {
+#view-animal-care .sci-ms-animal-name {
     margin: 0 0 4px 0;
     font-size: 1.15rem;
     font-weight: 900;
@@ -953,21 +953,21 @@
     align-items: center;
 }
 
-.sci-ms-animal-rule {
+#view-animal-care .sci-ms-animal-rule {
     font-size: 0.82rem;
     font-weight: 800;
     padding: 2px 8px;
     border-radius: 6px;
 }
 
-.sci-ms-animal-text {
+#view-animal-care .sci-ms-animal-text {
     margin: 0;
     font-size: 0.88rem;
     color: #334155;
     line-height: 1.5;
 }
 
-.sci-ms-why-box {
+#view-animal-care .sci-ms-why-box {
     margin-top: 18px;
     background: white;
     border-radius: 14px;
@@ -981,13 +981,13 @@
 /* ============================================================
    Encyclopedia (موسوعة المستكشفة الكاملة)
    ============================================================ */
-.sci-encyclopedia-grid {
+#view-animal-care .sci-encyclopedia-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 18px;
 }
 
-.sci-enc-card {
+#view-animal-care .sci-enc-card {
     background: white;
     border-radius: 20px;
     padding: 18px;
@@ -1001,44 +1001,44 @@
     overflow: hidden;
 }
 
-.sci-enc-card:hover {
+#view-animal-care .sci-enc-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--sci-shadow-hover);
     border-color: #a7f3d0;
 }
 
-.sci-enc-top {
+#view-animal-care .sci-enc-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.sci-enc-emoji {
+#view-animal-care .sci-enc-emoji {
     font-size: 2.6rem;
     line-height: 1;
 }
 
-.sci-enc-name {
+#view-animal-care .sci-enc-name {
     margin: 0;
     font-size: 1.25rem;
     font-weight: 900;
     color: #0f172a;
 }
 
-.sci-enc-tag-row {
+#view-animal-care .sci-enc-tag-row {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
 }
 
-.sci-enc-tag {
+#view-animal-care .sci-enc-tag {
     font-size: 0.78rem;
     font-weight: 800;
     padding: 3px 10px;
     border-radius: 999px;
 }
 
-.sci-enc-desc {
+#view-animal-care .sci-enc-desc {
     margin: 0;
     font-size: 0.92rem;
     line-height: 1.55;
@@ -1046,7 +1046,7 @@
     flex-grow: 1;
 }
 
-.sci-enc-speak-btn {
+#view-animal-care .sci-enc-speak-btn {
     background: #ecfdf5;
     color: #047857;
     border: 1.5px solid #a7f3d0;
@@ -1063,7 +1063,7 @@
     margin-top: 4px;
 }
 
-.sci-enc-speak-btn:hover {
+#view-animal-care .sci-enc-speak-btn:hover {
     background: #d1fae5;
     transform: scale(1.02);
 }
@@ -1071,7 +1071,7 @@
 /* ============================================================
    Celebration & Certificate (الشهادة الملكية والاحتفال)
    ============================================================ */
-.sci-cert-container {
+#view-animal-care .sci-cert-container {
     background: white;
     border-radius: 28px;
     padding: 32px 36px;
@@ -1082,7 +1082,7 @@
     overflow: hidden;
 }
 
-.sci-cert-frame {
+#view-animal-care .sci-cert-frame {
     border: 4px double #d97706;
     border-radius: 20px;
     padding: 28px;
@@ -1091,7 +1091,7 @@
     position: relative;
 }
 
-.sci-cert-badge-top {
+#view-animal-care .sci-cert-badge-top {
     font-size: 3rem;
     margin-bottom: 6px;
     animation: sciBounce 1.5s infinite alternate ease-in-out;
@@ -1102,7 +1102,7 @@
     100% { transform: translateY(-8px); }
 }
 
-.sci-cert-ministry {
+#view-animal-care .sci-cert-ministry {
     font-size: 0.95rem;
     font-weight: 800;
     color: #78350f;
@@ -1110,20 +1110,20 @@
     margin: 0 0 4px 0;
 }
 
-.sci-cert-title {
+#view-animal-care .sci-cert-title {
     font-size: 2rem;
     font-weight: 900;
     color: #92400e;
     margin: 0 0 16px 0;
 }
 
-.sci-cert-text-intro {
+#view-animal-care .sci-cert-text-intro {
     font-size: 1.1rem;
     color: #451a03;
     margin: 0 0 12px 0;
 }
 
-.sci-cert-name {
+#view-animal-care .sci-cert-name {
     font-size: 2.5rem;
     font-weight: 900;
     color: #065f46;
@@ -1134,7 +1134,7 @@
     text-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
-.sci-cert-title-honor {
+#view-animal-care .sci-cert-title-honor {
     font-size: 1.35rem;
     font-weight: 900;
     color: #d97706;
@@ -1146,7 +1146,7 @@
     margin-bottom: 18px;
 }
 
-.sci-cert-desc {
+#view-animal-care .sci-cert-desc {
     font-size: 1.1rem;
     line-height: 1.7;
     color: #334155;
@@ -1154,7 +1154,7 @@
     margin: 0 auto 24px auto;
 }
 
-.sci-cert-footer {
+#view-animal-care .sci-cert-footer {
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -1165,7 +1165,7 @@
     gap: 16px;
 }
 
-.sci-cert-stamp {
+#view-animal-care .sci-cert-stamp {
     width: 90px;
     height: 90px;
     border-radius: 50%;
@@ -1181,7 +1181,7 @@
     background: rgba(16, 185, 129, 0.06);
 }
 
-.sci-cert-actions {
+#view-animal-care .sci-cert-actions {
     display: flex;
     justify-content: center;
     gap: 14px;
@@ -1189,7 +1189,7 @@
     flex-wrap: wrap;
 }
 
-.sci-cert-btn {
+#view-animal-care .sci-cert-btn {
     border: none;
     border-radius: 16px;
     padding: 12px 26px;
@@ -1204,28 +1204,28 @@
     box-shadow: 0 4px 14px rgba(0,0,0,0.1);
 }
 
-.sci-btn-print {
+#view-animal-care .sci-btn-print {
     background: linear-gradient(135deg, #10b981, #059669);
     color: white;
 }
 
-.sci-btn-print:hover {
+#view-animal-care .sci-btn-print:hover {
     background: linear-gradient(135deg, #059669, #047857);
     transform: translateY(-2px);
 }
 
-.sci-btn-restart {
+#view-animal-care .sci-btn-restart {
     background: #f1f5f9;
     color: #334155;
     border: 1.5px solid #cbd5e1;
 }
 
-.sci-btn-restart:hover {
+#view-animal-care .sci-btn-restart:hover {
     background: #e2e8f0;
 }
 
 /* Canvas Confetti Layer */
-#sci-confetti-canvas {
+#view-animal-care #sci-confetti-canvas {
     position: fixed;
     top: 0;
     left: 0;
@@ -1237,7 +1237,7 @@
 }
 
 /* Toast Message */
-.sci-toast {
+#view-animal-care .sci-toast {
     position: fixed;
     bottom: 30px;
     left: 50%;
@@ -1258,25 +1258,25 @@
     pointer-events: none;
 }
 
-.sci-toast.show {
+#view-animal-care .sci-toast.show {
     transform: translateX(-50%) translateY(0);
     opacity: 1;
 }
 
-.sci-toast.toast-success { background: #047857; }
-.sci-toast.toast-hint { background: #1e293b; }
+#view-animal-care .sci-toast.toast-success { background: #047857; }
+#view-animal-care .sci-toast.toast-hint { background: #1e293b; }
 
 
 
 /* ============================================================
    Challenge 3: Interactive Smart Quiz (مسابقة المستكشفة الذكية)
    ============================================================ */
-.sci-quiz-container {
+#view-animal-care .sci-quiz-container {
     max-width: 860px;
     margin: 0 auto;
 }
 
-.sci-quiz-stats-bar {
+#view-animal-care .sci-quiz-stats-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1290,7 +1290,7 @@
     gap: 12px;
 }
 
-.sci-quiz-stat-item {
+#view-animal-care .sci-quiz-stat-item {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1298,7 +1298,7 @@
     font-weight: 800;
 }
 
-.sci-quiz-stat-badge {
+#view-animal-care .sci-quiz-stat-badge {
     background: #ecfdf5;
     color: #065f46;
     padding: 4px 12px;
@@ -1306,7 +1306,7 @@
     border: 1px solid #a7f3d0;
 }
 
-.sci-quiz-streak-badge {
+#view-animal-care .sci-quiz-streak-badge {
     background: #fff7ed;
     color: #c2410c;
     padding: 4px 12px;
@@ -1314,7 +1314,7 @@
     border: 1px solid #fed7aa;
 }
 
-.sci-quiz-progress-track {
+#view-animal-care .sci-quiz-progress-track {
     width: 100%;
     height: 10px;
     background: #e2e8f0;
@@ -1323,14 +1323,14 @@
     margin-bottom: 22px;
 }
 
-.sci-quiz-progress-fill {
+#view-animal-care .sci-quiz-progress-fill {
     height: 100%;
     background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1);
     border-radius: 20px;
     transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.sci-quiz-card {
+#view-animal-care .sci-quiz-card {
     background: white;
     border-radius: 24px;
     padding: 30px 28px;
@@ -1346,7 +1346,7 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-.sci-quiz-card-header {
+#view-animal-care .sci-quiz-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1355,7 +1355,7 @@
     gap: 12px;
 }
 
-.sci-quiz-type-badge {
+#view-animal-care .sci-quiz-type-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -1368,13 +1368,13 @@
     border: 1.5px solid #bfdbfe;
 }
 
-.sci-quiz-actions-top {
+#view-animal-care .sci-quiz-actions-top {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.sci-quiz-btn-audio {
+#view-animal-care .sci-quiz-btn-audio {
     background: #ecfdf5;
     color: #047857;
     border: 1.5px solid #a7f3d0;
@@ -1389,13 +1389,13 @@
     gap: 6px;
 }
 
-.sci-quiz-btn-audio:hover {
+#view-animal-care .sci-quiz-btn-audio:hover {
     background: #d1fae5;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
 }
 
-.sci-quiz-btn-hint {
+#view-animal-care .sci-quiz-btn-hint {
     background: #fffbeb;
     color: #b45309;
     border: 1.5px solid #fde68a;
@@ -1410,13 +1410,13 @@
     gap: 6px;
 }
 
-.sci-quiz-btn-hint:hover {
+#view-animal-care .sci-quiz-btn-hint:hover {
     background: #fef3c7;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
 }
 
-.sci-quiz-hint-box {
+#view-animal-care .sci-quiz-hint-box {
     background: #fffbeb;
     border: 2px dashed #f59e0b;
     border-radius: 18px;
@@ -1433,12 +1433,12 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-.sci-quiz-hint-icon {
+#view-animal-care .sci-quiz-hint-icon {
     font-size: 1.6rem;
     flex-shrink: 0;
 }
 
-.sci-quiz-hint-text {
+#view-animal-care .sci-quiz-hint-text {
     font-size: 1rem;
     color: #92400e;
     font-weight: 700;
@@ -1446,11 +1446,11 @@
     margin: 0;
 }
 
-.sci-quiz-question-box {
+#view-animal-care .sci-quiz-question-box {
     margin-bottom: 26px;
 }
 
-.sci-quiz-question-title {
+#view-animal-care .sci-quiz-question-title {
     font-size: 1.35rem;
     font-weight: 900;
     color: #0f172a;
@@ -1458,14 +1458,14 @@
     margin: 0;
 }
 
-.sci-quiz-options-grid {
+#view-animal-care .sci-quiz-options-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 12px;
     margin-bottom: 24px;
 }
 
-.sci-quiz-option-btn {
+#view-animal-care .sci-quiz-option-btn {
     background: #f8fafc;
     border: 2px solid #e2e8f0;
     border-radius: 18px;
@@ -1484,14 +1484,14 @@
     box-sizing: border-box;
 }
 
-.sci-quiz-option-btn:hover:not(:disabled) {
+#view-animal-care .sci-quiz-option-btn:hover:not(:disabled) {
     background: white;
     border-color: #3b82f6;
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(59, 130, 246, 0.15);
 }
 
-.sci-quiz-option-btn.correct {
+#view-animal-care .sci-quiz-option-btn.correct {
     background: #ecfdf5 !important;
     border-color: #10b981 !important;
     color: #065f46 !important;
@@ -1499,24 +1499,24 @@
     transform: scale(1.01);
 }
 
-.sci-quiz-option-btn.incorrect {
+#view-animal-care .sci-quiz-option-btn.incorrect {
     background: #fff1f2 !important;
     border-color: #f43f5e !important;
     color: #9f1239 !important;
     box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.25) !important;
 }
 
-.sci-quiz-option-btn.revealed-correct {
+#view-animal-care .sci-quiz-option-btn.revealed-correct {
     background: #ecfdf5 !important;
     border-color: #10b981 !important;
     color: #065f46 !important;
 }
 
-.sci-quiz-option-btn:disabled {
+#view-animal-care .sci-quiz-option-btn:disabled {
     cursor: default;
 }
 
-.sci-quiz-explanation-card {
+#view-animal-care .sci-quiz-explanation-card {
     border-radius: 18px;
     padding: 18px 22px;
     margin-bottom: 22px;
@@ -1526,44 +1526,44 @@
     animation: sciFadeIn 0.3s ease;
 }
 
-.sci-quiz-explanation-card.correct-exp {
+#view-animal-care .sci-quiz-explanation-card.correct-exp {
     background: #ecfdf5;
     border: 2px solid #86efac;
     color: #065f46;
 }
 
-.sci-quiz-explanation-card.incorrect-exp {
+#view-animal-care .sci-quiz-explanation-card.incorrect-exp {
     background: #eff6ff;
     border: 2px solid #93c5fd;
     color: #1e3a8a;
 }
 
-.sci-quiz-exp-icon {
+#view-animal-care .sci-quiz-exp-icon {
     font-size: 1.8rem;
     flex-shrink: 0;
 }
 
-.sci-quiz-exp-text h4 {
+#view-animal-care .sci-quiz-exp-text h4 {
     margin: 0 0 6px;
     font-size: 1.15rem;
     font-weight: 900;
 }
 
-.sci-quiz-exp-text p {
+#view-animal-care .sci-quiz-exp-text p {
     margin: 0;
     font-size: 1rem;
     line-height: 1.6;
     font-weight: 700;
 }
 
-.sci-quiz-footer-actions {
+#view-animal-care .sci-quiz-footer-actions {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 14px;
 }
 
-.sci-quiz-btn-next {
+#view-animal-care .sci-quiz-btn-next {
     background: linear-gradient(135deg, #10b981, #059669);
     color: white;
     border: none;
@@ -1579,13 +1579,13 @@
     gap: 10px;
 }
 
-.sci-quiz-btn-next:hover {
+#view-animal-care .sci-quiz-btn-next:hover {
     transform: translateY(-2px);
     box-shadow: 0 12px 25px rgba(16, 185, 129, 0.45);
 }
 
 /* Results Screen */
-.sci-quiz-results-card {
+#view-animal-care .sci-quiz-results-card {
     background: white;
     border-radius: 26px;
     padding: 40px 30px;
@@ -1595,7 +1595,7 @@
     animation: sciFadeIn 0.4s ease-out;
 }
 
-.sci-quiz-trophy {
+#view-animal-care .sci-quiz-trophy {
     font-size: 4rem;
     margin-bottom: 12px;
     animation: sciBounce 1s infinite alternate ease-in-out;
@@ -1606,14 +1606,14 @@
     to { transform: translateY(-10px); }
 }
 
-.sci-quiz-results-title {
+#view-animal-care .sci-quiz-results-title {
     font-size: 2rem;
     font-weight: 900;
     color: #065f46;
     margin: 0 0 10px;
 }
 
-.sci-quiz-results-desc {
+#view-animal-care .sci-quiz-results-desc {
     font-size: 1.15rem;
     color: #475569;
     font-weight: 700;
@@ -1622,7 +1622,7 @@
     line-height: 1.6;
 }
 
-.sci-quiz-score-circle {
+#view-animal-care .sci-quiz-score-circle {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
@@ -1636,21 +1636,21 @@
     box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
 }
 
-.sci-quiz-score-num {
+#view-animal-care .sci-quiz-score-num {
     font-size: 2.8rem;
     font-weight: 900;
     color: #065f46;
     line-height: 1;
 }
 
-.sci-quiz-score-label {
+#view-animal-care .sci-quiz-score-label {
     font-size: 0.95rem;
     font-weight: 800;
     color: #047857;
     margin-top: 4px;
 }
 
-.sci-quiz-results-actions {
+#view-animal-care .sci-quiz-results-actions {
     display: flex;
     justify-content: center;
     gap: 14px;
@@ -1658,7 +1658,7 @@
     margin-top: 24px;
 }
 
-.sci-quiz-btn-action {
+#view-animal-care .sci-quiz-btn-action {
     border-radius: 16px;
     padding: 13px 24px;
     font-size: 1.05rem;
@@ -1672,24 +1672,24 @@
     font-family: inherit;
 }
 
-.sci-quiz-btn-primary {
+#view-animal-care .sci-quiz-btn-primary {
     background: linear-gradient(135deg, #10b981, #059669);
     color: white;
     box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
 }
 
-.sci-quiz-btn-primary:hover {
+#view-animal-care .sci-quiz-btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 24px rgba(16, 185, 129, 0.4);
 }
 
-.sci-quiz-btn-secondary {
+#view-animal-care .sci-quiz-btn-secondary {
     background: #f1f5f9;
     color: #334155;
     border: 1.5px solid #cbd5e1;
 }
 
-.sci-quiz-btn-secondary:hover {
+#view-animal-care .sci-quiz-btn-secondary:hover {
     background: #e2e8f0;
     transform: translateY(-2px);
 }
@@ -1697,7 +1697,7 @@
 /* ============================================================
    OpenAI Voice Studio Modal
    ============================================================ */
-.sci-modal-overlay {
+#view-animal-care .sci-modal-overlay {
     position: fixed;
     inset: 0;
     background: rgba(15, 23, 42, 0.65);
@@ -1711,11 +1711,11 @@
     animation: sciFadeIn 0.2s ease-out;
 }
 
-.sci-modal-overlay.open {
+#view-animal-care .sci-modal-overlay.open {
     display: flex;
 }
 
-.sci-modal-content {
+#view-animal-care .sci-modal-content {
     background: white;
     border-radius: 24px;
     max-width: 640px;
@@ -1741,7 +1741,7 @@
     to { opacity: 1; }
 }
 
-.sci-modal-header {
+#view-animal-care .sci-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1750,7 +1750,7 @@
     border-bottom: 1.5px solid #f1f5f9;
 }
 
-.sci-modal-title {
+#view-animal-care .sci-modal-title {
     margin: 0;
     font-size: 1.3rem;
     font-weight: 800;
@@ -1760,7 +1760,7 @@
     gap: 10px;
 }
 
-.sci-modal-close {
+#view-animal-care .sci-modal-close {
     background: #f1f5f9;
     border: none;
     width: 36px;
@@ -1775,19 +1775,19 @@
     transition: all 0.2s;
 }
 
-.sci-modal-close:hover {
+#view-animal-care .sci-modal-close:hover {
     background: #fee2e2;
     color: #ef4444;
 }
 
-.sci-studio-badge-row {
+#view-animal-care .sci-studio-badge-row {
     display: flex;
     gap: 8px;
     margin-bottom: 16px;
     flex-wrap: wrap;
 }
 
-.sci-studio-badge {
+#view-animal-care .sci-studio-badge {
     font-size: 0.8rem;
     font-weight: 700;
     padding: 5px 12px;
@@ -1797,25 +1797,25 @@
     gap: 5px;
 }
 
-.sci-studio-badge.tier-local {
+#view-animal-care .sci-studio-badge.tier-local {
     background: #ecfdf5;
     color: #047857;
     border: 1px solid #a7f3d0;
 }
 
-.sci-studio-badge.tier-ai {
+#view-animal-care .sci-studio-badge.tier-ai {
     background: #eff6ff;
     color: #1d4ed8;
     border: 1px solid #bfdbfe;
 }
 
-.sci-studio-badge.tier-tts {
+#view-animal-care .sci-studio-badge.tier-tts {
     background: #fef3c7;
     color: #92400e;
     border: 1px solid #fde68a;
 }
 
-.sci-studio-desc {
+#view-animal-care .sci-studio-desc {
     background: linear-gradient(135deg, #f8fafc, #f1f5f9);
     border: 1.5px solid #e2e8f0;
     border-radius: 16px;
@@ -1826,19 +1826,19 @@
     color: #334155;
 }
 
-.sci-studio-desc p {
+#view-animal-care .sci-studio-desc p {
     margin: 0 0 6px 0;
 }
 
-.sci-studio-desc p:last-child {
+#view-animal-care .sci-studio-desc p:last-child {
     margin-bottom: 0;
 }
 
-.sci-form-group {
+#view-animal-care .sci-form-group {
     margin-bottom: 16px;
 }
 
-.sci-form-label {
+#view-animal-care .sci-form-label {
     display: block;
     font-size: 0.88rem;
     font-weight: 700;
@@ -1846,7 +1846,7 @@
     margin-bottom: 6px;
 }
 
-.sci-form-input, .sci-form-select, .sci-form-textarea {
+#view-animal-care .sci-form-input, #view-animal-care .sci-form-select, #view-animal-care .sci-form-textarea {
     width: 100%;
     padding: 10px 14px;
     border-radius: 12px;
@@ -1859,27 +1859,27 @@
     background: #f8fafc;
 }
 
-.sci-form-input:focus, .sci-form-select:focus, .sci-form-textarea:focus {
+#view-animal-care .sci-form-input:focus, #view-animal-care .sci-form-select:focus, #view-animal-care .sci-form-textarea:focus {
     outline: none;
     border-color: #6366f1;
     background: white;
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
 }
 
-.sci-form-hint {
+#view-animal-care .sci-form-hint {
     font-size: 0.78rem;
     color: #64748b;
     margin-top: 5px;
     line-height: 1.4;
 }
 
-.sci-form-row {
+#view-animal-care .sci-form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
 }
 
-.sci-code-box {
+#view-animal-care .sci-code-box {
     background: #0f172a;
     color: #38bdf8;
     padding: 12px 14px;
@@ -1894,7 +1894,7 @@
     user-select: all;
 }
 
-.sci-modal-actions {
+#view-animal-care .sci-modal-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
@@ -1904,7 +1904,7 @@
     flex-wrap: wrap;
 }
 
-.sci-btn-modal-test {
+#view-animal-care .sci-btn-modal-test {
     background: #ecfdf5;
     color: #047857;
     border: 1.5px solid #a7f3d0;
@@ -1919,11 +1919,11 @@
     gap: 6px;
 }
 
-.sci-btn-modal-test:hover {
+#view-animal-care .sci-btn-modal-test:hover {
     background: #d1fae5;
 }
 
-.sci-btn-modal-save {
+#view-animal-care .sci-btn-modal-save {
     background: linear-gradient(135deg, #6366f1, #4f46e5);
     color: white;
     border: none;
@@ -1939,12 +1939,12 @@
     gap: 6px;
 }
 
-.sci-btn-modal-save:hover {
+#view-animal-care .sci-btn-modal-save:hover {
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
 }
 
-.sci-btn-modal-clear {
+#view-animal-care .sci-btn-modal-clear {
     background: #fff1f2;
     color: #be123c;
     border: 1.5px solid #fecdd3;
@@ -1956,11 +1956,11 @@
     transition: all 0.2s;
 }
 
-.sci-btn-modal-clear:hover {
+#view-animal-care .sci-btn-modal-clear:hover {
     background: #ffe4e6;
 }
 
-.sci-btn-modal-cancel {
+#view-animal-care .sci-btn-modal-cancel {
     background: #f1f5f9;
     color: #475569;
     border: 1.5px solid #cbd5e1;
@@ -1978,14 +1978,14 @@
 
 /* 1. Medium to Large Tablets (e.g. Samsung Galaxy Tab S9+ Landscape / iPad Pro: 993px - 1200px) */
 @media (max-width: 1200px) {
-    .science-oasis-wrapper {
+    #view-animal-care .science-oasis-wrapper {
         padding: 16px 18px 50px;
     }
-    .sci-categories-grid {
+    #view-animal-care .sci-categories-grid {
         grid-template-columns: repeat(4, 1fr);
         gap: 12px;
     }
-    .sci-cards-grid {
+    #view-animal-care .sci-cards-grid {
         grid-template-columns: repeat(4, 1fr);
         gap: 12px;
     }
@@ -1993,69 +1993,69 @@
 
 /* 2. Standard Tablets & Portrait Tablets (Samsung Galaxy Tab S9+ Portrait, iPad: 768px - 992px) */
 @media (max-width: 992px) {
-    .science-oasis-wrapper {
+    #view-animal-care .science-oasis-wrapper {
         padding: 14px 16px 45px;
     }
 
-    .sci-top-bar {
+    #view-animal-care .sci-top-bar {
         padding: 12px 18px;
         gap: 12px;
     }
 
-    .sci-main-title {
+    #view-animal-care .sci-main-title {
         font-size: 1.25rem;
     }
 
-    .sci-hero-banner {
+    #view-animal-care .sci-hero-banner {
         padding: 20px 22px;
         border-radius: 20px;
     }
 
-    .sci-hero-text h1 {
+    #view-animal-care .sci-hero-text h1 {
         font-size: 1.45rem;
     }
 
-    .sci-categories-grid {
+    #view-animal-care .sci-categories-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
     }
 
-    .sci-category-box {
+    #view-animal-care .sci-category-box {
         min-height: 200px;
         padding: 16px 14px;
     }
 
-    .sci-cards-grid {
+    #view-animal-care .sci-cards-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 12px;
     }
 
-    .sci-slider-wrapper {
+    #view-animal-care .sci-slider-wrapper {
         margin: 35px 10px 45px;
     }
 
-    .sci-quiz-card {
+    #view-animal-care .sci-quiz-card {
         padding: 24px 22px;
     }
 
-    .sci-encyclopedia-grid {
+    #view-animal-care .sci-encyclopedia-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
     }
 
-    .sci-cert-container {
+    #view-animal-care .sci-cert-container {
         padding: 24px 20px;
     }
 }
 
 /* 3. Phablets and Mobile Phones (Max-Width: 767px) */
 @media (max-width: 767px) {
-    .science-oasis-wrapper {
+    #view-animal-care .science-oasis-wrapper {
         padding: 10px 12px 40px;
     }
 
     /* Top Bar Mobile Layout */
-    .sci-top-bar {
+    #view-animal-care .sci-top-bar {
         padding: 12px 14px;
         border-radius: 18px;
         margin-bottom: 16px;
@@ -2064,7 +2064,7 @@
         gap: 10px;
     }
 
-    .sci-top-right {
+    #view-animal-care .sci-top-right {
         width: 100%;
         display: flex;
         justify-content: space-between;
@@ -2072,29 +2072,29 @@
         gap: 10px;
     }
 
-    .sci-back-btn {
+    #view-animal-care .sci-back-btn {
         padding: 7px 12px;
         font-size: 0.85rem;
         border-radius: 12px;
         white-space: nowrap;
     }
 
-    .sci-title-group {
+    #view-animal-care .sci-title-group {
         text-align: right;
         flex: 1;
     }
 
-    .sci-main-title {
+    #view-animal-care .sci-main-title {
         font-size: 1.1rem;
         line-height: 1.3;
     }
 
-    .sci-sub-badge {
+    #view-animal-care .sci-sub-badge {
         font-size: 0.75rem;
         padding: 1px 8px;
     }
 
-    .sci-top-left {
+    #view-animal-care .sci-top-left {
         width: 100%;
         display: flex;
         justify-content: space-between;
@@ -2105,13 +2105,13 @@
         padding-top: 8px;
     }
 
-    .sci-star-badge {
+    #view-animal-care .sci-star-badge {
         font-size: 0.82rem;
         padding: 5px 10px;
         order: 1;
     }
 
-    .sci-voice-studio-btn {
+    #view-animal-care .sci-voice-studio-btn {
         flex: 1;
         justify-content: center;
         padding: 7px 10px;
@@ -2120,58 +2120,58 @@
         min-width: 130px;
     }
 
-    .sci-sound-btn {
+    #view-animal-care .sci-sound-btn {
         padding: 7px 12px;
         font-size: 0.82rem;
         order: 3;
     }
 
     /* Hero Welcome Banner */
-    .sci-hero-banner {
+    #view-animal-care .sci-hero-banner {
         padding: 16px 18px;
         border-radius: 18px;
         margin-bottom: 16px;
     }
 
-    .sci-hero-content {
+    #view-animal-care .sci-hero-content {
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
     }
 
-    .sci-hero-text h1 {
+    #view-animal-care .sci-hero-text h1 {
         font-size: 1.25rem;
         line-height: 1.35;
         margin-bottom: 6px;
     }
 
-    .sci-hero-text p {
+    #view-animal-care .sci-hero-text p {
         font-size: 0.88rem;
         line-height: 1.5;
     }
 
-    .sci-hero-actions {
+    #view-animal-care .sci-hero-actions {
         width: 100%;
         display: flex;
         flex-direction: column;
         gap: 8px;
     }
 
-    .sci-btn-listen-welcome {
+    #view-animal-care .sci-btn-listen-welcome {
         width: 100%;
         justify-content: center;
         padding: 10px 14px;
         font-size: 0.9rem;
     }
 
-    .sci-voice-live-badge {
+    #view-animal-care .sci-voice-live-badge {
         width: 100%;
         justify-content: center;
         box-sizing: border-box;
     }
 
     /* Navigation Tabs */
-    .sci-nav-tabs {
+    #view-animal-care .sci-nav-tabs {
         gap: 8px;
         margin-bottom: 16px;
         padding-bottom: 6px;
@@ -2180,11 +2180,11 @@
         scrollbar-width: none;
     }
 
-    .sci-nav-tabs::-webkit-scrollbar {
+    #view-animal-care .sci-nav-tabs::-webkit-scrollbar {
         display: none;
     }
 
-    .sci-tab-btn {
+    #view-animal-care .sci-tab-btn {
         scroll-snap-align: start;
         padding: 9px 14px;
         font-size: 0.85rem;
@@ -2194,132 +2194,132 @@
     }
 
     /* Section Headings */
-    .sci-section-heading {
+    #view-animal-care .sci-section-heading {
         padding: 12px 14px;
         border-radius: 16px;
         margin-bottom: 16px;
         gap: 8px;
     }
 
-    .sci-heading-info h2 {
+    #view-animal-care .sci-heading-info h2 {
         font-size: 1.1rem;
     }
 
-    .sci-heading-info p {
+    #view-animal-care .sci-heading-info p {
         font-size: 0.82rem;
     }
 
-    .sci-progress-badge {
+    #view-animal-care .sci-progress-badge {
         font-size: 0.82rem;
         padding: 4px 10px;
     }
 
     /* Classification Grid: 2x2 Clean Layout */
-    .sci-categories-grid {
+    #view-animal-care .sci-categories-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
         margin-bottom: 16px;
     }
 
-    .sci-category-box {
+    #view-animal-care .sci-category-box {
         min-height: 140px;
         padding: 12px 10px;
         border-radius: 16px;
         border-width: 2px;
     }
 
-    .sci-cat-header {
+    #view-animal-care .sci-cat-header {
         gap: 6px;
         margin-bottom: 8px;
     }
 
-    .sci-cat-icon {
+    #view-animal-care .sci-cat-icon {
         width: 32px;
         height: 32px;
         font-size: 1.15rem;
     }
 
-    .sci-cat-title {
+    #view-animal-care .sci-cat-title {
         font-size: 0.82rem;
     }
 
-    .sci-cat-count {
+    #view-animal-care .sci-cat-count {
         font-size: 0.72rem;
         padding: 1px 6px;
     }
 
-    .sci-cat-empty {
+    #view-animal-care .sci-cat-empty {
         font-size: 0.75rem;
         padding: 10px 4px;
     }
 
-    .sci-placed-chip {
+    #view-animal-care .sci-placed-chip {
         padding: 4px 8px;
         border-radius: 10px;
         gap: 6px;
         margin-bottom: 4px;
     }
 
-    .sci-placed-emoji {
+    #view-animal-care .sci-placed-emoji {
         font-size: 1.15rem;
     }
 
-    .sci-placed-name {
+    #view-animal-care .sci-placed-name {
         font-size: 0.82rem;
     }
 
-    .sci-placed-detail {
+    #view-animal-care .sci-placed-detail {
         font-size: 0.68rem;
     }
 
-    .sci-undo-btn {
+    #view-animal-care .sci-undo-btn {
         width: 22px;
         height: 22px;
         font-size: 0.7rem;
     }
 
     /* Cards Deck */
-    .sci-deck-container {
+    #view-animal-care .sci-deck-container {
         padding: 14px 12px;
         border-radius: 18px;
         margin-bottom: 18px;
     }
 
-    .sci-deck-title {
+    #view-animal-care .sci-deck-title {
         font-size: 1.05rem;
     }
 
-    .sci-deck-hint {
+    #view-animal-care .sci-deck-hint {
         font-size: 0.78rem;
         padding: 3px 8px;
     }
 
-    .sci-cards-grid {
+    #view-animal-care .sci-cards-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
     }
 
-    .sci-animal-card {
+    #view-animal-care .sci-animal-card {
         padding: 10px 8px;
         border-radius: 14px;
         gap: 6px;
     }
 
-    .sci-animal-avatar {
+    #view-animal-care .sci-animal-avatar {
         font-size: 1.8rem;
     }
 
-    .sci-speak-btn {
+    #view-animal-care .sci-speak-btn {
         width: 30px;
         height: 30px;
         font-size: 0.8rem;
     }
 
-    .sci-animal-name {
+    #view-animal-care .sci-animal-name {
         font-size: 0.92rem;
     }
 
-    .sci-animal-fact {
+    #view-animal-care .sci-animal-fact {
         font-size: 0.75rem;
         line-height: 1.35;
         max-height: 48px;
@@ -2329,197 +2329,197 @@
         -webkit-box-orient: vertical;
     }
 
-    .sci-card-status {
+    #view-animal-care .sci-card-status {
         font-size: 0.72rem;
         padding: 3px;
         border-radius: 8px;
     }
 
     /* Smart Ruler Mobile */
-    .sci-ruler-container {
+    #view-animal-care .sci-ruler-container {
         padding: 16px 12px;
         border-radius: 18px;
     }
 
-    .sci-ruler-intro h3 {
+    #view-animal-care .sci-ruler-intro h3 {
         font-size: 1.2rem;
     }
 
-    .sci-ruler-intro p {
+    #view-animal-care .sci-ruler-intro p {
         font-size: 0.85rem;
     }
 
-    .sci-slider-wrapper {
+    #view-animal-care .sci-slider-wrapper {
         margin: 24px 6px 30px;
     }
 
-    .sci-timeline-slider {
+    #view-animal-care .sci-timeline-slider {
         height: 10px;
     }
 
-    .sci-timeline-slider::-webkit-slider-thumb {
+    #view-animal-care .sci-timeline-slider::-webkit-slider-thumb {
         width: 36px;
         height: 36px;
     }
 
-    .sci-timeline-slider::-moz-range-thumb {
+    #view-animal-care .sci-timeline-slider::-moz-range-thumb {
         width: 36px;
         height: 36px;
     }
 
-    .sci-ruler-milestones {
+    #view-animal-care .sci-ruler-milestones {
         display: flex;
         justify-content: space-between;
         gap: 2px;
     }
 
-    .sci-milestone-point {
+    #view-animal-care .sci-milestone-point {
         min-width: unset;
         flex: 1;
         padding: 0 1px;
     }
 
-    .ms-dot {
+    #view-animal-care .ms-dot {
         width: 12px;
         height: 12px;
         margin-bottom: 4px;
     }
 
-    .ms-label {
+    #view-animal-care .ms-label {
         font-size: 0.72rem;
         line-height: 1.2;
     }
 
-    .ms-sub {
+    #view-animal-care .ms-sub {
         font-size: 0.62rem;
     }
 
-    .sci-milestone-display-card {
+    #view-animal-care .sci-milestone-display-card {
         padding: 16px 14px;
         border-radius: 18px;
         margin-top: 18px;
     }
 
-    .sci-ms-card-header {
+    #view-animal-care .sci-ms-card-header {
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
     }
 
-    .sci-ms-title-group {
+    #view-animal-care .sci-ms-title-group {
         gap: 8px;
         flex-wrap: wrap;
     }
 
-    .sci-ms-badge {
+    #view-animal-care .sci-ms-badge {
         font-size: 0.82rem;
         padding: 3px 10px;
     }
 
-    .sci-ms-period-title {
+    #view-animal-care .sci-ms-period-title {
         font-size: 1.1rem;
     }
 
-    .sci-ms-fact-text {
+    #view-animal-care .sci-ms-fact-text {
         font-size: 0.92rem;
         line-height: 1.55;
     }
 
-    .sci-btn-listen-welcome {
+    #view-animal-care .sci-btn-listen-welcome {
         width: 100%;
         justify-content: center;
     }
 
     /* Smart Quiz Mobile */
-    .sci-quiz-stats-bar {
+    #view-animal-care .sci-quiz-stats-bar {
         padding: 10px 12px;
         border-radius: 14px;
         margin-bottom: 14px;
         gap: 8px;
     }
 
-    .sci-quiz-stat-item {
+    #view-animal-care .sci-quiz-stat-item {
         font-size: 0.85rem;
     }
 
-    .sci-quiz-stat-badge, .sci-quiz-streak-badge {
+    #view-animal-care .sci-quiz-stat-badge, #view-animal-care .sci-quiz-streak-badge {
         font-size: 0.8rem;
         padding: 3px 8px;
     }
 
-    .sci-quiz-card {
+    #view-animal-care .sci-quiz-card {
         padding: 18px 14px;
         border-radius: 20px;
     }
 
-    .sci-quiz-card-header {
+    #view-animal-care .sci-quiz-card-header {
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
         margin-bottom: 14px;
     }
 
-    .sci-quiz-type-badge {
+    #view-animal-care .sci-quiz-type-badge {
         font-size: 0.84rem;
         padding: 5px 12px;
         justify-content: center;
     }
 
-    .sci-quiz-actions-top {
+    #view-animal-care .sci-quiz-actions-top {
         display: flex;
         justify-content: space-between;
         width: 100%;
         gap: 8px;
     }
 
-    .sci-quiz-btn-audio, .sci-quiz-btn-hint {
+    #view-animal-care .sci-quiz-btn-audio, #view-animal-care .sci-quiz-btn-hint {
         flex: 1;
         justify-content: center;
         padding: 7px 10px;
         font-size: 0.82rem;
     }
 
-    .sci-quiz-question-title {
+    #view-animal-care .sci-quiz-question-title {
         font-size: 1.15rem;
         line-height: 1.5;
     }
 
-    .sci-quiz-hint-box {
+    #view-animal-care .sci-quiz-hint-box {
         padding: 12px 14px;
         border-radius: 14px;
         margin-bottom: 16px;
     }
 
-    .sci-quiz-hint-text {
+    #view-animal-care .sci-quiz-hint-text {
         font-size: 0.88rem;
     }
 
-    .sci-quiz-options-grid {
+    #view-animal-care .sci-quiz-options-grid {
         gap: 10px;
         margin-bottom: 18px;
     }
 
-    .sci-quiz-option-btn {
+    #view-animal-care .sci-quiz-option-btn {
         padding: 13px 14px;
         font-size: 0.92rem;
         border-radius: 14px;
         min-height: 52px;
     }
 
-    .sci-quiz-feedback-box {
+    #view-animal-care .sci-quiz-feedback-box {
         padding: 14px;
         border-radius: 14px;
     }
 
-    .sci-quiz-feedback-title {
+    #view-animal-care .sci-quiz-feedback-title {
         font-size: 1.05rem;
     }
 
-    .sci-quiz-feedback-desc {
+    #view-animal-care .sci-quiz-feedback-desc {
         font-size: 0.88rem;
     }
 
-    .sci-quiz-btn-primary, .sci-quiz-btn-secondary {
+    #view-animal-care .sci-quiz-btn-primary, #view-animal-care .sci-quiz-btn-secondary {
         width: 100%;
         justify-content: center;
         padding: 12px 16px;
@@ -2527,129 +2527,129 @@
     }
 
     /* Encyclopedia Mobile */
-    .sci-encyclopedia-grid {
+    #view-animal-care .sci-encyclopedia-grid {
         grid-template-columns: 1fr;
         gap: 12px;
     }
 
-    .sci-enc-card {
+    #view-animal-care .sci-enc-card {
         padding: 14px 16px;
         border-radius: 18px;
     }
 
-    .sci-enc-emoji {
+    #view-animal-care .sci-enc-emoji {
         font-size: 2.2rem;
     }
 
-    .sci-enc-name {
+    #view-animal-care .sci-enc-name {
         font-size: 1.15rem;
     }
 
-    .sci-enc-desc {
+    #view-animal-care .sci-enc-desc {
         font-size: 0.88rem;
     }
 
     /* Certificate Mobile */
-    .sci-cert-container {
+    #view-animal-care .sci-cert-container {
         padding: 16px 12px;
         border-radius: 20px;
     }
 
-    .sci-cert-frame {
+    #view-animal-care .sci-cert-frame {
         padding: 18px 12px;
         border-radius: 16px;
     }
 
-    .sci-cert-badge-top {
+    #view-animal-care .sci-cert-badge-top {
         font-size: 2.4rem;
     }
 
-    .sci-cert-header h2 {
+    #view-animal-care .sci-cert-header h2 {
         font-size: 1.3rem;
     }
 
-    .sci-cert-name {
+    #view-animal-care .sci-cert-name {
         font-size: 1.6rem;
         margin: 12px 0;
     }
 
-    .sci-cert-text {
+    #view-animal-care .sci-cert-text {
         font-size: 0.88rem;
         line-height: 1.6;
     }
 
-    .sci-cert-signatures {
+    #view-animal-care .sci-cert-signatures {
         flex-direction: column;
         gap: 14px;
         margin-top: 20px;
     }
 
-    .sci-cert-actions {
+    #view-animal-care .sci-cert-actions {
         flex-direction: column;
         gap: 10px;
     }
 
-    .sci-cert-actions button {
+    #view-animal-care .sci-cert-actions button {
         width: 100%;
         justify-content: center;
         padding: 12px;
     }
 
     /* Voice Studio Modal Mobile */
-    .sci-modal-overlay {
+    #view-animal-care .sci-modal-overlay {
         padding: 12px;
     }
 
-    .sci-modal-content {
+    #view-animal-care .sci-modal-content {
         padding: 20px 16px;
         border-radius: 20px;
         max-height: 92vh;
     }
 
-    .sci-modal-title {
+    #view-animal-care .sci-modal-title {
         font-size: 1.15rem;
     }
 
-    .sci-studio-badge-row {
+    #view-animal-care .sci-studio-badge-row {
         gap: 6px;
         margin-bottom: 12px;
     }
 
-    .sci-studio-badge {
+    #view-animal-care .sci-studio-badge {
         font-size: 0.72rem;
         padding: 4px 8px;
     }
 
-    .sci-studio-desc {
+    #view-animal-care .sci-studio-desc {
         padding: 12px;
         font-size: 0.82rem;
         margin-bottom: 14px;
     }
 
-    .sci-form-row {
+    #view-animal-care .sci-form-row {
         grid-template-columns: 1fr;
         gap: 10px;
     }
 
-    .sci-form-input, .sci-form-select {
+    #view-animal-care .sci-form-input, #view-animal-care .sci-form-select {
         padding: 9px 12px;
         font-size: 0.88rem;
     }
 
-    .sci-code-box {
+    #view-animal-care .sci-code-box {
         font-size: 0.72rem;
         padding: 10px;
         word-break: break-all;
     }
 
-    .sci-modal-actions {
+    #view-animal-care .sci-modal-actions {
         flex-direction: column;
         gap: 8px;
         margin-top: 16px;
         padding-top: 14px;
     }
 
-    .sci-modal-actions button {
+    #view-animal-care .sci-modal-actions button {
         width: 100%;
         justify-content: center;
         padding: 11px;
@@ -2658,34 +2658,34 @@
 
 /* 4. Compact Mobile Devices (Extra Small, e.g. < 480px) */
 @media (max-width: 480px) {
-    .sci-categories-grid {
+    #view-animal-care .sci-categories-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
     }
 
-    .sci-category-box {
+    #view-animal-care .sci-category-box {
         min-height: 115px;
         padding: 8px 6px;
     }
 
-    .sci-cat-title {
+    #view-animal-care .sci-cat-title {
         font-size: 0.76rem;
     }
 
-    .sci-cards-grid {
+    #view-animal-care .sci-cards-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
     }
 
-    .sci-animal-card {
+    #view-animal-care .sci-animal-card {
         padding: 8px 6px;
     }
 
-    .ms-sub {
+    #view-animal-care .ms-sub {
         display: none !important;
     }
 
-    .ms-label {
+    #view-animal-care .ms-label {
         font-size: 0.68rem;
     }
 }
@@ -2697,10 +2697,10 @@
     body * {
         visibility: hidden !important;
     }
-    .sci-cert-container, .sci-cert-container * {
+    #view-animal-care .sci-cert-container, #view-animal-care .sci-cert-container * {
         visibility: visible !important;
     }
-    .sci-cert-container {
+    #view-animal-care .sci-cert-container {
         position: absolute;
         top: 0;
         left: 0;
@@ -2710,7 +2710,7 @@
         box-shadow: none !important;
         border: 2px solid #000 !important;
     }
-    .sci-cert-actions, .sci-top-bar, .sci-nav-tabs, .sci-hero-banner {
+    #view-animal-care .sci-cert-actions, #view-animal-care .sci-top-bar, #view-animal-care .sci-nav-tabs, #view-animal-care .sci-hero-banner {
         display: none !important;
     }
 }

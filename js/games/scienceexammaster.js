@@ -1615,7 +1615,7 @@ const ScienceExamMaster = (() => {
                 <div id="treat-feedback-area"></div>
             </div>
         `;
-        document.body.appendChild(modal);
+        (document.getElementById('view-science-exam') || document.body).appendChild(modal);
 
         speakText(`عِيَادَةُ الطَّبِيبَةِ مِيرْنَا: ${c.name}. ${c.question}`);
     }
@@ -1924,7 +1924,7 @@ const ScienceExamMaster = (() => {
                 </div>
             </div>
         `;
-        document.body.appendChild(modal);
+        (document.getElementById('view-science-exam') || document.body).appendChild(modal);
     }
 
     function closeCertificate() {

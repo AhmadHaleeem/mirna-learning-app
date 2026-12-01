@@ -178,35 +178,81 @@ const PuzzleStudio = (() => {
         }
     }
 
-    async function speakPraise(text) {
-        const apiKey = localStorage.getItem('mirna_openai_api_key') || DEFAULT_OPENAI_KEY;
-        const voice = localStorage.getItem('mirna_openai_voice') || 'marin';
+    let activePraiseAudio = null;
+    let activePraiseBlobUrl = null;
+    let praiseGeneration = 0;
 
+    function stopPraiseAudio() {
+        praiseGeneration++;
+        if (activePraiseAudio) {
+            try { activePraiseAudio.pause(); } catch (e) {}
+            activePraiseAudio = null;
+        }
+        if (activePraiseBlobUrl) {
+            try { URL.revokeObjectURL(activePraiseBlobUrl); } catch (e) {}
+            activePraiseBlobUrl = null;
+        }
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+    }
+
+    async function speakPraise(text) {
+        stopPraiseAudio();
+        if (typeof AudioCoordinator !== 'undefined' && AudioCoordinator.isMuted()) return;
+        const myGen = praiseGeneration;
+        let apiKey = DEFAULT_OPENAI_KEY;
+        let voice = 'marin';
         try {
-            const res = await fetch('https://api.openai.com/v1/audio/speech', {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${apiKey}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    model: 'gpt-4o-mini-tts',
-                    voice: voice,
-                    input: text,
-                    speed: 0.95
-                })
-            });
-            if (res.ok) {
-                const blob = await res.blob();
-                const audio = new Audio(URL.createObjectURL(blob));
-                audio.play();
-                return;
+            apiKey = (localStorage.getItem('mirna_openai_api_key') || DEFAULT_OPENAI_KEY || '').trim();
+            voice = localStorage.getItem('mirna_openai_voice') || 'marin';
+        } catch (e) {}
+
+        if (apiKey) {
+            try {
+                const res = await fetch('https://api.openai.com/v1/audio/speech', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${apiKey}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-4o-mini-tts',
+                        voice: voice,
+                        input: text,
+                        speed: 0.95
+                    })
+                });
+                if (myGen !== praiseGeneration) return;
+                if (res.ok) {
+                    const blob = await res.blob();
+                    if (myGen !== praiseGeneration) return;
+                    const url = URL.createObjectURL(blob);
+                    activePraiseBlobUrl = url;
+                    const audio = new Audio(url);
+                    activePraiseAudio = audio;
+                    const revoke = () => {
+                        if (activePraiseBlobUrl === url) {
+                            try { URL.revokeObjectURL(url); } catch (e) {}
+                            activePraiseBlobUrl = null;
+                        }
+                        if (activePraiseAudio === audio) activePraiseAudio = null;
+                    };
+                    audio.onended = revoke;
+                    audio.onerror = revoke;
+                    const p = audio.play();
+                    if (p && typeof p.catch === 'function') p.catch(revoke);
+                    return;
+                }
+            } catch (e) {
+                console.warn('OpenAI TTS failed, falling back to Web Speech', e);
             }
-        } catch (e) {
-            console.warn('OpenAI TTS failed, falling back to Web Speech', e);
         }
 
-        if ('speechSynthesis' in window) {
+        if (myGen !== praiseGeneration) return;
+        if (typeof Utils !== 'undefined' && Utils.speakArabic) {
+            Utils.speakArabic(text, { rate: 0.9 });
+        } else if ('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
             const utt = new SpeechSynthesisUtterance(text);
             utt.lang = 'ar-SA';
@@ -626,7 +672,7 @@ const PuzzleStudio = (() => {
                         <div class="ps-victory-stats-row">
                             <div class="ps-vstat">⏱️ الوقت: <strong id="ps-victory-time">00:00</strong></div>
                             <div class="ps-vstat">🧩 القطع: <strong>${preset.pieces}</strong></div>
-                            <div class="ps-vstat">🪄 المساعدات: <strong>${state.maxHelps - state.helpsRemaining} مستخدمة (من ${state.maxHelps})</strong></div>
+                            <div class="ps-vstat">🪄 المساعدات: <strong id="ps-victory-helps">0 مستخدمة (من ${state.maxHelps})</strong></div>
                         </div>
 
                         <div class="ps-victory-actions">
@@ -686,12 +732,6 @@ const PuzzleStudio = (() => {
             drawBoard();
             renderTray();
         }, 60);
-    }
-
-    if (typeof window !== 'undefined') {
-        window.removeEventListener('resize', handleResize);
-        window.addEventListener('resize', handleResize);
-        window.addEventListener('orientationchange', handleResize);
     }
 
     function setupBoardDimensions() {
@@ -1326,11 +1366,13 @@ const PuzzleStudio = (() => {
     }
 
     function shuffleTrayPieces() {
+        const placed = state.pieces.filter(p => p.isPlaced);
         const unplaced = state.pieces.filter(p => !p.isPlaced);
         for (let i = unplaced.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [unplaced[i], unplaced[j]] = [unplaced[j], unplaced[i]];
         }
+        state.pieces = [...placed, ...unplaced];
         playSound('click');
         renderTray();
     }
@@ -1369,19 +1411,20 @@ const PuzzleStudio = (() => {
         };
         saveRecords();
 
-        // Sync global app stars
-        if (window.app && app.state) {
-            app.state.stars = (app.state.stars || 0) + 5;
-            app.saveState();
+        // Sync global app stars via official reward API
+        if (window.app && typeof app.addReward === 'function') {
+            app.addReward(5, 30);
         }
 
         // Show victory modal
         const overlay = document.getElementById('ps-victory-overlay');
         const timeEl = document.getElementById('ps-victory-time');
+        const helpsEl = document.getElementById('ps-victory-helps');
         if (overlay) {
             const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
             const s = String(state.timerSeconds % 60).padStart(2, '0');
             if (timeEl) timeEl.textContent = `${m}:${s}`;
+            if (helpsEl) helpsEl.textContent = `${state.maxHelps - state.helpsRemaining} مستخدمة (من ${state.maxHelps})`;
             overlay.classList.remove('hidden');
         }
 
@@ -1399,6 +1442,12 @@ const PuzzleStudio = (() => {
     function init(targetContainer) {
         containerElement = targetContainer || document.getElementById('puzzle-studio-container');
         loadRecords();
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('resize', handleResize);
+            window.removeEventListener('orientationchange', handleResize);
+            window.addEventListener('resize', handleResize);
+            window.addEventListener('orientationchange', handleResize);
+        }
         state.activeView = 'gallery';
         render();
     }
@@ -1436,12 +1485,22 @@ const PuzzleStudio = (() => {
 
     function returnToGallery() {
         stopTimer();
+        stopPraiseAudio();
         state.activeView = 'gallery';
         render();
     }
 
     function cleanup() {
         stopTimer();
+        stopPraiseAudio();
+        clearTimeout(resizeTimer);
+        resizeTimer = null;
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('resize', handleResize);
+            window.removeEventListener('orientationchange', handleResize);
+        }
+        const dragClone = document.getElementById('ps-drag-clone');
+        if (dragClone) dragClone.remove();
         if (audioContext) {
             try { audioContext.close(); } catch (e) {}
             audioContext = null;

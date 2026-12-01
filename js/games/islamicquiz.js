@@ -37,7 +37,7 @@ const IslamicQuiz = {
                 { q: 'مَا هِيَ أُمُّ الْكِتَابِ؟', icon: '📗', a: 'الْفَاتِحَةُ', wrong: ['الْبَقَرَةُ','الْكَهْفُ'] },
                 { q: 'كَمْ عَدَدُ سُوَرِ الْقُرْآنِ الْكَرِيمِ؟', icon: '📚', a: '١١٤', wrong: ['١٢٠','١٠٠'] },
                 { q: 'مَا الْبِسْمَلَةُ؟', icon: '🌿', a: 'بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ', wrong: ['الْحَمْدُ للهِ','سُبْحَانَ اللهِ'] },
-                { q: 'مَاذَا نُسَمِّي حِفْظَ الْقُرْآنِ كَامِلاً؟', icon: '🏆', a: 'حَافِظٌ', wrong: ['قَارِئٌ','عَالِمٌ'] },
+                { q: 'مَاذَا نُسَمِّي مَنْ يَحْفَظُ الْقُرْآنَ كَامِلاً؟', icon: '🏆', a: 'حَافِظٌ', wrong: ['قَارِئٌ','عَالِمٌ'] },
                 { q: 'أَيُّ سُورَةٍ تُقْرَأُ كُلَّ جُمُعَةٍ؟', icon: '🕌', a: 'الْكَهْفُ', wrong: ['يَاسِين','الرَّحْمَنُ'] },
                 { q: 'فِي أَيِّ شَهْرٍ أُنْزِلَ الْقُرْآنُ؟', icon: '🌙', a: 'رَمَضَانُ', wrong: ['شَعْبَانُ','مُحَرَّمُ'] },
             ]
@@ -70,9 +70,39 @@ const IslamicQuiz = {
     streak:        0,
     wrongCount:    0,
     shuffledQs:    [],
+    _timers:       [],
+    _active:       false,
+
+    _schedule: (fn, ms) => {
+        const id = setTimeout(() => {
+            IslamicQuiz._timers = IslamicQuiz._timers.filter(t => t !== id);
+            if (!IslamicQuiz._active) return;
+            fn();
+        }, ms);
+        IslamicQuiz._timers.push(id);
+        return id;
+    },
+
+    _clearTimers: () => {
+        IslamicQuiz._timers.forEach(id => clearTimeout(id));
+        IslamicQuiz._timers = [];
+    },
+
+    cleanup: () => {
+        IslamicQuiz._active = false;
+        IslamicQuiz._clearTimers();
+        if (typeof Utils !== 'undefined' && typeof Utils.stopSpeech === 'function') {
+            Utils.stopSpeech();
+        } else if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        document.querySelectorAll('.is-streak-toast').forEach(el => el.remove());
+    },
 
     // ============================================================
     init: () => {
+        IslamicQuiz.cleanup();
+        IslamicQuiz._active   = true;
         IslamicQuiz.container = document.getElementById('view-islamic-quiz');
         IslamicQuiz.score     = 0;
         IslamicQuiz.streak    = 0;
@@ -84,6 +114,7 @@ const IslamicQuiz = {
     //  CATEGORY SELECTOR
     // ============================================================
     renderCategorySelector: () => {
+        IslamicQuiz._clearTimers();
         IslamicQuiz.container.innerHTML = `
             <div class="is-ornament">☪ ✦ بِسْمِ اللهِ ✦ ☪</div>
 
@@ -137,6 +168,7 @@ const IslamicQuiz = {
     },
 
     startCategory: (catIdx) => {
+        IslamicQuiz._clearTimers();
         IslamicQuiz.catIdx  = catIdx;
         IslamicQuiz.qIdx    = 0;
         IslamicQuiz.wrongCount = 0;
@@ -227,7 +259,7 @@ const IslamicQuiz = {
         `;
 
         // Auto-speak question
-        setTimeout(() => IslamicQuiz.speak(qData.q), 400);
+        IslamicQuiz._schedule(() => IslamicQuiz.speak(qData.q), 400);
     },
 
     // ============================================================
@@ -251,7 +283,7 @@ const IslamicQuiz = {
             const se = document.getElementById('is-score');
             if (se) se.textContent = IslamicQuiz.score;
 
-            setTimeout(() => {
+            IslamicQuiz._schedule(() => {
                 IslamicQuiz.qIdx++;
                 IslamicQuiz.loadQuestion();
             }, 1100);
@@ -268,7 +300,7 @@ const IslamicQuiz = {
             });
 
             // Show gentle modal after delay
-            setTimeout(() => {
+            IslamicQuiz._schedule(() => {
                 const el = document.getElementById('is-modal-correct');
                 if (el) el.textContent = correct;
                 const modal = document.getElementById('is-modal');
@@ -324,9 +356,13 @@ const IslamicQuiz = {
     //  UTILITIES
     // ============================================================
     speak: (text) => {
+        const clean = text.replace(/[^\u0600-\u06FF\u0020-\u007E\s]/g, '');
+        if (typeof Utils !== 'undefined' && typeof Utils.speakArabic === 'function') {
+            Utils.speakArabic(clean, { rate: 0.82, pitch: 1.1 });
+            return;
+        }
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
-        const clean = text.replace(/[^\u0600-\u06FF\u0020-\u007E\s]/g, '');
         const utt   = new SpeechSynthesisUtterance(clean);
         utt.lang = 'ar-SA'; utt.rate = 0.8; utt.pitch = 1.1;
         window.speechSynthesis.speak(utt);
@@ -337,7 +373,7 @@ const IslamicQuiz = {
         t.className = 'is-streak-toast';
         t.textContent = msg;
         document.body.appendChild(t);
-        setTimeout(() => t.remove(), 2100);
+        IslamicQuiz._schedule(() => t.remove(), 2100);
     },
 
     toAr: (n) => {
