@@ -1,0 +1,344 @@
+/* ============================================
+   تحدي الإملاء — Premium Spelling Bee Game
+   ============================================ */
+
+.spelling-shell {
+    width: 100%;
+    min-height: 520px;
+    background: linear-gradient(160deg, #fce4ec 0%, #f3e5f5 45%, #e8eaf6 100%);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    position: relative;
+    font-family: 'Cairo', sans-serif;
+    overflow: hidden;
+}
+
+/* Soft background blobs */
+.spelling-shell::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(162,155,254,0.2) 0%, transparent 70%);
+    top: -40px;
+    left: -40px;
+    pointer-events: none;
+}
+
+/* ---- HUD ---- */
+.sp-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 10px 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    z-index: 5;
+}
+.sp-lives   { font-size: 1.4rem; letter-spacing: 2px; }
+.sp-score   { font-size: 1.1rem; font-weight: 800; color: #6c5ce7; }
+.sp-sound-btn {
+    background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+    color: white;
+    border: none;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #4834d4;
+    transition: all 0.15s;
+}
+.sp-sound-btn:active { transform: translateY(4px); box-shadow: 0 0 0 #4834d4; }
+
+/* ---- Hint card ---- */
+.sp-hint-card {
+    background: white;
+    border-radius: 20px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    box-shadow: 0 6px 20px rgba(108,92,231,0.12);
+    animation: spSlideDown 0.4s ease;
+    direction: rtl;
+}
+.sp-hint-emoji { font-size: 3.8rem; line-height: 1; flex-shrink: 0; }
+.sp-hint-body  { display: flex; flex-direction: column; gap: 4px; }
+
+.sp-harakated-word {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #4834d4;
+    direction: rtl;
+    line-height: 1.2;
+    text-shadow: 0 3px 10px rgba(72,52,212,0.15);
+}
+
+.sp-hint-text {
+    font-size: 1rem;
+    color: #777;
+    direction: rtl;
+}
+
+/* ---- Letter Slots ---- */
+.sp-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    direction: rtl;
+}
+
+.sp-slot {
+    min-width: 52px; height: 62px;
+    padding: 0 6px;
+    background: white;
+    border: 3px solid #c5b3f5;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #4834d4;
+    box-shadow: 0 4px 0 #c5b3f5;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sp-slot.active-slot {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 0 4px rgba(108,92,231,0.2), 0 4px 0 #4834d4;
+    animation: activeSlotPulse 1.2s ease-in-out infinite;
+}
+@keyframes activeSlotPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(108,92,231,0.15), 0 4px 0 #4834d4; }
+    50%       { box-shadow: 0 0 0 7px rgba(108,92,231,0.3),  0 4px 0 #4834d4; }
+}
+
+.sp-slot.filled {
+    background: linear-gradient(135deg, #e8f8f5, #d5f5e3);
+    border-color: #27ae60;
+    box-shadow: 0 4px 0 #1a8a4a;
+    animation: slotFill 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes slotFill {
+    0%   { transform: scale(0.65) rotateY(90deg); }
+    70%  { transform: scale(1.18) rotateY(0deg); }
+    100% { transform: scale(1)    rotateY(0deg); }
+}
+
+.sp-slot.error {
+    background: #fdecea;
+    border-color: #ef5350;
+    box-shadow: 0 4px 0 #c62828;
+    animation: slotShake 0.4s ease;
+}
+@keyframes slotShake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    20%       { transform: translateX(-9px) rotate(-3deg); }
+    60%       { transform: translateX(9px)  rotate(3deg); }
+}
+
+/* ---- Action buttons row ---- */
+.sp-actions-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.sp-hint-btn {
+    background: linear-gradient(135deg, #fdcb6e, #e17055);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #b86a2d;
+    transition: all 0.15s;
+    font-family: 'Cairo', sans-serif;
+}
+.sp-hint-btn:active { transform: translateY(4px); box-shadow: 0 0 0 #b86a2d; }
+
+.sp-clear-btn {
+    background: rgba(108,92,231,0.08);
+    border: 2px solid rgba(108,92,231,0.25);
+    color: #6c5ce7;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.15s;
+}
+.sp-clear-btn:hover { background: rgba(108,92,231,0.15); }
+
+/* ---- Letter Button Keyboard ---- */
+.sp-letter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    direction: rtl;
+    max-width: 520px;
+}
+
+.sp-letter-btn {
+    width: 50px; height: 54px;
+    background: white;
+    border: 2px solid #e0d7ff;
+    border-radius: 12px;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #4834d4;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #c5b3f5;
+    transition: all 0.13s;
+    font-family: 'Cairo', sans-serif;
+    position: relative;
+}
+.sp-letter-btn:hover  { transform: translateY(-3px); box-shadow: 0 7px 0 #c5b3f5; }
+.sp-letter-btn:active { transform: translateY(4px);  box-shadow: 0 0 0 #c5b3f5; }
+
+.sp-letter-btn.used {
+    opacity: 0.22;
+    pointer-events: none;
+    transform: scale(0.8);
+    box-shadow: none;
+}
+.sp-letter-btn.correct-flash {
+    background: linear-gradient(135deg, #00b894, #55efc4) !important;
+    border-color: #00b894 !important;
+    color: white !important;
+    box-shadow: 0 4px 0 #00705a !important;
+}
+.sp-letter-btn.wrong-flash {
+    background: linear-gradient(135deg, #ff7675, #d63031) !important;
+    border-color: #d63031 !important;
+    color: white !important;
+    box-shadow: 0 4px 0 #911717 !important;
+    animation: wrongBtnShake 0.35s ease;
+}
+@keyframes wrongBtnShake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-7px); }
+    75%       { transform: translateX(7px); }
+}
+
+/* ---- Particle sparkle ---- */
+.sp-sparkle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: spSparkle 0.7s ease-out forwards;
+    z-index: 100;
+}
+@keyframes spSparkle {
+    0%   { transform: scale(1)   translate(0,0);                   opacity: 1; }
+    100% { transform: scale(0.1) translate(var(--dx), var(--dy));  opacity: 0; }
+}
+
+/* ---- Win Screen ---- */
+.sp-win-screen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #e8f8f5, #d5f5e3, #c8e6c9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 200;
+    border-radius: 24px;
+    animation: fadeIn 0.45s ease;
+    text-align: center;
+    padding: 24px;
+}
+
+/* ---- Game Over Screen ---- */
+.sp-over-screen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #fff8f0, #fce4e4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 200;
+    border-radius: 24px;
+    animation: fadeIn 0.45s ease;
+    text-align: center;
+    padding: 24px;
+}
+
+.sp-word-reveal {
+    display: flex;
+    gap: 8px;
+    direction: rtl;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.sp-word-reveal-letter {
+    min-width: 48px; height: 56px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #e17055;
+    box-shadow: 0 4px 0 #b86a2d;
+    padding: 0 6px;
+    animation: revealPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+@keyframes revealPop {
+    from { transform: scale(0) rotateY(90deg); opacity: 0; }
+    to   { transform: scale(1) rotateY(0);     opacity: 1; }
+}
+
+.sp-action-btn {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #4834d4;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.15s;
+}
+.sp-action-btn:active { transform: translateY(5px); box-shadow: 0 0 0 #4834d4; }
+
+.sp-action-btn.secondary {
+    background: rgba(108,92,231,0.1);
+    color: #6c5ce7;
+    box-shadow: none;
+    border: 2px solid rgba(108,92,231,0.3);
+}
+
+/* ---- keyframes ---- */
+@keyframes spSlideDown {
+    from { transform: translateY(-18px); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+}
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-14px); }
+}

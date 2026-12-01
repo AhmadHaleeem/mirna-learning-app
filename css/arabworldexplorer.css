@@ -1,0 +1,858 @@
+/* ==========================================================================
+   ARAB WORLD EXPLORER — جَوَاز سَفَرِ مِيرْنَا فِي العَالَمِ العَرَبِيّ
+   Responsive, Creative, and Beautiful Explorer UI
+   Tested on Mobile, Samsung Tab A9 Plus (Tablet), and Desktop
+   ========================================================================== */
+
+#view-arab-world {
+    min-height: 100vh;
+    padding: 12px 14px 60px;
+    background: radial-gradient(circle at 15% 10%, #082f49 0%, #0c4a6e 40%, #071f30 100%);
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    color: #f0f9ff;
+    text-align: right;
+    box-sizing: border-box;
+}
+
+.awe-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* ── Top Bar ─────────────────────────────────────────────────────────── */
+.awe-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.awe-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 9px 18px;
+    color: #fff;
+    font-size: 0.96rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.awe-back-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+}
+
+.awe-top-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.awe-passport-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 100px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border: 1.5px solid #38bdf8;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+}
+
+/* ── Hero Banner (Travel Passport Header) ────────────────────────────── */
+.awe-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0e7490 0%, #0369a1 45%, #047857 100%);
+    border: 2px solid rgba(56, 189, 248, 0.5);
+    border-radius: 28px;
+    padding: 26px 32px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.awe-hero-content {
+    max-width: 720px;
+    z-index: 2;
+}
+
+.awe-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: #fef08a;
+    margin-bottom: 8px;
+    border: 1px solid rgba(254, 240, 138, 0.35);
+}
+
+.awe-hero h1 {
+    font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+    margin: 0 0 6px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.3;
+}
+
+.awe-hero p {
+    margin: 0;
+    font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+    color: #e0f2fe;
+    line-height: 1.6;
+}
+
+.awe-hero-passport-card {
+    background: linear-gradient(145deg, #082f49, #0f172a);
+    border: 2px solid #facc15;
+    border-radius: 22px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    min-width: 170px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 0 0 2px rgba(250, 204, 21, 0.15);
+    z-index: 2;
+}
+
+.awe-passport-avatar {
+    font-size: 2.8rem;
+    line-height: 1;
+}
+
+.awe-passport-title {
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: #fef08a;
+}
+
+.awe-passport-count {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #38bdf8;
+}
+
+.awe-passport-rank {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #94a3b8;
+}
+
+/* ── Mode Navigation Tabs ────────────────────────────────────────────── */
+.awe-nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.awe-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.awe-tab-btn:hover {
+    background: rgba(30, 41, 59, 0.85);
+    border-color: #38bdf8;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.awe-tab-btn.is-active {
+    background: linear-gradient(130deg, #0284c7, #0d9488);
+    color: #fff;
+    border-color: #38bdf8;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.38);
+}
+
+.awe-tab-btn span {
+    font-size: 1.25rem;
+}
+
+/* ── Filter Region Pills (Atlas Mode) ────────────────────────────────── */
+.awe-region-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.awe-filter-pill {
+    padding: 7px 16px;
+    border-radius: 100px;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s;
+}
+
+.awe-filter-pill:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+.awe-filter-pill.is-active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+/* ── Country Cards Grid (Atlas Mode) ─────────────────────────────────── */
+.awe-countries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.awe-country-card {
+    position: relative;
+    background: linear-gradient(150deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.8));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overflow: hidden;
+}
+
+.awe-country-card:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+    box-shadow: 0 16px 36px rgba(2, 132, 199, 0.25);
+}
+
+.awe-country-card.is-stamped {
+    border-color: rgba(250, 204, 21, 0.4);
+}
+
+.awe-card-flag-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #000;
+}
+
+.awe-card-flag-wrapper svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.awe-stamped-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1.5px solid #facc15;
+    color: #fef08a;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.awe-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.awe-country-name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.awe-country-name {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #fff;
+}
+
+.awe-region-tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #7dd3fc;
+    background: rgba(14, 116, 144, 0.35);
+    padding: 3px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    white-space: nowrap;
+}
+
+.awe-capital-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-top: 2px;
+}
+
+.awe-capital-icon {
+    font-size: 1.2rem;
+}
+
+.awe-capital-text {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #e2e8f0;
+}
+
+.awe-capital-text strong {
+    color: #fef08a;
+    font-size: 1.05rem;
+}
+
+.awe-card-landmark {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.awe-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.awe-card-view-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(130deg, #0284c7, #0369a1);
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.awe-card-view-btn:hover {
+    background: linear-gradient(130deg, #0369a1, #0284c7);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+}
+
+.awe-card-speak-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 12px;
+    width: 44px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.18s;
+}
+
+.awe-card-speak-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+}
+
+/* ── Interactive Quiz & Challenges Container ─────────────────────────── */
+.awe-quiz-box {
+    background: linear-gradient(150deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.82));
+    border: 2px solid rgba(56, 189, 248, 0.35);
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    animation: aweFadeIn 0.3s ease-out;
+}
+
+@keyframes aweFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.awe-quiz-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.awe-quiz-badge {
+    color: #38bdf8;
+    font-weight: 900;
+    font-size: 0.95rem;
+}
+
+.awe-quiz-score-pill {
+    background: rgba(250, 204, 21, 0.15);
+    border: 1.5px solid #facc15;
+    color: #fef08a;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-weight: 900;
+    font-size: 0.95rem;
+}
+
+.awe-quiz-prompt {
+    font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+    font-weight: 900;
+    margin: 6px 0 16px;
+    color: #fff;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.awe-quiz-flag-stage {
+    max-width: 380px;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin: 0 auto 24px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.awe-quiz-flag-stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.awe-quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.awe-quiz-choice {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    color: #fff;
+    font-family: inherit;
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    font-weight: 800;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.awe-quiz-choice:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+}
+
+.awe-quiz-choice.is-correct {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.4)) !important;
+    border-color: #10b981 !important;
+    color: #a7f3d0 !important;
+}
+
+.awe-quiz-choice.is-wrong {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 38, 38, 0.4)) !important;
+    border-color: #ef4444 !important;
+    color: #fca5a5 !important;
+}
+
+.awe-quiz-feedback {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    line-height: 1.6;
+}
+
+.awe-quiz-feedback.is-correct {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: #10b981;
+    color: #6ee7b7;
+}
+
+.awe-quiz-feedback.is-wrong {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: #ef4444;
+    color: #fca5a5;
+}
+
+.awe-quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.awe-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(130deg, #0284c7, #0d9488);
+    color: #fff;
+    border: 0;
+    border-radius: 14px;
+    padding: 12px 28px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    transition: all 0.2s;
+}
+
+.awe-primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45);
+}
+
+/* ── Result / Congratulations Screen ─────────────────────────────────── */
+.awe-result-screen {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.awe-result-icon {
+    font-size: 4rem;
+    margin-bottom: 12px;
+    animation: aweBounce 1s infinite alternate;
+}
+
+@keyframes aweBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+}
+
+.awe-result-title {
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    font-weight: 900;
+    color: #facc15;
+    margin: 0 0 10px;
+}
+
+.awe-result-score {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #38bdf8;
+    margin: 0 0 12px;
+}
+
+.awe-result-score small {
+    font-size: 1rem;
+    color: #94a3b8;
+    display: block;
+}
+
+.awe-result-desc {
+    max-width: 600px;
+    margin: 0 auto 24px;
+    font-size: 1.05rem;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+/* ── Passport Country Dossier Modal ──────────────────────────────────── */
+.awe-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    animation: aweFadeIn 0.25s ease-out;
+}
+
+.awe-passport-dossier {
+    width: 100%;
+    max-width: 780px;
+    background: linear-gradient(145deg, #0c2a42, #081d2f);
+    border: 2.5px solid #facc15;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(250, 204, 21, 0.2);
+    overflow: hidden;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.awe-dossier-header {
+    background: linear-gradient(90deg, #0369a1, #0e7490);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(250, 204, 21, 0.35);
+}
+
+.awe-dossier-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #fef08a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.awe-modal-close-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 0;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.2s;
+}
+
+.awe-modal-close-btn:hover {
+    background: rgba(239, 68, 68, 0.8);
+    transform: rotate(90deg);
+}
+
+.awe-dossier-body {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.awe-dossier-flag-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.awe-dossier-flag {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.awe-dossier-flag svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.awe-stamp-status-box {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1.5px dashed #facc15;
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.awe-stamp-btn {
+    background: linear-gradient(135deg, #eab308, #ca8a04);
+    color: #422006;
+    border: 0;
+    border-radius: 12px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+    transition: all 0.2s;
+}
+
+.awe-stamp-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(234, 179, 8, 0.5);
+}
+
+.awe-dossier-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.awe-dossier-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 12px 16px;
+}
+
+.awe-dossier-item-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #7dd3fc;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.awe-dossier-item-val {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #fff;
+}
+
+.awe-dossier-item-val.is-capital {
+    color: #fef08a;
+    font-size: 1.35rem;
+}
+
+.awe-dossier-fact {
+    background: linear-gradient(140deg, rgba(2, 132, 199, 0.15), rgba(13, 148, 136, 0.15));
+    border: 1.5px solid rgba(56, 189, 248, 0.3);
+    border-radius: 16px;
+    padding: 14px 18px;
+    color: #e0f2fe;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ── Responsive Adaptations (Samsung Tab A9 Plus & Mobile) ───────────── */
+@media (max-width: 900px) {
+    .awe-dossier-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .awe-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        gap: 16px;
+    }
+    .awe-hero-passport-card {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+    .awe-quiz-options {
+        grid-template-columns: 1fr;
+    }
+    .awe-countries-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    #view-arab-world {
+        padding: 8px 10px 48px;
+    }
+    .awe-countries-grid {
+        grid-template-columns: 1fr;
+    }
+    .awe-hero h1 {
+        font-size: 1.5rem;
+    }
+    .awe-tab-btn {
+        padding: 9px 14px;
+        font-size: 0.88rem;
+    }
+    .awe-quiz-box {
+        padding: 18px 14px;
+    }
+}

@@ -1,0 +1,2716 @@
+/* ============================================================
+   Science Oasis: How Animals Care for Their Young (مادة العلوم)
+   Specialized for Mirna (Grade 3 Primary)
+   ============================================================ */
+
+:root {
+    --sci-primary: #10b981;
+    --sci-primary-dark: #059669;
+    --sci-primary-light: #ecfdf5;
+    --sci-mom-bg: #fff1f2;
+    --sci-mom-border: #f43f5e;
+    --sci-mom-text: #be123c;
+    --sci-dad-bg: #eff6ff;
+    --sci-dad-border: #3b82f6;
+    --sci-dad-text: #1d4ed8;
+    --sci-both-bg: #f5f3ff;
+    --sci-both-border: #8b5cf6;
+    --sci-both-text: #6d28d9;
+    --sci-self-bg: #ecfdf5;
+    --sci-self-border: #10b981;
+    --sci-self-text: #047857;
+    --sci-gold: #f59e0b;
+    --sci-radius: 20px;
+    --sci-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.07), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    --sci-shadow-hover: 0 20px 30px -10px rgba(16, 185, 129, 0.22);
+}
+
+/* Container */
+.science-oasis-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 20px 60px;
+    font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+    direction: rtl;
+    text-align: right;
+    box-sizing: border-box;
+}
+
+/* Header Top Bar */
+.sci-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-radius: var(--sci-radius);
+    padding: 14px 22px;
+    box-shadow: var(--sci-shadow);
+    border: 2px solid #e2e8f0;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sci-top-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sci-back-btn {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sci-back-btn:hover {
+    background: #e2e8f0;
+    transform: translateX(3px);
+}
+
+.sci-title-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.sci-main-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #065f46;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sci-sub-badge {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #059669;
+    background: #d1fae5;
+    padding: 2px 10px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-top: 3px;
+    width: fit-content;
+}
+
+.sci-top-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sci-star-badge {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 2px solid #f59e0b;
+    color: #b45309;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.18);
+}
+
+.sci-sound-btn {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1.5px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sci-sound-btn:hover {
+    background: #d1fae5;
+}
+
+.sci-voice-studio-btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+}
+
+.sci-voice-studio-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.38);
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+.sci-voice-studio-btn.active-ai {
+    background: linear-gradient(135deg, #059669, #10b981);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.sci-voice-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.sci-voice-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    animation: sciPulseGlow 1.5s infinite;
+}
+
+.sci-voice-live-badge.loading {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+}
+
+.sci-voice-live-badge.ai {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1.5px solid #93c5fd;
+}
+
+.sci-voice-live-badge.studio {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1.5px solid #6ee7b7;
+}
+
+.sci-voice-live-badge.tts {
+    background: #fdf2f8;
+    color: #be185d;
+    border: 1.5px solid #fbcfe8;
+}
+
+@keyframes sciPulseGlow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.03); opacity: 0.88; }
+}
+
+/* Hero Welcome Banner */
+.sci-hero-banner {
+    background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 50%, #fdf4ff 100%);
+    border: 2.5px solid #a7f3d0;
+    border-radius: 24px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--sci-shadow);
+}
+
+.sci-hero-glow {
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.sci-hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.sci-hero-text h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #065f46;
+}
+
+.sci-hero-text p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #334155;
+    max-width: 680px;
+}
+
+.sci-hero-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.sci-btn-listen-welcome {
+    background: white;
+    border: 2px solid #10b981;
+    color: #047857;
+    font-size: 0.95rem;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sci-btn-listen-welcome:hover {
+    background: #ecfdf5;
+    transform: translateY(-2px);
+}
+
+/* Nav Tabs */
+.sci-nav-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.sci-tab-btn {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.sci-tab-btn:hover {
+    color: #0f172a;
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+.sci-tab-btn.active {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: #059669;
+    color: white;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+}
+
+/* View Sections */
+.sci-view-panel {
+    display: none;
+    animation: sciFadeIn 0.3s ease;
+}
+
+.sci-view-panel.active {
+    display: block;
+}
+
+@keyframes sciFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Header */
+.sci-section-heading {
+    background: white;
+    padding: 18px 24px;
+    border-radius: 20px;
+    border: 2px solid #e2e8f0;
+    box-shadow: var(--sci-shadow);
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sci-heading-info h2 {
+    margin: 0 0 4px 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sci-heading-info p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #64748b;
+}
+
+.sci-progress-badge {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    color: #334155;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+/* ============================================================
+   Game 1: Categorization Boxes (لعبة تصنيف البطاقات الأربعة)
+   ============================================================ */
+.sci-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.sci-category-box {
+    background: white;
+    border-radius: 20px;
+    padding: 18px 14px;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    border: 2.5px dashed;
+    transition: all 0.25s ease;
+    box-shadow: var(--sci-shadow);
+    position: relative;
+}
+
+.sci-category-box.drag-over {
+    transform: scale(1.02);
+    border-style: solid;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+/* Pastel theme for each box */
+.sci-box-mom {
+    background: var(--sci-mom-bg);
+    border-color: var(--sci-mom-border);
+}
+.sci-box-mom .sci-cat-title { color: var(--sci-mom-text); }
+.sci-box-mom .sci-cat-icon { background: #ffe4e6; }
+
+.sci-box-dad {
+    background: var(--sci-dad-bg);
+    border-color: var(--sci-dad-border);
+}
+.sci-box-dad .sci-cat-title { color: var(--sci-dad-text); }
+.sci-box-dad .sci-cat-icon { background: #dbeafe; }
+
+.sci-box-both {
+    background: var(--sci-both-bg);
+    border-color: var(--sci-both-border);
+}
+.sci-box-both .sci-cat-title { color: var(--sci-both-text); }
+.sci-box-both .sci-cat-icon { background: #ede9fe; }
+
+.sci-box-self {
+    background: var(--sci-self-bg);
+    border-color: var(--sci-self-border);
+}
+.sci-box-self .sci-cat-title { color: var(--sci-self-text); }
+.sci-box-self .sci-cat-icon { background: #d1fae5; }
+
+.sci-cat-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.sci-cat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.sci-cat-title {
+    font-size: 1.1rem;
+    font-weight: 900;
+    margin: 0;
+}
+
+.sci-cat-desc {
+    font-size: 0.8rem;
+    color: #475569;
+    margin: 0 0 12px 0;
+    line-height: 1.4;
+}
+
+.sci-cat-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.sci-cat-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    border: 1.5px dashed rgba(148, 163, 184, 0.6);
+    border-radius: 14px;
+    height: 100%;
+    min-height: 120px;
+    padding: 10px;
+}
+
+/* Animal Cards Deck */
+.sci-cards-deck-wrapper {
+    background: white;
+    border-radius: 22px;
+    padding: 20px 24px;
+    border: 2px solid #e2e8f0;
+    box-shadow: var(--sci-shadow);
+    margin-bottom: 24px;
+}
+
+.sci-deck-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sci-deck-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sci-deck-hint {
+    font-size: 0.88rem;
+    color: #64748b;
+    background: #f8fafc;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+}
+
+.sci-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+/* Individual Animal Card */
+.sci-animal-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 14px;
+    cursor: grab;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    user-select: none;
+}
+
+.sci-animal-card:active {
+    cursor: grabbing;
+}
+
+.sci-animal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    border-color: #94a3b8;
+}
+
+.sci-animal-card.selected-for-move {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    transform: scale(1.03);
+}
+
+.sci-animal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sci-animal-avatar {
+    font-size: 2.2rem;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.sci-speak-btn {
+    background: white;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+    color: #475569;
+}
+
+.sci-speak-btn:hover {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #059669;
+    transform: scale(1.1);
+}
+
+.sci-animal-name {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.sci-animal-fact {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #475569;
+    line-height: 1.45;
+}
+
+.sci-animal-period {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #047857;
+    background: #d1fae5;
+    padding: 3px 8px;
+    border-radius: 999px;
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Quick destination buttons for touch tablets */
+.sci-card-assign-row {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.sci-assign-btn {
+    flex: 1;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 5px 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+    text-align: center;
+}
+
+.sci-assign-mom { background: #ffe4e6; color: #be123c; }
+.sci-assign-dad { background: #dbeafe; color: #1d4ed8; }
+.sci-assign-both { background: #ede9fe; color: #6d28d9; }
+.sci-assign-self { background: #d1fae5; color: #047857; }
+
+.sci-assign-btn:hover {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+}
+
+/* Placed Animal Card inside Category */
+.sci-placed-card {
+    background: white;
+    border-radius: 14px;
+    padding: 10px 12px;
+    border: 1.5px solid rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    animation: sciPopIn 0.25s ease;
+}
+
+@keyframes sciPopIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.sci-placed-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sci-placed-emoji {
+    font-size: 1.5rem;
+}
+
+.sci-placed-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.sci-placed-name {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.sci-placed-detail {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.sci-undo-btn {
+    background: #f1f5f9;
+    border: none;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: #64748b;
+    transition: all 0.15s;
+}
+
+.sci-undo-btn:hover {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+/* ============================================================
+   Game 2: Smart Time Ruler (مسطرة الزمن الذكية)
+   ============================================================ */
+.sci-ruler-container {
+    background: white;
+    border-radius: 24px;
+    padding: 26px 28px;
+    border: 2px solid #e2e8f0;
+    box-shadow: var(--sci-shadow);
+    margin-bottom: 24px;
+}
+
+.sci-ruler-intro {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.sci-ruler-intro h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #065f46;
+}
+
+.sci-ruler-intro p {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #64748b;
+}
+
+/* Slider Track */
+.sci-slider-wrapper {
+    position: relative;
+    margin: 40px 10px 50px;
+}
+
+.sci-timeline-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #10b981 0%, #3b82f6 50%, #f59e0b 100%);
+    outline: none;
+    cursor: pointer;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.sci-timeline-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: white;
+    border: 4px solid #10b981;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+    transition: all 0.15s;
+}
+
+.sci-timeline-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+.sci-timeline-slider::-moz-range-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: white;
+    border: 4px solid #10b981;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+    transition: all 0.15s;
+}
+
+/* Milestones along slider */
+.sci-ruler-milestones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    position: relative;
+}
+
+.sci-milestone-point {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    text-align: center;
+}
+
+.sci-milestone-point:hover {
+    transform: translateY(-2px);
+}
+
+.sci-milestone-point.active .ms-label {
+    color: #065f46;
+    font-weight: 900;
+    transform: scale(1.08);
+}
+
+.sci-milestone-point.active .ms-dot {
+    background: #10b981;
+    border-color: #047857;
+    transform: scale(1.25);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+
+.ms-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #cbd5e1;
+    margin-bottom: 6px;
+    transition: all 0.2s;
+}
+
+.ms-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #475569;
+    transition: all 0.2s;
+}
+
+.ms-sub {
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+/* Active Milestone Showcase */
+.sci-milestone-display-card {
+    background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%);
+    border: 2px solid #86efac;
+    border-radius: 20px;
+    padding: 22px 24px;
+    margin-top: 24px;
+    box-shadow: var(--sci-shadow);
+}
+
+.sci-ms-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sci-ms-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sci-ms-badge {
+    background: #10b981;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.sci-ms-subtitle {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.sci-ms-animals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.sci-ms-animal-item {
+    background: white;
+    border: 2px solid #bbf7d0;
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: all 0.2s;
+}
+
+.sci-ms-animal-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+}
+
+.sci-ms-animal-emoji {
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+.sci-ms-animal-content {
+    flex: 1;
+}
+
+.sci-ms-animal-name {
+    margin: 0 0 4px 0;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #065f46;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sci-ms-animal-rule {
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.sci-ms-animal-text {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.sci-ms-why-box {
+    margin-top: 18px;
+    background: white;
+    border-radius: 14px;
+    padding: 14px 18px;
+    border-right: 4px solid #10b981;
+    font-size: 0.92rem;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   Encyclopedia (موسوعة المستكشفة الكاملة)
+   ============================================================ */
+.sci-encyclopedia-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+}
+
+.sci-enc-card {
+    background: white;
+    border-radius: 20px;
+    padding: 18px;
+    border: 2px solid #e2e8f0;
+    box-shadow: var(--sci-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.sci-enc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sci-shadow-hover);
+    border-color: #a7f3d0;
+}
+
+.sci-enc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sci-enc-emoji {
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+.sci-enc-name {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.sci-enc-tag-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.sci-enc-tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.sci-enc-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #334155;
+    flex-grow: 1;
+}
+
+.sci-enc-speak-btn {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1.5px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.sci-enc-speak-btn:hover {
+    background: #d1fae5;
+    transform: scale(1.02);
+}
+
+/* ============================================================
+   Celebration & Certificate (الشهادة الملكية والاحتفال)
+   ============================================================ */
+.sci-cert-container {
+    background: white;
+    border-radius: 28px;
+    padding: 32px 36px;
+    border: 3px solid #f59e0b;
+    box-shadow: 0 20px 40px rgba(245, 158, 11, 0.15);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.sci-cert-frame {
+    border: 4px double #d97706;
+    border-radius: 20px;
+    padding: 28px;
+    background: radial-gradient(circle at center, #fffbeb 0%, #fef3c7 40%, #ffffff 100%);
+    text-align: center;
+    position: relative;
+}
+
+.sci-cert-badge-top {
+    font-size: 3rem;
+    margin-bottom: 6px;
+    animation: sciBounce 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes sciBounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+}
+
+.sci-cert-ministry {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #78350f;
+    letter-spacing: 0.5px;
+    margin: 0 0 4px 0;
+}
+
+.sci-cert-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #92400e;
+    margin: 0 0 16px 0;
+}
+
+.sci-cert-text-intro {
+    font-size: 1.1rem;
+    color: #451a03;
+    margin: 0 0 12px 0;
+}
+
+.sci-cert-name {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #065f46;
+    background: linear-gradient(135deg, #059669, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 8px 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.sci-cert-title-honor {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #d97706;
+    background: #fffbeb;
+    border: 2px solid #f59e0b;
+    padding: 6px 24px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 18px;
+}
+
+.sci-cert-desc {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #334155;
+    max-width: 650px;
+    margin: 0 auto 24px auto;
+}
+
+.sci-cert-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 2px dashed #cbd5e1;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.sci-cert-stamp {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #10b981;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #047857;
+    font-weight: 900;
+    font-size: 0.75rem;
+    transform: rotate(-10deg);
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.sci-cert-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.sci-cert-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 12px 26px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.sci-btn-print {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.sci-btn-print:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-2px);
+}
+
+.sci-btn-restart {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+}
+
+.sci-btn-restart:hover {
+    background: #e2e8f0;
+}
+
+/* Canvas Confetti Layer */
+#sci-confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+}
+
+/* Toast Message */
+.sci-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1e293b;
+    color: white;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    z-index: 10000;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.sci-toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.sci-toast.toast-success { background: #047857; }
+.sci-toast.toast-hint { background: #1e293b; }
+
+
+
+/* ============================================================
+   Challenge 3: Interactive Smart Quiz (مسابقة المستكشفة الذكية)
+   ============================================================ */
+.sci-quiz-container {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.sci-quiz-stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-radius: 18px;
+    padding: 12px 20px;
+    box-shadow: var(--sci-shadow);
+    border: 2px solid #e2e8f0;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sci-quiz-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.sci-quiz-stat-badge {
+    background: #ecfdf5;
+    color: #065f46;
+    padding: 4px 12px;
+    border-radius: 12px;
+    border: 1px solid #a7f3d0;
+}
+
+.sci-quiz-streak-badge {
+    background: #fff7ed;
+    color: #c2410c;
+    padding: 4px 12px;
+    border-radius: 12px;
+    border: 1px solid #fed7aa;
+}
+
+.sci-quiz-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.sci-quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1);
+    border-radius: 20px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sci-quiz-card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px 28px;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.08);
+    border: 2px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+    animation: sciFadeIn 0.35s ease-out;
+}
+
+@keyframes sciFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sci-quiz-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sci-quiz-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 6px 16px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    border: 1.5px solid #bfdbfe;
+}
+
+.sci-quiz-actions-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sci-quiz-btn-audio {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1.5px solid #a7f3d0;
+    border-radius: 14px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sci-quiz-btn-audio:hover {
+    background: #d1fae5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.sci-quiz-btn-hint {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1.5px solid #fde68a;
+    border-radius: 14px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sci-quiz-btn-hint:hover {
+    background: #fef3c7;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+}
+
+.sci-quiz-hint-box {
+    background: #fffbeb;
+    border: 2px dashed #f59e0b;
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    animation: sciSlideDown 0.3s ease;
+}
+
+@keyframes sciSlideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sci-quiz-hint-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.sci-quiz-hint-text {
+    font-size: 1rem;
+    color: #92400e;
+    font-weight: 700;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.sci-quiz-question-box {
+    margin-bottom: 26px;
+}
+
+.sci-quiz-question-title {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.sci-quiz-options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.sci-quiz-option-btn {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 16px 20px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #1e293b;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.sci-quiz-option-btn:hover:not(:disabled) {
+    background: white;
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.15);
+}
+
+.sci-quiz-option-btn.correct {
+    background: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    color: #065f46 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+    transform: scale(1.01);
+}
+
+.sci-quiz-option-btn.incorrect {
+    background: #fff1f2 !important;
+    border-color: #f43f5e !important;
+    color: #9f1239 !important;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.25) !important;
+}
+
+.sci-quiz-option-btn.revealed-correct {
+    background: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    color: #065f46 !important;
+}
+
+.sci-quiz-option-btn:disabled {
+    cursor: default;
+}
+
+.sci-quiz-explanation-card {
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    animation: sciFadeIn 0.3s ease;
+}
+
+.sci-quiz-explanation-card.correct-exp {
+    background: #ecfdf5;
+    border: 2px solid #86efac;
+    color: #065f46;
+}
+
+.sci-quiz-explanation-card.incorrect-exp {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    color: #1e3a8a;
+}
+
+.sci-quiz-exp-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.sci-quiz-exp-text h4 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    font-weight: 900;
+}
+
+.sci-quiz-exp-text p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 700;
+}
+
+.sci-quiz-footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+}
+
+.sci-quiz-btn-next {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sci-quiz-btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(16, 185, 129, 0.45);
+}
+
+/* Results Screen */
+.sci-quiz-results-card {
+    background: white;
+    border-radius: 26px;
+    padding: 40px 30px;
+    text-align: center;
+    border: 2px solid #e2e8f0;
+    box-shadow: var(--sci-shadow);
+    animation: sciFadeIn 0.4s ease-out;
+}
+
+.sci-quiz-trophy {
+    font-size: 4rem;
+    margin-bottom: 12px;
+    animation: sciBounce 1s infinite alternate ease-in-out;
+}
+
+@keyframes sciBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+.sci-quiz-results-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #065f46;
+    margin: 0 0 10px;
+}
+
+.sci-quiz-results-desc {
+    font-size: 1.15rem;
+    color: #475569;
+    font-weight: 700;
+    max-width: 580px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+}
+
+.sci-quiz-score-circle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 4px solid #10b981;
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
+}
+
+.sci-quiz-score-num {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #065f46;
+    line-height: 1;
+}
+
+.sci-quiz-score-label {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #047857;
+    margin-top: 4px;
+}
+
+.sci-quiz-results-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.sci-quiz-btn-action {
+    border-radius: 16px;
+    padding: 13px 24px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    font-family: inherit;
+}
+
+.sci-quiz-btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+}
+
+.sci-quiz-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.4);
+}
+
+.sci-quiz-btn-secondary {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+}
+
+.sci-quiz-btn-secondary:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   OpenAI Voice Studio Modal
+   ============================================================ */
+.sci-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+    animation: sciFadeIn 0.2s ease-out;
+}
+
+.sci-modal-overlay.open {
+    display: flex;
+}
+
+.sci-modal-content {
+    background: white;
+    border-radius: 24px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    border: 2px solid #e2e8f0;
+    padding: 26px 28px;
+    position: relative;
+    direction: rtl;
+    text-align: right;
+    animation: sciScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sciScaleUp {
+    from { opacity: 0; transform: scale(0.94) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes sciFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.sci-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid #f1f5f9;
+}
+
+.sci-modal-title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sci-modal-close {
+    background: #f1f5f9;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #64748b;
+    transition: all 0.2s;
+}
+
+.sci-modal-close:hover {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.sci-studio-badge-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.sci-studio-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.sci-studio-badge.tier-local {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.sci-studio-badge.tier-ai {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.sci-studio-badge.tier-tts {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.sci-studio-desc {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.sci-studio-desc p {
+    margin: 0 0 6px 0;
+}
+
+.sci-studio-desc p:last-child {
+    margin-bottom: 0;
+}
+
+.sci-form-group {
+    margin-bottom: 16px;
+}
+
+.sci-form-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.sci-form-input, .sci-form-select, .sci-form-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #1e293b;
+    box-sizing: border-box;
+    transition: all 0.2s;
+    background: #f8fafc;
+}
+
+.sci-form-input:focus, .sci-form-select:focus, .sci-form-textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.sci-form-hint {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.sci-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.sci-code-box {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.82rem;
+    direction: ltr;
+    text-align: left;
+    margin-top: 8px;
+    overflow-x: auto;
+    border: 1px solid #1e293b;
+    user-select: all;
+}
+
+.sci-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1.5px solid #f1f5f9;
+    flex-wrap: wrap;
+}
+
+.sci-btn-modal-test {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1.5px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sci-btn-modal-test:hover {
+    background: #d1fae5;
+}
+
+.sci-btn-modal-save {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sci-btn-modal-save:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+}
+
+.sci-btn-modal-clear {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1.5px solid #fecdd3;
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sci-btn-modal-clear:hover {
+    background: #ffe4e6;
+}
+
+.sci-btn-modal-cancel {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* ============================================================
+   Comprehensive Responsive System (Samsung Tab S9+, Tablets & Phones)
+   ============================================================ */
+
+/* 1. Medium to Large Tablets (e.g. Samsung Galaxy Tab S9+ Landscape / iPad Pro: 993px - 1200px) */
+@media (max-width: 1200px) {
+    .science-oasis-wrapper {
+        padding: 16px 18px 50px;
+    }
+    .sci-categories-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+    .sci-cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+}
+
+/* 2. Standard Tablets & Portrait Tablets (Samsung Galaxy Tab S9+ Portrait, iPad: 768px - 992px) */
+@media (max-width: 992px) {
+    .science-oasis-wrapper {
+        padding: 14px 16px 45px;
+    }
+
+    .sci-top-bar {
+        padding: 12px 18px;
+        gap: 12px;
+    }
+
+    .sci-main-title {
+        font-size: 1.25rem;
+    }
+
+    .sci-hero-banner {
+        padding: 20px 22px;
+        border-radius: 20px;
+    }
+
+    .sci-hero-text h1 {
+        font-size: 1.45rem;
+    }
+
+    .sci-categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .sci-category-box {
+        min-height: 200px;
+        padding: 16px 14px;
+    }
+
+    .sci-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .sci-slider-wrapper {
+        margin: 35px 10px 45px;
+    }
+
+    .sci-quiz-card {
+        padding: 24px 22px;
+    }
+
+    .sci-encyclopedia-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .sci-cert-container {
+        padding: 24px 20px;
+    }
+}
+
+/* 3. Phablets and Mobile Phones (Max-Width: 767px) */
+@media (max-width: 767px) {
+    .science-oasis-wrapper {
+        padding: 10px 12px 40px;
+    }
+
+    /* Top Bar Mobile Layout */
+    .sci-top-bar {
+        padding: 12px 14px;
+        border-radius: 18px;
+        margin-bottom: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .sci-top-right {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sci-back-btn {
+        padding: 7px 12px;
+        font-size: 0.85rem;
+        border-radius: 12px;
+        white-space: nowrap;
+    }
+
+    .sci-title-group {
+        text-align: right;
+        flex: 1;
+    }
+
+    .sci-main-title {
+        font-size: 1.1rem;
+        line-height: 1.3;
+    }
+
+    .sci-sub-badge {
+        font-size: 0.75rem;
+        padding: 1px 8px;
+    }
+
+    .sci-top-left {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px dashed #e2e8f0;
+        padding-top: 8px;
+    }
+
+    .sci-star-badge {
+        font-size: 0.82rem;
+        padding: 5px 10px;
+        order: 1;
+    }
+
+    .sci-voice-studio-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 7px 10px;
+        font-size: 0.8rem;
+        order: 2;
+        min-width: 130px;
+    }
+
+    .sci-sound-btn {
+        padding: 7px 12px;
+        font-size: 0.82rem;
+        order: 3;
+    }
+
+    /* Hero Welcome Banner */
+    .sci-hero-banner {
+        padding: 16px 18px;
+        border-radius: 18px;
+        margin-bottom: 16px;
+    }
+
+    .sci-hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .sci-hero-text h1 {
+        font-size: 1.25rem;
+        line-height: 1.35;
+        margin-bottom: 6px;
+    }
+
+    .sci-hero-text p {
+        font-size: 0.88rem;
+        line-height: 1.5;
+    }
+
+    .sci-hero-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .sci-btn-listen-welcome {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+
+    .sci-voice-live-badge {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    /* Navigation Tabs */
+    .sci-nav-tabs {
+        gap: 8px;
+        margin-bottom: 16px;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .sci-nav-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sci-tab-btn {
+        scroll-snap-align: start;
+        padding: 9px 14px;
+        font-size: 0.85rem;
+        border-radius: 14px;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    /* Section Headings */
+    .sci-section-heading {
+        padding: 12px 14px;
+        border-radius: 16px;
+        margin-bottom: 16px;
+        gap: 8px;
+    }
+
+    .sci-heading-info h2 {
+        font-size: 1.1rem;
+    }
+
+    .sci-heading-info p {
+        font-size: 0.82rem;
+    }
+
+    .sci-progress-badge {
+        font-size: 0.82rem;
+        padding: 4px 10px;
+    }
+
+    /* Classification Grid: 2x2 Clean Layout */
+    .sci-categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .sci-category-box {
+        min-height: 140px;
+        padding: 12px 10px;
+        border-radius: 16px;
+        border-width: 2px;
+    }
+
+    .sci-cat-header {
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    .sci-cat-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 1.15rem;
+    }
+
+    .sci-cat-title {
+        font-size: 0.82rem;
+    }
+
+    .sci-cat-count {
+        font-size: 0.72rem;
+        padding: 1px 6px;
+    }
+
+    .sci-cat-empty {
+        font-size: 0.75rem;
+        padding: 10px 4px;
+    }
+
+    .sci-placed-chip {
+        padding: 4px 8px;
+        border-radius: 10px;
+        gap: 6px;
+        margin-bottom: 4px;
+    }
+
+    .sci-placed-emoji {
+        font-size: 1.15rem;
+    }
+
+    .sci-placed-name {
+        font-size: 0.82rem;
+    }
+
+    .sci-placed-detail {
+        font-size: 0.68rem;
+    }
+
+    .sci-undo-btn {
+        width: 22px;
+        height: 22px;
+        font-size: 0.7rem;
+    }
+
+    /* Cards Deck */
+    .sci-deck-container {
+        padding: 14px 12px;
+        border-radius: 18px;
+        margin-bottom: 18px;
+    }
+
+    .sci-deck-title {
+        font-size: 1.05rem;
+    }
+
+    .sci-deck-hint {
+        font-size: 0.78rem;
+        padding: 3px 8px;
+    }
+
+    .sci-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .sci-animal-card {
+        padding: 10px 8px;
+        border-radius: 14px;
+        gap: 6px;
+    }
+
+    .sci-animal-avatar {
+        font-size: 1.8rem;
+    }
+
+    .sci-speak-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+
+    .sci-animal-name {
+        font-size: 0.92rem;
+    }
+
+    .sci-animal-fact {
+        font-size: 0.75rem;
+        line-height: 1.35;
+        max-height: 48px;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    .sci-card-status {
+        font-size: 0.72rem;
+        padding: 3px;
+        border-radius: 8px;
+    }
+
+    /* Smart Ruler Mobile */
+    .sci-ruler-container {
+        padding: 16px 12px;
+        border-radius: 18px;
+    }
+
+    .sci-ruler-intro h3 {
+        font-size: 1.2rem;
+    }
+
+    .sci-ruler-intro p {
+        font-size: 0.85rem;
+    }
+
+    .sci-slider-wrapper {
+        margin: 24px 6px 30px;
+    }
+
+    .sci-timeline-slider {
+        height: 10px;
+    }
+
+    .sci-timeline-slider::-webkit-slider-thumb {
+        width: 36px;
+        height: 36px;
+    }
+
+    .sci-timeline-slider::-moz-range-thumb {
+        width: 36px;
+        height: 36px;
+    }
+
+    .sci-ruler-milestones {
+        display: flex;
+        justify-content: space-between;
+        gap: 2px;
+    }
+
+    .sci-milestone-point {
+        min-width: unset;
+        flex: 1;
+        padding: 0 1px;
+    }
+
+    .ms-dot {
+        width: 12px;
+        height: 12px;
+        margin-bottom: 4px;
+    }
+
+    .ms-label {
+        font-size: 0.72rem;
+        line-height: 1.2;
+    }
+
+    .ms-sub {
+        font-size: 0.62rem;
+    }
+
+    .sci-milestone-display-card {
+        padding: 16px 14px;
+        border-radius: 18px;
+        margin-top: 18px;
+    }
+
+    .sci-ms-card-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .sci-ms-title-group {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .sci-ms-badge {
+        font-size: 0.82rem;
+        padding: 3px 10px;
+    }
+
+    .sci-ms-period-title {
+        font-size: 1.1rem;
+    }
+
+    .sci-ms-fact-text {
+        font-size: 0.92rem;
+        line-height: 1.55;
+    }
+
+    .sci-btn-listen-welcome {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Smart Quiz Mobile */
+    .sci-quiz-stats-bar {
+        padding: 10px 12px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+        gap: 8px;
+    }
+
+    .sci-quiz-stat-item {
+        font-size: 0.85rem;
+    }
+
+    .sci-quiz-stat-badge, .sci-quiz-streak-badge {
+        font-size: 0.8rem;
+        padding: 3px 8px;
+    }
+
+    .sci-quiz-card {
+        padding: 18px 14px;
+        border-radius: 20px;
+    }
+
+    .sci-quiz-card-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .sci-quiz-type-badge {
+        font-size: 0.84rem;
+        padding: 5px 12px;
+        justify-content: center;
+    }
+
+    .sci-quiz-actions-top {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .sci-quiz-btn-audio, .sci-quiz-btn-hint {
+        flex: 1;
+        justify-content: center;
+        padding: 7px 10px;
+        font-size: 0.82rem;
+    }
+
+    .sci-quiz-question-title {
+        font-size: 1.15rem;
+        line-height: 1.5;
+    }
+
+    .sci-quiz-hint-box {
+        padding: 12px 14px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+    }
+
+    .sci-quiz-hint-text {
+        font-size: 0.88rem;
+    }
+
+    .sci-quiz-options-grid {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .sci-quiz-option-btn {
+        padding: 13px 14px;
+        font-size: 0.92rem;
+        border-radius: 14px;
+        min-height: 52px;
+    }
+
+    .sci-quiz-feedback-box {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .sci-quiz-feedback-title {
+        font-size: 1.05rem;
+    }
+
+    .sci-quiz-feedback-desc {
+        font-size: 0.88rem;
+    }
+
+    .sci-quiz-btn-primary, .sci-quiz-btn-secondary {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 16px;
+        font-size: 0.95rem;
+    }
+
+    /* Encyclopedia Mobile */
+    .sci-encyclopedia-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .sci-enc-card {
+        padding: 14px 16px;
+        border-radius: 18px;
+    }
+
+    .sci-enc-emoji {
+        font-size: 2.2rem;
+    }
+
+    .sci-enc-name {
+        font-size: 1.15rem;
+    }
+
+    .sci-enc-desc {
+        font-size: 0.88rem;
+    }
+
+    /* Certificate Mobile */
+    .sci-cert-container {
+        padding: 16px 12px;
+        border-radius: 20px;
+    }
+
+    .sci-cert-frame {
+        padding: 18px 12px;
+        border-radius: 16px;
+    }
+
+    .sci-cert-badge-top {
+        font-size: 2.4rem;
+    }
+
+    .sci-cert-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .sci-cert-name {
+        font-size: 1.6rem;
+        margin: 12px 0;
+    }
+
+    .sci-cert-text {
+        font-size: 0.88rem;
+        line-height: 1.6;
+    }
+
+    .sci-cert-signatures {
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 20px;
+    }
+
+    .sci-cert-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sci-cert-actions button {
+        width: 100%;
+        justify-content: center;
+        padding: 12px;
+    }
+
+    /* Voice Studio Modal Mobile */
+    .sci-modal-overlay {
+        padding: 12px;
+    }
+
+    .sci-modal-content {
+        padding: 20px 16px;
+        border-radius: 20px;
+        max-height: 92vh;
+    }
+
+    .sci-modal-title {
+        font-size: 1.15rem;
+    }
+
+    .sci-studio-badge-row {
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .sci-studio-badge {
+        font-size: 0.72rem;
+        padding: 4px 8px;
+    }
+
+    .sci-studio-desc {
+        padding: 12px;
+        font-size: 0.82rem;
+        margin-bottom: 14px;
+    }
+
+    .sci-form-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .sci-form-input, .sci-form-select {
+        padding: 9px 12px;
+        font-size: 0.88rem;
+    }
+
+    .sci-code-box {
+        font-size: 0.72rem;
+        padding: 10px;
+        word-break: break-all;
+    }
+
+    .sci-modal-actions {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 16px;
+        padding-top: 14px;
+    }
+
+    .sci-modal-actions button {
+        width: 100%;
+        justify-content: center;
+        padding: 11px;
+    }
+}
+
+/* 4. Compact Mobile Devices (Extra Small, e.g. < 480px) */
+@media (max-width: 480px) {
+    .sci-categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .sci-category-box {
+        min-height: 115px;
+        padding: 8px 6px;
+    }
+
+    .sci-cat-title {
+        font-size: 0.76rem;
+    }
+
+    .sci-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .sci-animal-card {
+        padding: 8px 6px;
+    }
+
+    .ms-sub {
+        display: none !important;
+    }
+
+    .ms-label {
+        font-size: 0.68rem;
+    }
+}
+
+/* ============================================================
+   Print Stylesheet for Certificate (@media print)
+   ============================================================ */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+    .sci-cert-container, .sci-cert-container * {
+        visibility: visible !important;
+    }
+    .sci-cert-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        box-shadow: none !important;
+        border: 2px solid #000 !important;
+    }
+    .sci-cert-actions, .sci-top-bar, .sci-nav-tabs, .sci-hero-banner {
+        display: none !important;
+    }
+}

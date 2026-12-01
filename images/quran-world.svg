@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-labelledby="title">
+  <title id="title">مصحف مفتوح في ركن هادئ للحفظ</title>
+  <defs>
+    <linearGradient id="bg" x1="50" y1="20" x2="550" y2="285" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f1fbf7"/>
+      <stop offset="1" stop-color="#d8f1e7"/>
+    </linearGradient>
+    <linearGradient id="book" x1="300" y1="82" x2="300" y2="242" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffdf3"/>
+      <stop offset="1" stop-color="#fff4cc"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#155a42" flood-opacity=".2"/>
+    </filter>
+  </defs>
+  <rect width="600" height="300" rx="42" fill="url(#bg)"/>
+  <path d="M75 76a46 46 0 1 0 62 62 54 54 0 1 1-62-62z" fill="#f4bd3f"/>
+  <path d="m494 47 8 17 19 3-14 13 3 19-16-9-17 9 4-19-14-13 19-3z" fill="#f4bd3f"/>
+  <circle cx="536" cy="145" r="8" fill="#4bb58e"/>
+  <circle cx="117" cy="214" r="11" fill="#84ccb3"/>
+  <g filter="url(#shadow)">
+    <path d="M299 105c-45-31-99-38-148-22v131c51-14 105-5 148 28z" fill="url(#book)" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M301 105c45-31 99-38 148-22v131c-51-14-105-5-148 28z" fill="url(#book)" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M300 105v137" stroke="#d6b55c" stroke-width="5"/>
+    <path d="M181 119h78M172 144h96M172 169h96M172 194h81M341 119h78M332 144h96M332 169h96M347 194h81" stroke="#75a693" stroke-width="6" stroke-linecap="round" opacity=".68"/>
+    <path d="m300 245-68 28h136z" fill="#936737"/>
+    <path d="m300 245-32 39M300 245l32 39" stroke="#6e4927" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <path d="m67 167 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff" opacity=".9"/>
+</svg>
+

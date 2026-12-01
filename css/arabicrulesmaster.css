@@ -1,0 +1,1964 @@
+/* ============================================================
+   واحة قواعد لغتي الجميلة — Arabic Rules Master CSS
+   Interactive Learning for:
+   1. اللام الشمسية واللام القمرية (Sun & Moon Lam)
+   2. الفعل الماضي (Past Tense Verb)
+   ============================================================ */
+
+:root {
+    --ar-sun-primary: #f59e0b;
+    --ar-sun-dark: #d97706;
+    --ar-sun-light: #fef3c7;
+    --ar-sun-gradient: linear-gradient(135deg, #f59e0b, #d97706);
+
+    --ar-moon-primary: #3b82f6;
+    --ar-moon-dark: #1d4ed8;
+    --ar-moon-light: #eff6ff;
+    --ar-moon-gradient: linear-gradient(135deg, #3b82f6, #1d4ed8);
+
+    --ar-verb-primary: #8b5cf6;
+    --ar-verb-dark: #6d28d9;
+    --ar-verb-light: #f5f3ff;
+    --ar-verb-gradient: linear-gradient(135deg, #8b5cf6, #6d28d9);
+
+    --ar-success: #10b981;
+    --ar-danger: #ef4444;
+}
+
+/* Container */
+.ar-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 14px 16px 85px;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+    direction: rtl;
+    box-sizing: border-box;
+}
+
+/* Top Navigation Bar */
+.ar-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ar-back-btn {
+    background: white;
+    color: #4338ca;
+    border: 2px solid #c7d2fe;
+    border-radius: 14px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(67, 56, 202, 0.1);
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+}
+
+.ar-back-btn:hover {
+    background: #eef2ff;
+    transform: translateY(-2px);
+    border-color: #818cf8;
+}
+
+.ar-stats-pill {
+    background: white;
+    border: 2px solid #fed7aa;
+    border-radius: 20px;
+    padding: 6px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1);
+}
+
+.ar-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #1e293b;
+}
+
+.ar-stat-num {
+    color: #ea580c;
+    font-size: 1.15rem;
+    font-weight: 900;
+}
+
+/* Hero Header Card */
+.ar-hero-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 50%, #eff6ff 100%);
+    border: 2.5px solid #cbd5e1;
+    border-radius: 24px;
+    padding: 22px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.ar-hero-title {
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #1e1b4b;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ar-hero-badge {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    font-size: 0.8rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 800;
+}
+
+.ar-hero-desc {
+    color: #475569;
+    font-size: 1rem;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* Mode Switcher Tabs */
+.ar-modes-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ar-mode-tab {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+    text-align: center;
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.ar-mode-tab:hover {
+    border-color: #818cf8;
+    background: #f8fafc;
+    transform: translateY(-2px);
+}
+
+.ar-mode-tab.active {
+    background: linear-gradient(135deg, #4f46e5, #4338ca);
+    border-color: #3730a3;
+    color: white;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+    transform: translateY(-2px);
+}
+
+.ar-mode-tab-icon {
+    font-size: 1.6rem;
+}
+
+.ar-mode-tab-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.ar-mode-tab.active .ar-mode-tab-title {
+    color: white;
+}
+
+/* Main Workspace Card */
+.ar-main-card {
+    background: white;
+    border: 2.5px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    margin-bottom: 24px;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   1. SUN & MOON LAM LAB (مملكة اللام الشمسية واللام القمرية)
+   ============================================================ */
+.ar-lam-split-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.ar-lam-castle-card {
+    border-radius: 22px;
+    padding: 18px 20px;
+    text-align: center;
+    position: relative;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 2.5px solid;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.ar-lam-castle-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+}
+
+.ar-lam-castle-card.active-castle {
+    box-shadow: 0 0 0 3.5px currentColor, 0 12px 28px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+}
+
+.ar-lam-castle-card.sun-castle {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+.ar-lam-castle-card.moon-castle {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-color: #3b82f6;
+    color: #1e40af;
+}
+
+.ar-castle-icon {
+    font-size: 2.4rem;
+    margin-bottom: 4px;
+}
+
+.ar-castle-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin: 0 0 4px;
+}
+
+.ar-castle-rule {
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.45;
+    margin: 0 0 8px;
+}
+
+.ar-castle-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.sun-castle .ar-castle-badge {
+    background: #f59e0b;
+    color: white;
+}
+
+.moon-castle .ar-castle-badge {
+    background: #3b82f6;
+    color: white;
+}
+
+.ar-castle-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.ar-castle-action-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.sun-castle .ar-castle-action-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+}
+.sun-castle .ar-castle-action-btn:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-1px);
+}
+
+.moon-castle .ar-castle-action-btn {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+}
+.moon-castle .ar-castle-action-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-1px);
+}
+
+.ar-castle-audio-btn {
+    background: white;
+    border: 1.5px solid currentColor;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+}
+
+.ar-castle-audio-btn:hover {
+    transform: translateY(-1px);
+    background: #f8fafc;
+}
+
+/* Current Word Sorting Arena */
+.ar-sorting-arena {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.ar-arena-instruction {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #475569;
+    margin-bottom: 14px;
+}
+
+.ar-word-showcase {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 3px solid #6366f1;
+    border-radius: 20px;
+    padding: 14px 36px;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #1e1b4b;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+    margin-bottom: 18px;
+    font-family: 'Amiri', 'Cairo', serif;
+    letter-spacing: 0.5px;
+    position: relative;
+    user-select: none;
+}
+
+.ar-audio-btn-inline {
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    color: #4338ca;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+}
+
+.ar-audio-btn-inline:hover {
+    background: #e0e7ff;
+    transform: scale(1.1);
+}
+
+.ar-sorting-targets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+.ar-target-btn {
+    border-radius: 18px;
+    padding: 16px 14px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    border: 2.5px solid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+.ar-target-btn.btn-sun {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border-color: #f59e0b;
+    color: #b45309;
+}
+
+.ar-target-btn.btn-sun:hover {
+    background: #fef08a;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+}
+
+.ar-target-btn.btn-moon {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-color: #3b82f6;
+    color: #1d4ed8;
+}
+
+.ar-target-btn.btn-moon:hover {
+    background: #bfdbfe;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Feedback pill */
+.ar-feedback-pill {
+    min-height: 48px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.ar-feedback-pill.show {
+    opacity: 1;
+}
+
+.ar-feedback-pill.correct {
+    background: #ecfdf5;
+    border: 1.5px solid #a7f3d0;
+    color: #065f46;
+}
+
+.ar-feedback-pill.wrong {
+    background: #fff1f2;
+    border: 1.5px solid #fecdd3;
+    color: #9f1239;
+}
+
+/* Letters Palette (14 Sun vs 14 Moon) */
+.ar-letters-palette {
+    margin-top: 24px;
+    border-top: 2px dashed #e2e8f0;
+    padding-top: 20px;
+}
+
+.ar-letters-title {
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: #334155;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ar-letters-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.ar-letter-chip {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 900;
+    border: 1.5px solid;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.ar-letter-chip.chip-sun {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #b45309;
+}
+
+.ar-letter-chip.chip-sun:hover {
+    background: #f59e0b;
+    color: white;
+    transform: scale(1.15);
+}
+
+.ar-letter-chip.chip-moon {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+
+.ar-letter-chip.chip-moon:hover {
+    background: #3b82f6;
+    color: white;
+    transform: scale(1.15);
+}
+
+/* Magic Sentence Banner */
+.ar-magic-phrase-banner {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    color: #fde047;
+    border-radius: 18px;
+    padding: 14px 20px;
+    margin-top: 14px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    box-shadow: 0 6px 18px rgba(30, 27, 75, 0.2);
+}
+
+/* Sun & Moon Palace Word Gallery (معجم أمثلة قصر الشمس وقصر القمر) */
+.ar-gallery-section {
+    margin-top: 28px;
+    border-top: 2.5px dashed #cbd5e1;
+    padding-top: 24px;
+}
+
+.ar-gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ar-gallery-title-box h4 {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #1e1b4b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ar-gallery-title-box p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.ar-gallery-filter-tabs {
+    display: flex;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 14px;
+    border: 1.5px solid #e2e8f0;
+}
+
+.ar-gallery-filter-btn {
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    color: #475569;
+    transition: all 0.2s;
+}
+
+.ar-gallery-filter-btn.active {
+    background: white;
+    color: #312e81;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.ar-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 10px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 6px 4px;
+    box-sizing: border-box;
+}
+
+.ar-gallery-card {
+    background: white;
+    border-radius: 16px;
+    border: 2px solid;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.ar-gallery-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.ar-gallery-card.card-sun {
+    border-color: #fed7aa;
+    background: linear-gradient(135deg, #ffffff, #fffbeb);
+}
+
+.ar-gallery-card.card-sun:hover {
+    border-color: #f59e0b;
+}
+
+.ar-gallery-card.card-moon {
+    border-color: #bfdbfe;
+    background: linear-gradient(135deg, #ffffff, #eff6ff);
+}
+
+.ar-gallery-card.card-moon:hover {
+    border-color: #3b82f6;
+}
+
+.ar-gallery-controls-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 14px 16px;
+}
+
+.ar-gallery-search-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.ar-gallery-search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+.ar-gallery-search-input {
+    width: 100%;
+    padding: 10px 40px 10px 14px;
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: 700;
+    color: #1e293b;
+    box-sizing: border-box;
+    transition: all 0.2s;
+    background: white;
+}
+
+.ar-gallery-search-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.ar-search-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 1.05rem;
+    pointer-events: none;
+}
+
+/* Category Filter Tabs */
+.ar-cat-filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0 6px;
+    scrollbar-width: thin;
+}
+
+.ar-cat-chip {
+    background: white;
+    border: 1.5px solid #cbd5e1;
+    color: #475569;
+    border-radius: 12px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.ar-cat-chip:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+    border-color: #94a3b8;
+}
+
+.ar-cat-chip.active {
+    background: #4f46e5;
+    border-color: #3730a3;
+    color: white;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+}
+
+/* Letter Filter Ribbon (28 letters) */
+.ar-letter-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 4px 2px 8px;
+    scrollbar-width: thin;
+}
+
+.ar-letter-filter-label {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #475569;
+    white-space: nowrap;
+    margin-left: 4px;
+}
+
+.ar-lfilter-btn {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: white;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+    user-select: none;
+}
+
+.ar-lfilter-btn:hover {
+    transform: scale(1.12);
+}
+
+.ar-lfilter-btn.active {
+    transform: scale(1.15);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.ar-lfilter-btn.all-btn.active {
+    background: #312e81;
+    color: white;
+    border-color: #1e1b4b;
+}
+
+.ar-lfilter-btn.sun-btn {
+    border-color: #fed7aa;
+    color: #b45309;
+}
+.ar-lfilter-btn.sun-btn:hover {
+    background: #fffbeb;
+    border-color: #f59e0b;
+}
+.ar-lfilter-btn.sun-btn.active {
+    background: #f59e0b;
+    color: white;
+    border-color: #d97706;
+}
+
+.ar-lfilter-btn.moon-btn {
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+.ar-lfilter-btn.moon-btn:hover {
+    background: #eff6ff;
+    border-color: #3b82f6;
+}
+.ar-lfilter-btn.moon-btn.active {
+    background: #3b82f6;
+    color: white;
+    border-color: #1d4ed8;
+}
+
+/* Letter Spotlight Banner */
+.ar-letter-spotlight-banner {
+    background: linear-gradient(135deg, #eef2ff, #fdf4ff);
+    border: 2px solid #c7d2fe;
+    border-radius: 16px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.08);
+}
+
+.ar-spotlight-text {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #312e81;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ar-spotlight-reset-btn {
+    background: white;
+    border: 1.5px solid #a5b4fc;
+    color: #4338ca;
+    border-radius: 10px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.ar-spotlight-reset-btn:hover {
+    background: #4338ca;
+    color: white;
+}
+
+.ar-gcard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.ar-gcard-tags {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.ar-gcard-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.card-sun .ar-gcard-badge {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.card-moon .ar-gcard-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.ar-gcard-cat {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 2px 7px;
+    border-radius: 8px;
+}
+
+.ar-gcard-letter {
+    font-size: 0.9rem;
+    font-weight: 900;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-sun .ar-gcard-letter {
+    background: #f59e0b;
+    color: white;
+}
+
+.card-moon .ar-gcard-letter {
+    background: #3b82f6;
+    color: white;
+}
+
+.ar-gcard-word-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0 4px;
+}
+
+.ar-gcard-word {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #0f172a;
+    font-family: 'Amiri', 'Cairo', serif;
+}
+
+.ar-gcard-phonetic {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 8px;
+    margin: 2px 0 6px;
+    align-self: flex-start;
+}
+
+.card-sun .ar-gcard-phonetic {
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px dashed #fed7aa;
+}
+
+.card-moon .ar-gcard-phonetic {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px dashed #bbf7d0;
+}
+
+.ar-gcard-tip {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
+    line-height: 1.35;
+}
+
+/* ============================================================
+   2. PAST TENSE VERB LAB (مختبر الفعل الماضي)
+   ============================================================ */
+.ar-verb-lab-intro {
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border: 2px solid #c4b5fd;
+    border-radius: 20px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+}
+
+.ar-verb-lab-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #4c1d95;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ar-verb-lab-desc {
+    margin: 0;
+    color: #5b21b6;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+/* The Magic Ta' Detector Arena */
+.ar-ta-detector-box {
+    background: #ffffff;
+    border: 2.5px solid #8b5cf6;
+    border-radius: 22px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.12);
+}
+
+.ar-detector-heading {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #4c1d95;
+    margin-bottom: 12px;
+}
+
+.ar-detector-workbench {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.ar-test-word-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 12px 24px;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #0f172a;
+    font-family: 'Amiri', 'Cairo', serif;
+}
+
+.ar-stamp-btn {
+    background: linear-gradient(135deg, #ec4899, #db2777);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 12px 20px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.3);
+}
+
+.ar-stamp-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+}
+
+.ar-detector-light {
+    padding: 12px 20px;
+    border-radius: 16px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-top: 14px;
+    display: inline-block;
+}
+
+.ar-detector-light.past-pass {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 2px solid #34d399;
+}
+
+.ar-detector-light.past-fail {
+    background: #fff1f2;
+    color: #9f1239;
+    border: 2px solid #f87171;
+}
+
+/* Conjugation Wheel / Grid */
+.ar-conjugation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.ar-conj-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 14px 12px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.ar-conj-card:hover {
+    border-color: #8b5cf6;
+    background: #faf5ff;
+    transform: translateY(-2px);
+}
+
+.ar-conj-pronoun {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #7c3aed;
+    margin-bottom: 4px;
+}
+
+.ar-conj-verb {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #1e1b4b;
+    font-family: 'Amiri', 'Cairo', serif;
+}
+
+.ar-conj-note {
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+/* ============================================================
+   3. MAGIC BOXES SORTING ARENA (صناديق الفرز السحرية - 16 كلمة)
+   ============================================================ */
+.ar-boxes-arena {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.ar-boxes-header-card {
+    background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 50%, #fef3c7 100%);
+    border: 2px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ar-boxes-title {
+    margin: 0 0 4px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #1e1b4b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ar-boxes-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.ar-boxes-stats-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ar-boxes-stat {
+    background: white;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 6px 14px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #0f172a;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.ar-boxes-reload-btn {
+    background: white;
+    border: 2px solid #818cf8;
+    color: #4338ca;
+    border-radius: 14px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.ar-boxes-reload-btn:hover {
+    background: #eef2ff;
+    transform: scale(1.03);
+}
+
+/* Guide / Instruction Pill */
+.ar-boxes-guide-pill {
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 16px;
+    padding: 12px 18px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #334155;
+    transition: all 0.3s ease;
+}
+.ar-boxes-guide-pill.active {
+    background: #eef2ff;
+    border: 2px solid #6366f1;
+    color: #3730a3;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.15);
+    animation: pulseBorder 1.5s infinite;
+}
+
+/* Two Royal Boxes Grid */
+.ar-boxes-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.ar-magic-box {
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 310px;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* Sun Box */
+.ar-box-sun {
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+    border: 3px solid #f59e0b;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
+}
+.ar-box-sun:hover, .ar-box-sun.target-ready {
+    border-color: #d97706;
+    box-shadow: 0 12px 30px rgba(245, 158, 11, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Moon Box */
+.ar-box-moon {
+    background: linear-gradient(180deg, #f0fdf4 0%, #eff6ff 100%);
+    border: 3px solid #3b82f6;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+}
+.ar-box-moon:hover, .ar-box-moon.target-ready {
+    border-color: #1d4ed8;
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Drag Over Animation */
+.ar-magic-box.drag-over {
+    transform: scale(1.02);
+    border-style: dashed;
+    background: white;
+}
+.ar-box-sun.drag-over {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.35);
+}
+.ar-box-moon.drag-over {
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.35);
+}
+
+.ar-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed rgba(0,0,0,0.08);
+}
+
+.ar-box-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ar-box-icon {
+    font-size: 2rem;
+}
+
+.ar-box-name {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 900;
+}
+.ar-box-sun .ar-box-name { color: #92400e; }
+.ar-box-moon .ar-box-name { color: #1e40af; }
+
+.ar-box-subrule {
+    font-size: 0.82rem;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+.ar-box-badge {
+    background: white;
+    padding: 6px 14px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.ar-box-sun .ar-box-badge { color: #b45309; border: 1.5px solid #fde68a; }
+.ar-box-moon .ar-box-badge { color: #1d4ed8; border: 1.5px solid #bfdbfe; }
+
+/* Box Dropzone Content */
+.ar-box-dropzone {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.ar-box-empty-prompt {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed rgba(0,0,0,0.12);
+    border-radius: 18px;
+    padding: 24px 16px;
+    text-align: center;
+    color: #64748b;
+    font-weight: 700;
+    font-size: 0.95rem;
+    gap: 8px;
+}
+
+.ar-box-placed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.ar-placed-chip {
+    background: white;
+    border-radius: 12px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ar-box-sun .ar-placed-chip {
+    border: 1.5px solid #fcd34d;
+    color: #92400e;
+}
+.ar-box-moon .ar-placed-chip {
+    border: 1.5px solid #93c5fd;
+    color: #1e40af;
+}
+
+.ar-placed-chip-audio {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 2px 4px;
+    border-radius: 6px;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+}
+.ar-placed-chip-audio:hover {
+    opacity: 1;
+}
+
+/* Shake Animation */
+.shake {
+    animation: arBoxShake 0.5s ease-in-out;
+}
+@keyframes arBoxShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px) rotate(-1.5deg); }
+    40%, 80% { transform: translateX(10px) rotate(1.5deg); }
+}
+
+/* Word Bank Section */
+.ar-word-bank-section {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.ar-word-bank-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.ar-word-bank-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ar-bank-tip {
+    font-size: 0.85rem;
+    color: #6366f1;
+    font-weight: 800;
+}
+
+.ar-word-bank-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.ar-drag-card {
+    background: white;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: grab;
+    user-select: none;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    position: relative;
+}
+.ar-drag-card:hover {
+    border-color: #818cf8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(99, 102, 241, 0.15);
+}
+.ar-drag-card:active {
+    cursor: grabbing;
+}
+.ar-drag-card.selected {
+    border-color: #6366f1;
+    background: #eef2ff;
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25), 0 10px 20px rgba(99, 102, 241, 0.2);
+    animation: pulseBorder 1.5s infinite;
+}
+
+.ar-drag-card-word {
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+}
+
+.ar-drag-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ar-drag-card-speaker {
+    background: #f1f5f9;
+    border: none;
+    border-radius: 8px;
+    padding: 2px 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+.ar-drag-card-speaker:hover {
+    background: #e2e8f0;
+}
+
+/* ============================================================
+   4. PURE 25-QUESTION CHALLENGE (تحدي الـ 25 سؤالاً: شمسية أم قمرية؟)
+   ============================================================ */
+.ar-quiz-shell {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ar-quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    color: #475569;
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ar-quiz-progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+.ar-quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #3b82f6, #10b981);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.ar-question-box {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border: 2px solid #cbd5e1;
+    border-radius: 24px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.5;
+    position: relative;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+}
+
+.ar-question-target-word {
+    display: inline-block;
+    background: white;
+    border: 3px solid #6366f1;
+    color: #4338ca;
+    padding: 6px 24px;
+    border-radius: 16px;
+    font-size: 2.3rem;
+    font-family: 'Amiri', 'Cairo', serif;
+    margin: 10px 4px 6px;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.12);
+}
+
+.ar-quiz-audio-cue {
+    margin-top: 8px;
+}
+
+.ar-quiz-two-choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.ar-quiz-two-choice-btn {
+    border-radius: 22px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    background: white;
+}
+
+.ar-quiz-two-choice-btn.btn-sun {
+    border: 3px solid #f59e0b;
+}
+.ar-quiz-two-choice-btn.btn-sun:hover:not(:disabled) {
+    background: #fffbeb;
+    border-color: #d97706;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.25);
+}
+
+.ar-quiz-two-choice-btn.btn-moon {
+    border: 3px solid #3b82f6;
+}
+.ar-quiz-two-choice-btn.btn-moon:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #1d4ed8;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 24px rgba(59, 130, 246, 0.25);
+}
+
+.ar-choice-emoji {
+    font-size: 2.8rem;
+}
+
+.ar-choice-main {
+    font-size: 1.45rem;
+    font-weight: 900;
+}
+.ar-quiz-two-choice-btn.btn-sun .ar-choice-main { color: #b45309; }
+.ar-quiz-two-choice-btn.btn-moon .ar-choice-main { color: #1d4ed8; }
+
+.ar-choice-sub {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.ar-quiz-two-choice-btn.correct {
+    background: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    transform: scale(1.03);
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35) !important;
+}
+.ar-quiz-two-choice-btn.correct .ar-choice-main {
+    color: #065f46 !important;
+}
+
+.ar-quiz-two-choice-btn.wrong {
+    background: #fff1f2 !important;
+    border-color: #f43f5e !important;
+    animation: arShake 0.4s ease;
+}
+.ar-quiz-two-choice-btn.wrong .ar-choice-main {
+    color: #be123c !important;
+}
+
+.ar-quiz-choice-btn {
+    background: white;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 16px 14px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1e293b;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+.ar-quiz-choice-btn.correct {
+    background: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    color: #065f46 !important;
+}
+.ar-quiz-choice-btn.wrong {
+    background: #fff1f2 !important;
+    border-color: #f43f5e !important;
+    color: #be123c !important;
+}
+
+@keyframes arShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+.ar-next-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 14px 38px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+    transition: all 0.25s;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ar-next-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+}
+
+/* ============================================================
+   4. GOLDEN RULES ENCYCLOPEDIA (موسوعة القواعد الذهبية)
+   ============================================================ */
+.ar-rules-deck {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.ar-encyclopedia-card {
+    border-radius: 22px;
+    padding: 22px;
+    background: white;
+    border: 2.5px solid;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+.ar-encyclopedia-card.card-sun {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #ffffff, #fffbeb);
+}
+
+.ar-encyclopedia-card.card-moon {
+    border-color: #3b82f6;
+    background: linear-gradient(135deg, #ffffff, #eff6ff);
+}
+
+.ar-encyclopedia-card.card-verb {
+    border-color: #8b5cf6;
+    background: linear-gradient(135deg, #ffffff, #faf5ff);
+    grid-column: span 2;
+}
+
+.ar-rule-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px dashed rgba(0,0,0,0.1);
+}
+
+.ar-rule-card-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-sun .ar-rule-card-title { color: #b45309; }
+.card-moon .ar-rule-card-title { color: #1d4ed8; }
+.card-verb .ar-rule-card-title { color: #6d28d9; }
+
+.ar-rule-points {
+    margin: 0;
+    padding-right: 20px;
+    color: #334155;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.ar-rule-examples-pill {
+    background: rgba(255,255,255,0.85);
+    border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: 12px;
+    padding: 8px 14px;
+    margin-top: 14px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    font-family: 'Amiri', 'Cairo', serif;
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN (Samsung Tab A9+ & Mobile)
+   ============================================================ */
+
+/* Tablet (Samsung Galaxy Tab A9+ Portrait: 800px) */
+@media (min-width: 601px) and (max-width: 850px) {
+    .ar-container {
+        max-width: 760px;
+        padding: 12px 14px 90px;
+    }
+
+    .ar-modes-bar {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+    }
+
+    .ar-mode-tab {
+        padding: 8px 4px;
+    }
+
+    .ar-mode-tab-icon {
+        font-size: 1.35rem;
+    }
+
+    .ar-mode-tab-title {
+        font-size: 0.74rem;
+        line-height: 1.2;
+    }
+
+    .ar-word-showcase {
+        font-size: 2rem;
+        padding: 12px 28px;
+    }
+
+    .ar-boxes-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .ar-magic-box {
+        min-height: 270px;
+        padding: 16px;
+    }
+
+    .ar-word-bank-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+
+    .ar-encyclopedia-card.card-verb {
+        grid-column: span 1;
+    }
+
+    .ar-rules-deck {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Phones (<= 600px) */
+@media (max-width: 600px) {
+    .ar-container {
+        padding: 8px 8px 95px;
+    }
+
+    .ar-hero-card {
+        padding: 16px 14px;
+        border-radius: 18px;
+        margin-bottom: 16px;
+    }
+
+    .ar-hero-title {
+        font-size: 1.25rem;
+    }
+
+    .ar-hero-desc {
+        font-size: 0.85rem;
+    }
+
+    .ar-modes-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .ar-mode-tab:last-child {
+        grid-column: span 2;
+    }
+
+    .ar-mode-tab {
+        padding: 10px 6px;
+        border-radius: 14px;
+    }
+
+    .ar-mode-tab-icon {
+        font-size: 1.3rem;
+    }
+
+    .ar-mode-tab-title {
+        font-size: 0.78rem;
+    }
+
+    .ar-main-card {
+        padding: 16px 12px;
+        border-radius: 18px;
+    }
+
+    .ar-lam-split-header {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ar-word-showcase {
+        font-size: 1.8rem;
+        padding: 10px 18px;
+    }
+
+    .ar-sorting-targets {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ar-target-btn {
+        padding: 12px 10px;
+        font-size: 1.05rem;
+    }
+
+    .ar-boxes-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .ar-magic-box {
+        min-height: 220px;
+        padding: 14px;
+    }
+
+    .ar-word-bank-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .ar-drag-card-word {
+        font-size: 1.35rem;
+    }
+
+    .ar-quiz-two-choice-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .ar-question-target-word {
+        font-size: 1.8rem;
+        padding: 4px 16px;
+    }
+
+    .ar-conjugation-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .ar-question-box {
+        font-size: 1.1rem;
+        padding: 14px;
+    }
+
+    .ar-rules-deck {
+        grid-template-columns: 1fr;
+    }
+
+    .ar-encyclopedia-card.card-verb {
+        grid-column: span 1;
+    }
+}

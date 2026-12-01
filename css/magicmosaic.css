@@ -1,0 +1,173 @@
+/* css/magicMosaic.css */
+.mosaic-container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 20px;
+    background: #fdfbf7;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.mosaic-header {
+    margin-bottom: 30px;
+}
+.mosaic-title {
+    color: #27ae60;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px #fff;
+    margin-bottom: 5px;
+}
+.mosaic-subtitle {
+    color: #555;
+    font-size: 1.2rem;
+}
+
+.mosaic-game-area {
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    touch-action: none; /* Crucial for custom pointer events dragging */
+}
+
+/* The Board (Slots) */
+.mosaic-board {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    grid-template-rows: repeat(2, 120px);
+    gap: 4px;
+    background: #e2e8f0;
+    padding: 8px;
+    border-radius: 12px;
+    border: 4px solid #94a3b8;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+    transition: all 0.5s ease;
+    position: relative;
+}
+
+/* When won, remove gaps and borders to show a perfect image */
+.mosaic-board.won {
+    gap: 0;
+    padding: 0;
+    border: 8px solid #f1c40f;
+    box-shadow: 0 0 30px rgba(241, 196, 15, 0.6);
+    transform: scale(1.05);
+}
+
+.mosaic-slot {
+    width: 120px;
+    height: 120px;
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #475569;
+    text-align: center;
+    padding: 10px;
+    transition: all 0.3s;
+    position: relative;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.mosaic-slot.hovered {
+    background: #dcfce7;
+    border-color: #22c55e;
+    transform: scale(1.02);
+}
+
+.mosaic-board.won .mosaic-slot {
+    border: none;
+    border-radius: 0;
+    color: transparent; /* hide the question text */
+}
+
+/* The Pieces Container */
+.mosaic-pieces-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    min-height: 150px;
+    width: 100%;
+}
+
+/* The Draggable Piece */
+.mosaic-piece {
+    width: 120px;
+    height: 120px;
+    background-color: #fff;
+    /* We map background-position inline in JS, but setup properties here */
+    background-size: 360px 240px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Using relative for natural flex flow */
+    touch-action: none;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    z-index: 10;
+    box-sizing: border-box;
+}
+
+.mosaic-piece.dragging {
+    cursor: grabbing;
+    z-index: 100;
+    transition: none; /* disable transition so it follows finger instantly */
+    transform: scale(1.1);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* The overlay text on the piece */
+.mosaic-piece-text {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: #1e293b;
+    pointer-events: none;
+    text-align: center;
+    transition: opacity 0.5s ease;
+}
+
+/* Hide text when game is won */
+.mosaic-piece.won .mosaic-piece-text {
+    opacity: 0;
+}
+
+.mosaic-piece.won {
+    border-radius: 0; /* square edges for merging */
+    box-shadow: none;
+    cursor: default;
+    transition: all 0.5s ease !important; /* Smooth merge */
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .mosaic-board {
+        grid-template-columns: repeat(3, 90px);
+        grid-template-rows: repeat(2, 90px);
+    }
+    .mosaic-slot, .mosaic-piece {
+        width: 90px;
+        height: 90px;
+        font-size: 1rem;
+    }
+    .mosaic-piece {
+        background-size: 270px 180px;
+    }
+    .mosaic-piece-text {
+        font-size: 1.1rem;
+        padding: 3px 6px;
+    }
+}

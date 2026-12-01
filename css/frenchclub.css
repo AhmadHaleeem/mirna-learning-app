@@ -1,0 +1,3236 @@
+/* ==========================================================================
+   CSS FOR MIRNA'S FRENCH CLUB (نادي اللغة الفرنسية لميرنا)
+   Curriculum from School Book: Unités 1, 2, 3
+   Responsive, Interactive & Child-Friendly Aesthetic
+   ========================================================================== */
+
+/* Home Featured French Banner */
+.french-club-banner-card {
+    background: linear-gradient(135deg, #09122c 0%, #172554 35%, #1e3a8a 65%, #991b1b 100%);
+    border: 2.5px solid #38bdf8;
+    border-radius: 26px;
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.28), 0 4px 14px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+    padding: 24px 26px;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: #ffffff;
+}
+
+.french-club-banner-card:hover {
+    transform: translateY(-5px) scale(1.008);
+    border-color: #7dd3fc;
+    box-shadow: 0 18px 45px rgba(56, 189, 248, 0.4), 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.fc-banner-glow {
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.fc-banner-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.fc-banner-info {
+    flex: 1 1 58%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: right;
+    gap: 8px;
+}
+
+.fc-banner-badge {
+    background: linear-gradient(135deg, #2563eb, #e11d48);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fc-banner-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fc-banner-icon {
+    font-size: 2.8rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    animation: fcFloat 3s infinite ease-in-out;
+}
+
+@keyframes fcFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.fc-banner-title {
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.fc-banner-desc {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.fc-banner-side {
+    flex: 1 1 42%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.fc-banner-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: flex-end;
+}
+
+.fc-tag-pill {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.fc-banner-cta {
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #1e1b4b;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 10px 20px;
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease;
+}
+
+.french-club-banner-card:hover .fc-banner-cta {
+    transform: scale(1.04);
+}
+
+/* ==========================================================================
+   FRENCH CLUB VIEW CONTAINER & INTERACTIVE WORKSPACE
+   ========================================================================== */
+
+#view-french-club {
+    display: none !important;
+}
+
+#view-french-club.active {
+    width: 100%;
+    min-height: calc(100vh - 40px);
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background: #0b1120 radial-gradient(circle at 50% 15%, #1e293b 0%, #070d19 100%);
+    border-radius: 28px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+    padding: 16px 18px 36px;
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+#french-club-container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* French Top Header Bar */
+.fc-top-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(56, 189, 248, 0.3);
+    border-radius: 999px;
+    padding: 8px 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    gap: 12px;
+}
+
+.fc-back-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #e2e8f0;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fc-back-btn:hover {
+    background: rgba(225, 29, 72, 0.35);
+    border-color: #e11d48;
+    color: white;
+    transform: scale(1.04);
+}
+
+.fc-bar-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fc-bar-flag {
+    font-size: 1.6rem;
+}
+
+.fc-bar-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0;
+}
+
+.fc-bar-subtitle {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.fc-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fc-speed-toggle-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #facc15;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.fc-speed-toggle-btn:hover {
+    background: rgba(250, 204, 21, 0.2);
+    border-color: #facc15;
+}
+
+.fc-score-badge {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+}
+
+/* Navigation Tabs (Unit 1, Unit 2, Unit 3, Quiz) */
+.fc-tabs-bar {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.6);
+    padding: 6px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.fc-tabs-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.fc-tab-btn {
+    flex: 1;
+    min-width: 160px;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    color: #94a3b8;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.fc-tab-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.fc-tab-btn.active {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* Tab Content Panels */
+.fc-tab-content {
+    display: none;
+    flex-direction: column;
+    gap: 22px;
+    animation: fcFadeIn 0.35s ease;
+}
+
+.fc-tab-content.active {
+    display: flex;
+}
+
+@keyframes fcFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Unit Banner inside Tab */
+.fc-unit-hero {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.85));
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 22px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.fc-unit-hero-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fc-unit-tag {
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 999px;
+    align-self: flex-start;
+}
+
+.fc-unit-hero-title {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0;
+}
+
+.fc-unit-hero-desc {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.fc-unit-listen-all-btn {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+    transition: transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.fc-unit-listen-all-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Sub-Sections inside Units */
+.fc-section-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+}
+
+.fc-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 12px;
+}
+
+.fc-section-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fc-section-icon {
+    font-size: 1.8rem;
+}
+
+.fc-section-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+}
+
+.fc-section-note {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+/* Cards Grid for Vocab & Items */
+.fc-vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.fc-vocab-card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.fc-vocab-card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+    background: rgba(15, 23, 42, 0.95);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+}
+
+.fc-vocab-card.speaking {
+    border-color: #facc15;
+    background: rgba(250, 204, 21, 0.15);
+    box-shadow: 0 0 25px rgba(250, 204, 21, 0.5);
+    animation: fcSpeakPulse 1s infinite alternate;
+}
+
+@keyframes fcSpeakPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
+}
+
+.fc-vocab-card.masculine {
+    border-top: 4px solid #38bdf8;
+}
+
+.fc-vocab-card.feminine {
+    border-top: 4px solid #f472b6;
+}
+
+.fc-card-emoji {
+    font-size: 2.8rem;
+    margin-bottom: 2px;
+}
+
+.fc-card-fr {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: 'Fredoka', 'Cairo', sans-serif;
+    direction: ltr;
+}
+
+.fc-card-ar {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    font-weight: 700;
+}
+
+.fc-card-speak-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e2e8f0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    transition: all 0.2s;
+}
+
+.fc-vocab-card:hover .fc-card-speak-btn {
+    background: #38bdf8;
+    color: #0f172a;
+    border-color: #38bdf8;
+}
+
+/* Dialogue Bubble Row */
+.fc-dialogue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fc-dialogue-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fc-dialogue-item:hover {
+    border-color: #38bdf8;
+    background: rgba(30, 41, 59, 0.8);
+    transform: translateX(-4px);
+}
+
+.fc-dialogue-item.speaking {
+    border-color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+}
+
+.fc-speaker-avatar {
+    font-size: 2.4rem;
+    flex-shrink: 0;
+}
+
+.fc-dialogue-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fc-dialogue-speaker-name {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #38bdf8;
+}
+
+.fc-dialogue-fr {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: 'Fredoka', 'Cairo', sans-serif;
+    direction: ltr;
+    text-align: left;
+}
+
+.fc-dialogue-ar {
+    font-size: 0.92rem;
+    color: #94a3b8;
+}
+
+/* Grammar Lab Cards & Quiz */
+.fc-grammar-table {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.fc-grammar-box {
+    background: rgba(15, 23, 42, 0.7);
+    border-radius: 18px;
+    padding: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fc-grammar-box.le { border-top: 5px solid #38bdf8; }
+.fc-grammar-box.la { border-top: 5px solid #ec4899; }
+.fc-grammar-box.l_ { border-top: 5px solid #facc15; }
+.fc-grammar-box.les { border-top: 5px solid #10b981; }
+
+.fc-grammar-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fc-grammar-token {
+    font-size: 1.6rem;
+    font-weight: 900;
+    font-family: 'Fredoka', sans-serif;
+    color: #ffffff;
+}
+
+.fc-grammar-role {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #94a3b8;
+}
+
+.fc-grammar-examples {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fc-grammar-ex-pill {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    direction: ltr;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.fc-grammar-ex-pill:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Minigame Containers (Bag packing, Candle blowing, Articles sorting) */
+.fc-game-box {
+    background: linear-gradient(145deg, #131c31, #0c1322);
+    border: 2px solid rgba(56, 189, 248, 0.35);
+    border-radius: 24px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    position: relative;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.fc-game-title {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #facc15;
+    margin: 0;
+}
+
+.fc-game-prompt {
+    font-size: 1.15rem;
+    color: #e2e8f0;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Birthday Cake & Candles */
+.fc-cake-scene {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 10px 0;
+}
+
+.fc-candles-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: -10px;
+    z-index: 5;
+    flex-wrap: wrap;
+    max-width: 280px;
+}
+
+.fc-candle {
+    width: 14px;
+    height: 48px;
+    background: repeating-linear-gradient(45deg, #ec4899, #ec4899 5px, #fbcfe8 5px, #fbcfe8 10px);
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.fc-candle:hover {
+    transform: scale(1.15);
+}
+
+.fc-candle-flame {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(circle at 50% 30%, #fef08a 0%, #f97316 70%);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 12px #f97316;
+    animation: fcFlameFlicker 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes fcFlameFlicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+    100% { transform: translateX(-50%) scale(1.15) rotate(3deg); }
+}
+
+.fc-candle.blown .fc-candle-flame {
+    display: none;
+}
+
+.fc-candle.blown::after {
+    content: '💨';
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    opacity: 0.6;
+}
+
+.fc-cake-base {
+    width: 260px;
+    height: 110px;
+    background: linear-gradient(180deg, #fbcfe8 0%, #f472b6 40%, #be185d 100%);
+    border-radius: 20px 20px 8px 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 8px 15px rgba(255, 255, 255, 0.5);
+    border: 3px solid #fda4af;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fc-cake-frosting {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 25px;
+    background: #ffffff;
+    border-radius: 20px 20px 10px 10px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.fc-cake-plate {
+    width: 300px;
+    height: 18px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* 12 Months of the Year Grid */
+.fc-months-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.fc-month-card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fc-month-card:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+    background: rgba(15, 23, 42, 0.95);
+}
+
+.fc-month-num {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.15);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.fc-month-icon {
+    font-size: 2rem;
+}
+
+.fc-month-fr {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    direction: ltr;
+}
+
+.fc-month-ar {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+/* Numbers 16 to 20 Grid */
+.fc-numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.fc-number-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 2px solid rgba(250, 204, 21, 0.35);
+    border-radius: 20px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fc-number-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: #facc15;
+    box-shadow: 0 10px 30px rgba(250, 204, 21, 0.3);
+}
+
+.fc-number-digit {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #facc15;
+    font-family: 'Fredoka', sans-serif;
+    line-height: 1;
+}
+
+.fc-number-fr {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    direction: ltr;
+}
+
+/* Quiz Box & Interactive Questions */
+.fc-quiz-card {
+    background: rgba(15, 23, 42, 0.8);
+    border: 2px solid rgba(56, 189, 248, 0.4);
+    border-radius: 24px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.fc-quiz-progress {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #94a3b8;
+}
+
+.fc-quiz-q-box {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.fc-quiz-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+.fc-quiz-opt-btn {
+    background: rgba(30, 41, 59, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 14px 16px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    direction: ltr;
+}
+
+.fc-quiz-opt-btn:hover {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.2);
+    transform: scale(1.02);
+}
+
+.fc-quiz-opt-btn.correct {
+    background: #059669 !important;
+    border-color: #34d399 !important;
+    color: white !important;
+}
+
+.fc-quiz-opt-btn.wrong {
+    background: #b91c1c !important;
+    border-color: #f87171 !important;
+    color: white !important;
+}
+
+/* Audio Wave Animation */
+.fc-audio-wave {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 18px;
+}
+
+.fc-wave-bar {
+    width: 3px;
+    height: 100%;
+    background: #38bdf8;
+    border-radius: 999px;
+    animation: fcWave 0.8s infinite ease-in-out;
+}
+
+.fc-wave-bar:nth-child(2) { animation-delay: 0.2s; height: 70%; }
+.fc-wave-bar:nth-child(3) { animation-delay: 0.4s; height: 90%; }
+
+@keyframes fcWave {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLETS, MOBILES, DESKTOPS)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .fc-banner-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .fc-banner-side {
+        width: 100%;
+        align-items: flex-start;
+    }
+    .fc-banner-pills {
+        justify-content: flex-start;
+    }
+    .fc-tabs-bar {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    #view-french-club {
+        padding: 12px 10px 24px;
+        border-radius: 18px;
+    }
+    .fc-top-bar {
+        padding: 6px 12px;
+        flex-wrap: wrap;
+    }
+    .fc-bar-title {
+        font-size: 1.05rem;
+    }
+    .fc-unit-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+    .fc-unit-hero-title {
+        font-size: 1.3rem;
+    }
+    .fc-vocab-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .fc-quiz-options-grid {
+        grid-template-columns: 1fr;
+    }
+    .fc-numbers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .fc-months-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===== Beginner mode: Arabic pronunciation hints ===== */
+.fc-translit {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #fde68a;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px dashed rgba(250, 204, 21, 0.45);
+    border-radius: 10px;
+    padding: 2px 10px;
+    margin-top: 4px;
+    direction: rtl;
+    font-family: 'Cairo', 'Fredoka', sans-serif;
+    line-height: 1.6;
+}
+.fc-translit::before { content: '🗣️ '; }
+.fc-translit-hint {
+    font-size: 0.85rem;
+    color: #fde68a;
+    background: rgba(250, 204, 21, 0.1);
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-align: center;
+}
+
+/* ===== Guide steps ===== */
+.fc-guide-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+.fc-guide-step {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1.5px solid rgba(56, 189, 248, 0.3);
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+}
+.fc-guide-step .gs-emoji { font-size: 2.2rem; }
+.fc-guide-step b { color: #facc15; font-size: 1.05rem; }
+.fc-guide-step span.gs-txt { color: #cbd5e1; font-size: 0.85rem; line-height: 1.5; }
+
+/* ===== Learning path ===== */
+.fc-path {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.fc-lesson-node {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 14px 16px;
+    cursor: pointer;
+    color: #fff;
+    font-family: inherit;
+    text-align: right;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.fc-lesson-node:hover { transform: translateX(-4px); border-color: #38bdf8; box-shadow: 0 8px 22px rgba(56, 189, 248, 0.25); }
+.fc-lesson-node.done { border-color: #34d399; background: rgba(52, 211, 153, 0.1); }
+.fc-lesson-num {
+    width: 42px; height: 42px; flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.1rem;
+}
+.fc-lesson-node.done .fc-lesson-num { background: linear-gradient(135deg, #10b981, #34d399); }
+.fc-lesson-emoji { font-size: 2rem; }
+.fc-lesson-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.fc-lesson-info b { font-size: 1.1rem; }
+.fc-lesson-info span { font-size: 0.82rem; color: #94a3b8; }
+.fc-lesson-go { font-weight: 800; color: #38bdf8; font-size: 0.9rem; white-space: nowrap; }
+
+/* ===== Lesson player ===== */
+.fc-lesson-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.fc-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.fc-dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,0.18); transition: all .3s; }
+.fc-dot.on { background: #38bdf8; }
+.fc-dot.cur { background: #facc15; transform: scale(1.35); box-shadow: 0 0 10px #facc15; }
+.fc-big-card {
+    background: radial-gradient(circle at 50% 0%, rgba(59,130,246,0.25), rgba(15,23,42,0.9));
+    border: 2px solid rgba(56, 189, 248, 0.4);
+    border-radius: 26px;
+    padding: 26px 18px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    text-align: center;
+    animation: fcFadeIn .35s ease;
+}
+.fc-big-emoji { font-size: 5rem; filter: drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
+.fc-big-fr { font-size: 2.3rem; font-weight: 900; color: #fff; direction: ltr; font-family: 'Fredoka','Cairo',sans-serif; }
+.fc-big-tr { font-size: 1.5rem; font-weight: 900; color: #facc15; }
+.fc-big-ar { font-size: 1.15rem; font-weight: 700; color: #cbd5e1; }
+.fc-big-note { font-size: .9rem; color: #fde68a; background: rgba(250,204,21,.1); border-radius: 12px; padding: 6px 14px; max-width: 520px; }
+.fc-big-actions, .fc-lesson-nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.fc-lesson-nav button:disabled { opacity: .4; cursor: default; }
+.fc-repeat-tip { color: #34d399; font-weight: 800; font-size: .95rem; }
+.fc-quiz-listen-btn {
+    font-size: 3rem; width: 90px; height: 90px; border-radius: 50%; border: none; cursor: pointer;
+    background: linear-gradient(135deg,#2563eb,#7c3aed); color: #fff;
+    box-shadow: 0 8px 24px rgba(37,99,235,.5); transition: transform .2s;
+}
+.fc-quiz-listen-btn:hover { transform: scale(1.08); }
+.fc-quiz-opt-btn.wrong { animation: fcShake .35s; }
+@keyframes fcShake { 25% { transform: translateX(-6px);} 75% { transform: translateX(6px);} }
+
+@media (max-width: 480px) {
+    .fc-big-emoji { font-size: 3.8rem; }
+    .fc-big-fr { font-size: 1.8rem; }
+    .fc-big-tr { font-size: 1.25rem; }
+    .fc-lesson-go { display: none; }
+}
+
+/* ==========================================================================
+   LES NOMBRES DE 1 À 15 (الأرقام من 1 إلى 15 - عدّ وكتابة)
+   Tailored for Samsung Galaxy Tab A9+ (1920x1200) & Mobile Phones
+   ========================================================================== */
+
+/* Sub-Tabs Bar */
+.fc-numbers-subtabs-bar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 8px;
+    margin-bottom: 22px;
+}
+
+.fc-num-subtab-btn {
+    background: transparent;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fc-num-subtab-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.fc-num-subtab-btn.active {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    border: 1.5px solid #60a5fa;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+}
+
+/* Recital Control Bar */
+.fc-recite-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.6), rgba(15, 23, 42, 0.85));
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 20px;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+.fc-recite-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.fc-recite-icon {
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}
+
+.fc-recite-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #facc15;
+}
+
+.fc-recite-sub {
+    font-size: 0.84rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.fc-recite-toggle-btn {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 11px 20px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.fc-recite-toggle-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+}
+
+.fc-recite-toggle-btn.reciting {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.45);
+    animation: fcRecitePulse 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes fcRecitePulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.04); }
+}
+
+/* Counting Plate (لوحة العد التفاعلية) */
+.fc-count-plate {
+    background: radial-gradient(circle at 50% 0%, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.95));
+    border: 2px solid rgba(250, 204, 21, 0.45);
+    border-radius: 26px;
+    padding: 22px 26px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.fc-count-plate-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.08);
+}
+
+.fc-count-num-pill {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.fc-count-digit {
+    font-size: 3.8rem;
+    font-weight: 900;
+    color: #facc15;
+    line-height: 1;
+    text-shadow: 0 4px 18px rgba(250, 204, 21, 0.55);
+    font-family: 'Fredoka', 'Cairo', sans-serif;
+    min-width: 60px;
+    text-align: center;
+}
+
+.fc-count-fr-box {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.fc-count-fr-word {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #ffffff;
+    direction: ltr;
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.fc-count-tr-badge {
+    background: rgba(250, 204, 21, 0.18);
+    color: #fde047;
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    display: inline-block;
+    width: fit-content;
+}
+
+.fc-count-ar-trans {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.fc-count-plate-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fc-voice-circle-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    border: none;
+    color: #fff;
+    font-size: 1.35rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fc-voice-circle-btn:hover {
+    transform: scale(1.12);
+}
+
+.fc-voice-circle-btn.small {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+}
+
+.fc-count-progress-pill {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.92rem;
+    color: #cbd5e1;
+}
+
+.fc-count-progress-pill b {
+    color: #facc15;
+}
+
+/* Items Basket for Counting */
+.fc-count-items-tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 12px;
+    min-height: 120px;
+}
+
+.fc-count-item-bubble {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-size: 2.1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.fc-count-item-bubble:hover {
+    transform: scale(1.15) translateY(-3px);
+    border-color: #facc15;
+    box-shadow: 0 8px 22px rgba(250, 204, 21, 0.35);
+}
+
+.fc-count-item-bubble:active {
+    transform: scale(0.92);
+}
+
+.fc-count-item-bubble.tapped {
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, rgba(15, 23, 42, 0.85) 100%);
+    border-color: #34d399;
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.55);
+    transform: scale(1.06);
+}
+
+.fc-count-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #0f172a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    animation: fcPopIn 0.25s ease;
+}
+
+@keyframes fcPopIn {
+    0% { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.fc-count-status-row {
+    padding-top: 8px;
+    text-align: center;
+}
+
+.fc-count-hint-text {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.fc-count-congrats-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(245, 158, 11, 0.22));
+    border: 2px solid #34d399;
+    border-radius: 20px;
+    padding: 16px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: fcPopIn 0.35s ease;
+}
+
+.fc-congrats-stars {
+    font-size: 2rem;
+}
+
+.fc-congrats-text {
+    font-size: 1.15rem;
+    color: #ffffff;
+}
+
+.fc-congrats-text b {
+    color: #facc15;
+}
+
+.fc-congrats-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+/* 1 to 15 Numbers Cards Grid */
+.fc-numbers-grid-header {
+    margin: 24px 0 14px;
+}
+
+.fc-numbers-grid-header h4 {
+    margin: 0;
+    color: #facc15;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.fc-numbers-15-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    direction: ltr !important; /* French numbers flow Left to Right */
+}
+
+.fc-num-card {
+    background: rgba(15, 23, 42, 0.75);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    text-align: right;
+}
+
+.fc-num-card:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25);
+}
+
+.fc-num-card.active {
+    border-color: #facc15;
+    background: rgba(250, 204, 21, 0.1);
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.35);
+}
+
+.fc-num-card.reciting-active {
+    border-color: #ec4899;
+    box-shadow: 0 0 24px rgba(236, 72, 153, 0.6);
+    transform: scale(1.05);
+    background: rgba(236, 72, 153, 0.15);
+}
+
+.fc-num-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fc-num-card-digit {
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #facc15;
+    font-family: 'Fredoka', 'Cairo', sans-serif;
+}
+
+.fc-num-card-speak {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 0.95rem;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.fc-num-card-speak:hover {
+    transform: scale(1.15);
+}
+
+.fc-num-card-fr {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #ffffff;
+    direction: ltr;
+    text-align: left;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.fc-num-card-tr {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #fde047;
+}
+
+.fc-num-card-ar {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.fc-num-card-preview {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    margin-top: 4px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-top: 4px;
+}
+
+/* ==========================================================================
+   Writing & Tracing Studio (كتابة ورسم الأرقام)
+   ========================================================================== */
+.fc-num-ribbon-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 10px 16px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    direction: ltr !important; /* Left to Right for French numbers 1 to 15 */
+}
+
+.fc-ribbon-label {
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    direction: rtl; /* Label text in Arabic */
+}
+
+.fc-ribbon-pills {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    direction: ltr !important; /* Numbers 1, 2, 3... 15 flow strictly from Left to Right */
+}
+
+.fc-ribbon-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 6px 12px;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+    font-family: inherit;
+    direction: ltr !important; /* 1 un, 2 deux, etc. */
+}
+
+.fc-ribbon-pill:hover {
+    transform: translateY(-2px);
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.fc-ribbon-pill.active {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    border-color: #facc15;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    font-weight: 800;
+}
+
+.fc-pill-num {
+    font-weight: 900;
+    font-size: 1rem;
+    font-family: 'Fredoka', 'Cairo', sans-serif;
+}
+
+.fc-pill-fr {
+    font-size: 0.9rem;
+    direction: ltr;
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* 2-Column Responsive Studio Layout */
+.fc-write-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.fc-canvas-studio,
+.fc-spelling-studio {
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid rgba(56, 189, 248, 0.25);
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.fc-studio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.fc-studio-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+}
+
+.fc-studio-highlight {
+    color: #facc15;
+}
+
+.fc-studio-sub {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    margin: 3px 0 0;
+}
+
+/* Canvas Box & Toolbar */
+.fc-canvas-box {
+    width: 100%;
+    height: 350px;
+    border-radius: 18px;
+    border: 2px solid rgba(250, 204, 21, 0.3);
+    overflow: hidden;
+    background: #0b1329;
+    position: relative;
+    touch-action: none;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.fc-canvas-box.celebrate-pulse {
+    animation: fcGlowPulse 0.6s 2 alternate ease-in-out;
+}
+
+@keyframes fcGlowPulse {
+    0% { box-shadow: 0 0 10px rgba(250, 204, 21, 0.3); }
+    100% { box-shadow: 0 0 35px rgba(250, 204, 21, 0.9); border-color: #facc15; }
+}
+
+.fc-tracing-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.fc-canvas-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+}
+
+.fc-palette-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.fc-color-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.fc-color-dot:hover {
+    transform: scale(1.2);
+}
+
+.fc-color-dot.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 10px #ffffff;
+    transform: scale(1.15);
+}
+
+.fc-size-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.fc-size-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.fc-size-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.fc-size-btn.active {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.25);
+}
+
+.fc-canvas-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.fc-canvas-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fc-canvas-btn:hover {
+    transform: translateY(-2px);
+}
+
+.fc-canvas-btn.clear {
+    background: rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+}
+
+.fc-canvas-btn.check {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+/* Spelling Studio (هجاء الكلمة) */
+.fc-spelling-phonetic {
+    background: rgba(250, 204, 21, 0.2);
+    color: #facc15;
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-weight: 900;
+    font-size: 1rem;
+}
+
+.fc-spelling-tip-card {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #fef3c7;
+}
+
+.fc-tip-icon {
+    font-size: 1.4rem;
+}
+
+.fc-spelling-slots-box {
+    padding: 8px 0;
+}
+
+.fc-spelling-slots {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px 4px;
+    direction: ltr !important; /* French word letters flow LTR */
+}
+
+.fc-spelling-slot {
+    width: 52px;
+    height: 58px;
+    border-radius: 14px;
+    border: 2.5px dashed rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: 'Fredoka', sans-serif;
+}
+
+.fc-spelling-slot.empty {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.fc-spelling-slot.filled {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    border-style: solid;
+    border-color: #60a5fa;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    cursor: pointer;
+    animation: fcPopIn 0.2s ease;
+}
+
+.fc-spelling-slots.correct .fc-spelling-slot {
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-color: #34d399;
+    box-shadow: 0 0 16px rgba(52, 211, 153, 0.6);
+}
+
+.fc-slot-letter {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.fc-slot-placeholder {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.fc-slot-remove-hint {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 0.75rem;
+    color: #f87171;
+    display: none;
+}
+
+.fc-spelling-slot.filled:hover .fc-slot-remove-hint {
+    display: block;
+}
+
+.fc-spelling-pool-box {
+    padding: 6px 0;
+}
+
+.fc-pool-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.fc-spelling-tiles-grid {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 4px 0;
+    direction: ltr !important; /* French letter pool flows LTR */
+}
+
+.fc-letter-tile {
+    width: 50px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1e293b, #334155);
+    border: 2px solid #64748b;
+    color: #ffffff;
+    font-size: 1.6rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #0f172a, 0 8px 16px rgba(0, 0, 0, 0.35);
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.fc-letter-tile:hover {
+    transform: translateY(-2px);
+    border-color: #facc15;
+    color: #facc15;
+}
+
+.fc-letter-tile:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #0f172a;
+}
+
+.fc-letter-tile.used {
+    opacity: 0.22;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.fc-spelling-status-row {
+    padding-top: 6px;
+    text-align: center;
+}
+
+.fc-spelling-actions-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.fc-spelling-success-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(245, 158, 11, 0.25));
+    border: 2px solid #34d399;
+    border-radius: 18px;
+    padding: 14px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fcPopIn 0.3s ease;
+}
+
+.fc-success-actions {
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   Numbers Challenge Quiz & Play
+   ========================================================================== */
+.fc-quiz-listen-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 20px;
+}
+
+.fc-quiz-listen-big-btn {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border: none;
+    color: #ffffff;
+    font-size: 2.5rem;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fc-quiz-listen-big-btn:hover {
+    transform: scale(1.12);
+}
+
+.fc-listen-subtext {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.fc-quiz-count-basket {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    padding: 20px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    margin: 12px 0 20px;
+}
+
+.fc-basket-item {
+    font-size: 2.6rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    animation: fcFloat 2.5s infinite ease-in-out;
+}
+
+.fc-quiz-missing-box {
+    text-align: center;
+    padding: 18px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 2px dashed #facc15;
+    border-radius: 18px;
+    margin: 12px 0 20px;
+}
+
+.fc-masked-display {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #facc15;
+    letter-spacing: 6px;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.fc-quiz-options-grid.letters {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.fc-quiz-options-grid.letters .fc-quiz-opt-btn {
+    font-size: 1.6rem;
+    font-weight: 900;
+    font-family: 'Fredoka', sans-serif;
+    padding: 16px;
+}
+
+/* ==========================================================================
+   TABLET & PHONE RESPONSIVE MEDIA QUERIES
+   Targeting Samsung Galaxy Tab A9+ (1920x1200 / 1200x800) & Phones
+   ========================================================================== */
+
+/* Samsung Galaxy Tab A9+ & Large Tablets (768px - 1280px) */
+@media (min-width: 768px) and (max-width: 1280px) {
+    .fc-write-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .fc-canvas-box {
+        height: 330px;
+    }
+
+    .fc-numbers-15-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+    }
+
+    .fc-num-card {
+        padding: 12px 10px;
+    }
+
+    .fc-count-plate {
+        padding: 18px 20px;
+    }
+
+    .fc-count-digit {
+        font-size: 3.4rem;
+    }
+
+    .fc-count-fr-word {
+        font-size: 1.8rem;
+    }
+
+    .fc-spelling-slot {
+        width: 48px;
+        height: 54px;
+    }
+
+    .fc-letter-tile {
+        width: 46px;
+        height: 48px;
+        font-size: 1.45rem;
+    }
+}
+
+/* Medium Tablets & Phablets in Portrait (641px - 820px) */
+@media (max-width: 820px) {
+    .fc-numbers-15-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile Phones (max-width: 640px) */
+@media (max-width: 640px) {
+    .fc-write-container {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .fc-canvas-box {
+        height: 270px;
+    }
+
+    .fc-numbers-15-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .fc-count-plate {
+        padding: 16px 14px;
+        border-radius: 20px;
+    }
+
+    .fc-count-plate-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .fc-count-plate-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .fc-count-digit {
+        font-size: 2.8rem;
+    }
+
+    .fc-count-fr-word {
+        font-size: 1.5rem;
+    }
+
+    .fc-count-item-bubble {
+        width: 52px;
+        height: 52px;
+        font-size: 1.6rem;
+    }
+
+    .fc-recite-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .fc-recite-toggle-btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .fc-spelling-slot {
+        width: 40px;
+        height: 46px;
+        border-radius: 10px;
+    }
+
+    .fc-slot-letter {
+        font-size: 1.4rem;
+    }
+
+    .fc-letter-tile {
+        width: 42px;
+        height: 44px;
+        font-size: 1.3rem;
+        border-radius: 10px;
+    }
+
+    .fc-quiz-options-grid.letters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================================
+   French Alphabet Section (L'Alphabet Français - A à Z) Styles
+   ========================================================================== */
+
+/* Numbers & Letters Ribbon Wrapper & Header */
+.fc-num-ribbon-wrapper {
+    margin-bottom: 20px;
+}
+
+.fc-ribbon-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 0 4px;
+}
+
+.fc-ribbon-ltr-badge {
+    font-size: 0.76rem;
+    font-weight: 800;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 8px;
+    padding: 2px 10px;
+    direction: ltr !important;
+}
+
+/* Letters Subtabs Navigation Bar */
+.fc-letters-subtabs-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.fc-let-subtab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    color: #cbd5e1;
+    font-size: 0.96rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.fc-let-subtab-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    border-color: #ec4899;
+    color: #ffffff;
+}
+
+.fc-let-subtab-btn.active {
+    background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+    border-color: #facc15;
+    color: #ffffff;
+    box-shadow: 0 4px 18px rgba(236, 72, 153, 0.45);
+    transform: translateY(-2px);
+}
+
+/* Sub-Tab 1: Letters Explore & Audio */
+.fc-letters-explore-view {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.fc-letters-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 12px 18px;
+}
+
+.fc-letters-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fc-filter-label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #94a3b8;
+    margin-left: 4px;
+}
+
+.fc-let-filter-btn {
+    padding: 7px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    color: #cbd5e1;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.fc-let-filter-btn:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.fc-let-filter-btn.active {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border-color: #facc15;
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+}
+
+.fc-let-recite-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(99, 102, 241, 0.25));
+    border: 1.5px solid rgba(236, 72, 153, 0.4);
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+.fc-let-recite-btn:hover {
+    background: linear-gradient(135deg, #ec4899, #6366f1);
+    border-color: #facc15;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.4);
+}
+
+.fc-let-recite-btn.reciting {
+    background: linear-gradient(135deg, #dc2626, #ea580c);
+    border-color: #facc15;
+    animation: recitePulse 1s infinite alternate;
+}
+
+/* Spotlight Selected Letter Card */
+.fc-letter-spotlight-card {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 2px solid rgba(99, 102, 241, 0.3);
+    border-radius: 26px;
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.fc-letter-spotlight-card.is-voyelle {
+    border-color: rgba(250, 204, 21, 0.45);
+    box-shadow: 0 16px 36px rgba(245, 158, 11, 0.15);
+}
+
+.fc-spotlight-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.fc-spotlight-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fc-let-type-badge {
+    padding: 5px 14px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+}
+
+.fc-let-type-badge.voyelle {
+    background: rgba(250, 204, 21, 0.2);
+    border: 1.5px solid rgba(250, 204, 21, 0.5);
+    color: #facc15;
+}
+
+.fc-let-type-badge.consonne {
+    background: rgba(56, 189, 248, 0.15);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    color: #38bdf8;
+}
+
+.fc-let-phonetic-badge {
+    padding: 5px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    color: #e2e8f0;
+}
+
+.fc-spotlight-nav-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.fc-let-nav-arrow {
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    color: #cbd5e1;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.fc-let-nav-arrow:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Dual Shapes Badges Row: Big & Small */
+.fc-spotlight-shapes-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin: 16px 0 24px;
+    direction: ltr !important;
+}
+
+.fc-let-shape-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fc-let-shape-col:hover {
+    transform: scale(1.06);
+}
+
+.fc-let-badge-big {
+    width: 105px;
+    height: 105px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.35) 0%, rgba(168, 85, 247, 0.25) 100%);
+    border: 2.5px solid #818cf8;
+    border-radius: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.4rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(129, 140, 248, 0.7);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    font-family: "Fredoka", "Quicksand", sans-serif;
+}
+
+.fc-let-badge-small {
+    width: 95px;
+    height: 95px;
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.35) 0%, rgba(244, 114, 182, 0.25) 100%);
+    border: 2.5px solid #f472b6;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.8rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(244, 114, 182, 0.7);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    font-family: "Fredoka", "Quicksand", sans-serif;
+}
+
+.fc-let-shape-sub {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #cbd5e1;
+    text-align: center;
+}
+
+.fc-shapes-divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #facc15;
+    font-size: 1.4rem;
+}
+
+.fc-shapes-twin-text {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #94a3b8;
+}
+
+/* Audio Big Center Button */
+.fc-spotlight-audio-center {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+.fc-let-big-audio-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%);
+    border: none;
+    border-radius: 18px;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+    font-family: inherit;
+}
+
+.fc-let-big-audio-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.55);
+}
+
+.fc-audio-pulse-icon {
+    font-size: 1.3rem;
+}
+
+/* Spotlight Example Box */
+.fc-spotlight-example-card {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 18px 22px;
+}
+
+.fc-example-word-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.fc-example-icon {
+    font-size: 2.8rem;
+    flex-shrink: 0;
+}
+
+.fc-example-texts {
+    flex: 1;
+}
+
+.fc-example-fr-word {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #facc15;
+}
+
+.fc-example-ar-word {
+    font-size: 1.05rem;
+    color: #94a3b8;
+    font-weight: 700;
+}
+
+.fc-example-sentence-box {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+.fc-ex-sentence-fr {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #38bdf8;
+    direction: ltr;
+    text-align: right;
+}
+
+.fc-ex-sentence-ar {
+    font-size: 0.94rem;
+    color: #cbd5e1;
+    margin-top: 4px;
+}
+
+.fc-example-fact-box {
+    font-size: 0.92rem;
+    color: #e2e8f0;
+    padding: 10px 14px;
+    background: rgba(250, 204, 21, 0.08);
+    border-radius: 12px;
+    border-right: 3.5px solid #facc15;
+}
+
+/* 26-Letter Grid */
+.fc-alphabet-grid-section {
+    margin-top: 24px;
+}
+
+.fc-grid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.fc-grid-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #e2e8f0;
+}
+
+.fc-grid-count {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #94a3b8;
+}
+
+.fc-letters-26-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 12px;
+    direction: ltr !important;
+}
+
+.fc-letter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 14px 6px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+    direction: ltr !important;
+}
+
+.fc-letter-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+}
+
+.fc-letter-card.active {
+    border-color: #facc15;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(245, 158, 11, 0.22));
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.35);
+    transform: translateY(-3px);
+}
+
+.fc-letter-card.voyelle-card {
+    border-color: rgba(250, 204, 21, 0.35);
+}
+
+.fc-let-card-vbadge {
+    position: absolute;
+    top: 5px;
+    right: 7px;
+    font-size: 0.75rem;
+}
+
+.fc-let-card-shapes {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    font-family: "Fredoka", "Quicksand", sans-serif;
+}
+
+.fc-let-card-big {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.fc-let-card-small {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #f472b6;
+}
+
+.fc-let-card-big.only,
+.fc-let-card-small.only {
+    font-size: 2.1rem;
+}
+
+.fc-let-card-phonetic {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-top: 3px;
+}
+
+.fc-let-card-icon {
+    font-size: 1.15rem;
+    margin-top: 2px;
+}
+
+.fc-letter-card.reciting-active {
+    animation: cardPulse 0.5s infinite alternate;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 25px #38bdf8 !important;
+}
+
+/* Sub-Tab 2: Writing & Tracing Studio */
+.fc-letters-write-view {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.fc-let-ribbon-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    direction: ltr !important;
+}
+
+.fc-let-ribbon-pills {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    direction: ltr !important;
+}
+
+.fc-let-ribbon-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 6px 12px;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+    direction: ltr !important;
+    font-family: inherit;
+}
+
+.fc-let-ribbon-pill:hover {
+    transform: translateY(-2px);
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.fc-let-ribbon-pill.active {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    border-color: #facc15;
+    color: #ffffff;
+    font-weight: 900;
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+}
+
+.fc-let-pill-both {
+    font-size: 1.05rem;
+    font-weight: 900;
+    font-family: "Fredoka", sans-serif;
+}
+
+.fc-let-pill-icon {
+    font-size: 1rem;
+}
+
+/* Case Selector Bar */
+.fc-let-case-selector-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 10px 18px;
+    margin-bottom: 20px;
+}
+
+.fc-case-selector-label {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #cbd5e1;
+}
+
+.fc-case-btns-group {
+    display: flex;
+    gap: 10px;
+}
+
+.fc-let-case-btn {
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.fc-let-case-btn:hover {
+    color: #ffffff;
+    border-color: #38bdf8;
+}
+
+.fc-let-case-btn.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(236, 72, 153, 0.85));
+    border-color: #facc15;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+}
+
+/* Twin Compare Card & Challenge */
+.fc-twin-compare-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 16px;
+    direction: ltr !important;
+}
+
+.fc-twin-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 22px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.fc-twin-side.active-target {
+    border-color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.2);
+}
+
+.fc-twin-big-char {
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: #818cf8;
+    font-family: "Fredoka", sans-serif;
+}
+
+.fc-twin-small-char {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #f472b6;
+    font-family: "Fredoka", sans-serif;
+}
+
+.fc-twin-tag {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #94a3b8;
+}
+
+.fc-twin-arrow {
+    font-size: 1.8rem;
+    color: #facc15;
+    font-weight: 900;
+}
+
+.fc-twin-challenge-box {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1.5px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.fc-twin-q-text {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+}
+
+.fc-twin-choices-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    direction: ltr !important;
+}
+
+.fc-twin-choice-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    font-size: 1.7rem;
+    font-weight: 900;
+    font-family: "Fredoka", sans-serif;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fc-twin-choice-btn:hover {
+    transform: scale(1.1);
+    border-color: #38bdf8;
+}
+
+.fc-twin-choice-btn.correct {
+    background: #059669 !important;
+    border-color: #34d399 !important;
+    transform: scale(1.1);
+    box-shadow: 0 0 16px #34d399;
+}
+
+.fc-twin-choice-btn.wrong {
+    background: #dc2626 !important;
+    border-color: #f87171 !important;
+    animation: shake 0.4s ease;
+}
+
+.fc-twin-feedback-row {
+    min-height: 24px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+/* Sub-Tab 3: Letters Quiz Card */
+.fc-letters-play-view {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.fc-quiz-opt-btn.letter-opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 12px;
+    direction: ltr !important;
+}
+
+.fc-quiz-opt-btn.letter-opt .fc-opt-main-label {
+    font-size: 2.2rem;
+    font-weight: 900;
+    font-family: "Fredoka", sans-serif;
+    color: #ffffff;
+}
+
+.fc-quiz-opt-btn.letter-opt .fc-opt-sub-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   Responsive Adaptations for Letters (Samsung Galaxy Tab A9+ & Mobile Phones)
+   ========================================================================== */
+
+/* Galaxy Tab A9+ & Medium Tablets (768px - 1200px) */
+@media (max-width: 1200px) and (min-width: 641px) {
+    .fc-letters-26-grid {
+        grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+        gap: 10px;
+    }
+
+    .fc-let-badge-big {
+        width: 90px;
+        height: 90px;
+        font-size: 3.8rem;
+    }
+
+    .fc-let-badge-small {
+        width: 82px;
+        height: 82px;
+        font-size: 3.2rem;
+    }
+
+    .fc-write-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+}
+
+/* Mobile Phones (max-width: 640px) */
+@media (max-width: 640px) {
+    .fc-letters-top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .fc-let-recite-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .fc-letter-spotlight-card {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .fc-spotlight-shapes-row {
+        gap: 16px;
+        margin: 12px 0 18px;
+    }
+
+    .fc-let-badge-big {
+        width: 76px;
+        height: 76px;
+        font-size: 3.2rem;
+        border-radius: 18px;
+    }
+
+    .fc-let-badge-small {
+        width: 68px;
+        height: 68px;
+        font-size: 2.8rem;
+        border-radius: 16px;
+    }
+
+    .fc-let-big-audio-btn {
+        width: 100%;
+        padding: 10px 16px;
+        font-size: 0.95rem;
+        justify-content: center;
+    }
+
+    .fc-letters-26-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .fc-letter-card {
+        padding: 10px 4px;
+        border-radius: 14px;
+    }
+
+    .fc-let-card-big {
+        font-size: 1.5rem;
+    }
+
+    .fc-let-card-small {
+        font-size: 1.25rem;
+    }
+
+    .fc-let-case-selector-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .fc-case-btns-group {
+        width: 100%;
+    }
+
+    .fc-let-case-btn {
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 0.84rem;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .fc-twin-compare-card {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .fc-twin-side {
+        padding: 8px 14px;
+    }
+
+    .fc-twin-big-char {
+        font-size: 2.4rem;
+    }
+
+    .fc-twin-small-char {
+        font-size: 2.1rem;
+    }
+
+    .fc-twin-choice-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.4rem;
+    }
+
+    .fc-quiz-opt-btn.letter-opt .fc-opt-main-label {
+        font-size: 1.8rem;
+    }
+}
+
+/* Very Small Mobile Phones (max-width: 380px) */
+@media (max-width: 380px) {
+    .fc-letters-26-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .fc-let-badge-big {
+        width: 66px;
+        height: 66px;
+        font-size: 2.7rem;
+    }
+
+    .fc-let-badge-small {
+        width: 60px;
+        height: 60px;
+        font-size: 2.4rem;
+    }
+}

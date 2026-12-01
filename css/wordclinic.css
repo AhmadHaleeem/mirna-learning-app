@@ -1,0 +1,277 @@
+/* Word Clinic SPA Styles */
+.clinic-container {
+    width: 100%;
+    max-width: 800px; /* Tablet optimized */
+    height: calc(100vh - 150px);
+    max-height: 800px;
+    background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 20px;
+    margin: 0 auto;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.clinic-header {
+    text-align: center;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.clinic-header h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #0284c7;
+    margin-bottom: 10px;
+}
+
+.clinic-header p {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+.clinic-game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Word Container */
+.clinic-word-container {
+    display: flex;
+    flex-direction: row; /* Removed row-reverse since Arabic RTL context already handles this */
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    padding: 30px 50px;
+    border-radius: 30px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.1);
+    min-width: 300px;
+    min-height: 150px;
+    position: relative;
+    z-index: 30; /* Higher than scanner (20) so letters can be clicked */
+}
+
+.clinic-word-container .letter {
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 900;
+    display: inline;
+    transition: font-size 0.4s ease, opacity 0.4s ease, color 0.3s;
+    user-select: none;
+    position: relative;
+    color: #1e293b;
+}
+
+/* Glowing wrong letter */
+.clinic-word-container .letter.wrong-hover {
+    color: #ef4444;
+    text-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+    animation: clinic-pulse 1s infinite alternate;
+    cursor: pointer;
+}
+
+.clinic-word-container .letter.wrong-hover::after {
+    content: "✂️";
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    animation: clinic-bounce 1s infinite;
+}
+
+/* Popping out animation */
+.clinic-word-container .letter.pop-out {
+    font-size: 0;
+    opacity: 0;
+}
+
+/* Cured Word Animation */
+.clinic-word-container.cured {
+    background: #dcfce7;
+    border: 4px solid #10b981;
+    animation: clinic-joyful-bounce 1s ease-in-out;
+}
+
+.clinic-word-container.cured .letter {
+    color: #10b981;
+}
+
+/* Scanner (Draggable) */
+.clinic-scanner {
+    position: absolute;
+    bottom: 50px;
+    width: 120px;
+    height: 120px;
+    border: 8px solid #0ea5e9;
+    border-radius: 50%;
+    background: rgba(14, 165, 233, 0.2);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.5), inset 0 0 15px rgba(14, 165, 233, 0.3);
+    cursor: grab;
+    z-index: 20;
+    touch-action: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clinic-scanner:active {
+    cursor: grabbing;
+}
+
+.clinic-scanner-glass {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+}
+
+.clinic-scanner-glass::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-20deg);
+    animation: clinic-scan-reflection 2s infinite;
+}
+
+.clinic-scanner-handle {
+    position: absolute;
+    bottom: -40px;
+    width: 20px;
+    height: 50px;
+    background: #0284c7;
+    border-radius: 10px;
+}
+
+.clinic-scanner-beam {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #38bdf8;
+    border-radius: 50%;
+    box-shadow: 0 0 30px 20px rgba(56, 189, 248, 0.5);
+    animation: clinic-pulse-beam 2s infinite;
+}
+
+/* Diagnosis Bubble */
+#clinic-diagnosis-bubble {
+    position: absolute;
+    top: 50px;
+    background: #ffffff;
+    padding: 20px 30px;
+    border-radius: 20px;
+    border: 3px solid #fce7f3;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    z-index: 30;
+    text-align: center;
+    max-width: 80%;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #b91c1c;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+#clinic-diagnosis-bubble.hidden {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+}
+
+.clinic-bubble-tail {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; 
+    height: 0; 
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 15px solid #fce7f3;
+}
+
+.clinic-bubble-tail::after {
+    content: '';
+    position: absolute;
+    top: -18px;
+    left: -12px;
+    width: 0; 
+    height: 0; 
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 12px solid #ffffff;
+}
+
+/* Button */
+#clinic-next-btn {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 20px 50px;
+    font-size: 2rem;
+    font-family: inherit;
+    font-weight: 900;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 8px 0 #047857, 0 15px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+    z-index: 50;
+}
+
+#clinic-next-btn:active {
+    transform: translateX(-50%) translateY(8px);
+    box-shadow: 0 0px 0 #047857, 0 5px 10px rgba(0,0,0,0.2);
+}
+
+#clinic-next-btn.hidden {
+    display: none;
+}
+
+/* Animations */
+@keyframes clinic-pulse {
+    0% { text-shadow: 0 0 10px rgba(239, 68, 68, 0.4); color: #f87171; }
+    100% { text-shadow: 0 0 30px rgba(239, 68, 68, 1); color: #dc2626; }
+}
+
+@keyframes clinic-bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -10px); }
+}
+
+@keyframes clinic-joyful-bounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.1); }
+    50% { transform: scale(0.95); }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes clinic-scan-reflection {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+}
+
+@keyframes clinic-pulse-beam {
+    0%, 100% { opacity: 0.5; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}

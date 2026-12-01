@@ -1,0 +1,480 @@
+/* ====================================================
+   دُكّان ميرنا — Next Level Edition
+   Lobby · Count · Change · Multi · Exact · Clock
+   ==================================================== */
+
+:root {
+    --shop-gold:   #f39c12;
+    --shop-green:  #27ae60;
+    --shop-red:    #e74c3c;
+    --shop-purple: #8e44ad;
+    --shop-bg:     #fff8ef;
+}
+
+/* ─── BASE GAME CONTAINER ─── */
+.ms-lobby,
+.ms-game,
+.ms-result {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 16px 24px;
+    min-height: 520px;
+    background: var(--shop-bg);
+    border-radius: 20px;
+}
+
+/* ─── LOBBY ─── */
+.ms-lobby {
+    align-items: center;
+    background: linear-gradient(160deg, #fff8ef 0%, #fff0d8 100%);
+    border-radius: 20px;
+}
+
+.ms-lobby-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #d35400;
+    text-shadow: 2px 2px 0 #fff;
+    text-align: center;
+}
+
+.ms-lobby-sub {
+    font-size: 1rem;
+    color: rgba(0,0,0,0.45);
+    text-align: center;
+}
+
+.ms-level-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 480px;
+}
+
+.ms-level-card {
+    background: white;
+    border: 2.5px solid #f0dbc0;
+    border-radius: 18px;
+    padding: 16px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.22s cubic-bezier(.175,.885,.32,1.275);
+    box-shadow: 0 4px 0 #e8c99a;
+    font-family: 'Cairo', sans-serif;
+    text-align: center;
+}
+
+.ms-level-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--shop-gold);
+    box-shadow: 0 8px 0 #e8c99a, 0 14px 20px rgba(243,156,18,0.2);
+}
+.ms-level-card:active { transform: translateY(2px); box-shadow: 0 2px 0 #e8c99a; }
+
+.ms-lc-icon { font-size: 2rem; }
+.ms-lc-name { font-size: 1rem; font-weight: 900; color: #2c3e50; }
+.ms-lc-desc { font-size: 0.75rem; color: #888; line-height: 1.4; }
+
+.ms-lobby-score {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--shop-purple);
+    background: rgba(142,68,173,0.1);
+    padding: 8px 24px;
+    border-radius: 50px;
+}
+
+/* ─── GAME HEADER ─── */
+.ms-game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0dbc0;
+}
+
+.ms-mode-tag {
+    background: linear-gradient(135deg, #d35400, #e67e22);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.ms-round-info { font-size: 0.85rem; color: #888; font-weight: 700; }
+
+.ms-score-badge {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 900;
+}
+
+.ms-clock {
+    background: linear-gradient(135deg, #8e44ad, #a855f7);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    transition: all 0.3s;
+}
+.ms-clock.urgent {
+    background: linear-gradient(135deg, #e74c3c, #ff6b6b);
+    animation: clockPulse 0.5s infinite alternate;
+}
+@keyframes clockPulse {
+    from { transform: scale(1); }
+    to   { transform: scale(1.08); }
+}
+
+/* ─── ITEM DISPLAY ─── */
+.ms-item-display {
+    background: white;
+    border-radius: 18px;
+    padding: 18px 20px;
+    text-align: center;
+    box-shadow: 0 6px 0 #f0dbc0;
+    border: 2px solid #f0dbc0;
+    animation: msPopIn 0.4s cubic-bezier(.175,.885,.32,1.275);
+}
+@keyframes msPopIn {
+    from { transform: scale(0.88); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.ms-item-headline {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #2c3e50;
+}
+
+.ms-item-subline {
+    font-size: 1rem;
+    color: #555;
+    margin-top: 4px;
+}
+
+.ms-item-subline strong { color: #e74c3c; }
+
+/* ─── BASKET SECTION ─── */
+.ms-basket-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ms-basket-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #555;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ms-basket-label span { color: #888; font-size: 0.8rem; }
+
+.ms-paid-display {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #2c3e50;
+    background: white;
+    border: 3px solid #f0dbc0;
+    border-radius: 14px;
+    padding: 8px 20px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: inset 0 3px 8px rgba(0,0,0,0.06);
+}
+
+.ms-pd-match {
+    border-color: var(--shop-green) !important;
+    color: var(--shop-green) !important;
+    background: #eafaf1 !important;
+    animation: pdMatch 0.4s ease;
+}
+@keyframes pdMatch {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+.ms-basket {
+    min-height: 120px;
+    background: rgba(255,255,255,0.8);
+    border: 4px dashed #d4a373;
+    border-radius: 20px;
+    position: relative;
+    padding: 12px;
+    transition: all 0.2s;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-content: flex-start;
+}
+
+.ms-basket.drag-over {
+    background: #eafaf1;
+    border-color: var(--shop-green);
+    box-shadow: 0 0 0 4px rgba(39,174,96,0.15);
+}
+
+/* ─── COIN IN BASKET ─── */
+.ms-coin-basket {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: white;
+    animation: coinDrop 0.4s cubic-bezier(.175,.885,.32,1.275);
+}
+@keyframes coinDrop {
+    from { transform: scale(2) translateY(-20px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* ─── FEEDBACK ─── */
+.ms-feedback {
+    min-height: 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 4px 0;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+.ms-fb-success { color: var(--shop-green); }
+.ms-fb-warning { color: #d35400; }
+.ms-fb-error   { color: var(--shop-red); }
+
+/* ─── ACTIONS ─── */
+.ms-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ms-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+.ms-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,0.18); }
+
+.ms-btn-success { background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; }
+.ms-btn-danger  { background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; }
+.ms-btn-back    { background: linear-gradient(135deg, #bdc3c7, #95a5a6); color: #2c3e50; }
+
+/* ─── WALLET ─── */
+.ms-wallet {
+    background: #34495e;
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: 0 -4px 14px rgba(0,0,0,0.1);
+}
+
+.ms-wallet-title {
+    text-align: center;
+    color: #f1c40f;
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.ms-coins-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ─── COINS ─── */
+.ms-coin {
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: transform 0.15s;
+    position: relative;
+    width: 62px;
+    height: 62px;
+}
+.ms-coin:hover { transform: scale(1.1) translateY(-3px); }
+.ms-coin:active { cursor: grabbing; }
+
+.ms-coin-face { font-size: 1.2rem; line-height: 1; }
+.ms-coin-count {
+    font-size: 0.68rem;
+    opacity: 0.85;
+    margin-top: 2px;
+    background: rgba(0,0,0,0.2);
+    padding: 1px 5px;
+    border-radius: 20px;
+}
+
+/* Coin colors (match original design) */
+.ms-coin-1   { background: radial-gradient(circle at 30% 30%, #e67e22, #d35400); box-shadow: 0 5px 0 #a04000, 0 8px 12px rgba(0,0,0,0.3); }
+.ms-coin-5   { background: radial-gradient(circle at 30% 30%, #bdc3c7, #95a5a6); box-shadow: 0 5px 0 #7f8c8d, 0 8px 12px rgba(0,0,0,0.3); }
+.ms-coin-10  { background: radial-gradient(circle at 30% 30%, #f1c40f, #f39c12); box-shadow: 0 5px 0 #d68910, 0 8px 12px rgba(0,0,0,0.3); }
+.ms-coin-25  { background: radial-gradient(circle at 30% 30%, #f1c40f, #e67e22); box-shadow: 0 5px 0 #b9770e, 0 8px 12px rgba(0,0,0,0.3); border: 3px solid rgba(255,255,255,0.3); }
+.ms-coin-50  { background: radial-gradient(circle at 30% 30%, #a29bfe, #6c5ce7); box-shadow: 0 5px 0 #4834d4, 0 8px 12px rgba(0,0,0,0.3); width: 68px; height: 68px; }
+.ms-coin-100 { background: radial-gradient(circle at 30% 30%, #fd79a8, #e84393); box-shadow: 0 5px 0 #b01060, 0 8px 12px rgba(0,0,0,0.3); width: 74px; height: 74px; }
+
+/* Dragging ghost */
+.ms-coin-dragging {
+    border-radius: 50%;
+    cursor: grabbing;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: white;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    transform: scale(1.15);
+}
+
+/* ─── MULTI SHOP SHELF ─── */
+.ms-budget-bar {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 10px 18px;
+    border-radius: 14px;
+    text-align: center;
+}
+.ms-budget-bar strong { font-size: 1.3rem; }
+
+.ms-shop-shelf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.ms-shop-item {
+    background: white;
+    border: 2.5px solid #f0dbc0;
+    border-radius: 16px;
+    padding: 14px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 #f0dbc0;
+    font-family: 'Cairo', sans-serif;
+}
+.ms-shop-item:hover:not(:disabled) {
+    transform: translateY(-3px);
+    border-color: var(--shop-gold);
+}
+.ms-shop-item:disabled { cursor: default; }
+.ms-shop-item.ms-si-bought {
+    background: #eafaf1;
+    border-color: var(--shop-green);
+    opacity: 0.7;
+}
+
+.ms-si-emoji { font-size: 2rem; }
+.ms-si-name  { font-size: 0.9rem; font-weight: 700; color: #2c3e50; }
+.ms-si-price {
+    background: #e74c3c;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.ms-cart {
+    background: rgba(255,255,255,0.8);
+    border: 2px dashed #d4a373;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+}
+.ms-cart-label { font-weight: 800; color: #555; margin-bottom: 6px; }
+.ms-cart-total { font-weight: 700; color: #2c3e50; margin-top: 6px; }
+.ms-cart-total strong { color: #e74c3c; font-size: 1.1rem; }
+.ms-cart-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 30px;
+}
+.ms-cart-chip {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    animation: msPopIn 0.3s ease;
+}
+
+/* ─── RESULT SCREEN ─── */
+.ms-result {
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #fff8ef 0%, #fff0d8 100%);
+    animation: msPopIn 0.5s ease;
+    gap: 14px;
+}
+.ms-result-emoji { font-size: 5rem; animation: bounce 1s ease-in-out infinite; }
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+.ms-result-title { font-size: 1.8rem; font-weight: 900; color: #d35400; text-align: center; }
+.ms-result-sub   { font-size: 1rem; color: #888; }
+.ms-result-score { font-size: 2rem; font-weight: 900; color: var(--shop-purple); }
+.ms-result-stars { font-size: 2rem; }
+.ms-result-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 480px) {
+    .ms-lobby, .ms-game, .ms-result { padding: 14px 12px 18px; gap: 10px; }
+    .ms-level-grid { gap: 8px; }
+    .ms-level-card { padding: 12px 8px; }
+    .ms-lc-icon { font-size: 1.6rem; }
+    .ms-lc-name { font-size: 0.9rem; }
+    .ms-lc-desc { font-size: 0.7rem; }
+    .ms-coin { width: 52px; height: 52px; }
+    .ms-coin-50 { width: 58px; height: 58px; }
+    .ms-coin-100 { width: 62px; height: 62px; }
+    .ms-item-headline { font-size: 1.4rem; }
+    .ms-paid-display { font-size: 1.6rem; }
+}

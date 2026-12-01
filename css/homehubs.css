@@ -1,0 +1,714 @@
+/* ==========================================================================
+   HOMEPAGE THEMATIC REALM HUBS & CREATIVE CATEGORY BOXES
+   Design System for Mirna's Learning Portal
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Home Hero Welcome & Sub-Header
+   -------------------------------------------------------------------------- */
+.home-hero-container {
+    text-align: center;
+    margin: 10px auto 26px;
+    max-width: 960px;
+    padding: 0 12px;
+}
+
+.home-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.12), rgba(253, 121, 168, 0.15));
+    border: 1.5px solid rgba(108, 92, 231, 0.25);
+    color: #5b46c5;
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(108, 92, 231, 0.08);
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+.home-hero-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #2d3436;
+    margin: 0 0 8px;
+    line-height: 1.3;
+    background: linear-gradient(135deg, #2d3436 20%, #5b46c5 60%, #e84393 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.home-hero-subtitle {
+    font-size: 1.05rem;
+    color: #636e72;
+    margin: 0 auto;
+    max-width: 680px;
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   2. Quick Status Action Dock (Continue & Daily Challenge)
+   -------------------------------------------------------------------------- */
+.home-action-dock {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 1020px;
+    margin: 0 auto 28px;
+    padding: 0 8px;
+}
+
+.home-action-dock .continue-banner {
+    margin: 0;
+    min-height: 94px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(108, 92, 231, 0.15);
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.home-action-dock .continue-inner {
+    width: 100%;
+}
+
+.home-action-dock .continue-banner.hidden {
+    display: none !important;
+}
+
+.home-action-dock .daily-challenge-card {
+    margin: 0;
+    min-height: 94px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(253, 121, 168, 0.15);
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   3. Interactive Category Filter Bar (Pill Tabs)
+   -------------------------------------------------------------------------- */
+.category-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 auto 36px;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 999px;
+    border: 1.5px solid rgba(108, 92, 231, 0.18);
+    box-shadow: 0 12px 32px rgba(108, 92, 231, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+    max-width: 1060px;
+    position: sticky;
+    top: 14px;
+    z-index: 50;
+    transition: all 0.3s ease;
+}
+
+.cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    background: #f8f9fe;
+    color: #4a4a4a;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    user-select: none;
+    outline: none;
+}
+
+.cat-pill-icon {
+    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.25s ease;
+}
+
+.cat-pill-text {
+    white-space: nowrap;
+}
+
+.cat-pill-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.06);
+    color: #636e72;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.cat-pill:hover {
+    background: #ffffff;
+    border-color: rgba(108, 92, 231, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.12);
+}
+
+.cat-pill:hover .cat-pill-icon {
+    transform: scale(1.18);
+}
+
+.cat-pill.active {
+    background: linear-gradient(135deg, #6c5ce7, #8b5cf6);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(108, 92, 231, 0.35);
+    transform: translateY(-2px);
+}
+
+.cat-pill.active .cat-pill-count {
+    background: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+
+/* Category Pill Variations */
+.cat-pill[data-category="math"].active {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+}
+.cat-pill[data-category="logic"].active {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+}
+.cat-pill[data-category="science"].active {
+    background: linear-gradient(135deg, #059669, #10b981);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+}
+.cat-pill[data-category="french"].active {
+    background: linear-gradient(135deg, #1d4ed8, #ef4444);
+    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
+}
+.cat-pill[data-category="faith"].active {
+    background: linear-gradient(135deg, #065f46, #d97706);
+    box-shadow: 0 6px 18px rgba(6, 95, 70, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   4. Thematic Realm Hub Boxes (صناديق العوالم التفاعلية)
+   -------------------------------------------------------------------------- */
+.hub-realm-box {
+    margin-bottom: 42px;
+    padding: 30px 26px;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 36px rgba(45, 52, 54, 0.06), 0 2px 10px rgba(0, 0, 0, 0.02);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+    animation: boxFadeIn 0.45s ease forwards;
+}
+
+@keyframes boxFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hub-realm-box.is-hidden {
+    display: none !important;
+}
+
+/* Ambient Top Accent Bar */
+.hub-realm-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--hub-gradient, linear-gradient(90deg, #6c5ce7, #fd79a8));
+    border-radius: 32px 32px 0 0;
+}
+
+/* Ambient Background Glow */
+.hub-ambient-glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    top: -120px;
+    left: -80px;
+    background: var(--hub-glow-color, rgba(108, 92, 231, 0.12));
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hub Box Header Section
+   -------------------------------------------------------------------------- */
+.hub-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.hub-header-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hub-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    background: var(--hub-icon-bg, linear-gradient(135deg, #f5f0ff, #ede9fe));
+    border: 1.5px solid var(--hub-border-accent, rgba(108, 92, 231, 0.3));
+    box-shadow: 0 8px 20px var(--hub-shadow-color, rgba(108, 92, 231, 0.18));
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.hub-realm-box:hover .hub-icon-wrapper {
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.hub-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hub-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hub-title {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--hub-text-color, #2d3436);
+    margin: 0;
+    letter-spacing: -0.2px;
+}
+
+.hub-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    background: var(--hub-badge-bg, rgba(108, 92, 231, 0.12));
+    color: var(--hub-badge-color, #5b46c5);
+    border: 1px solid var(--hub-badge-border, rgba(108, 92, 231, 0.25));
+}
+
+.hub-subtitle {
+    font-size: 0.94rem;
+    color: #636e72;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.hub-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hub-count-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    background: #ffffff;
+    color: var(--hub-badge-color, #5b46c5);
+    border: 1.5px solid var(--hub-border-accent, rgba(108, 92, 231, 0.2));
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   6. Hub Grid & Banner Placements
+   -------------------------------------------------------------------------- */
+.hub-featured-wrapper {
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 1;
+}
+
+.hub-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   7. Theme Specific Modifiers (Curated Color Palettes)
+   -------------------------------------------------------------------------- */
+
+/* --- 📚 ARABIC REALM --- */
+.realm-arabic {
+    --hub-gradient: linear-gradient(90deg, #6c5ce7, #8b5cf6, #ec4899);
+    --hub-glow-color: rgba(108, 92, 231, 0.14);
+    --hub-icon-bg: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    --hub-border-accent: rgba(139, 92, 246, 0.35);
+    --hub-shadow-color: rgba(108, 92, 231, 0.15);
+    --hub-text-color: #3b0764;
+    --hub-badge-bg: rgba(139, 92, 246, 0.12);
+    --hub-badge-color: #6d28d9;
+    --hub-badge-border: rgba(139, 92, 246, 0.28);
+    border-color: rgba(139, 92, 246, 0.22);
+}
+
+/* --- 🧮 MATH REALM --- */
+.realm-math {
+    --hub-gradient: linear-gradient(90deg, #2563eb, #3b82f6, #f59e0b);
+    --hub-glow-color: rgba(37, 99, 235, 0.12);
+    --hub-icon-bg: linear-gradient(135deg, #eff6ff, #dbeafe);
+    --hub-border-accent: rgba(37, 99, 235, 0.35);
+    --hub-shadow-color: rgba(37, 99, 235, 0.15);
+    --hub-text-color: #1e3a8a;
+    --hub-badge-bg: rgba(37, 99, 235, 0.12);
+    --hub-badge-color: #1d4ed8;
+    --hub-badge-border: rgba(37, 99, 235, 0.28);
+    border-color: rgba(37, 99, 235, 0.22);
+}
+
+/* --- 🧠 LOGIC REALM --- */
+.realm-logic {
+    --hub-gradient: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981);
+    --hub-glow-color: rgba(6, 182, 212, 0.14);
+    --hub-icon-bg: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+    --hub-border-accent: rgba(6, 182, 212, 0.35);
+    --hub-shadow-color: rgba(79, 70, 229, 0.16);
+    --hub-text-color: #0f172a;
+    --hub-badge-bg: rgba(6, 182, 212, 0.14);
+    --hub-badge-color: #0891b2;
+    --hub-badge-border: rgba(6, 182, 212, 0.28);
+    border-color: rgba(6, 182, 212, 0.22);
+}
+
+/* --- 🌿 SCIENCE REALM --- */
+.realm-science {
+    --hub-gradient: linear-gradient(90deg, #059669, #10b981, #84cc16);
+    --hub-glow-color: rgba(16, 185, 129, 0.14);
+    --hub-icon-bg: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    --hub-border-accent: rgba(16, 185, 129, 0.35);
+    --hub-shadow-color: rgba(16, 185, 129, 0.16);
+    --hub-text-color: #064e3b;
+    --hub-badge-bg: rgba(16, 185, 129, 0.14);
+    --hub-badge-color: #047857;
+    --hub-badge-border: rgba(16, 185, 129, 0.28);
+    border-color: rgba(16, 185, 129, 0.22);
+}
+
+/* --- 🇫🇷 FRENCH REALM --- */
+.realm-french {
+    --hub-gradient: linear-gradient(90deg, #1d4ed8, #ef4444, #3b82f6);
+    --hub-glow-color: rgba(29, 78, 216, 0.12);
+    --hub-icon-bg: linear-gradient(135deg, #eff6ff, #fee2e2);
+    --hub-border-accent: rgba(29, 78, 216, 0.35);
+    --hub-shadow-color: rgba(29, 78, 216, 0.15);
+    --hub-text-color: #172554;
+    --hub-badge-bg: rgba(29, 78, 216, 0.12);
+    --hub-badge-color: #1d4ed8;
+    --hub-badge-border: rgba(29, 78, 216, 0.28);
+    border-color: rgba(29, 78, 216, 0.22);
+}
+
+/* --- 🕌 FAITH REALM --- */
+.realm-faith {
+    --hub-gradient: linear-gradient(90deg, #065f46, #d97706, #10b981);
+    --hub-glow-color: rgba(217, 119, 6, 0.12);
+    --hub-icon-bg: linear-gradient(135deg, #fefce8, #ecfdf5);
+    --hub-border-accent: rgba(217, 119, 6, 0.35);
+    --hub-shadow-color: rgba(6, 95, 70, 0.15);
+    --hub-text-color: #022c22;
+    --hub-badge-bg: rgba(217, 119, 6, 0.12);
+    --hub-badge-color: #b45309;
+    --hub-badge-border: rgba(217, 119, 6, 0.28);
+    border-color: rgba(217, 119, 6, 0.22);
+}
+
+/* --- 🌍 GEOGRAPHY & ARAB WORLD REALM --- */
+.realm-geography {
+    --hub-gradient: linear-gradient(90deg, #0e7490, #0284c7, #059669);
+    --hub-glow-color: rgba(2, 132, 199, 0.15);
+    --hub-icon-bg: linear-gradient(135deg, #e0f2fe, #ecfdf5);
+    --hub-border-accent: rgba(2, 132, 199, 0.35);
+    --hub-shadow-color: rgba(14, 116, 144, 0.16);
+    --hub-text-color: #083344;
+    --hub-badge-bg: rgba(2, 132, 199, 0.12);
+    --hub-badge-color: #0369a1;
+    --hub-badge-border: rgba(2, 132, 199, 0.28);
+    border-color: rgba(2, 132, 199, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   8. Showcase Banner Improvements Inside Hubs
+   -------------------------------------------------------------------------- */
+.hub-featured-wrapper .arabic-kingdom-banner-card,
+.hub-featured-wrapper .french-club-banner-card {
+    margin-bottom: 0;
+    border-radius: 26px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Science Hero Card (Creative Showcase)
+   -------------------------------------------------------------------------- */
+.science-showcase-card {
+    background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+    border: 2.5px solid #10b981;
+    border-radius: 26px;
+    padding: 26px 24px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(6, 78, 59, 0.28);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    text-align: right;
+    width: 100%;
+}
+
+.science-showcase-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(6, 78, 59, 0.38);
+}
+
+.science-showcase-info {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.science-showcase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    color: #6ee7b7;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.science-showcase-title {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin: 0 0 8px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.science-showcase-desc {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 16px;
+    line-height: 1.6;
+    max-width: 650px;
+}
+
+.science-showcase-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.science-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.science-showcase-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.science-cta-btn {
+    padding: 12px 24px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: transform 0.2s ease;
+}
+
+.science-showcase-card:hover .science-cta-btn {
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   10. Quick Filter Reset Button (Floating/Bottom)
+   -------------------------------------------------------------------------- */
+.filter-reset-strip {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    animation: fadeIn 0.3s ease;
+}
+
+.filter-reset-strip.visible {
+    display: flex;
+}
+
+.filter-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid #6c5ce7;
+    color: #6c5ce7;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(108, 92, 231, 0.15);
+    transition: all 0.2s ease;
+}
+
+.filter-reset-btn:hover {
+    background: #6c5ce7;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive Layout Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .hub-realm-box {
+        padding: 22px 18px;
+        border-radius: 26px;
+    }
+
+    .hub-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hub-header-meta {
+        align-self: flex-start;
+    }
+
+    .category-nav-bar {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 10px 14px;
+        border-radius: 20px;
+        scrollbar-width: none;
+    }
+
+    .category-nav-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .science-showcase-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .science-showcase-action {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .science-cta-btn {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-hero-title {
+        font-size: 1.65rem;
+    }
+
+    .home-hero-subtitle {
+        font-size: 0.92rem;
+    }
+
+    .hub-title {
+        font-size: 1.25rem;
+    }
+
+    .cat-pill {
+        padding: 7px 14px;
+        font-size: 0.86rem;
+    }
+
+    .cat-pill-icon {
+        font-size: 1.05rem;
+    }
+
+    .hub-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}

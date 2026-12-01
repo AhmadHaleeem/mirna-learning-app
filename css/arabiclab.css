@@ -1,0 +1,1955 @@
+/* ==========================================================================
+   مُخْتَبَرُ أَسْرَارِ العَرَبِيَّةِ الذَّكِيّ — ARABIC INTERACTIVE LAB
+   Interactive Arabic Learning System for Mirna:
+   1. همزة الوصل وهمزة القطع (مع اختبار الواو بالتصوير البطيء)
+   2. عالم المرادفات والتوائم (اندماج الكلمات المترادفة)
+   3. مرآة العكوس والأضداد (انعكاس ثلاثي الأبعاد)
+   4. مفاعل أدوات النصب (تحويل الضمة إلى فتحة بالتصوير البطيء)
+   ========================================================================== */
+
+:root {
+  --alab-primary: #6366f1;
+  --alab-primary-dark: #4f46e5;
+  --alab-purple: #8b5cf6;
+  --alab-emerald: #10b981;
+  --alab-emerald-dark: #059669;
+  --alab-amber: #f59e0b;
+  --alab-amber-dark: #d97706;
+  --alab-rose: #f43f5e;
+  --alab-cyan: #06b6d4;
+  --alab-sky: #0ea5e9;
+
+  --alab-bg: #f8fafc;
+  --alab-card-bg: #ffffff;
+  --alab-text: #0f172a;
+  --alab-text-muted: #64748b;
+
+  --alab-radius-xl: 28px;
+  --alab-radius-lg: 20px;
+  --alab-radius-md: 14px;
+
+  --alab-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --alab-shadow-md: 0 10px 25px rgba(15, 23, 42, 0.1);
+  --alab-shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.15);
+  --alab-shadow-glow: 0 0 30px rgba(99, 102, 241, 0.35);
+}
+
+/* ── Container ─────────────────────────────────────────────── */
+#view-arabic-lab {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 6px 14px 48px;
+  direction: rtl;
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  color: var(--alab-text);
+  box-sizing: border-box;
+}
+
+.alab-screen {
+  animation: alabFadeIn 0.3s ease;
+}
+
+@keyframes alabFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Navigation Top Bar ────────────────────────────────────── */
+.alab-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.alab-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #334155;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--alab-shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.alab-back-btn:hover {
+  background: #f1f5f9;
+  border-color: var(--alab-primary);
+  color: var(--alab-primary-dark);
+  transform: translateY(-2px);
+}
+
+.alab-stats-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  border: 1.5px solid #818cf8;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(49, 46, 129, 0.25);
+}
+
+.alab-stats-pill strong {
+  color: #facc15;
+  font-weight: 900;
+}
+
+/* ── Hub Hero Banner ───────────────────────────────────────── */
+.alab-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--alab-radius-xl);
+  padding: clamp(24px, 4vw, 36px);
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  color: #ffffff;
+  border: 2px solid #818cf8;
+  box-shadow: var(--alab-shadow-lg), 0 0 35px rgba(99, 102, 241, 0.25);
+  margin-bottom: 24px;
+}
+
+.alab-hero::after {
+  content: "أَبْجَد";
+  position: absolute;
+  left: 15px;
+  bottom: -25px;
+  font-size: 7rem;
+  color: rgba(255, 255, 255, 0.04);
+  font-family: 'Amiri', serif;
+  pointer-events: none;
+}
+
+.alab-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.25);
+  border: 1px solid #818cf8;
+  color: #c7d2fe;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.alab-hero h1 {
+  margin: 0 0 8px;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.alab-hero h1 span {
+  background: linear-gradient(90deg, #facc15, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.alab-hero p {
+  margin: 0 0 16px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  max-width: 680px;
+}
+
+/* ── 5 Stations Navigation Tabs ────────────────────────────── */
+.alab-stations-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.alab-station-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border-radius: var(--alab-radius-md);
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: var(--alab-shadow-sm);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.alab-station-tab .alab-tab-icon {
+  font-size: 1.7rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.alab-station-tab .alab-tab-title {
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.alab-station-tab .alab-tab-subtitle {
+  font-size: 0.72rem;
+  color: var(--alab-text-muted);
+  font-weight: 700;
+}
+
+.alab-station-tab:hover {
+  transform: translateY(-3px);
+  border-color: #cbd5e1;
+  box-shadow: var(--alab-shadow-md);
+}
+
+.alab-station-tab.is-active {
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: var(--alab-shadow-md), 0 0 18px rgba(99, 102, 241, 0.35);
+}
+
+.alab-station-tab.is-active.tab-hamza {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border-color: #f87171;
+}
+
+.alab-station-tab.is-active.tab-synonyms {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  border-color: #a78bfa;
+}
+
+.alab-station-tab.is-active.tab-antonyms {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border-color: #38bdf8;
+}
+
+.alab-station-tab.is-active.tab-nasb {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  border-color: #34d399;
+}
+
+.alab-station-tab.is-active.tab-jazm {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  border-color: #38bdf8;
+  box-shadow: var(--alab-shadow-md), 0 0 18px rgba(14, 165, 233, 0.45);
+}
+
+.alab-station-tab.is-active .alab-tab-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.alab-station-tab.is-active .alab-tab-icon {
+  transform: scale(1.15);
+}
+
+/* ── Speed / Slow-Motion Bar ───────────────────────────────── */
+.alab-speed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: var(--alab-radius-md);
+  padding: 10px 18px;
+  margin-bottom: 22px;
+  box-shadow: var(--alab-shadow-sm);
+  flex-wrap: wrap;
+}
+
+.alab-speed-bar__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.alab-speed-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alab-speed-btn {
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.alab-speed-btn:hover {
+  background: #f1f5f9;
+  border-color: var(--alab-primary);
+}
+
+.alab-speed-btn.is-active {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
+}
+
+/* ── Main Station Content Card ─────────────────────────────── */
+.alab-station-card {
+  background: #ffffff;
+  border-radius: var(--alab-radius-xl);
+  border: 2px solid #e2e8f0;
+  box-shadow: var(--alab-shadow-md);
+  padding: clamp(20px, 4vw, 36px);
+  position: relative;
+  overflow: hidden;
+}
+
+.alab-station-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.alab-station-card__title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alab-station-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.badge-hamza {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+.badge-synonyms {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #d8b4fe;
+}
+
+.badge-antonyms {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+}
+
+.badge-nasb {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.badge-jazm {
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+}
+
+.alab-station-card__title {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+  font-weight: 900;
+  color: #0f172a;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   1. STATION 1: HAMZAT AL-WASL & AL-QAT' (SLOW-MO WAW LAB)
+   ══════════════════════════════════════════════════════════════ */
+.alab-hamza-stage {
+  background: linear-gradient(180deg, #fffafa 0%, #fff1f2 100%);
+  border: 2px dashed #fca5a5;
+  border-radius: var(--alab-radius-lg);
+  padding: 28px 16px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.alab-hamza-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  direction: rtl;
+}
+
+.alab-waw-rocket {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  font-family: 'Amiri', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+  border: 3px solid #ffffff;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.alab-waw-rocket.is-slow {
+  transition: transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.alab-waw-rocket.launching {
+  transform: translateX(-40px) scale(1.15);
+}
+
+.alab-hamza-word-box {
+  background: #ffffff;
+  border: 2.5px solid #cbd5e1;
+  border-radius: var(--alab-radius-md);
+  padding: 14px 28px;
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  color: #0f172a;
+  box-shadow: var(--alab-shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.5s ease;
+}
+
+.alab-hamza-word-box.is-slow {
+  transition: all 2s ease;
+}
+
+.alab-hamza-letter {
+  display: inline-block;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.alab-hamza-letter.is-slow {
+  transition: all 1.8s ease;
+}
+
+/* Wasl: Dims and bridges */
+.alab-hamza-letter.wasl-fade {
+  color: #94a3b8;
+  opacity: 0.25;
+  transform: scale(0.85);
+}
+
+/* Qat': Solid hammer sparkle */
+.alab-hamza-letter.qat-strike {
+  color: #dc2626;
+  text-shadow: 0 0 20px rgba(220, 38, 38, 0.7);
+  transform: scale(1.25);
+  animation: alabHammer 0.4s ease;
+}
+
+@keyframes alabHammer {
+  0%   { transform: translateY(-10px) scale(1.3); }
+  60%  { transform: translateY(4px) scale(1.15); }
+  100% { transform: translateY(0) scale(1.2); }
+}
+
+.alab-bridge-arch {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 24px;
+  border: 3px dashed #10b981;
+  border-bottom: none;
+  border-radius: 999px 999px 0 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.alab-bridge-arch.show {
+  opacity: 1;
+}
+
+.alab-hamza-verdict {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin-top: 10px;
+  animation: alabFadeIn 0.3s ease;
+}
+
+.verdict-wasl {
+  color: #059669;
+}
+
+.verdict-qat {
+  color: #dc2626;
+}
+
+/* Action Controls for Hamza */
+.alab-hamza-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.alab-btn-action {
+  min-height: 50px;
+  padding: 10px 24px;
+  border-radius: var(--alab-radius-md);
+  border: none;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.alab-btn-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.alab-btn-waw {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+}
+
+.alab-btn-next {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+}
+
+/* Sorter Choice Buttons */
+.alab-sorter-choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.alab-sorter-btn {
+  min-height: 64px;
+  border-radius: var(--alab-radius-md);
+  border: 2px solid transparent;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.22s ease;
+}
+
+.sorter-btn-wasl {
+  background: #ecfdf5;
+  border-color: #34d399;
+  color: #065f46;
+}
+
+.sorter-btn-wasl:hover {
+  background: #d1fae5;
+  transform: translateY(-2px);
+}
+
+.sorter-btn-qat {
+  background: #fef2f2;
+  border-color: #f87171;
+  color: #991b1b;
+}
+
+.sorter-btn-qat:hover {
+  background: #fee2e2;
+  transform: translateY(-2px);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2. STATION 2: SYNONYMS (SLOW-MO WORD FUSION)
+   ══════════════════════════════════════════════════════════════ */
+.alab-fusion-stage {
+  background: linear-gradient(180deg, #faf5ff 0%, #f3e8ff 100%);
+  border: 2px dashed #d8b4fe;
+  border-radius: var(--alab-radius-lg);
+  padding: 32px 16px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.alab-fusion-arena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.alab-fusion-card {
+  min-width: 130px;
+  padding: 16px 24px;
+  background: #ffffff;
+  border: 2.5px solid #a855f7;
+  border-radius: var(--alab-radius-md);
+  font-family: 'Amiri', serif;
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #581c87;
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.2);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.alab-fusion-card.is-slow {
+  transition: transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.alab-fusion-card.fusing-left {
+  transform: translateX(45px) scale(1.1);
+}
+
+.alab-fusion-card.fusing-right {
+  transform: translateX(-45px) scale(1.1);
+}
+
+.alab-fusion-spark {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.6);
+  animation: alabPulse 1.4s infinite alternate;
+}
+
+@keyframes alabPulse {
+  to { transform: scale(1.15); box-shadow: 0 0 30px rgba(250, 204, 21, 0.9); }
+}
+
+.alab-fusion-result {
+  margin-top: 14px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #6b21a8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: alabFadeIn 0.3s ease;
+}
+
+/* Choices Grid */
+.alab-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.alab-choice-chip {
+  min-height: 54px;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: var(--alab-radius-md);
+  font-family: 'Amiri', serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--alab-shadow-sm);
+  display: grid;
+  place-items: center;
+}
+
+.alab-choice-chip:hover {
+  border-color: #a855f7;
+  color: #6b21a8;
+  transform: translateY(-2px);
+  box-shadow: var(--alab-shadow-md);
+}
+
+.alab-choice-chip.correct {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #15803d;
+}
+
+.alab-choice-chip.wrong {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #b91c1c;
+  animation: alabShake 0.4s ease;
+}
+
+@keyframes alabShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3. STATION 3: ANTONYMS (3D SLOW-MO FLIP MIRROR)
+   ══════════════════════════════════════════════════════════════ */
+.alab-mirror-stage {
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 2px dashed #7dd3fc;
+  border-radius: var(--alab-radius-lg);
+  padding: 32px 16px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3D Flip Card Container */
+.alab-flip-perspective {
+  perspective: 1000px;
+  width: 220px;
+  height: 140px;
+  margin: 0 auto 16px;
+}
+
+.alab-flip-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--alab-radius-lg);
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.2);
+}
+
+.alab-flip-card.is-slow {
+  transition: transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.alab-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.alab-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  border: 2.5px solid;
+}
+
+.alab-flip-front {
+  background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
+  border-color: #f59e0b;
+  color: #78350f;
+}
+
+.alab-flip-back {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: rotateY(180deg);
+}
+
+.alab-flip-emoji {
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.alab-flip-word {
+  font-family: 'Amiri', serif;
+  font-size: 1.95rem;
+  font-weight: 900;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. STATION 4: SUBJUNCTIVE PARTICLES & VERB TRANSFORMER
+   ══════════════════════════════════════════════════════════════ */
+.alab-nasb-stage {
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 2px dashed #6ee7b7;
+  border-radius: var(--alab-radius-lg);
+  padding: 32px 16px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.alab-particle-rack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.alab-particle-stone {
+  min-width: 62px;
+  min-height: 48px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #059669;
+  color: #065f46;
+  font-family: 'Amiri', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alab-particle-stone:hover {
+  transform: translateY(-2px);
+  background: #10b981;
+  color: #ffffff;
+}
+
+.alab-particle-stone.is-selected {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+  border-color: #34d399;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+  transform: scale(1.1);
+}
+
+/* Reactor Transformation Arena */
+.alab-reactor-arena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  direction: rtl;
+  margin-bottom: 20px;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.alab-cannon-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.alab-cannon-badge {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #065f46;
+  background: #d1fae5;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #6ee7b7;
+}
+
+.alab-incoming-particle {
+  min-width: 82px;
+  height: 64px;
+  padding: 0 16px;
+  border-radius: var(--alab-radius-md);
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+  font-family: 'Amiri', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
+  border: 2.5px solid #a7f3d0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.3, 0.64, 1), box-shadow 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.alab-incoming-particle.is-slow {
+  transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.22, 1), box-shadow 0.5s ease;
+}
+
+.alab-incoming-particle.docked {
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.75);
+  animation: alabParticlePulse 1.4s ease infinite alternate;
+}
+
+@keyframes alabParticlePulse {
+  to {
+    box-shadow: 0 0 32px rgba(52, 211, 153, 0.95);
+    transform: scale(1.04);
+  }
+}
+
+.alab-energy-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.5px dashed #6ee7b7;
+  border-radius: 999px;
+  color: #059669;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.08);
+}
+
+.alab-energy-track.active {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.3);
+  animation: alabTrackPulse 0.5s infinite alternate;
+}
+
+@keyframes alabTrackPulse {
+  to {
+    transform: scale(1.08);
+    border-color: #34d399;
+  }
+}
+
+/* Target Verb Box: Generous padding ensures Fatha sits comfortably inside without crossing top border */
+.alab-target-verb {
+  background: #ffffff;
+  border: 3px solid #059669;
+  border-radius: var(--alab-radius-lg);
+  padding: 38px 36px 18px;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: clamp(2.5rem, 5.5vw, 3.6rem);
+  font-weight: 900;
+  color: #0f172a;
+  box-shadow: 0 10px 28px rgba(5, 150, 105, 0.14);
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  position: relative;
+  min-height: 125px;
+  direction: rtl;
+  overflow: visible;
+  line-height: 1.1;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.alab-target-verb.verb-impact {
+  border-color: #10b981;
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.45);
+}
+
+.alab-verb-stem {
+  color: #0f172a;
+  display: inline;
+  line-height: 1;
+}
+
+.alab-verb-last-letter {
+  position: relative;
+  display: inline;
+  color: #047857;
+  line-height: 1;
+}
+
+/* Haraka Container & Glyphs: perfectly centered above the last letter inside the card */
+.alab-haraka-slot {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.alab-damma-glyph {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #0284c7;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease;
+  opacity: 1;
+}
+
+.alab-damma-glyph.is-slow {
+  transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1.2s ease;
+}
+
+.alab-damma-glyph.damma-flying,
+.alab-damma-glyph.is-gone {
+  transform: translate(-50%, -28px) scale(0.2) rotate(45deg);
+  opacity: 0;
+}
+
+.alab-fatha-glyph {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scale(0.2);
+  opacity: 0;
+  color: #059669;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+.alab-fatha-glyph.fatha-stamped,
+.alab-fatha-glyph.is-stamped {
+  transform: translateX(-50%) scale(1.1);
+  opacity: 1;
+  animation: alabFathaStamp 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes alabFathaStamp {
+  0% {
+    transform: translate(-50%, -20px) scale(0.2);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, 2px) scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Fallback Haraka Bubble for legacy references */
+.alab-haraka-bubble {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.2rem;
+  transition: all 0.5s ease;
+  line-height: 1;
+}
+
+.alab-haraka-bubble.is-slow {
+  transition: all 1.8s ease;
+}
+
+.alab-haraka-bubble.damma-flying {
+  transform: translate(-50%, -28px) scale(0.3);
+  opacity: 0;
+  color: #0284c7;
+}
+
+.alab-haraka-bubble.fatha-stamped {
+  color: #059669;
+  text-shadow: 0 0 14px rgba(16, 185, 129, 0.8);
+  transform: translate(-50%, 0) scale(1.1);
+  animation: alabFathaStamp 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.alab-nasb-explanation {
+  min-height: 38px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #065f46;
+  margin-top: 10px;
+  animation: alabFadeIn 0.3s ease;
+}
+
+/* ── Station 5: Jazm Freezer Stage Styles ───────────────────── */
+.alab-jazm-stage {
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 60%, #bae6fd 100%);
+  border: 2px dashed #38bdf8;
+  border-radius: var(--alab-radius-lg);
+  padding: 32px 16px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.alab-particle-stone.stone-jazm {
+  border-color: #0284c7;
+  color: #0369a1;
+}
+
+.alab-particle-stone.stone-jazm:hover {
+  background: #0ea5e9;
+  color: #ffffff;
+}
+
+.alab-particle-stone.stone-jazm.is-selected {
+  background: linear-gradient(135deg, #0284c7, #06b6d4);
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.55);
+  transform: scale(1.1);
+}
+
+.alab-freeze-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.alab-freeze-badge {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #7dd3fc;
+}
+
+.alab-incoming-particle.alab-freeze-particle {
+  background: linear-gradient(135deg, #0284c7, #06b6d4);
+  border-color: #7dd3fc;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+}
+
+.alab-incoming-particle.alab-freeze-particle.docked {
+  box-shadow: 0 0 28px rgba(6, 182, 212, 0.85);
+  animation: alabIceParticlePulse 1.4s ease infinite alternate;
+}
+
+@keyframes alabIceParticlePulse {
+  to {
+    box-shadow: 0 0 34px rgba(56, 189, 248, 0.95);
+    transform: scale(1.04);
+  }
+}
+
+.alab-ice-track {
+  border-color: #7dd3fc;
+  color: #0284c7;
+}
+
+.alab-ice-track.active {
+  background: #f0f9ff;
+  border-color: #0ea5e9;
+  color: #0369a1;
+  text-shadow: 0 0 12px rgba(6, 182, 212, 0.8);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+  animation: alabIceTrackPulse 0.5s infinite alternate;
+}
+
+@keyframes alabIceTrackPulse {
+  to {
+    transform: scale(1.08);
+    border-color: #38bdf8;
+  }
+}
+
+.alab-freeze-target-verb {
+  border-color: #0284c7;
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.16);
+}
+
+.alab-freeze-target-verb.verb-frozen {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.55), inset 0 0 18px rgba(224, 242, 254, 0.6);
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+.alab-sukun-glyph {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.2);
+  opacity: 0;
+  color: #0284c7;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+.alab-sukun-glyph.sukun-stamped,
+.alab-sukun-glyph.is-stamped {
+  transform: translateX(-50%) scale(1.15);
+  opacity: 1;
+  animation: alabSukunStamp 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes alabSukunStamp {
+  0% {
+    transform: translateX(-50%) translateY(-22px) scale(2.2);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-50%) translateY(2px) scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(0) scale(1.15);
+    opacity: 1;
+  }
+}
+
+.alab-btn-freeze {
+  background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%) !important;
+  color: #ffffff !important;
+  font-size: 1.08rem;
+  padding: 12px 28px;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.32);
+}
+
+.alab-btn-freeze:hover {
+  box-shadow: 0 8px 24px rgba(6, 182, 212, 0.45);
+  transform: translateY(-2px);
+}
+
+.alab-jazm-explanation {
+  min-height: 38px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0369a1;
+  margin-top: 10px;
+  animation: alabFadeIn 0.3s ease;
+}
+
+/* ── Celebration Finale Overlay ────────────────────────────── */
+.alab-celebration {
+  text-align: center;
+  padding: 32px 18px;
+  border-radius: var(--alab-radius-xl);
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  color: #ffffff;
+  border: 2px solid #facc15;
+  box-shadow: var(--alab-shadow-lg), 0 0 30px rgba(250, 204, 21, 0.35);
+  animation: alabFadeIn 0.4s ease;
+}
+
+.alab-celebration__emoji {
+  font-size: 3.8rem;
+  margin-bottom: 10px;
+  animation: alabBounce 0.6s ease infinite alternate;
+}
+
+@keyframes alabBounce {
+  to { transform: translateY(-8px); }
+}
+
+.alab-celebration h3 {
+  font-size: 1.8rem;
+  margin: 0 0 8px;
+  color: #facc15;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. RESPONSIVE MEDIA QUERIES (TABLETS & PHONES)
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .alab-stations-nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  #view-arabic-lab {
+    padding: 4px 8px 36px;
+  }
+
+  .alab-topbar {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .alab-back-btn {
+    padding: 7px 14px;
+    font-size: 0.84rem;
+  }
+
+  .alab-stats-pill {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .alab-hero {
+    padding: 18px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .alab-hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .alab-stations-nav {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .alab-stations-nav .tab-jazm:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .alab-station-tab {
+    padding: 10px 6px;
+  }
+
+  .alab-station-tab .alab-tab-icon {
+    font-size: 1.4rem;
+  }
+
+  .alab-station-tab .alab-tab-title {
+    font-size: 0.8rem;
+  }
+
+  .alab-station-card {
+    padding: 16px 12px;
+    border-radius: 18px;
+  }
+
+  .alab-hamza-stage,
+  .alab-fusion-stage,
+  .alab-mirror-stage,
+  .alab-nasb-stage,
+  .alab-jazm-stage {
+    padding: 20px 10px;
+    min-height: unset;
+  }
+
+  .alab-hamza-word-box {
+    padding: 10px 18px;
+    font-size: 2.1rem;
+  }
+
+  .alab-waw-rocket {
+    width: 52px;
+    height: 52px;
+    font-size: 1.8rem;
+  }
+
+  .alab-sorter-choices {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .alab-btn-action {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .alab-flip-perspective {
+    width: 190px;
+    height: 125px;
+  }
+
+  .alab-flip-word {
+    font-size: 1.6rem;
+  }
+
+  .alab-particle-stone {
+    min-width: 52px;
+    font-size: 1.35rem;
+    padding: 4px 12px;
+  }
+
+  .alab-incoming-particle {
+    width: 62px;
+    height: 52px;
+    font-size: 1.7rem;
+  }
+
+  .alab-target-verb {
+    padding: 30px 20px 14px;
+    font-size: 2.1rem;
+    min-height: 105px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3D HERO BANNERS & VISUAL CHARACTERS FOR MIRNA (3RD GRADE)
+   ══════════════════════════════════════════════════════════════ */
+.alab-3d-hero-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 2px solid #e2e8f0;
+  border-radius: var(--alab-radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.alab-3d-hero-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+}
+
+.alab-3d-hero-banner.banner-hamza {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe4e6 50%, #ffffff 100%);
+  border-color: #fecdd3;
+}
+
+.alab-3d-hero-banner.banner-synonyms {
+  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 50%, #ffffff 100%);
+  border-color: #e9d5ff;
+}
+
+.alab-3d-hero-banner.banner-antonyms {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #ffffff 100%);
+  border-color: #bae6fd;
+}
+
+.alab-3d-hero-banner.banner-nasb {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #ffffff 100%);
+  border-color: #bbf7d0;
+}
+
+.alab-3d-hero-banner.banner-jazm {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%);
+  border-color: #7dd3fc;
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.12);
+}
+
+.alab-3d-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  perspective: 600px;
+}
+
+.alab-3d-avatar {
+  width: 95px;
+  height: 95px;
+  border-radius: 24px;
+  object-fit: cover;
+  border: 3.5px solid #ffffff;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14), 0 0 0 2px rgba(255, 255, 255, 0.9);
+  animation: floatAvatar 3.5s ease-in-out infinite alternate;
+  display: block;
+}
+
+@keyframes floatAvatar {
+  0%   { transform: translateY(0px) rotate(-2deg); }
+  100% { transform: translateY(-7px) rotate(2deg); }
+}
+
+.alab-3d-badge-pulse {
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  animation: pulseBadge 2s infinite ease-in-out;
+}
+
+@keyframes pulseBadge {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+
+.alab-3d-dialog-bubble {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px 18px;
+  border: 1.5px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  position: relative;
+}
+
+.alab-3d-dialog-speaker {
+  font-size: 0.86rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.banner-hamza .alab-3d-dialog-speaker { color: #e11d48; }
+.banner-synonyms .alab-3d-dialog-speaker { color: #7c3aed; }
+.banner-antonyms .alab-3d-dialog-speaker { color: #0284c7; }
+.banner-nasb .alab-3d-dialog-speaker { color: #059669; }
+.banner-jazm .alab-3d-dialog-speaker { color: #0284c7; }
+
+.alab-3d-dialog-text {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #334155;
+}
+
+/* ── 3D Rocket Enhancements ────────────────────────────────── */
+.alab-waw-rocket {
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.alab-waw-rocket::after {
+  content: '🚀';
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  font-size: 1.4rem;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+  animation: rocketBob 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes rocketBob {
+  0%   { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-4px) rotate(8deg); }
+}
+
+.alab-waw-rocket.launching::before {
+  content: '💥🔥';
+  position: absolute;
+  right: -36px;
+  top: 14px;
+  font-size: 1.5rem;
+  letter-spacing: -6px;
+  animation: thrustFlicker 0.15s infinite alternate;
+}
+
+@keyframes thrustFlicker {
+  0%   { opacity: 0.7; transform: scale(0.9) translateX(0); }
+  100% { opacity: 1; transform: scale(1.15) translateX(4px); }
+}
+
+/* ── 3D Tactile Toy Buttons ────────────────────────────────── */
+.alab-btn-action,
+.alab-sorter-btn,
+.alab-choice-chip,
+.alab-particle-stone {
+  position: relative;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+}
+
+.alab-btn-action:hover,
+.alab-sorter-btn:hover,
+.alab-choice-chip:hover,
+.alab-particle-stone:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.12), 0 12px 20px rgba(0, 0, 0, 0.12);
+}
+
+.alab-btn-action:active,
+.alab-sorter-btn:active,
+.alab-choice-chip:active,
+.alab-particle-stone:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Laser Beam Effect for Nasb ────────────────────────────── */
+.alab-laser-beam {
+  position: absolute;
+  top: 50%;
+  right: 130px;
+  left: 200px;
+  height: 6px;
+  background: linear-gradient(90deg, #10b981, #34d399, #a7f3d0);
+  box-shadow: 0 0 16px #10b981, 0 0 30px #34d399;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  animation: laserPulse 0.4s infinite alternate;
+  z-index: 10;
+  pointer-events: none;
+}
+
+@keyframes laserPulse {
+  0%   { opacity: 0.6; height: 4px; filter: blur(0px); }
+  100% { opacity: 1; height: 8px; filter: blur(1px); }
+}
+
+/* ── Floating Reward Badge ─────────────────────────────────── */
+.alab-float-reward {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #ffffff;
+  padding: 16px 32px;
+  border-radius: 999px;
+  font-size: 1.4rem;
+  font-weight: 900;
+  box-shadow: 0 16px 40px rgba(245, 158, 11, 0.5), 0 0 0 4px #ffffff;
+  z-index: 9999;
+  pointer-events: none;
+  animation: floatRewardAnim 1.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes floatRewardAnim {
+  0%   { opacity: 0; transform: translate(-50%, -20%) scale(0.4); }
+  30%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  70%  { opacity: 1; transform: translate(-50%, -55%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -100%) scale(0.8); }
+}
+
+/* ── Mobile responsiveness for 3D hero ─────────────────────── */
+@media (max-width: 640px) {
+  .alab-3d-hero-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 14px;
+  }
+  .alab-3d-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+  }
+  .alab-3d-dialog-bubble {
+    padding: 10px 14px;
+  }
+}
+
+/* ── Station Completion & Crowning Screen ───────────────────── */
+.alab-completion-card {
+  text-align: center;
+  padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 36px);
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: var(--alab-radius-xl);
+  border: 2.5px solid #fbbf24;
+  box-shadow: 0 16px 40px rgba(245, 158, 11, 0.15), 0 4px 12px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  animation: alabFadeIn 0.4s ease;
+}
+
+.alab-completion-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #10b981, #06b6d4);
+}
+
+.alab-completion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  border: 1.5px solid #f59e0b;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+}
+
+.alab-completion-crown {
+  font-size: clamp(3.2rem, 7vw, 4.5rem);
+  line-height: 1;
+  margin-bottom: 14px;
+  animation: alabCrownFloat 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(245, 158, 11, 0.4));
+}
+
+@keyframes alabCrownFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.08); }
+}
+
+.alab-completion-title {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 10px;
+  font-family: 'Cairo', sans-serif;
+}
+
+.alab-completion-subtitle {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 800;
+  color: #0284c7;
+  margin: 0 0 20px;
+  font-family: 'Cairo', sans-serif;
+}
+
+.alab-completion-metrics {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+
+.alab-completion-metric {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 14px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 130px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+}
+
+.alab-completion-metric:hover {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+}
+
+.alab-completion-metric .metric-val {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #1e1b4b;
+  font-family: 'Cairo', sans-serif;
+}
+
+.alab-completion-metric .metric-lbl {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.alab-completion-summary-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 20px;
+  padding: 18px 24px;
+  margin: 20px auto;
+  max-width: 720px;
+  text-align: center;
+  color: #166534;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.75;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08);
+}
+
+.alab-completion-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.alab-btn-complete-next {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-size: 1.15rem !important;
+  padding: 14px 28px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35) !important;
+}
+
+.alab-btn-complete-next:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.45) !important;
+}
+
+.alab-btn-complete-restart {
+  background: #ffffff !important;
+  color: #0284c7 !important;
+  border: 2px solid #38bdf8 !important;
+  font-size: 1.05rem !important;
+  padding: 12px 24px !important;
+  font-weight: 800 !important;
+}
+
+.alab-btn-complete-restart:hover {
+  background: #f0f9ff !important;
+  transform: translateY(-2px) !important;
+}
+
+.alab-btn-complete-home {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 2px solid #cbd5e1 !important;
+  font-size: 1.05rem !important;
+  padding: 12px 24px !important;
+  font-weight: 800 !important;
+}
+
+.alab-btn-complete-home:hover {
+  background: #e2e8f0 !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ── Gold Pulse for Last Word Action Button ────────────────── */
+.alab-btn-pulse-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid #fbbf24 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  animation: alabPulseGoldAnim 1.6s infinite !important;
+}
+
+@keyframes alabPulseGoldAnim {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 12px rgba(245, 158, 11, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+/* ── Completed Station Tab Styling & Badges ────────────────── */
+.alab-station-tab.is-completed {
+  border-color: #f59e0b;
+}
+
+.alab-station-tab.is-completed .alab-tab-subtitle {
+  color: #b45309;
+  font-weight: 800;
+}
+
+.alab-tab-completed-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: all 0.22s ease;
+  line-height: 1.2;
+}
+
+/* When ANY tab is ACTIVE and HIGHLIGHTED:
+   Make the badge a glorious sunny gold medal pill with dark contrasting text */
+.alab-station-tab.is-active .alab-tab-completed-badge {
+  background: #fef08a !important; /* Luminous sunny yellow/gold */
+  color: #78350f !important;      /* Rich dark amber-brown for extreme readability */
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 12px rgba(254, 240, 138, 0.7) !important;
+  font-weight: 900 !important;
+}
+
+/* When the active tab is Hamza (red background):
+   The badge stands out brightly in radiant sunshine gold with high-contrast text */
+.alab-station-tab.is-active.tab-hamza .alab-tab-completed-badge {
+  background: #fef08a !important;
+  color: #78350f !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), 0 0 14px rgba(254, 240, 138, 0.8) !important;
+}
+
+.alab-station-tab.is-active.is-completed .alab-tab-subtitle {
+  color: #fef08a !important;
+}
+
+

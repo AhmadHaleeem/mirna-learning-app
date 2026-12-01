@@ -1,0 +1,2145 @@
+/* ==========================================================================
+   رِحْلَةُ السُّوَرِ القَصِيرَة — QURAN JOURNEY DESIGN SYSTEM
+   Royal Islamic Emerald & Gold Theme for Mirna's Learning App
+   ========================================================================== */
+
+:root {
+  --qj-emerald-900: #062319;
+  --qj-emerald-800: #0d3829;
+  --qj-emerald-700: #134e38;
+  --qj-emerald-600: #165e44;
+  --qj-emerald-500: #1f7a59;
+  --qj-emerald-400: #2ecc71;
+  --qj-emerald-100: #e8f7f1;
+  --qj-emerald-50:  #f2fbf7;
+
+  --qj-gold-primary: #f1c40f;
+  --qj-gold-bright:  #ffeaa7;
+  --qj-gold-warm:    #f39c12;
+  --qj-gold-dark:    #b78a02;
+
+  --qj-parchment:    #fffdf6;
+  --qj-card-bg:      #ffffff;
+  --qj-text-main:    #163228;
+  --qj-text-muted:   #5b7268;
+  --qj-border-gold:  rgba(241, 196, 15, 0.4);
+  --qj-border-soft:  rgba(23, 126, 99, 0.16);
+
+  --qj-shadow-sm:    0 4px 14px rgba(6, 35, 25, 0.08);
+  --qj-shadow-md:    0 10px 28px rgba(6, 35, 25, 0.14);
+  --qj-shadow-lg:    0 18px 45px rgba(6, 35, 25, 0.22);
+  --qj-shadow-gold:  0 0 24px rgba(241, 196, 15, 0.35);
+
+  --qj-radius-xl:    28px;
+  --qj-radius-lg:    20px;
+  --qj-radius-md:    14px;
+}
+
+/* ── View Container ────────────────────────────────────────── */
+#view-quran-journey {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 4px 10px 48px;
+  direction: rtl;
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  color: var(--qj-text-main);
+  box-sizing: border-box;
+}
+
+.qj-screen {
+  animation: qjFadeIn 0.35s ease;
+}
+
+@keyframes qjFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Screen Toolbar / Nav ──────────────────────────────────── */
+.qj-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.qj-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(19, 78, 56, 0.2);
+  color: var(--qj-emerald-800);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(6, 35, 25, 0.06);
+  transition: all 0.2s ease;
+}
+
+.qj-back-btn:hover {
+  background: #ffffff;
+  border-color: var(--qj-gold-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(241, 196, 15, 0.25);
+}
+
+.qj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--qj-emerald-800), var(--qj-emerald-700));
+  border: 1.5px solid var(--qj-gold-primary);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 4px 15px rgba(6, 35, 25, 0.2);
+}
+
+.qj-chip-gold {
+  color: var(--qj-gold-primary);
+  font-weight: 900;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   1. HERO BANNER
+   ══════════════════════════════════════════════════════════════ */
+.qj-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 28px;
+  border: 2px solid var(--qj-gold-primary);
+  border-radius: var(--qj-radius-xl);
+  padding: clamp(24px, 4vw, 36px);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(241, 196, 15, 0.18), transparent 35%),
+    radial-gradient(circle at 10% 80%, rgba(46, 204, 113, 0.14), transparent 45%),
+    linear-gradient(135deg, #062319 0%, #0d3829 45%, #134e38 100%);
+  color: #ffffff;
+  box-shadow: var(--qj-shadow-lg), 0 0 35px rgba(241, 196, 15, 0.18);
+  margin-bottom: 22px;
+}
+
+.qj-hero::after {
+  content: "۞";
+  position: absolute;
+  left: 20px;
+  bottom: -25px;
+  font-size: 9rem;
+  color: rgba(241, 196, 15, 0.05);
+  font-family: 'Amiri', serif;
+  pointer-events: none;
+}
+
+.qj-hero__art {
+  width: clamp(100px, 15vw, 150px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(241, 196, 15, 0.5);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  padding: 10px;
+}
+
+.qj-hero__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+}
+
+.qj-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+.qj-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #073829 0%, #0d543e 100%);
+  border: 1.5px solid var(--qj-gold-primary);
+  color: #fff3bf;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(7, 56, 41, 0.2);
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.qj-hero .qj-kicker {
+  background: rgba(241, 196, 15, 0.22);
+  border: 1.5px solid var(--qj-gold-primary);
+  color: #ffeaa7;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.qj-practice-card .qj-kicker,
+.qj-challenge-card .qj-kicker {
+  background: linear-gradient(135deg, #062b20 0%, #0e4c38 100%);
+  border: 1.5px solid #d4af37;
+  color: #fff2b2;
+  font-size: 0.85rem;
+  font-weight: 900;
+  padding: 6px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(6, 43, 32, 0.25);
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.qj-hero h1 {
+  margin: 0 0 10px;
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+  font-weight: 900;
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.qj-hero h1 span {
+  color: var(--qj-gold-primary);
+}
+
+.qj-hero p {
+  margin: 0 0 16px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  max-width: 680px;
+}
+
+/* Overall Progress Stats Bar */
+.qj-hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.qj-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.qj-stat-pill strong {
+  color: var(--qj-gold-primary);
+  font-weight: 900;
+}
+
+/* ── Parental Guidance Notice ──────────────────────────────── */
+.qj-guidance {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-radius: var(--qj-radius-lg);
+  background: linear-gradient(135deg, #fffdf2 0%, #fff8dc 100%);
+  border: 1.5px solid #ebd27b;
+  color: #69520c;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(183, 138, 2, 0.08);
+}
+
+.qj-guidance__icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.qj-guidance p {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.qj-guidance strong {
+  color: #4a3804;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2. SURAH GRID & CARDS
+   ══════════════════════════════════════════════════════════════ */
+.qj-surah-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+.qj-surah-card {
+  --surah-progress: 0;
+  position: relative;
+  min-height: 235px;
+  border-radius: var(--qj-radius-lg);
+  background: var(--qj-card-bg);
+  border: 2px solid transparent;
+  padding: 22px;
+  box-shadow: var(--qj-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.22s ease,
+              border-color 0.22s ease;
+  overflow: hidden;
+}
+
+.qj-surah-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--qj-emerald-400);
+  box-shadow: var(--qj-shadow-md), 0 0 18px rgba(46, 204, 113, 0.22);
+}
+
+.qj-surah-card.is-complete {
+  border-color: var(--qj-gold-primary);
+  background: linear-gradient(180deg, #ffffff 0%, #fffdf4 100%);
+}
+
+.qj-surah-card.is-complete::after {
+  content: "✓";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f1c40f, #e67e22);
+  color: #062319;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 10px rgba(241, 196, 15, 0.4);
+}
+
+.qj-surah-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.qj-surah-card__emoji {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--qj-emerald-100);
+  font-size: 1.8rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.qj-surah-card.is-complete .qj-surah-card__emoji {
+  background: #fff8dc;
+}
+
+.qj-surah-card__count {
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: #f1f4f3;
+  color: var(--qj-text-muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.qj-surah-card__name {
+  margin: 0 0 6px;
+  color: var(--qj-emerald-800);
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 1.48rem;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.qj-surah-card__theme {
+  color: var(--qj-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.65;
+  margin: 0 0 14px;
+  flex: 1;
+}
+
+/* Progress bar in card */
+.qj-surah-card__progress-wrap {
+  height: 8px;
+  border-radius: 999px;
+  background: #e6ede9;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.qj-surah-card__progress-bar {
+  height: 100%;
+  width: calc(var(--surah-progress) * 1%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--qj-emerald-500), var(--qj-gold-primary));
+  transition: width 0.4s ease;
+}
+
+.qj-surah-card__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--qj-emerald-600);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.qj-surah-card.is-complete .qj-surah-card__status {
+  color: #b78a02;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3. PRACTICE SCREEN (CARD & INTERACTION)
+   ══════════════════════════════════════════════════════════════ */
+.qj-practice-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.qj-practice-card {
+  border: 2px solid rgba(241, 196, 15, 0.45);
+  border-radius: var(--qj-radius-xl);
+  padding: clamp(24px, 4.5vw, 42px);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 234, 167, 0.16), transparent 45%),
+    #ffffff;
+  box-shadow: var(--qj-shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.qj-practice-card__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.qj-practice-card__heading h2 {
+  margin: 0;
+  color: var(--qj-emerald-800);
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 900;
+}
+
+.qj-surah-emoji-big {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 22px;
+  background: var(--qj-emerald-100);
+  font-size: 2.2rem;
+  border: 1.5px solid rgba(23, 126, 99, 0.2);
+  box-shadow: var(--qj-shadow-sm);
+}
+
+/* Progress bar inside practice screen */
+.qj-progress {
+  width: 100%;
+  height: 10px;
+  display: block;
+  margin: 14px 0 20px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e6ece9;
+  accent-color: var(--qj-emerald-700);
+  appearance: none;
+}
+
+.qj-progress::-webkit-progress-bar {
+  border-radius: inherit;
+  background: #e6ece9;
+}
+
+.qj-progress::-webkit-progress-value {
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--qj-emerald-600), var(--qj-gold-primary));
+}
+
+.qj-progress::-moz-progress-bar {
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--qj-emerald-600), var(--qj-gold-primary));
+}
+
+/* ── Listen Guide Box ──────────────────────────────────────── */
+.qj-listen-guide {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px 16px;
+  border-radius: var(--qj-radius-lg);
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #eef9f4 0%, #f4faf7 100%);
+  border: 1.5px solid #cce8de;
+  color: #175e4a;
+  margin-bottom: 22px;
+}
+
+.qj-listen-guide__icon {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.qj-listen-guide__copy p {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.qj-listen-guide__copy small {
+  display: block;
+  margin-top: 3px;
+  color: #4a7567;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.qj-listen-btn,
+.qj-parent-listened-btn,
+.qj-full-surah-btn {
+  min-height: 48px;
+  border: none;
+  border-radius: var(--qj-radius-md);
+  padding: 9px 20px;
+  background: linear-gradient(135deg, var(--qj-emerald-700), var(--qj-emerald-600));
+  color: #ffffff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(19, 78, 56, 0.28);
+  transition: all 0.2s ease;
+}
+
+.qj-listen-btn:hover:not(:disabled),
+.qj-full-surah-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(19, 78, 56, 0.38);
+}
+
+.qj-listen-btn.is-playing {
+  background: linear-gradient(135deg, #6c5ce7, #8b7cf6);
+  box-shadow: 0 4px 14px rgba(108, 92, 231, 0.35);
+  animation: qjAudioPulse 1.4s ease infinite alternate;
+}
+
+@keyframes qjAudioPulse {
+  to { box-shadow: 0 0 20px rgba(108, 92, 231, 0.6); }
+}
+
+.qj-listen-btn:disabled {
+  background: #d8e3df;
+  color: #556b63;
+  cursor: wait;
+  box-shadow: none;
+}
+
+.qj-audio-progress {
+  width: 100%;
+  height: 6px;
+  grid-column: 2 / -1;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #d4e6df;
+  accent-color: var(--qj-emerald-700);
+  appearance: none;
+}
+
+.qj-audio-progress::-webkit-progress-bar { background: #d4e6df; }
+.qj-audio-progress::-webkit-progress-value { background: var(--qj-emerald-600); }
+.qj-audio-progress::-moz-progress-bar { background: var(--qj-emerald-600); }
+
+.qj-audio-status {
+  grid-column: 2 / -1;
+  min-height: 1.3em;
+  margin: 0;
+  color: #2b6151;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.qj-parent-listened-btn {
+  grid-column: 2 / -1;
+  justify-self: start;
+  background: #ffffff;
+  color: var(--qj-emerald-800);
+  border: 1.5px solid var(--qj-emerald-400);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ── Basmala Banner ────────────────────────────────────────── */
+.qj-basmala {
+  margin: 20px auto 14px;
+  color: #326756;
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: clamp(1.3rem, 3.2vw, 1.7rem);
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* ── Verse Wrap & Text ─────────────────────────────────────── */
+.qj-verse-wrap {
+  min-height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 2px solid rgba(241, 196, 15, 0.45);
+  border-radius: var(--qj-radius-lg);
+  padding: clamp(22px, 4vw, 32px);
+  background: linear-gradient(180deg, #fffdf8 0%, #fffbe9 100%);
+  text-align: center;
+  box-shadow: inset 0 0 20px rgba(241, 196, 15, 0.08), 0 6px 20px rgba(6, 35, 25, 0.06);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.qj-verse-text {
+  margin: 0;
+  color: #0b261e;
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: clamp(1.75rem, 4.5vw, 2.65rem);
+  font-weight: 700;
+  line-height: 2.25;
+  letter-spacing: 0.02em;
+}
+
+.qj-verse-number {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 2.5px solid var(--qj-gold-primary);
+  border-radius: 50%;
+  color: var(--qj-emerald-800);
+  background: #ffffff;
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  box-shadow: 0 2px 8px rgba(241, 196, 15, 0.3);
+}
+
+.qj-hidden-message {
+  min-height: 165px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border: 2px dashed var(--qj-emerald-400);
+  border-radius: var(--qj-radius-lg);
+  padding: 24px;
+  background: var(--qj-emerald-50);
+  color: var(--qj-emerald-800);
+  font-size: clamp(1.1rem, 3.2vw, 1.45rem);
+  font-weight: 900;
+  line-height: 1.9;
+  text-align: center;
+  animation: qjGlowPulse 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes qjGlowPulse {
+  0%   { box-shadow: 0 0 10px rgba(46, 204, 113, 0.2); }
+  100% { box-shadow: 0 0 24px rgba(46, 204, 113, 0.45); }
+}
+
+.qj-sajdah-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  border: 1.5px solid #e4cf83;
+  border-radius: var(--qj-radius-md);
+  padding: 12px 18px;
+  background: #fff9e6;
+  color: #634f08;
+}
+
+.qj-sajdah-note span { font-size: 1.6rem; flex-shrink: 0; }
+.qj-sajdah-note p { margin: 0; font-size: 0.82rem; font-weight: 700; line-height: 1.65; }
+
+/* ── 3x Repetition Panel ───────────────────────────────────── */
+.qj-repeat-panel {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 26px 0 18px;
+}
+
+.qj-repeat-panel p {
+  margin: 0;
+  color: var(--qj-text-muted);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.qj-repeat-dots {
+  display: flex;
+  gap: 12px;
+}
+
+.qj-repeat-dot {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid #c9e2d9;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #556761;
+  font-size: 0.95rem;
+  font-weight: 900;
+  transition: all 0.25s ease;
+  box-shadow: var(--qj-shadow-sm);
+}
+
+.qj-repeat-dot.is-complete {
+  border-color: var(--qj-gold-primary);
+  background: linear-gradient(135deg, var(--qj-emerald-600), var(--qj-emerald-500));
+  color: #ffffff;
+  transform: scale(1.1);
+  box-shadow: 0 0 16px rgba(241, 196, 15, 0.5);
+  animation: qjBadgePop 0.35s ease both;
+}
+
+@keyframes qjBadgePop {
+  0%   { transform: scale(0.6); }
+  70%  { transform: scale(1.25); }
+  100% { transform: scale(1.1); }
+}
+
+.qj-repeat-btn {
+  min-height: 52px;
+  min-width: 220px;
+  border: none;
+  border-radius: var(--qj-radius-md);
+  padding: 10px 24px;
+  background: linear-gradient(135deg, var(--qj-emerald-700), var(--qj-emerald-600));
+  color: #ffffff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(19, 78, 56, 0.3);
+  transition: all 0.2s ease;
+}
+
+.qj-repeat-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(19, 78, 56, 0.4);
+}
+
+.qj-repeat-btn:disabled {
+  background: #dce3e0;
+  color: #576b64;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.qj-hide-btn {
+  width: 100%;
+  min-height: 54px;
+  border: 2px solid #8e44ad;
+  border-radius: var(--qj-radius-md);
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #f4ebff 0%, #ebdcfc 100%);
+  color: #6c2a8c;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(142, 68, 173, 0.15);
+  transition: all 0.2s ease;
+}
+
+.qj-hide-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #ecd4fa;
+  box-shadow: 0 8px 20px rgba(142, 68, 173, 0.25);
+}
+
+.qj-hide-btn:disabled {
+  border-color: #ddd9e4;
+  background: #f4f2f6;
+  color: #726c79;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── Voice-Check Engine ────────────────────────────────────── */
+.qj-voice-check {
+  margin-top: 18px;
+  border-radius: var(--qj-radius-lg);
+  padding: 22px;
+  background: linear-gradient(135deg, #f7f3ff 0%, #eaf4ff 100%);
+  border: 2px solid #c9bcf0;
+  box-shadow: var(--qj-shadow-sm);
+  animation: qjFadeIn 0.35s ease;
+}
+
+.qj-voice-check__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.qj-voice-check__icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.qj-voice-check__header strong {
+  font-size: 0.98rem;
+  color: #2e1d5a;
+  display: block;
+}
+
+.qj-voice-check__header p {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #6e648c;
+  font-weight: 700;
+}
+
+.qj-voice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  border: none;
+  border-radius: var(--qj-radius-md);
+  background: linear-gradient(135deg, #6c5ce7 0%, #8e44ad 100%);
+  color: #ffffff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(108, 92, 231, 0.35);
+  transition: all 0.2s ease;
+}
+
+.qj-voice-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(108, 92, 231, 0.45);
+}
+
+.qj-voice-btn.is-listening {
+  background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+  animation: qjMicPulse 1.1s ease-out infinite;
+}
+
+@keyframes qjMicPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.6); }
+  70%  { box-shadow: 0 0 0 16px rgba(231, 76, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+
+.qj-voice-result {
+  margin-top: 16px;
+  text-align: center;
+  animation: qjFadeIn 0.3s ease;
+}
+
+.qj-voice-stars {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.qj-v-star {
+  font-size: 2.2rem;
+  color: #ddd5ea;
+  transition: color 0.3s;
+}
+
+.qj-v-star--lit {
+  color: var(--qj-gold-primary);
+  text-shadow: 0 0 14px rgba(241, 196, 15, 0.85);
+  animation: qjStarPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes qjStarPop {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  75%  { transform: scale(1.35) rotate(8deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.qj-voice-msg {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #291b4a;
+  margin: 6px 0 4px;
+}
+
+.qj-voice-heard {
+  font-size: 0.82rem;
+  color: #635b75;
+  font-weight: 700;
+  font-family: 'Amiri', serif;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.qj-action-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.qj-btn-secondary,
+.qj-btn-primary {
+  min-height: 50px;
+  border: none;
+  border-radius: var(--qj-radius-md);
+  padding: 10px 16px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qj-btn-secondary {
+  background: #ffffff;
+  color: #5b46c5;
+  border: 1.5px solid #cfc5f0;
+}
+
+.qj-btn-secondary:hover {
+  background: #f8f6fc;
+  border-color: #5b46c5;
+}
+
+.qj-btn-primary {
+  background: linear-gradient(135deg, var(--qj-emerald-700), var(--qj-emerald-500));
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(19, 78, 56, 0.3);
+}
+
+.qj-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(19, 78, 56, 0.4);
+}
+
+/* ── Fallback Self-Check Panel ─────────────────────────────── */
+.qj-self-check {
+  margin-top: 18px;
+  border-radius: var(--qj-radius-lg);
+  padding: 20px;
+  background: #f7f3ff;
+  border: 1.5px solid #d4cbf2;
+  text-align: center;
+}
+
+.qj-self-check p {
+  margin: 0 0 14px;
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: #2e1d5a;
+}
+
+/* ── Voice Recording Box ───────────────────────────────────── */
+.qj-recording-box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 24px;
+  border-top: 1.5px solid rgba(23, 126, 99, 0.12);
+  padding-top: 20px;
+}
+
+.qj-recording-box strong {
+  font-size: 0.92rem;
+  color: var(--qj-emerald-900);
+}
+
+.qj-recording-box strong small {
+  color: var(--qj-text-muted);
+  font-weight: 600;
+}
+
+.qj-recording-box p {
+  margin: 4px 0 0;
+  color: var(--qj-text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.qj-record-btn {
+  min-height: 48px;
+  border: 1.5px solid #f3a6b5;
+  border-radius: var(--qj-radius-md);
+  padding: 8px 18px;
+  background: #fff0f3;
+  color: #b32d43;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qj-record-btn:hover { background: #ffe4ea; }
+
+.qj-record-btn.is-recording {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #ffffff;
+  animation: qjRecPulse 0.9s ease infinite alternate;
+}
+
+@keyframes qjRecPulse {
+  to { box-shadow: 0 0 0 9px rgba(192, 57, 43, 0.2); }
+}
+
+.qj-recording-status,
+.qj-recording-playback {
+  grid-column: 1 / -1;
+}
+
+.qj-recording-status {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #8c2538;
+  font-weight: 800;
+}
+
+.qj-recording-playback {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* ── Continuous Full Surah Player ──────────────────────────── */
+.qj-full-surah-box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 18px;
+  border: 1.5px solid #dcd3f8;
+  border-radius: var(--qj-radius-lg);
+  padding: 18px;
+  background: linear-gradient(135deg, #f9f7ff 0%, #f4f0ff 100%);
+}
+
+.qj-full-surah-box strong {
+  font-size: 0.92rem;
+  color: #311c6d;
+}
+
+.qj-full-surah-box p {
+  margin: 4px 0 0;
+  color: #635787;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.qj-full-surah-btn {
+  background: linear-gradient(135deg, #5b46c5, #7c5ce8);
+  box-shadow: 0 4px 14px rgba(91, 70, 197, 0.3);
+}
+
+.qj-full-surah-verses {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  border-radius: var(--qj-radius-md);
+  border: 1.5px solid #ddd6f5;
+  background: #ffffff;
+  max-height: 270px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scroll-behavior: smooth;
+  animation: qjFadeIn 0.3s ease;
+}
+
+.qj-full-surah-verses__basmala {
+  text-align: center;
+  font-family: 'Amiri', serif;
+  font-size: 1rem;
+  color: #665b82;
+  padding: 4px 0 8px;
+  border-bottom: 1px solid #f0eaf8;
+  margin: 0 0 6px;
+}
+
+.qj-full-surah-verses__row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: all 0.22s ease;
+  direction: rtl;
+}
+
+.qj-full-surah-verses__text {
+  flex: 1;
+  font-family: 'Amiri', serif;
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: #271a48;
+}
+
+.qj-full-surah-verses__num {
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  color: #8c78c9;
+  background: #f0ecff;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.qj-full-surah-verses__row.is-active {
+  background: linear-gradient(135deg, #eee7ff 0%, #f6f0ff 100%);
+  box-shadow: inset 0 0 0 2px #bfa6f5, 0 4px 12px rgba(108, 92, 231, 0.15);
+}
+
+.qj-full-surah-verses__row.is-active .qj-full-surah-verses__text {
+  color: #4a2cb5;
+  font-weight: 700;
+}
+
+.qj-full-surah-verses__row.is-active .qj-full-surah-verses__num {
+  background: #6c5ce7;
+  color: #ffffff;
+}
+
+/* ── Next Verse Wrap / Surah Mastered ──────────────────────── */
+.qj-next-wrap {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: var(--qj-radius-lg);
+  background: linear-gradient(135deg, #eaf9f1 0%, #fffef7 100%);
+  border: 2px solid var(--qj-emerald-400);
+  text-align: center;
+  animation: qjFadeIn 0.35s ease;
+}
+
+.qj-next-wrap p {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--qj-emerald-800);
+}
+
+.qj-next-btn {
+  min-height: 54px;
+  min-width: 240px;
+  border: none;
+  border-radius: var(--qj-radius-md);
+  padding: 10px 24px;
+  background: linear-gradient(135deg, var(--qj-emerald-700), var(--qj-emerald-500));
+  color: #ffffff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(19, 78, 56, 0.35);
+  transition: all 0.2s ease;
+}
+
+.qj-next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(19, 78, 56, 0.45);
+}
+
+.qj-challenge-launch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+  min-height: 54px;
+  border: none;
+  border-radius: var(--qj-radius-md);
+  background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%);
+  color: #062319;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(241, 196, 15, 0.4);
+  transition: all 0.2s ease;
+}
+
+.qj-challenge-launch-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(241, 196, 15, 0.55);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. FULL SURAH MEMORIZATION CHALLENGE SCREEN
+   ══════════════════════════════════════════════════════════════ */
+.qj-challenge-screen {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.qj-challenge-card {
+  background: #ffffff;
+  border-radius: var(--qj-radius-xl);
+  padding: 28px;
+  box-shadow: var(--qj-shadow-lg);
+  border: 2px solid rgba(241, 196, 15, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.qj-challenge-card__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.qj-challenge-emoji {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.qj-challenge-surah-name {
+  font-family: 'Amiri', serif;
+  font-size: 1.45rem;
+  font-weight: 900;
+  margin: 0;
+  color: var(--qj-emerald-800);
+}
+
+.qj-challenge-verse-display {
+  text-align: center;
+  padding: 32px 18px;
+  margin: 18px 0;
+  border-radius: var(--qj-radius-lg);
+  background: linear-gradient(135deg, #09261c 0%, #103c2d 50%, #16533c 100%);
+  border: 2px solid var(--qj-gold-primary);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(6, 35, 25, 0.25);
+}
+
+.qj-challenge-verse-prompt {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--qj-gold-bright);
+  margin: 0 0 18px;
+}
+
+.qj-challenge-verse-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%);
+  color: #062319;
+  font-size: 2.1rem;
+  font-weight: 900;
+  box-shadow: 0 8px 24px rgba(241, 196, 15, 0.45);
+  font-family: 'Amiri', serif;
+  border: 3px solid #ffffff;
+}
+
+/* Grand Finale Celebration */
+.qj-challenge-finale {
+  position: relative;
+  text-align: center;
+  padding: 36px 24px 28px;
+  margin-top: 22px;
+  border-radius: var(--qj-radius-xl);
+  background: linear-gradient(135deg, #062319 0%, #0d3829 45%, #16533c 100%);
+  border: 2.5px solid var(--qj-gold-primary);
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 16px 45px rgba(6, 35, 25, 0.4), 0 0 30px rgba(241, 196, 15, 0.35);
+  animation: qjFadeIn 0.5s ease both;
+}
+
+.qj-challenge-finale__glow {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(241, 196, 15, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.qj-challenge-finale__emoji {
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: 12px;
+  animation: qjStarPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.qj-challenge-finale h2 {
+  font-family: 'Amiri', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--qj-gold-primary);
+  margin: 0 0 8px;
+}
+
+.qj-challenge-finale p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 18px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.qj-challenge-finale-stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.qj-challenge-finale-stars .qj-v-star {
+  font-size: 2.4rem;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.qj-challenge-finale-stars .qj-v-star--lit {
+  color: var(--qj-gold-primary);
+  text-shadow: 0 0 20px rgba(241, 196, 15, 0.9);
+}
+
+/* ══════════════════════════════════════════════════════════════
+/* ══════════════════════════════════════════════════════════════
+   5. RESPONSIVE DESIGN FOR TABLETS & PHONES
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Tablets & Laptops (<= 1024px) ────────────────────────── */
+@media (max-width: 1024px) {
+  #view-quran-journey {
+    padding: 6px 14px 44px;
+  }
+
+  .qj-surah-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .qj-hero {
+    gap: 22px;
+    padding: 26px;
+  }
+
+  .qj-practice-card {
+    padding: 28px 22px;
+  }
+}
+
+/* ── Tablets Portrait & Large Phablets (<= 768px) ─────────── */
+@media (max-width: 768px) {
+  #view-quran-journey {
+    padding: 4px 12px 40px;
+  }
+
+  /* Hero Section */
+  .qj-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 16px;
+    padding: 22px 18px;
+    border-radius: 24px;
+  }
+
+  .qj-hero__art {
+    margin: 0 auto;
+    width: 90px;
+    border-radius: 22px;
+  }
+
+  .qj-hero h1 {
+    font-size: clamp(1.75rem, 5vw, 2.2rem);
+  }
+
+  .qj-hero p {
+    font-size: 0.92rem;
+    margin: 0 auto 14px;
+    max-width: 100%;
+  }
+
+  .qj-hero-stats {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .qj-stat-pill {
+    padding: 5px 12px;
+    font-size: 0.8rem;
+  }
+
+  /* Parental Guidance */
+  .qj-guidance {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .qj-guidance p {
+    font-size: 0.82rem;
+  }
+
+  /* Practice Card */
+  .qj-practice-wrapper {
+    max-width: 100%;
+  }
+
+  .qj-practice-card {
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+
+  .qj-practice-card__heading h2 {
+    font-size: 1.85rem;
+  }
+
+  .qj-surah-emoji-big {
+    width: 56px;
+    height: 56px;
+    font-size: 1.9rem;
+    border-radius: 18px;
+  }
+
+  /* Recitation Audio Guide */
+  .qj-listen-guide {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .qj-listen-guide__icon {
+    font-size: 2.2rem;
+  }
+
+  .qj-listen-btn,
+  .qj-parent-listened-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  /* Voice Recording Box */
+  .qj-recording-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 12px;
+    padding-top: 18px;
+  }
+
+  .qj-record-btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  /* Continuous Full Surah Box */
+  .qj-full-surah-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 12px;
+    padding: 18px 14px;
+  }
+
+  .qj-full-surah-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  .qj-full-surah-verses {
+    max-height: 220px;
+    padding: 8px 10px;
+  }
+
+  .qj-full-surah-verses__text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+}
+
+/* ── Mobile Phones & Compact Screens (<= 640px) ──────────── */
+@media (max-width: 640px) {
+  .qj-surah-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .qj-surah-card {
+    min-height: unset;
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .qj-repeat-btn {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .qj-next-btn {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* ── Narrow Mobile Phones (<= 480px) ─────────────────────── */
+@media (max-width: 480px) {
+  #view-quran-journey {
+    padding: 2px 8px 36px;
+  }
+
+  /* Toolbar */
+  .qj-toolbar {
+    margin-bottom: 14px;
+    gap: 8px;
+  }
+
+  .qj-back-btn {
+    padding: 7px 14px;
+    font-size: 0.84rem;
+  }
+
+  .qj-chip {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+
+  /* Hero Banner */
+  .qj-hero {
+    padding: 18px 14px;
+    border-radius: 20px;
+    gap: 12px;
+  }
+
+  .qj-hero__art {
+    width: 74px;
+    border-radius: 18px;
+  }
+
+  .qj-hero h1 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+
+  .qj-hero p {
+    font-size: 0.84rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .qj-stat-pill {
+    padding: 4px 10px;
+    font-size: 0.74rem;
+  }
+
+  /* Practice Card Heading & Kicker */
+  .qj-practice-card {
+    padding: 18px 12px;
+    border-radius: 18px;
+    border-width: 1.5px;
+  }
+
+  .qj-practice-card__heading {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .qj-practice-card__heading h2 {
+    font-size: 1.6rem;
+  }
+
+  .qj-practice-card .qj-kicker,
+  .qj-challenge-card .qj-kicker {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    gap: 4px;
+    margin-bottom: 6px;
+    letter-spacing: 0.1px;
+    white-space: normal;
+  }
+
+  .qj-surah-emoji-big {
+    width: 48px;
+    height: 48px;
+    font-size: 1.6rem;
+    border-radius: 14px;
+  }
+
+  /* Basmala & Verse Wrap */
+  .qj-basmala {
+    font-size: 1.25rem;
+    margin: 12px auto 10px;
+  }
+
+  .qj-verse-wrap {
+    min-height: 110px;
+    padding: 16px 10px;
+    gap: 8px;
+    border-radius: 16px;
+    flex-direction: column-reverse;
+  }
+
+  .qj-verse-text {
+    font-size: clamp(1.4rem, 5.2vw, 1.8rem);
+    line-height: 2.1;
+  }
+
+  .qj-verse-number {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+    border-width: 2px;
+  }
+
+  .qj-hidden-message {
+    min-height: 110px;
+    font-size: 1.05rem;
+    padding: 16px 12px;
+  }
+
+  /* Repeat Panel */
+  .qj-repeat-panel {
+    margin: 18px 0 14px;
+    gap: 12px;
+  }
+
+  .qj-repeat-panel p {
+    font-size: 0.84rem;
+  }
+
+  .qj-repeat-dots {
+    gap: 10px;
+  }
+
+  .qj-repeat-dot {
+    width: 48px;
+    height: 48px;
+    font-size: 1.1rem;
+  }
+
+  .qj-repeat-btn {
+    min-height: 48px;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+
+  .qj-hide-btn {
+    min-height: 48px;
+    font-size: 0.88rem;
+    padding: 8px 14px;
+  }
+
+  /* Voice Check & Results */
+  .qj-voice-check {
+    padding: 16px 12px;
+    border-radius: 16px;
+  }
+
+  .qj-voice-check__header {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .qj-voice-check__icon {
+    font-size: 1.8rem;
+  }
+
+  .qj-voice-btn {
+    min-height: 50px;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+  }
+
+  .qj-v-star {
+    font-size: 1.8rem;
+  }
+
+  .qj-voice-msg {
+    font-size: 0.86rem;
+  }
+
+  .qj-voice-heard {
+    font-size: 0.78rem;
+  }
+
+  /* Action Buttons Grid (Stack on phone) */
+  .qj-action-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .qj-btn-secondary,
+  .qj-btn-primary {
+    width: 100%;
+    min-height: 48px;
+    font-size: 0.9rem;
+  }
+
+  /* Challenge Mode Screen */
+  .qj-challenge-card {
+    padding: 18px 12px;
+    border-radius: 18px;
+  }
+
+  .qj-challenge-card__header {
+    gap: 10px;
+  }
+
+  .qj-challenge-emoji {
+    font-size: 2.2rem;
+  }
+
+  .qj-challenge-surah-name {
+    font-size: 1.3rem;
+  }
+
+  .qj-challenge-verse-display {
+    padding: 22px 12px;
+    margin: 14px 0;
+  }
+
+  .qj-challenge-verse-badge {
+    width: 62px;
+    height: 62px;
+    font-size: 1.6rem;
+  }
+
+  .qj-challenge-finale {
+    padding: 22px 12px 18px;
+    border-radius: 18px;
+  }
+
+  .qj-challenge-finale__emoji {
+    font-size: 3rem;
+  }
+
+  .qj-challenge-finale h2 {
+    font-size: 1.45rem;
+  }
+
+  .qj-challenge-finale p {
+    font-size: 0.88rem;
+  }
+
+  .qj-challenge-finale-stars .qj-v-star {
+    font-size: 1.8rem;
+  }
+}
+
+/* ── Ultra-compact Phones (<= 360px) ─────────────────────── */
+@media (max-width: 360px) {
+  #view-quran-journey {
+    padding: 2px 4px 28px;
+  }
+
+  .qj-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .qj-back-btn,
+  .qj-chip {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .qj-practice-card {
+    padding: 14px 8px;
+  }
+
+  .qj-verse-text {
+    font-size: 1.35rem;
+  }
+}
+
+/* ── Landscape mode on short mobile devices ──────────────── */
+@media (max-height: 520px) and (orientation: landscape) {
+  .qj-hero {
+    grid-template-columns: auto 1fr;
+    text-align: right;
+    padding: 14px 18px;
+    gap: 16px;
+  }
+
+  .qj-hero__art {
+    width: 64px;
+    margin: 0;
+  }
+
+  .qj-verse-wrap {
+    min-height: 90px;
+    padding: 12px;
+  }
+
+  .qj-repeat-panel {
+    margin: 12px 0;
+  }
+}
+
+/* ── Surah Al-Mulk Two-Stage Milestone System ────────────── */
+.qj-mulk-nav-banner {
+  background: linear-gradient(135deg, rgba(6, 35, 25, 0.04), rgba(241, 196, 15, 0.08));
+  border: 1.5px solid rgba(241, 196, 15, 0.35);
+  border-radius: var(--qj-radius-md);
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.qj-mulk-nav-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.qj-mulk-nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 2px solid rgba(19, 78, 56, 0.15);
+  border-radius: var(--qj-radius-md);
+  padding: 10px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: right;
+  transition: all 0.22s ease;
+  position: relative;
+}
+
+.qj-mulk-nav-tab:hover {
+  border-color: var(--qj-gold-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(6, 35, 25, 0.08);
+}
+
+.qj-mulk-nav-tab.is-active {
+  background: linear-gradient(135deg, var(--qj-emerald-900), var(--qj-emerald-700));
+  border-color: var(--qj-gold-primary);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(6, 35, 25, 0.2), 0 0 16px rgba(241, 196, 15, 0.25);
+}
+
+.qj-mulk-tab-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--qj-gold-primary);
+  color: var(--qj-emerald-900);
+  font-weight: 900;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.qj-mulk-nav-tab.is-active .qj-mulk-tab-num {
+  background: #ffffff;
+  color: var(--qj-emerald-800);
+}
+
+.qj-mulk-tab-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.qj-mulk-tab-info strong {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: inherit;
+}
+
+.qj-mulk-tab-info small {
+  font-size: 0.8rem;
+  color: var(--qj-text-muted);
+}
+
+.qj-mulk-nav-tab.is-active .qj-mulk-tab-info small {
+  color: var(--qj-gold-bright);
+}
+
+.qj-mulk-nav-tab.is-verified .qj-mulk-tab-num {
+  background: #2ecc71;
+  color: #ffffff;
+}
+
+.qj-mulk-nav-tab.is-locked {
+  opacity: 0.72;
+}
+
+.qj-mulk-test-prompt-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, rgba(241, 196, 15, 0.18), rgba(243, 156, 18, 0.12));
+  border: 1px dashed var(--qj-gold-dark);
+  border-radius: var(--qj-radius-md);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--qj-emerald-900);
+}
+
+.qj-mulk-quick-test-btn {
+  background: linear-gradient(135deg, var(--qj-gold-warm), var(--qj-gold-dark));
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(183, 138, 2, 0.3);
+  transition: all 0.2s ease;
+}
+
+.qj-mulk-quick-test-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 16px rgba(183, 138, 2, 0.45);
+}
+
+/* ── Checkpoint Card at Ayah 10 ───────────────────────────── */
+.qj-mulk-checkpoint-card {
+  background: linear-gradient(135deg, #ffffff, var(--qj-parchment));
+  border: 2.5px solid var(--qj-gold-primary);
+  border-radius: var(--qj-radius-lg);
+  padding: 24px 20px;
+  text-align: center;
+  margin-top: 16px;
+  box-shadow: 0 12px 35px rgba(6, 35, 25, 0.15), 0 0 24px rgba(241, 196, 15, 0.25);
+  animation: qjFadeIn 0.4s ease;
+}
+
+.qj-mulk-checkpoint-crown {
+  font-size: 3rem;
+  margin-bottom: 6px;
+  animation: qjPulseSlow 2s infinite;
+}
+
+@keyframes qjPulseSlow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.qj-mulk-checkpoint-card h3 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--qj-emerald-900);
+  margin: 0 0 4px;
+}
+
+.qj-mulk-checkpoint-card h4 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--qj-gold-dark);
+  margin: 0 0 10px;
+}
+
+.qj-mulk-checkpoint-card p {
+  font-size: 1rem;
+  color: var(--qj-text-muted);
+  max-width: 520px;
+  margin: 0 auto 18px;
+  line-height: 1.6;
+}
+
+.qj-mulk-checkpoint-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.qj-btn-pulse {
+  animation: qjBtnGlow 1.8s infinite;
+}
+
+@keyframes qjBtnGlow {
+  0%, 100% { box-shadow: 0 4px 14px rgba(241, 196, 15, 0.4); }
+  50% { box-shadow: 0 8px 24px rgba(241, 196, 15, 0.7); transform: translateY(-1px); }
+}
+
+.qj-btn-subtle {
+  background: transparent;
+  border: 1px solid rgba(19, 78, 56, 0.2);
+  color: var(--qj-emerald-800);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qj-btn-subtle:hover {
+  background: rgba(19, 78, 56, 0.06);
+  border-color: var(--qj-emerald-700);
+}
+
+/* ── Fallback parent verification in Challenge Mode ───────── */
+.qj-btn-parent-verify {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1.5px dashed var(--qj-emerald-600);
+  color: var(--qj-emerald-800);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.2s ease;
+}
+
+.qj-btn-parent-verify:hover {
+  background: var(--qj-emerald-50);
+  border-color: var(--qj-emerald-500);
+  transform: translateY(-1px);
+}
+
+/* ── Library card pills for Al-Mulk ──────────────────────── */
+.qj-mulk-card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.qj-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(6, 35, 25, 0.05);
+  color: var(--qj-emerald-800);
+  border: 1px solid rgba(19, 78, 56, 0.12);
+}
+
+.qj-stage-pill.is-verified {
+  background: rgba(46, 204, 113, 0.15);
+  color: #1e824c;
+  border-color: rgba(46, 204, 113, 0.35);
+}
+
+.qj-stage-pill.is-locked {
+  opacity: 0.65;
+}
+
+/* ── Audio segments buttons in full surah box ────────────── */
+.qj-mulk-audio-segments {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+.qj-mulk-audio-seg-btn {
+  background: #ffffff;
+  border: 1.5px solid rgba(19, 78, 56, 0.2);
+  color: var(--qj-emerald-800);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qj-mulk-audio-seg-btn:hover,
+.qj-mulk-audio-seg-btn.is-active {
+  background: var(--qj-emerald-800);
+  color: #ffffff;
+  border-color: var(--qj-gold-primary);
+}
+
+@media (max-width: 600px) {
+  .qj-mulk-nav-tabs {
+    grid-template-columns: 1fr;
+  }
+  .qj-mulk-test-prompt-inline {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+

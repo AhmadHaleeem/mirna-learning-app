@@ -1,0 +1,312 @@
+/* ============================================================
+   السبورة السحرية — Premium Magic Writing Board
+   ============================================================ */
+
+#view-magic-board {
+    background: linear-gradient(160deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+    padding-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating star particles */
+#view-magic-board::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 20% 25%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 55% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 20%, rgba(255,200,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 80%, rgba(200,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(2px 2px at 70% 45%, rgba(255,255,200,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---- Container ---- */
+.magic-board-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 14px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---- Header ---- */
+.magic-board-header {
+    text-align: center;
+    padding: 6px 0;
+}
+.magic-board-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin: 0;
+    color: white;
+    text-shadow: 0 0 20px rgba(162,155,254,0.6);
+}
+
+/* ---- Word card ---- */
+.mb-word-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255,255,255,0.16);
+    border-radius: 20px;
+    padding: 14px 24px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    animation: mbCardIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes mbCardIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+.mb-word-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 4px;
+}
+.mb-word-display {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: white;
+    direction: rtl;
+    text-shadow: 0 0 16px rgba(162,155,254,0.7);
+    letter-spacing: 4px;
+}
+.mb-word-speak-btn {
+    background: rgba(162,155,254,0.2);
+    border: 1.5px solid rgba(162,155,254,0.4);
+    color: #a29bfe;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.mb-word-speak-btn:hover { background: rgba(162,155,254,0.35); transform: scale(1.1); }
+
+/* ---- Tools bar ---- */
+.board-tools {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+}
+
+.tool-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-left: 12px;
+    border-left: 1px solid rgba(255,255,255,0.1);
+}
+.tool-group:first-child { border-left: none; padding-left: 0; }
+
+.mb-tool-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    white-space: nowrap;
+}
+
+/* Color buttons */
+.color-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+}
+.color-btn:hover   { transform: scale(1.2); }
+.color-btn.active  {
+    border-color: white;
+    transform: scale(1.25);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.3), 0 3px 8px rgba(0,0,0,0.3);
+}
+
+/* Eraser */
+.eraser-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+}
+.eraser-btn.active {
+    background: rgba(255,255,255,0.25);
+    border-color: white;
+    transform: scale(1.15);
+}
+
+/* Brush size buttons */
+.size-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.07);
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.size-btn.active {
+    border-color: #a29bfe;
+    color: #a29bfe;
+    background: rgba(162,155,254,0.15);
+}
+
+/* ---- Canvas wrapper ---- */
+.magic-board-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    height: 380px;
+    background: rgba(255,255,255,0.97);
+    border-radius: 20px;
+    box-shadow:
+        0 0 0 4px rgba(162,155,254,0.3),
+        0 0 0 8px rgba(162,155,254,0.12),
+        0 20px 50px rgba(0,0,0,0.4);
+    overflow: hidden;
+    touch-action: none;
+    transition: box-shadow 0.3s;
+}
+.magic-board-wrapper:hover {
+    box-shadow:
+        0 0 0 4px rgba(162,155,254,0.5),
+        0 0 0 10px rgba(162,155,254,0.2),
+        0 24px 60px rgba(0,0,0,0.45);
+}
+
+.magic-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+}
+#bg-canvas    { z-index: 1; pointer-events: none; }
+#draw-canvas  { z-index: 2; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='4' cy='20' r='3' fill='%23a29bfe'/%3E%3Cline x1='4' y1='20' x2='20' y2='4' stroke='%23a29bfe' stroke-width='2'/%3E%3C/svg%3E") 4 20, crosshair; }
+
+/* ---- Feedback message ---- */
+.board-feedback {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.65);
+    min-height: 36px;
+    transition: all 0.3s;
+}
+.feedback-success {
+    color: #55efc4;
+    font-size: 1.3rem;
+    animation: mbFeedbackPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-shadow: 0 0 12px rgba(85,239,196,0.5);
+}
+@keyframes mbFeedbackPop {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+.feedback-hint { color: #fdcb6e; }
+
+/* ---- Progress dots ---- */
+.mb-progress-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.mb-progress-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transition: all 0.3s;
+}
+.mb-progress-dot.done    { background: #55efc4; }
+.mb-progress-dot.current { background: #a29bfe; transform: scale(1.5); }
+
+/* ---- Action buttons ---- */
+.board-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.action-btn {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.25);
+    white-space: nowrap;
+}
+.action-btn:active { transform: translateY(5px); box-shadow: 0 0 0; }
+
+.btn-check { background: linear-gradient(135deg, #a29bfe, #6c5ce7); color: white; }
+.btn-clear { background: linear-gradient(135deg, #fd79a8, #e84393); color: white; }
+.btn-next  {
+    background: linear-gradient(135deg, #55efc4, #00b894);
+    color: #003d2e;
+    display: none;
+}
+
+/* ---- Win overlay inside the canvas ---- */
+.mb-canvas-win {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(85,239,196,0.9), rgba(0,184,148,0.9));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 10;
+    border-radius: 20px;
+    animation: fadeIn 0.4s ease;
+    text-align: center;
+}
+.mb-canvas-win .win-emoji  { font-size: 4rem; }
+.mb-canvas-win .win-text   { font-size: 1.6rem; font-weight: 900; color: white; font-family:'Cairo',sans-serif; }
+.mb-canvas-win .win-rating { font-size: 2rem; letter-spacing: 4px; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 600px) {
+    .magic-board-wrapper { height: 280px; }
+    .magic-board-title { font-size: 1.4rem; }
+    .mb-word-display { font-size: 2rem; letter-spacing: 2px; }
+    .color-btn { width: 30px; height: 30px; }
+    .action-btn { font-size: 0.9rem; padding: 10px 18px; }
+}

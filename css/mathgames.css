@@ -1,0 +1,669 @@
+/* ==========================================
+   New Math Games CSS — Number Cannon, Fraction Kitchen, Number Builder
+   ========================================== */
+
+/* ==========================================
+   Shared math game header / back button
+   ========================================== */
+.math-game-view-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   NUMBER CANNON — رامية الأرقام
+   ========================================== */
+#cannon-game-area {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(15,52,96,0.5);
+    min-height: 400px;
+}
+
+.cannon-sky {
+    position: relative;
+    height: 340px;
+    overflow: visible;
+}
+
+/* Stars in background */
+.cannon-star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: starTwinkle 2s ease infinite;
+}
+
+@keyframes starTwinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+}
+
+/* Lives */
+.cannon-lives {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    display: flex;
+    gap: 6px;
+    font-size: 1.6rem;
+    z-index: 10;
+}
+
+/* Score */
+.cannon-score-display {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fdcb6e;
+    z-index: 10;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* Question bubble */
+.cannon-question-bubble {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    padding: 16px 32px;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: white;
+    text-align: center;
+    font-family: 'Cairo', sans-serif;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    animation: questionPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    white-space: nowrap;
+}
+
+@keyframes questionPop {
+    from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.cannon-time-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #00b894, #fdcb6e, #ff7675);
+    transition: width 1s linear;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Answer bubbles area */
+.cannon-answers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 16px;
+    background: rgba(255,255,255,0.05);
+}
+
+.cannon-answer-btn {
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 16px 8px;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Cairo', sans-serif;
+    backdrop-filter: blur(4px);
+}
+
+.cannon-answer-btn:hover {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-4px) scale(1.05);
+    border-color: rgba(255,255,255,0.6);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.cannon-answer-btn:active { transform: scale(0.95); }
+
+.cannon-answer-btn.correct-hit {
+    background: linear-gradient(135deg, #00b894, #55efc4);
+    border-color: #00b894;
+    animation: correctExplosion 0.5s ease forwards;
+}
+
+.cannon-answer-btn.wrong-hit {
+    background: linear-gradient(135deg, #d63031, #ff7675);
+    border-color: #d63031;
+    animation: wrongShake 0.4s ease;
+}
+
+@keyframes correctExplosion {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+@keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+/* Round info bar */
+.cannon-info-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.cannon-round-badge {
+    background: rgba(253,203,110,0.2);
+    color: #fdcb6e;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(253,203,110,0.4);
+}
+
+/* Start / End screens */
+.cannon-start-screen,
+.cannon-end-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    gap: 20px;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.cannon-start-screen h2,
+.cannon-end-screen h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.cannon-start-screen p,
+.cannon-end-screen p {
+    font-size: 1.3rem;
+    opacity: 0.8;
+}
+
+.cannon-big-emoji {
+    font-size: 5rem;
+    animation: iconBounce 0.6s ease;
+}
+
+.cannon-start-btn,
+.cannon-play-again-btn {
+    background: linear-gradient(135deg, #fdcb6e, #f39c12);
+    color: #6d3a00;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #c0860b;
+    transition: all 0.2s;
+    font-family: 'Cairo', sans-serif;
+}
+.cannon-start-btn:active,
+.cannon-play-again-btn:active { transform: translateY(6px); box-shadow: 0 0 0 #c0860b; }
+
+/* ==========================================
+   FRACTION KITCHEN — طباخة الكسور
+   ========================================== */
+#fraction-kitchen-area {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.fk-header {
+    text-align: center;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    border-radius: 20px;
+    padding: 16px 24px;
+    width: 100%;
+}
+
+.fk-header h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #7b2c00;
+}
+
+.fk-score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 1rem;
+    color: #888;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.fk-score-val { color: #e17055; font-size: 1.3rem; }
+
+.fk-order-card {
+    background: white;
+    border-radius: 22px;
+    padding: 22px 24px;
+    width: 100%;
+    box-shadow: 0 6px 20px rgba(225,112,85,0.12);
+    border: 2px solid #ffdac1;
+    text-align: center;
+}
+
+.fk-chef-says {
+    font-size: 1.1rem;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.fk-order-text {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #e17055;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.fk-fraction-display {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    padding: 8px 16px;
+    border-radius: 14px;
+}
+
+.fk-fraction-display .num { font-size: 2rem; color: #e17055; }
+.fk-fraction-display .frac-line { width: 100%; height: 3px; background: #e17055; margin: 4px 0; }
+.fk-fraction-display .den { font-size: 2rem; color: #d35400; }
+
+/* Food visualization */
+.fk-food-visual {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 16px;
+}
+
+.fk-food-item {
+    font-size: 3.5rem;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 3px solid #ffdac1;
+    box-shadow: 0 4px 12px rgba(225,112,85,0.1);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.fk-food-item:hover { transform: scale(1.12); border-color: #e17055; }
+
+.fk-food-item.selected {
+    border-color: #e17055;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    box-shadow: 0 6px 16px rgba(225,112,85,0.3);
+    transform: scale(1.1);
+}
+
+.fk-food-item.correct-piece {
+    border-color: #00b894;
+    background: linear-gradient(135deg, #d4f8dc, #a0e8af);
+    animation: correctPieceAnim 0.5s ease;
+}
+
+@keyframes correctPieceAnim {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1.05); }
+}
+
+/* Fraction options */
+.fk-options-label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #666;
+    text-align: center;
+}
+
+.fk-options-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+.fk-option-btn {
+    background: white;
+    border: 2.5px solid #ffdac1;
+    border-radius: 16px;
+    padding: 16px 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.25s;
+    font-family: 'Cairo', sans-serif;
+    box-shadow: 0 4px 12px rgba(225,112,85,0.08);
+}
+
+.fk-option-btn:hover { border-color: #e17055; transform: translateY(-4px); box-shadow: 0 8px 20px rgba(225,112,85,0.16); }
+
+.fk-option-btn .fk-opt-num { font-size: 1.5rem; font-weight: 900; color: #e17055; display: block; }
+.fk-option-btn .fk-opt-line { width: 100%; height: 2.5px; background: #ffdac1; margin: 4px auto; max-width: 40px; }
+.fk-option-btn .fk-opt-den { font-size: 1.5rem; font-weight: 900; color: #d35400; display: block; }
+.fk-option-btn .fk-opt-label { font-size: 0.85rem; color: #aaa; margin-top: 4px; }
+
+.fk-option-btn.correct { background: linear-gradient(135deg, #00b894, #55efc4); border-color: #00b894; }
+.fk-option-btn.correct .fk-opt-num,
+.fk-option-btn.correct .fk-opt-den,
+.fk-option-btn.correct .fk-opt-label { color: white; }
+.fk-option-btn.correct .fk-opt-line { background: rgba(255,255,255,0.6); }
+
+.fk-option-btn.wrong { background: linear-gradient(135deg, #d63031, #ff7675); border-color: #d63031; }
+.fk-option-btn.wrong .fk-opt-num,
+.fk-option-btn.wrong .fk-opt-den,
+.fk-option-btn.wrong .fk-opt-label { color: white; }
+.fk-option-btn.wrong .fk-opt-line { background: rgba(255,255,255,0.6); }
+
+/* Kitchen finish */
+.fk-finish-screen {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    border-radius: 24px;
+    width: 100%;
+}
+
+/* ==========================================
+   NUMBER BUILDER — بنّاءة الأرقام
+   ========================================== */
+#number-builder-area {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.nb-target-card {
+    background: linear-gradient(135deg, #4834d4, #6c5ce7);
+    border-radius: 22px;
+    padding: 22px 30px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(72,52,212,0.3);
+}
+
+.nb-target-label { font-size: 1.1rem; opacity: 0.8; margin-bottom: 8px; }
+.nb-target-number {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.nb-score-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+}
+
+/* Blocks palette */
+.nb-blocks-palette {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nb-block-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.nb-block-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #888;
+}
+
+.nb-block-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 6px 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+.nb-block-btn:hover { transform: translateY(-5px); }
+.nb-block-btn:active { transform: translateY(4px); }
+
+.nb-block-hundreds {
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    box-shadow: 0 6px 0 #0562a8;
+}
+
+.nb-block-tens {
+    background: linear-gradient(135deg, #55efc4, #00b894);
+    box-shadow: 0 6px 0 #00856f;
+}
+
+.nb-block-ones {
+    background: linear-gradient(135deg, #fdcb6e, #f39c12);
+    box-shadow: 0 6px 0 #c0860b;
+}
+
+.nb-block-count {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #555;
+    background: #f5f5f5;
+    border-radius: 20px;
+    padding: 4px 14px;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* Building area */
+.nb-building-area {
+    width: 100%;
+    background: linear-gradient(135deg, #f8f5ff, #ede6ff);
+    border-radius: 20px;
+    padding: 20px;
+    border: 2px dashed #a29bfe;
+    min-height: 120px;
+}
+
+.nb-building-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #888;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.nb-building-rows {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nb-built-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.nb-built-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #888;
+}
+
+.nb-built-blocks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 200px;
+    justify-content: center;
+}
+
+.nb-mini-block {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    animation: blockDrop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 2px 0;
+}
+
+.nb-mini-block:hover { transform: scale(1.15); }
+
+@keyframes blockDrop {
+    from { transform: scale(0) rotate(-20deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.nb-mini-hundreds {
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    box-shadow: 0 2px 0 #0562a8;
+}
+
+.nb-mini-tens {
+    background: linear-gradient(135deg, #55efc4, #00b894);
+    box-shadow: 0 2px 0 #00856f;
+}
+
+.nb-mini-ones {
+    background: linear-gradient(135deg, #fdcb6e, #f39c12);
+    box-shadow: 0 2px 0 #c0860b;
+}
+
+/* Equation display */
+.nb-equation-display {
+    background: white;
+    border-radius: 18px;
+    padding: 16px 24px;
+    width: 100%;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #444;
+    box-shadow: 0 4px 12px rgba(108,92,231,0.08);
+    border: 2px solid #f0e9ff;
+    direction: ltr;
+}
+
+.nb-eq-h { color: #0984e3; }
+.nb-eq-t { color: #00b894; }
+.nb-eq-o { color: #f39c12; }
+.nb-eq-op { color: #888; margin: 0 4px; }
+.nb-eq-result { color: #6c5ce7; font-size: 2rem; }
+
+/* Check buttons */
+.nb-actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+}
+
+.nb-check-btn {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #4834d4;
+    transition: all 0.2s;
+    font-family: 'Cairo', sans-serif;
+}
+.nb-check-btn:active { transform: translateY(5px); box-shadow: 0 0 0 #4834d4; }
+
+.nb-reset-btn {
+    background: white;
+    color: #e17055;
+    border: 2px solid #ffdac1;
+    padding: 16px 28px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.2s;
+}
+.nb-reset-btn:hover { background: #fff5f0; border-color: #e17055; }
+
+/* Responsive */
+@media (max-width: 600px) {
+    .cannon-answers { grid-template-columns: repeat(2, 1fr); }
+    .fk-options-grid { grid-template-columns: repeat(2, 1fr); }
+    .nb-block-btn { width: 65px; height: 65px; font-size: 2rem; }
+    .cannon-question-bubble { font-size: 1.7rem; padding: 12px 20px; }
+    .nb-target-number { font-size: 3.5rem; }
+}

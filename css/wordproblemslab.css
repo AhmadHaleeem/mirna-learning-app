@@ -1,0 +1,1962 @@
+/* ==========================================================================
+   WORD PROBLEMS 3D LAB — مُخْتَبَرُ حَلِّ المَسائِل الرِّياضِيَّة التَّفاعُلِيّ (3D)
+   Designed for 8-9 year old Mirna (Syrian Grade 3 Math Curriculum)
+   Features:
+   - 🎪 مسائل الكتاب المدرسي ص ٥٥ و ٥٦ (الملاهي، السباق، الطائرة، الشاحنة، الغواص، المحمية)
+   - ➗ مختبر القسمة والتوزيع العادل 3D التفاعلي
+   - 🧠 محطة الحساب الذهني الذكي (تمرين ص ٥٦)
+   - 🕵️‍♀️ مُحققة العمليات الحسابية (اكتشاف الكلمة المفتاحية)
+   - 3D CSS Perspectives, Dioramas, Animations, & Responsive Layout
+   ========================================================================== */
+
+#view-word-problems {
+    min-height: 100vh;
+    padding: 14px 14px 60px;
+    background: radial-gradient(circle at 20% 15%, #0f172a 0%, #1e1b4b 45%, #0f172a 100%);
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    color: #f8fafc;
+    text-align: right;
+    box-sizing: border-box;
+}
+
+.wpl-container {
+    max-width: 1220px;
+    margin: 0 auto;
+}
+
+/* ── Top Header Bar ──────────────────────────────────────────────────── */
+.wpl-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.wpl-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 9px 18px;
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+.wpl-back-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+}
+
+.wpl-stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.wpl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+.wpl-pill.stars-pill {
+    border-color: rgba(250, 204, 21, 0.4);
+    background: rgba(250, 204, 21, 0.12);
+    color: #fef08a;
+}
+
+.wpl-cheatsheet-btn {
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+    transition: all 0.2s ease;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wpl-cheatsheet-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.5);
+}
+
+/* ── Hero Banner ─────────────────────────────────────────────────────── */
+.wpl-hero {
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.85) 0%, rgba(67, 56, 202, 0.45) 50%, rgba(14, 165, 233, 0.35) 100%);
+    border: 2px solid rgba(129, 140, 248, 0.35);
+    border-radius: 24px;
+    padding: 22px 26px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.wpl-hero::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.wpl-hero-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+}
+
+.wpl-hero-subtitle {
+    font-size: 1.02rem;
+    color: #cbd5e1;
+    margin: 0;
+    line-height: 1.6;
+    max-width: 900px;
+}
+
+/* ── Tab Mode Selector ───────────────────────────────────────────────── */
+.wpl-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 22px;
+    overflow: visible;
+    padding: 4px;
+}
+
+.wpl-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    color: #cbd5e1;
+    font-size: 0.96rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: normal;
+    text-align: start;
+    line-height: 1.7;
+    min-width: 0;
+    font-family: inherit;
+}
+
+.wpl-tabs .wpl-tab-btn:first-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+    min-height: 60px;
+}
+
+.wpl-tab-btn > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.wpl-tab-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.wpl-tab-btn.is-active {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4);
+}
+
+.wpl-tab-badge {
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.78rem;
+    font-weight: 900;
+}
+
+/* ── Problem Navigation Carousel / Chips ─────────────────────────────── */
+.wpl-problem-selector {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 6px 2px 14px;
+    margin-bottom: 20px;
+    scrollbar-width: thin;
+}
+
+.wpl-p-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    font-family: inherit;
+    flex-shrink: 0;
+}
+
+.wpl-p-chip:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.wpl-p-chip.is-active {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-color: #60a5fa;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+}
+
+.wpl-p-chip.is-solved {
+    border-color: #10b981;
+}
+
+.wpl-p-chip.is-solved::after {
+    content: ' ✓';
+    color: #34d399;
+    font-weight: 900;
+}
+
+/* ── Main Problem Card (Split View) ─────────────────────────────────── */
+.wpl-main-card {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 22px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid rgba(148, 163, 184, 0.2);
+    border-radius: 24px;
+    padding: 24px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    margin-bottom: 28px;
+}
+
+@media (max-width: 980px) {
+    .wpl-main-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Left / Story Panel ──────────────────────────────────────────────── */
+.wpl-story-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.wpl-story-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.wpl-story-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7dd3fc;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.84rem;
+    font-weight: 800;
+}
+
+.wpl-audio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(250, 204, 21, 0.15);
+    border: 1.5px solid rgba(250, 204, 21, 0.4);
+    color: #fef08a;
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.wpl-audio-btn:hover {
+    background: rgba(250, 204, 21, 0.25);
+    transform: scale(1.03);
+}
+
+.wpl-story-title {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #f8fafc;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wpl-story-box {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+    border: 1.5px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    padding: 18px 20px;
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: #f1f5f9;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Visual Highlights inside Story Text */
+.wpl-hl-given {
+    background: rgba(59, 130, 246, 0.25);
+    border-bottom: 2px solid #60a5fa;
+    padding: 1px 6px;
+    border-radius: 6px;
+    color: #93c5fd;
+    font-weight: 800;
+}
+
+.wpl-hl-question {
+    background: rgba(234, 179, 8, 0.25);
+    border-bottom: 2px solid #facc15;
+    padding: 1px 6px;
+    border-radius: 6px;
+    color: #fef08a;
+    font-weight: 800;
+}
+
+.wpl-hl-keyword {
+    background: rgba(236, 72, 153, 0.28);
+    border-bottom: 2.5px solid #f472b6;
+    padding: 2px 7px;
+    border-radius: 6px;
+    color: #fbcfe8;
+    font-weight: 900;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+}
+
+/* ── 4 Golden Steps Accordion / Progress ─────────────────────────────── */
+.wpl-steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.wpl-step-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1.5px solid rgba(148, 163, 184, 0.15);
+    border-radius: 16px;
+    padding: 14px 18px;
+    transition: all 0.3s ease;
+}
+
+.wpl-step-card.active-step {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: #6366f1;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.2);
+}
+
+.wpl-step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+}
+
+.wpl-step-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #e2e8f0;
+}
+
+.wpl-step-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #6366f1;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    font-weight: 900;
+}
+
+.wpl-step-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+}
+
+/* ── Right / 3D Simulation & Visual Workspace ────────────────────────── */
+.wpl-sim-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 3D Scene Stage Wrapper */
+.wpl-stage-3d-wrapper {
+    perspective: 1000px;
+    background: radial-gradient(circle at 50% 30%, #1e293b 0%, #0f172a 100%);
+    border: 2px solid rgba(99, 102, 241, 0.3);
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+.wpl-stage-header {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    left: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.wpl-stage-badge {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #38bdf8;
+}
+
+.wpl-stage-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.wpl-sim-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.wpl-sim-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.05);
+}
+
+/* ── 3D DIORAMA MODELS ───────────────────────────────────────────────── */
+/* 1. Carousel 3D (مدينة الملاهي) */
+.wpl-carousel-3d {
+    width: 240px;
+    height: 180px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotateCarousel 16s linear infinite;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.wpl-carousel-3d.paused {
+    animation-play-state: paused;
+}
+
+@keyframes rotateCarousel {
+    from { transform: rotateY(0deg) rotateX(8deg); }
+    to { transform: rotateY(360deg) rotateX(8deg); }
+}
+
+.wpl-carousel-top {
+    position: absolute;
+    top: 0;
+    left: 20px;
+    width: 200px;
+    height: 40px;
+    background: radial-gradient(circle, #f59e0b, #b45309);
+    border-radius: 50%;
+    transform: rotateX(65deg) translateZ(40px);
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.wpl-carousel-center-pole {
+    position: absolute;
+    top: 20px;
+    left: 112px;
+    width: 16px;
+    height: 120px;
+    background: linear-gradient(to right, #ffd700, #ffae00, #b8860b);
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+}
+
+.wpl-carousel-horse {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.wpl-horse-1 { transform: rotateY(0deg) translateZ(85px); }
+.wpl-horse-2 { transform: rotateY(72deg) translateZ(85px); }
+.wpl-horse-3 { transform: rotateY(144deg) translateZ(85px); }
+.wpl-horse-4 { transform: rotateY(216deg) translateZ(85px); }
+.wpl-horse-5 { transform: rotateY(288deg) translateZ(85px); }
+
+.wpl-carousel-base {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 220px;
+    height: 30px;
+    background: radial-gradient(circle, #3b82f6, #1d4ed8);
+    border-radius: 50%;
+    transform: rotateX(70deg) translateZ(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* 2. Racetrack 3D (سباق الحصان والغزال) */
+.wpl-track-3d {
+    width: 100%;
+    max-width: 460px;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.wpl-runner-lane {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 10px 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+.wpl-lane-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.wpl-lane-track {
+    height: 24px;
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wpl-lane-bar {
+    height: 100%;
+    border-radius: 12px;
+    transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+.wpl-bar-gazelle {
+    background: linear-gradient(90deg, #10b981, #34d399);
+    width: 100%; /* 9000 m */
+}
+
+.wpl-bar-horse {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    width: 77.7%; /* 7000 / 9000 */
+}
+
+.wpl-runner-avatar {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.4rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
+
+.wpl-diff-indicator {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1.5px dashed #f87171;
+    border-radius: 12px;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #fca5a5;
+}
+
+/* 3. Airplane 3D (طائرة دمشق واللاذقية) */
+.wpl-plane-3d-scene {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+}
+
+.wpl-plane-flight {
+    font-size: 4rem;
+    animation: planeFly 4s ease-in-out infinite alternate;
+    filter: drop-shadow(0 15px 25px rgba(56, 189, 248, 0.35));
+}
+
+@keyframes planeFly {
+    0% { transform: translateY(6px) rotate(-2deg); }
+    100% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.wpl-tickets-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 440px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.wpl-ticket-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+    border: 1.5px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    padding: 10px 14px;
+    text-align: center;
+    flex: 1;
+    min-width: 140px;
+}
+
+.wpl-ticket-price {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #38bdf8;
+}
+
+.wpl-ticket-label {
+    font-size: 0.82rem;
+    color: #94a3b8;
+}
+
+/* 4. Cargo Truck 3D & Weighbridge (شاحنة نقل البضائع وميزان القبان) */
+.wpl-truck-scene {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.wpl-weighbridge-display {
+    background: #020617;
+    border: 2px solid #22c55e;
+    border-radius: 12px;
+    padding: 8px 22px;
+    font-family: monospace, system-ui;
+    color: #4ade80;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wpl-truck-graphic {
+    font-size: 4.5rem;
+    position: relative;
+    display: inline-block;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+.wpl-crates-stack {
+    position: absolute;
+    top: 4px;
+    right: 22px;
+    font-size: 1.6rem;
+    animation: cargoBounce 1.5s ease infinite alternate;
+}
+
+@keyframes cargoBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-3px); }
+}
+
+/* 5. Underwater Diver 3D (غواص الأعماق) */
+.wpl-underwater-scene {
+    width: 100%;
+    min-height: 220px;
+    background: linear-gradient(180deg, #0284c7 0%, #0369a1 40%, #082f49 100%);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wpl-diver-icon {
+    font-size: 3.2rem;
+    position: absolute;
+    transition: top 1s ease;
+    animation: diverSwim 3s ease-in-out infinite alternate;
+}
+
+@keyframes diverSwim {
+    0% { transform: translate(-10px, 0) rotate(5deg); }
+    100% { transform: translate(10px, -6px) rotate(-3deg); }
+}
+
+.wpl-coral-bed {
+    position: absolute;
+    bottom: 6px;
+    right: 12px;
+    left: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 2.2rem;
+}
+
+.wpl-depth-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #e0f2fe;
+}
+
+/* 6. Gazelle Nature Reserve 3D (محمية الغزلان في الرقة) */
+.wpl-reserve-scene {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.25) 100%);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1.5px solid rgba(52, 211, 153, 0.3);
+}
+
+.wpl-reserve-animals {
+    display: flex;
+    gap: 14px;
+    font-size: 2.6rem;
+    align-items: center;
+}
+
+.wpl-reserve-stats {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    justify-content: space-around;
+}
+
+.wpl-stat-box {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-align: center;
+}
+
+.wpl-stat-val {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #6ee7b7;
+}
+
+.wpl-stat-lbl {
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+/* ── 7. 3D DIVISION LAB SIMULATION (توزيع عادل وقسمة) ───────────────── */
+.wpl-division-lab {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.wpl-div-tray-pool {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 12px 18px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.wpl-pool-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    max-height: 85px;
+    overflow-y: auto;
+    font-size: 1.4rem;
+}
+
+.wpl-div-groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.wpl-group-basket {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2));
+    border: 2px solid rgba(168, 85, 247, 0.4);
+    border-radius: 16px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 95px;
+    transition: all 0.25s ease;
+}
+
+.wpl-group-basket:hover {
+    transform: translateY(-3px);
+    border-color: #c084fc;
+}
+
+.wpl-basket-slot {
+    font-size: 1.5rem;
+}
+
+.wpl-basket-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    font-size: 1.25rem;
+    min-height: 32px;
+}
+
+.wpl-basket-count {
+    background: #4f46e5;
+    color: white;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.wpl-div-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+}
+
+.wpl-action-btn {
+    background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.wpl-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+}
+
+/* ── Interactive Math Equation Builder & Keypad ───────────────────── */
+.wpl-solver-box {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1.5px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.wpl-equation-builder-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.wpl-equation-builder-title {
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: #fef08a;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.wpl-equation-builder-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    direction: ltr; /* Keeps math aligned properly: num1 op num2 = res */
+    flex-wrap: wrap;
+    padding: 6px 0;
+}
+
+.wpl-eq-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.9);
+    border: 2px dashed rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 6px 8px;
+    min-width: 72px;
+    min-height: 58px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.wpl-eq-slot.slot-op {
+    min-width: 58px;
+    border-color: #ec4899;
+    background: rgba(236, 72, 153, 0.12);
+}
+
+.wpl-eq-slot.is-active {
+    border-style: solid;
+    border-color: #38bdf8;
+    background: rgba(30, 41, 59, 0.95);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+    transform: scale(1.05);
+}
+
+.wpl-eq-slot.has-val {
+    border-style: solid;
+    border-color: #4ade80;
+}
+
+.wpl-eq-slot-label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #94a3b8;
+    margin-bottom: 2px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.wpl-eq-slot-val {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #f8fafc;
+}
+
+.wpl-eq-slot.slot-op .wpl-eq-slot-val {
+    color: #f472b6;
+    font-size: 1.6rem;
+}
+
+.wpl-eq-equals {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #facc15;
+    padding: 0 2px;
+}
+
+/* Operation Selection Buttons Row */
+.wpl-op-keys-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 8px;
+    max-width: 380px;
+    margin: 0 auto 4px auto;
+    width: 100%;
+}
+
+.wpl-op-key {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 8px 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-family: inherit;
+}
+
+.wpl-op-key span.op-sym {
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+.wpl-op-key span.op-txt {
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.wpl-op-key.op-add { border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.15); }
+.wpl-op-key.op-sub { border-color: #f43f5e; color: #f43f5e; background: rgba(244, 63, 94, 0.15); }
+.wpl-op-key.op-mul { border-color: #f59e0b; color: #f59e0b; background: rgba(245, 158, 11, 0.15); }
+.wpl-op-key.op-div { border-color: #c084fc; color: #c084fc; background: rgba(192, 132, 252, 0.15); }
+
+.wpl-op-key:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+}
+
+.wpl-op-key.is-selected {
+    transform: scale(1.06);
+    box-shadow: 0 0 16px currentColor;
+}
+
+/* Number Pad & Utility Keys */
+.wpl-keypad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-width: 380px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.wpl-key {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 9px 0;
+    color: #f1f5f9;
+    font-size: 1.25rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    text-align: center;
+}
+
+.wpl-key:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+.wpl-key:active {
+    transform: scale(0.95);
+}
+
+.wpl-key.key-clear {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    font-size: 0.92rem;
+}
+
+.wpl-key.key-next {
+    background: rgba(99, 102, 241, 0.25);
+    border-color: rgba(99, 102, 241, 0.45);
+    color: #c7d2fe;
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+.wpl-key.key-submit {
+    grid-column: span 5;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 900;
+    padding: 12px;
+    margin-top: 4px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.wpl-key.key-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+}
+
+/* ── Feedback Banner ─────────────────────────────────────────────────── */
+.wpl-feedback {
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.6;
+    animation: fadeIn 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wpl-feedback.success {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1.5px solid #34d399;
+    color: #6ee7b7;
+}
+
+.wpl-feedback.error {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1.5px solid #f87171;
+    color: #fca5a5;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Mental Math Gym Grid ────────────────────────────────────────────── */
+.wpl-mental-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.wpl-mental-card {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1.5px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    padding: 18px 20px;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.wpl-mental-card:hover {
+    transform: translateY(-3px);
+    border-color: #818cf8;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.wpl-mental-eq {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #f8fafc;
+    direction: ltr;
+    text-align: center;
+}
+
+.wpl-mental-hint {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    text-align: center;
+}
+
+/* ── Detective Quiz Mode ─────────────────────────────────────────────── */
+.wpl-detective-card {
+    background: rgba(30, 41, 59, 0.9);
+    border: 2px solid rgba(168, 85, 247, 0.35);
+    border-radius: 22px;
+    padding: 24px;
+    max-width: 800px;
+    margin: 0 auto 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.wpl-detective-story {
+    font-size: 1.25rem;
+    line-height: 1.9;
+    color: #f8fafc;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.wpl-op-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.wpl-op-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    padding: 16px 14px;
+    color: #f8fafc;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+}
+
+.wpl-op-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateY(-3px);
+    border-color: #a855f7;
+}
+
+.wpl-op-symbol {
+    font-size: 2.2rem;
+}
+
+/* ── Cheatsheet Modal ────────────────────────────────────────────────── */
+.wpl-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    animation: fadeIn 0.25s ease;
+}
+
+.wpl-modal-content {
+    background: #0f172a;
+    border: 2px solid rgba(168, 85, 247, 0.4);
+    border-radius: 24px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    color: #f8fafc;
+    direction: rtl;
+}
+
+.wpl-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.wpl-modal-title {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #facc15;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wpl-close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.wpl-close-btn:hover {
+    background: rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+    transform: rotate(90deg);
+}
+
+.wpl-rules-table {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.wpl-rule-row {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 14px 18px;
+}
+
+.wpl-rule-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.wpl-rule-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wpl-kw-chip {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+/* ── Filter Bar & Sub-Tabs ───────────────────────────────────────────── */
+.wpl-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+}
+
+.wpl-filter-chip {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    padding: 6px 14px;
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.wpl-filter-chip:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #38bdf8;
+    color: #fff;
+}
+
+.wpl-filter-chip.is-active {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: #60a5fa;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
+}
+
+/* ── Interactive Distribution Step Banner & Live Controls ───────────── */
+.wpl-dist-step-banner {
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.95), rgba(15, 23, 42, 0.95));
+    border: 1.5px solid #818cf8;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wpl-dist-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wpl-dist-round-pill {
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #0f172a;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wpl-dist-status-text {
+    color: #f1f5f9;
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.wpl-dist-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.wpl-dist-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wpl-dist-btn-step {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.wpl-dist-btn-step:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.5);
+}
+
+.wpl-dist-btn-step:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.wpl-dist-btn-auto {
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.wpl-dist-btn-auto:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.5);
+}
+
+.wpl-dist-btn-reset {
+    background: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.wpl-dist-btn-reset:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+/* ── Remainder Box (مفهوم الباقي في القسمة) ─────────────────────────── */
+.wpl-remainder-box {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(244, 63, 94, 0.15));
+    border: 1.5px dashed #fb7185;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wpl-remainder-badge {
+    background: #e11d48;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.wpl-remainder-items {
+    font-size: 1.3rem;
+    display: flex;
+    gap: 4px;
+}
+
+/* ── Custom Scenario Studio (صانع المسائل والسيناريوهات اللانهائي) ──── */
+.wpl-studio-box {
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.9), rgba(15, 23, 42, 0.95));
+    border: 2px solid #a855f7;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
+}
+
+.wpl-studio-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.wpl-studio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.wpl-studio-card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.wpl-studio-card-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fef08a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wpl-studio-item-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.wpl-item-choice-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 8px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.wpl-item-choice-btn span.label {
+    font-size: 0.72rem;
+    color: #cbd5e1;
+    font-weight: 700;
+}
+
+.wpl-item-choice-btn.is-active {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(236, 72, 153, 0.35));
+    border-color: #f472b6;
+    transform: scale(1.06);
+    box-shadow: 0 0 14px rgba(236, 72, 153, 0.4);
+}
+
+.wpl-stepper-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 8px;
+}
+
+.wpl-stepper-btn {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.wpl-stepper-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.5);
+}
+
+.wpl-stepper-val {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #38bdf8;
+    min-width: 60px;
+    text-align: center;
+}
+
+.wpl-studio-presets-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.wpl-preset-chip {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    color: #e2e8f0;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.wpl-preset-chip:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #38bdf8;
+}
+
+.wpl-preset-chip.is-active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #fff;
+}
+
+.wpl-studio-generate-btn {
+    background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #6366f1 100%);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 14px 28px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 8px 24px rgba(236, 72, 153, 0.35);
+    transition: all 0.25s ease;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.wpl-studio-generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(236, 72, 153, 0.5);
+}
+
+/* ── Extra Story Dioramas ───────────────────────────────────────────── */
+.wpl-orchard-scene,
+.wpl-honey-scene,
+.wpl-marathon-scene,
+.wpl-reading-scene,
+.wpl-charity-scene,
+.wpl-dairy-scene {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.6) 0%, rgba(30, 41, 59, 0.8) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.wpl-scene-visual {
+    font-size: 3rem;
+    animation: gentleBob 3s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+@keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.wpl-scene-banner {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #fef08a;
+    text-align: center;
+}
+
+/* Concept-first learning journey and honest assessment. */
+.wpl-container *, .wpl-main-card > *, .wpl-story-panel, .wpl-sim-panel {
+    min-width: 0;
+    box-sizing: border-box;
+}
+.wpl-container button, .wpl-container input, .wpl-container select {
+    font-family: inherit;
+    min-height: 44px;
+}
+.wpl-container :focus-visible {
+    outline: 3px solid #fde68a;
+    outline-offset: 4px;
+}
+.wpl-container button:disabled { opacity: 0.6; cursor: not-allowed; }
+.wpl-container small { display: block; line-height: 1.8; }
+.wpl-tabs[inert] { opacity: 0.45; }
+.wpl-main-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.wpl-steps-tracker, .wpl-detective-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+.wpl-step-pill {
+    padding: 10px;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #64748b;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+.wpl-step-pill.is-active { color: #082f49; background: #bae6fd; border-color: #7dd3fc; }
+.wpl-step-content-card { background: #17233c; padding: 14px; border-radius: 14px; line-height: 1.9; }
+.wpl-stage-header { position: static; width: 100%; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.wpl-paused * { animation-play-state: paused !important; }
+.wpc-home, .wpc-question, .wpc-results {
+    border: 1px solid #4f5682;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #172341, #15152f);
+    padding: clamp(14px, 3vw, 28px);
+    line-height: 1.9;
+    margin-bottom: 24px;
+    overflow-wrap: anywhere;
+}
+.wpc-question, .wpc-results { max-width: 980px; margin-inline: auto; }
+.wpc-home h3, .wpc-question h3, .wpc-results h3 { margin: 0 0 12px; color: #fef3c7; font-size: clamp(1.12rem, 3vw, 1.5rem); }
+.wpc-home h4, .wpc-model h4 { margin: 0 0 8px; color: #a5f3fc; font-size: 1.12rem; }
+.wpc-home p, .wpc-question p, .wpc-results p { margin: 10px 0; }
+.wpc-home button, .wpc-question button, .wpc-results button {
+    border: 1px solid #7380ac;
+    border-radius: 12px;
+    background: #283452;
+    color: #f8fafc;
+    padding: 10px 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: normal;
+}
+.wpc-home button:hover, .wpc-question button:hover, .wpc-results button:hover { border-color: #67e8f9; }
+.wpc-home .is-selected, .wpc-home [aria-pressed="true"], .wpc-model [aria-pressed="true"] {
+    background: #cffafe;
+    border-color: #67e8f9;
+    color: #123047;
+    box-shadow: 0 0 0 2px #22d3ee33;
+}
+.wpc-home .wpl-action-btn, .wpc-question .wpl-action-btn, .wpc-results .wpl-action-btn {
+    color: #052e25;
+    background: linear-gradient(120deg, #a7f3d0, #5eead4);
+    border-color: #6ee7b7;
+    font-weight: 900;
+}
+.wpc-welcome { display: flex; align-items: center; gap: 20px; }
+.wpc-mascot { font-size: clamp(2.5rem, 6vw, 4.5rem); flex: 0 0 auto; filter: drop-shadow(0 8px 18px #67e8f944); }
+.wpc-metrics { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.wpc-metrics span { border: 1px solid #65759c; background: #1e3453; padding: 8px 14px; border-radius: 14px; color: #fef3c7; }
+.wpc-note { border-inline-start: 4px solid #a5b4fc; background: #252a4c; padding: 12px 16px; border-radius: 10px; color: #e0e7ff; font-size: 0.92rem; }
+.wpc-path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+.wpc-home .wpc-skill { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 16px 10px; }
+.wpc-skill-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: #ffffff16; font-size: 2rem; }
+.wpc-skill strong { font-size: 0.98rem; }
+.wpc-skill small { font-size: 0.78rem; }
+.wpc-launch, .wpc-assessments > div, .wpc-model, .wpc-solution { padding: 18px; border: 1px solid #50638b; border-radius: 18px; background: #101f36; margin-block: 16px; }
+.wpc-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.wpc-levels small { font-size: 0.8rem; }
+.wpc-assessments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.wpc-question-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 800; }
+.wpc-question progress { width: 100%; height: 12px; accent-color: #5eead4; margin-block: 18px; }
+.wpc-tools, .wpc-model-choices, .wpc-review-links { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 16px; }
+.wpc-model small { color: #cbd5e1; margin-top: 12px; }
+.wpc-bars { padding: 14px 0; }
+.wpc-bar { display: flex; align-items: center; justify-content: center; min-height: 50px; border: 2px solid #a5b4fc; background: linear-gradient(135deg, #373b79, #243659); border-radius: 10px; padding: 6px; font-weight: 800; text-align: center; }
+.wpc-bar.whole { background: linear-gradient(120deg, #115e59, #164e63); border-color: #5eead4; margin-bottom: 16px; }
+.wpc-bar.difference { border-style: dashed; background: #624331; border-color: #fcd34d; }
+.wpc-bar-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.wpc-group-model { display: flex; flex-wrap: wrap; gap: 12px; }
+.wpc-group-model > div { flex: 1 1 50px; }
+.wpc-bar-parts.is-joined, .wpc-group-model.is-joined { gap: 2px; }
+.wpc-answer fieldset { border: 1px solid #6c7ea8; border-radius: 18px; padding: 18px; margin: 16px 0; }
+.wpc-answer legend { color: #fef3c7; font-weight: 800; padding-inline: 8px; }
+.wpc-field { display: flex; flex-direction: column; gap: 6px; color: #e0e7ff; font-weight: 700; font-size: 0.85rem; margin-block: 8px; direction: rtl; }
+.wpc-field input, .wpc-field select { width: 100%; padding: 10px 8px; border: 2px solid #7487b1; border-radius: 10px; background: #0e1830; color: #f8fafc; font-size: 16px; }
+.wpc-field input { direction: ltr; text-align: center; }
+.wpc-field select { text-align: center; }
+.wpc-equation { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; gap: 10px; }
+.wpc-equation > span { font-size: 1.8rem; color: #fde68a; text-align: center; }
+.wpc-answer-end { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.wpc-answer small { color: #cbd5e1; margin: 12px 0; font-size: 0.8rem; }
+.wpc-feedback:not(:empty) { background: #223b52; border: 1px solid #67e8f9; color: #ecfeff; border-radius: 14px; padding: 14px; margin-block: 14px; }
+.wpc-solution { border-color: #34d399; color: #d1fae5; }
+.wpc-solution bdi { display: inline-block; font-weight: 900; color: #fef3c7; }
+.wpc-results { text-align: center; }
+.wpc-result-medal { font-size: 4rem; }
+.wpc-results .wpc-metrics, .wpc-review-links { justify-content: center; }
+.wpc-review-list { text-align: right; margin-block: 24px; }
+.wpc-review-list details { border: 1px solid #5b6d96; border-radius: 12px; padding: 12px; margin-block: 10px; }
+.wpc-review-list summary { min-height: 44px; cursor: pointer; color: #e0f2fe; font-weight: 700; }
+.wpc-results > button { margin: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .wpc-mascot { animation: wpcFloat 4s ease-in-out infinite; }
+    .wpc-result-medal { animation: wpcCelebrate 600ms ease-out; }
+    .wpc-bar-parts, .wpc-group-model { transition: gap 600ms ease; }
+    .wpc-skill { transition: transform 180ms ease, box-shadow 180ms ease; }
+    .wpc-skill:hover { transform: translateY(-3px); }
+    @keyframes wpcFloat { 50% { transform: translateY(-6px) rotate(3deg); } }
+    @keyframes wpcCelebrate { 0% { transform: scale(0.7) rotate(-8deg); opacity: 0; } 70% { transform: scale(1.08) rotate(4deg); } 100% { transform: scale(1); opacity: 1; } }
+}
+@media (max-width: 980px) {
+    .wpl-main-card { grid-template-columns: minmax(0, 1fr); }
+    .wpc-path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wpl-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    #view-word-problems { padding: 10px 8px 40px; }
+    .wpl-hero { padding: 16px; }
+    .wpl-hero-title { font-size: 1.3rem; line-height: 1.8; }
+    .wpl-hero-subtitle { font-size: 0.92rem; line-height: 1.9; }
+    .wpl-main-card { padding: 12px; gap: 18px; border-radius: 18px; }
+    .wpl-story-box { padding: 12px; font-size: 1.03rem; }
+    .wpl-story-title { font-size: 1.18rem; }
+    .wpl-stage-3d-wrapper, .wpl-solver-box { padding: 12px; }
+    .wpl-stats-bar { gap: 6px; }
+    .wpl-pill { font-size: 0.78rem; padding: 6px 10px; }
+    .wpl-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .wpl-tab-btn { padding: 10px 8px; font-size: 0.8rem; flex-wrap: wrap; justify-content: center; }
+    .wpl-tabs .wpl-tab-btn:first-child { grid-column: 1 / -1; }
+    .wpl-eq-slot { min-width: 52px; padding: 6px 4px; }
+    .wpl-eq-slot-label { font-size: 0.65rem; white-space: normal; }
+    .wpl-eq-slot-val { font-size: 1.15rem; }
+    .wpl-eq-slot.slot-op { min-width: 44px; }
+    .wpl-key.key-submit { font-size: 0.95rem; }
+    .wpl-div-groups-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px; }
+    .wpl-basket-count { font-size: 0.68rem; overflow-wrap: anywhere; }
+    .wpl-dist-btn { width: 100%; justify-content: center; }
+    .wpl-studio-box { padding: 14px; }
+    .wpl-studio-grid { grid-template-columns: minmax(0, 1fr); }
+    .wpl-modal-content { padding: 16px; }
+    .wpl-modal-title { font-size: 1.1rem; }
+    .wpc-path { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .wpc-welcome { gap: 10px; align-items: flex-start; }
+    .wpc-mascot { font-size: 2.4rem; }
+    .wpc-home .wpc-skill { padding: 12px 8px; }
+    .wpc-levels, .wpc-assessments, .wpc-answer-end { grid-template-columns: minmax(0, 1fr); }
+    .wpc-assessments { gap: 0; }
+    .wpc-launch, .wpc-assessments > div, .wpc-model { padding: 12px; }
+    .wpc-question-top button { width: 100%; }
+    .wpc-answer fieldset { padding: 10px; }
+    .wpc-equation { grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr); gap: 6px; }
+    .wpc-equation > .wpc-field:last-child { grid-column: 2 / -1; }
+    .wpc-tools button { flex: 1 1 130px; }
+    .wpc-metrics span { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #view-word-problems, #view-word-problems *, #view-word-problems *::before, #view-word-problems *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+

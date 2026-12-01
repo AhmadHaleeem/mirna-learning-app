@@ -1,0 +1,122 @@
+/* Also used by the self-contained song page: no web fonts or app styles required. */
+.song-garden,
+.song-garden * { box-sizing: border-box; }
+.song-garden {
+    --sg-ink: #143f3c;
+    --sg-soft: #48665e;
+    --sg-green: #176957;
+    font-family: 'Cairo', 'Geeza Pro', Tahoma, Arial, sans-serif;
+    color: var(--sg-ink);
+    background: linear-gradient(155deg, #fff8e9, #e5f5ee);
+    direction: rtl;
+    line-height: 1.8;
+    min-height: 100dvh;
+    padding: 18px 14px 40px;
+    text-align: right;
+}
+.sg-shell { max-width: 860px; margin: auto; }
+.sg-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.sg-top h1 { font-size: clamp(1.3rem, 4vw, 1.8rem); margin: 0; color: var(--sg-ink); }
+.song-garden p { margin: 8px 0; }
+.song-garden button,
+.song-garden .sg-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    border: 2px solid #90b4a1;
+    border-radius: 15px;
+    padding: 10px 18px;
+    color: var(--sg-ink);
+    background: #fffef9;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.6;
+    cursor: pointer;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.song-garden button:hover,
+.song-garden .sg-link:hover { border-color: var(--sg-green); background: #eef9f0; }
+.song-garden button:disabled { opacity: 0.55; cursor: default; }
+.song-garden button.sg-primary { background: var(--sg-green); color: #fff; border-color: var(--sg-green); font-size: 1.1rem; }
+.song-garden button.sg-primary:hover { background: #0c5342; }
+.song-garden button:focus-visible,
+.song-garden a:focus-visible,
+.song-garden summary:focus-visible,
+.song-garden input:focus-visible,
+.song-garden textarea:focus-visible { outline: 3px solid #a34a08; outline-offset: 4px; }
+.song-garden h2 { font-size: clamp(1.2rem, 4vw, 1.65rem); margin: 4px 0 12px; line-height: 1.7; color: var(--sg-ink); }
+.song-garden h3 { margin: 0 0 10px; color: var(--sg-ink); }
+.sg-card,
+.sg-tools {
+    background: #fffefa;
+    border: 1px solid #b9cfbd;
+    border-radius: 24px;
+    padding: clamp(16px, 3vw, 28px);
+    margin-bottom: 18px;
+    box-shadow: 0 8px 26px #244b3b0d;
+    min-width: 0;
+}
+.sg-hero { text-align: center; }
+.sg-kicker { color: var(--sg-soft); font-size: 0.9rem; }
+.sg-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.sg-hero .sg-actions { justify-content: center; }
+.sg-scene { width: min(100%, 390px); margin: 0 auto; display: block; max-height: 180px; }
+.sg-garden { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 2px; margin: 18px 0; }
+.sg-petal { font-size: clamp(1.1rem, 4vw, 1.8rem); filter: grayscale(1); opacity: 0.35; }
+.sg-petal.is-grown { filter: none; opacity: 1; }
+.song-garden details > summary { cursor: pointer; min-height: 48px; padding: 8px 0; font-weight: 700; }
+.sg-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sg-map button { display: block; text-align: right; width: 100%; }
+.sg-map small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--sg-soft); }
+.sg-note { color: var(--sg-soft); font-size: 0.9rem; }
+.sg-status { color: var(--sg-green); font-weight: 700; min-height: 1.8em; }
+.sg-error { color: #7e240b; background: #fff0dc; border: 1px solid #c48146; border-radius: 14px; padding: 12px; margin: 10px 0; }
+.sg-lesson-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.sg-words {
+    font-family: 'Amiri', 'Geeza Pro', 'Traditional Arabic', serif;
+    font-size: clamp(1.65rem, 5vw, 2.1rem);
+    line-height: 2.1;
+    font-weight: 700;
+    text-align: center;
+    margin: 14px 0;
+    padding: 10px;
+    border-radius: 16px;
+}
+.sg-words.is-singing,
+.sg-line.is-singing { background: #e4f2c8; outline: 2px solid #6d8d27; }
+.sg-gap { display: inline-block; min-width: 2.2em; border-bottom: 3px dotted #668b70; margin-inline: 5px; }
+.sg-turn { font-size: 1.15rem; font-weight: 700; color: var(--sg-green); }
+.sg-chain-pictures { display: flex; flex-wrap: wrap; justify-content: center; }
+.sg-chain-pictures > div { width: 100px; text-align: center; font-size: 0.8rem; }
+.sg-chain-pictures .sg-scene { height: 75px; }
+.sg-lesson .sg-actions { justify-content: center; }
+.sg-lesson > .sg-primary { width: 100%; }
+.song-garden audio { display: block; width: 100%; margin-top: 12px; }
+.sg-player { margin-top: 14px; }
+.sg-lyrics { margin-top: 18px; }
+.sg-line { font-family: 'Amiri', 'Geeza Pro', serif; padding: 8px 12px; font-size: 1.4rem; border-radius: 12px; }
+.sg-share-input { width: 100%; padding: 12px; font: inherit; border: 1px solid #90b4a1; border-radius: 10px; direction: ltr; margin-top: 10px; }
+.sg-record-indicator { color: #9c2a15; font-weight: 700; }
+.sg-help-row { margin-top: 14px; }
+.sg-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.song-garden [hidden] { display: none !important; }
+.sg-source { font-size: 0.8rem; color: var(--sg-soft); margin-top: 22px; }
+.sg-standalone { margin: 0; background: #e5f5ee; }
+.sg-standalone .song-garden { padding-top: max(14px, env(safe-area-inset-top)); }
+
+@media (max-width: 540px) {
+    .song-garden { padding: 12px 10px 30px; }
+    .sg-map { grid-template-columns: 1fr; }
+    .sg-top h1 { font-size: 1.15rem; }
+    .sg-top button { padding-inline: 12px; }
+    .sg-lesson { padding: 14px; }
+    .sg-scene { max-height: 135px; }
+    .sg-words { font-size: 1.6rem; padding: 6px; margin-block: 10px; }
+    .sg-actions > button.sg-primary { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .song-garden * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

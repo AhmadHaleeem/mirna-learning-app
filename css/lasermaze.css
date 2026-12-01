@@ -1,0 +1,557 @@
+/* ==========================================================================
+   CSS FOR MIRNA'S CRYSTAL LASER MAZE (مرصد البلورات وأشعة النور)
+   Native Integrated & Standalone Responsive Stylesheet
+   ========================================================================== */
+
+#view-laser-maze {
+    display: none !important;
+}
+
+#view-laser-maze.active {
+    width: 100%;
+    min-height: calc(100vh - 40px);
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    padding: 16px 14px 24px;
+    background: #090d16 radial-gradient(circle at 50% 20%, #151d33 0%, #060910 100%);
+    border-radius: 28px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+#laser-maze-container {
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    position: relative;
+    z-index: 5;
+}
+
+/* Ambient Sparkles */
+.lm-sparkle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+    animation: lmTwinkle 4s infinite ease-in-out;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes lmTwinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 0.9; transform: scale(1.3); }
+}
+
+/* Sleek Single In-Game Control Bar (No giant redundant headers!) */
+.lm-control-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(20, 27, 45, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(56, 189, 248, 0.3);
+    border-radius: 999px;
+    padding: 8px 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    gap: 10px;
+}
+
+/* Back Button */
+.lm-bar-back-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lm-bar-back-btn:hover {
+    background: rgba(236, 72, 153, 0.35);
+    border-color: #ec4899;
+    color: white;
+    transform: scale(1.04);
+}
+.lm-bar-back-btn:active {
+    transform: scale(0.96);
+}
+
+/* Center Badges (Level & Crystals) */
+.lm-bar-center {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lm-badge-level {
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 10px rgba(2, 132, 199, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lm-badge-crystals {
+    background: rgba(255, 255, 255, 0.1);
+    color: #facc15;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    font-family: var(--font-fun, sans-serif);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(250, 204, 21, 0.3);
+}
+
+/* Action Icons */
+.lm-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lm-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lm-icon-btn:hover {
+    transform: scale(1.12);
+    background: rgba(56, 189, 248, 0.35);
+    border-color: #38bdf8;
+}
+.lm-icon-btn:active {
+    transform: scale(0.92);
+}
+
+/* Board Center Area */
+.lm-board-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0 16px;
+    position: relative;
+    z-index: 10;
+}
+
+/* The Obsidian & Gold Carved Frame */
+.lm-board-frame {
+    position: relative;
+    background: linear-gradient(145deg, #161e31, #0c1222);
+    border: 3px solid rgba(56, 189, 248, 0.45);
+    border-radius: 26px;
+    box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(56, 189, 248, 0.2),
+        inset 0 0 20px rgba(0, 0, 0, 0.7);
+    padding: 14px;
+    display: inline-block;
+    direction: ltr !important;
+}
+
+/* The Maze Grid */
+.lm-grid {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    z-index: 2;
+    direction: ltr !important;
+}
+
+/* Laser Beam Canvas (Overlaid Exactly on the Board Frame) */
+#lm-laser-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Individual Grid Tile */
+.lm-tile {
+    position: relative;
+    background: rgba(30, 41, 59, 0.75);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+    touch-action: manipulation;
+}
+
+.lm-tile:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(30, 41, 59, 0.95);
+}
+
+.lm-tile.rotatable {
+    cursor: pointer;
+}
+.lm-tile.rotatable:active {
+    transform: scale(0.92);
+}
+
+/* Mirror Inside Tile */
+.lm-mirror {
+    position: relative;
+    width: 78%;
+    height: 78%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lm-mirror-bar {
+    position: absolute;
+    width: 84%;
+    height: 7px;
+    background: linear-gradient(90deg, #facc15, #ffffff, #38bdf8);
+    border-radius: 999px;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.9), inset 0 0 4px #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.lm-mirror-core {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #facc15;
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.9);
+}
+
+/* Orientations */
+.lm-mirror.slash .lm-mirror-bar {
+    transform: rotate(-45deg);
+}
+.lm-mirror.backslash .lm-mirror-bar {
+    transform: rotate(45deg);
+}
+
+/* Emitter Entity */
+.lm-emitter {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9));
+    animation: lmPulse 2s infinite ease-in-out;
+}
+
+@keyframes lmPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.8)); }
+    50% { transform: scale(1.08); filter: drop-shadow(0 0 18px rgba(236, 72, 153, 0.9)); }
+}
+
+/* Crystal Entity */
+.lm-crystal {
+    font-size: 2.1rem;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3));
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lm-crystal.lit {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 18px rgba(250, 204, 21, 1)) drop-shadow(0 0 30px rgba(236, 72, 153, 0.9));
+    animation: lmCrystalGlow 1.5s infinite alternate;
+}
+
+@keyframes lmCrystalGlow {
+    0% { transform: scale(1.12); filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.9)); }
+    100% { transform: scale(1.22); filter: drop-shadow(0 0 24px rgba(236, 72, 153, 1)); }
+}
+
+/* Obstacle Entity */
+.lm-obstacle {
+    font-size: 1.7rem;
+    opacity: 0.8;
+}
+
+/* Bottom Helper Hint Note */
+.lm-tip-note {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    padding: 6px 18px;
+    margin-top: 6px;
+}
+
+/* Modals */
+.lm-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 9, 16, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.lm-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lm-modal-card {
+    background: linear-gradient(145deg, #161e31, #0f172a);
+    border: 2px solid rgba(56, 189, 248, 0.5);
+    border-radius: 28px;
+    padding: 28px 24px;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(56, 189, 248, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    animation: lmPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes lmPopIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.lm-modal-title {
+    font-size: 1.85rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #38bdf8, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.lm-modal-desc {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.lm-primary-btn {
+    background: linear-gradient(135deg, #0284c7, #8b5cf6);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 36px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.lm-primary-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 14px 35px rgba(2, 132, 199, 0.6);
+}
+
+.lm-secondary-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 9px 22px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.lm-secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Levels Grid in Modal */
+.lm-levels-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin: 8px 0;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.lm-lvl-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 10px 6px;
+    font-family: var(--font-fun, sans-serif);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+.lm-lvl-card.unlocked {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.4), rgba(124, 58, 237, 0.4));
+    border-color: #38bdf8;
+}
+.lm-lvl-card.current {
+    border-color: #facc15;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.4);
+    transform: scale(1.05);
+}
+.lm-lvl-card.locked {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Home Section Styles */
+.logic-arena-section {
+    width: 100%;
+    margin: 28px 0 18px 0;
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.45), rgba(15, 23, 42, 0.6));
+    border: 2px solid rgba(139, 92, 246, 0.35);
+    border-radius: 28px;
+    padding: 22px 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.logic-section-header {
+    margin-bottom: 18px;
+    text-align: right;
+}
+
+.logic-header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
+}
+
+.logic-header-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logic-header-icon {
+    font-size: 2.4rem;
+    filter: drop-shadow(0 2px 8px rgba(236, 72, 153, 0.5));
+}
+
+.logic-header-text h2 {
+    font-size: 1.55rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #c084fc, #38bdf8, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.logic-header-text p {
+    font-size: 0.92rem;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.logic-games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    width: 100%;
+}
+
+.game-card.laser-maze-card {
+    background: linear-gradient(135deg, #0f172a, #1e293b, #0284c7) !important;
+    border: 2.5px solid #38bdf8 !important;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.35) !important;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.game-card.laser-maze-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(56, 189, 248, 0.55) !important;
+}
+
+.laser-maze-card .lm-card-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+    .logic-arena-section { padding: 16px 14px; margin: 20px 0 14px 0; }
+    .logic-header-text h2 { font-size: 1.3rem; }
+    .logic-games-grid { grid-template-columns: 1fr; gap: 14px; }
+    .lm-control-bar { padding: 6px 12px; }
+    .lm-bar-back-btn { padding: 6px 12px; font-size: 0.82rem; }
+    .lm-badge-level { font-size: 0.85rem; padding: 4px 10px; }
+    .lm-badge-crystals { font-size: 0.85rem; padding: 4px 10px; }
+}

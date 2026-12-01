@@ -1,0 +1,184 @@
+/* css/adventureLibrary.css */
+.library-lobby {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    background: #fff5e6; /* Soft warm background for reading */
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.library-title {
+    color: #d35400;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-weight: 900;
+}
+
+.library-map {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.level-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #fad0c4, #ffd1ff);
+    border: 3px solid #e17055;
+    color: #2d3436;
+    font-size: 1.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.level-card:hover:not(.locked) {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.level-card.locked {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    color: #64748b;
+    cursor: not-allowed;
+    filter: grayscale(100%);
+}
+
+.lock-icon {
+    font-size: 2rem;
+}
+
+/* --- Story View --- */
+.library-story-view {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #e17055;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.story-header h2 {
+    color: #e17055;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.tts-btn {
+    background: #ffeaa7;
+    border: 2px solid #fdcb6e;
+    color: #d35400;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.tts-btn:hover {
+    transform: scale(1.05);
+    background: #fdcb6e;
+}
+
+.story-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.story-emoji {
+    font-size: 6rem;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* High readability typography for kids */
+.story-text {
+    font-size: 2.2rem;
+    line-height: 2.2; /* Lots of breathing room */
+    color: #2d3436;
+    font-weight: 800;
+    margin-bottom: 40px;
+    direction: rtl;
+}
+
+.story-word {
+    display: inline-block;
+    padding: 0 4px;
+    border-radius: 8px;
+    transition: background-color 0.1s, color 0.1s;
+}
+
+/* Karaoke Highlight */
+.story-word.highlight {
+    background-color: #ffeaa7;
+    color: #d35400;
+    transform: scale(1.1);
+}
+
+.story-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.choice-btn {
+    padding: 15px 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 12px;
+    background: #74b9ff;
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 0 #0984e3;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    font-family: inherit;
+}
+
+.choice-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #0984e3;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@media (max-width: 600px) {
+    .story-text {
+        font-size: 1.8rem;
+    }
+    .story-emoji {
+        font-size: 4rem;
+    }
+}

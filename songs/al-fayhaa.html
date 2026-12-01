@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176957">
+    <meta name="description" content="أنشودة الفيحاء لميرنا: اسمعي ورددي وتذكري، جملة صغيرة في كل مرة.">
+    <title>حديقة ميرنا — أنشودة الفيحاء</title>
+    <link rel="stylesheet" href="../css/songGarden.css?v=20261124a">
+    <script defer src="../js/data/songGardenData.js?v=20261124a"></script>
+    <script defer src="../js/games/songGarden.js?v=20261124a"></script>
+</head>
+<body class="sg-standalone">
+    <main id="song-garden" class="song-garden" aria-label="حديقة حفظ أنشودة الفيحاء"></main>
+    <noscript>لتشغيل التدريب، فعّلي JavaScript في المتصفح. يمكنكِ أيضاً <a href="../audio/songs/al-fayhaa.m4a" download>تنزيل الأنشودة والاستماع إليها</a>.</noscript>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => SongGarden.init(document.getElementById('song-garden'), { standalone: true }));
+    </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* ==========================================================================
+   CSS FOR MIRNA'S MAGIC POTION LAB (مختبر الجرعات السحرية)
+   Pure Logic Thinking Puzzle Game — Fully responsive for mobile and tablets
+   ========================================================================== */
+
+#view-potion-lab {
+    display: none !important;
+}
+
+#view-potion-lab.active {
+    width: 100%;
+    height: calc(100dvh - 80px);
+    min-height: 520px;
+    max-height: 100dvh;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    background: #110d1a radial-gradient(circle at 50% 25%, #2a183d 0%, #0d0914 100%);
+    border-radius: 26px;
+}
+
+#potion-lab-container {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Back Button in Embedded View */
+.pl-back-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 60;
+    background: rgba(26, 16, 38, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+.pl-back-btn:hover {
+    transform: scale(1.05);
+    background: rgba(236, 72, 153, 0.4);
+    border-color: #ec4899;
+}
+.pl-back-btn:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 600px) {
+    #view-potion-lab.active {
+        height: calc(100dvh - 65px);
+        border-radius: 16px;
+    }
+    .pl-back-btn {
+        top: 8px;
+        right: 8px;
+        padding: 4px 12px;
+        font-size: 0.78rem;
+    }
+}
+
+/* Home Card Styling for the Potion Lab */
+.game-card.potion-lab-card {
+    background: linear-gradient(135deg, #2a183d, #4c1d95, #ec4899) !important;
+    border: 2.5px solid #ec4899 !important;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(236, 72, 153, 0.35) !important;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.game-card.potion-lab-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(236, 72, 153, 0.55) !important;
+}
+
+.potion-lab-card .potion-card-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(135deg, #ec4899, #f59e0b);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    animation: potionGlow 2s infinite ease-in-out;
+}
+
+@keyframes potionGlow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.06); opacity: 0.9; }
+}

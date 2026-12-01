@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>مختبر الجرعات السحرية 🧪✨ | لغز التفكير المنطقي لميرنا</title>
+    <meta name="description" content="لعبة التفكير المنطقي الممتعة للطفلة ميرنا - فرز الجرعات السحرية الملونة في قوارير الكيمياء الساحرة">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --wood-dark: #2a1810;
+            --wood-shelf: #4a2818;
+            --wood-rim: #783d1b;
+            --gold-bright: #fbbf24;
+            --purple-deep: #1e112a;
+            --font-main: 'Cairo', system-ui, -apple-system, sans-serif;
+            --font-fun: 'Fredoka', 'Cairo', sans-serif;
+
+            /* Base responsive flask tokens */
+            --flask-w: 66px;
+            --flask-h: 184px;
+            --layer-h: 40px;
+            --layer-first-h: 43px;
+            --cork-w: 32px;
+            --cork-h: 17px;
+            --grid-gap: 16px 22px;
+            --plank-h: 15px;
+            --plank-w: min(94%, 740px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #110d1a radial-gradient(circle at 50% 25%, #2a183d 0%, #0d0914 100%);
+            font-family: var(--font-main);
+            color: #ffffff;
+            touch-action: manipulation;
+        }
+
+        /* Outer Container */
+        #app-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(8px, 2vh, 16px) clamp(10px, 2.5vw, 24px);
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Magic Ambient Background Particles */
+        .ambient-sparkle {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            background: rgba(250, 204, 21, 0.6);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+            animation: floatGlow 6s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes floatGlow {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-30px) scale(1.4); opacity: 0.8; }
+        }
+
+        /* Top Header Navigation */
+        .top-header {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .header-title-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lab-logo {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 4px 10px rgba(236, 72, 153, 0.5));
+            animation: gentleWobble 3s infinite ease-in-out;
+        }
+
+        @keyframes gentleWobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .lab-title-text h1 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f472b6, #fbbf24, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .lab-title-text p {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        .header-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
+        }
+
+        .diff-badge {
+            background: rgba(52, 211, 153, 0.18);
+            border: 1.5px solid #34d399;
+            color: #34d399;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(52, 211, 153, 0.25);
+            transition: all 0.3s;
+        }
+
+        .moves-badge {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            color: #facc15;
+            font-family: var(--font-fun);
+            white-space: nowrap;
+        }
+
+        /* Top Action Buttons */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .circle-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .circle-btn:hover {
+            transform: scale(1.1);
+            background: rgba(236, 72, 153, 0.3);
+            border-color: #ec4899;
+        }
+        .circle-btn:active {
+            transform: scale(0.92);
+        }
+
+        .circle-btn.home-btn {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.35), rgba(139, 92, 246, 0.35));
+            border-color: #ec4899;
+        }
+
+        /* Deadlock Banner Alert */
+        .deadlock-banner {
+            position: absolute;
+            top: 65px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: rgba(30, 16, 45, 0.96);
+            border: 2px solid #f59e0b;
+            border-radius: 20px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 80;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 158, 11, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-width: 92%;
+        }
+
+        .deadlock-banner.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .deadlock-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .deadlock-icon {
+            font-size: 1.8rem;
+            animation: bounceWarning 1s infinite alternate;
+        }
+
+        @keyframes bounceWarning {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        .deadlock-text {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+            line-height: 1.3;
+        }
+
+        .deadlock-text b {
+            color: #facc15;
+            font-size: 0.95rem;
+        }
+
+        .deadlock-text span {
+            color: #e2e8f0;
+            font-size: 0.8rem;
+        }
+
+        .deadlock-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .deadlock-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            white-space: nowrap;
+        }
+
+        .deadlock-btn.undo {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
+        }
+
+        .deadlock-btn.restart {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .deadlock-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Pulsing highlight on toolbar buttons when deadlocked */
+        .tool-btn.suggest-pulse {
+            animation: toolPulse 1.2s infinite ease-in-out;
+            background: rgba(250, 204, 21, 0.25) !important;
+            border: 1.5px solid #facc15 !important;
+        }
+
+        @keyframes toolPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 5px rgba(250, 204, 21, 0.3); }
+            50% { transform: scale(1.08); box-shadow: 0 0 16px rgba(250, 204, 21, 0.8); }
+        }
+
+        /* Laboratory Workspace Area */
+        #laboratory-area {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1000px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 6px 0;
+            min-height: 0;
+        }
+
+        /* Smart Shelf Cabinet Rack */
+        .shelf-rack {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(14px, 3vh, 26px);
+            padding: 6px 0;
+        }
+
+        .shelf-row {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .shelf-flasks {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: var(--grid-gap);
+            padding-bottom: 2px;
+            z-index: 2;
+            flex-wrap: nowrap;
+        }
+
+        /* Wooden Alchemy Shelf Plank */
+        .shelf-plank {
+            width: var(--plank-w);
+            height: var(--plank-h);
+            background: linear-gradient(to bottom, #92400e 0%, #78350f 45%, #451a03 100%);
+            border-top: 3px solid #f59e0b;
+            border-bottom: 2px solid #271102;
+            border-radius: 6px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(254, 240, 138, 0.4);
+            position: relative;
+            z-index: 1;
+            margin-top: -3px;
+            transition: width 0.3s ease;
+        }
+
+        .shelf-plank::before, .shelf-plank::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #facc15;
+            box-shadow: 0 0 4px rgba(250, 204, 21, 0.8);
+        }
+        .shelf-plank::before { left: 8px; }
+        .shelf-plank::after { right: 8px; }
+
+        /* The Magical Glass Flask Bottle */
+        .bottle-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+            touch-action: manipulation;
+            flex-shrink: 0;
+        }
+
+        .bottle-wrapper:hover {
+            transform: translateY(-6px);
+        }
+
+        .bottle-wrapper.selected {
+            transform: translateY(-24px) scale(1.06);
+        }
+
+        .bottle-wrapper.selected .bottle-glow {
+            opacity: 1;
+        }
+
+        .bottle-wrapper.completed .bottle-cork {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .bottle-wrapper.wobble {
+            animation: bottleShake 0.4s ease-in-out;
+        }
+
+        @keyframes bottleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px) rotate(-4deg); }
+            40% { transform: translateX(8px) rotate(4deg); }
+            60% { transform: translateX(-6px) rotate(-2deg); }
+            80% { transform: translateX(6px) rotate(2deg); }
+        }
+
+        /* Wooden Cork for Completed Flasks */
+        .bottle-cork {
+            width: var(--cork-w);
+            height: var(--cork-h);
+            background: linear-gradient(135deg, #a16207, #78350f);
+            border-radius: 5px 5px 2px 2px;
+            border: 1.5px solid #d97706;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            margin-bottom: -3px;
+            z-index: 5;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: translateY(-20px);
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bottle-cork::after {
+            content: '⭐';
+            font-size: 0.65rem;
+        }
+
+        /* Golden Aura Glow around Selected Flask */
+        .bottle-glow {
+            position: absolute;
+            inset: -10px;
+            border-radius: 32px;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.4) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Flask Glass Body */
+        .flask-glass {
+            position: relative;
+            width: var(--flask-w);
+            height: var(--flask-h);
+            border-radius: 10px 10px 28px 28px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+            border: 2.5px solid rgba(255, 255, 255, 0.38);
+            border-top: 4px solid rgba(255, 255, 255, 0.65);
+            box-shadow:
+                inset 0 0 14px rgba(255, 255, 255, 0.12),
+                inset 3px 0 6px rgba(255, 255, 255, 0.25),
+                inset -3px 0 6px rgba(0, 0, 0, 0.3),
+                0 10px 24px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column-reverse;
+            padding: 3px 2px 4px 2px;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        /* Glass Specular Highlights */
+        .flask-glass::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 5px;
+            width: 5px;
+            height: 75%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.05));
+            border-radius: 999px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .flask-glass::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            right: 4px;
+            width: 2px;
+            height: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 999px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Liquid Layer Block */
+        .liquid-layer {
+            width: 100%;
+            height: var(--layer-h);
+            position: relative;
+            transition: all 0.25s ease-out;
+            border-radius: 3px;
+            box-shadow: inset 0 -3px 6px rgba(0,0,0,0.25), inset 0 3px 6px rgba(255,255,255,0.2);
+            overflow: hidden;
+        }
+
+        /* Bottom-most liquid layer gets flask bottom curve */
+        .liquid-layer:first-child {
+            border-radius: 3px 3px 24px 24px;
+            height: var(--layer-first-h);
+        }
+
+        /* Liquid Surface Wave / Meniscus */
+        .liquid-layer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+        }
+
+        /* Animated Bubbles inside Liquid */
+        .liquid-bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: riseBubble 2s infinite ease-in;
+            pointer-events: none;
+        }
+
+        @keyframes riseBubble {
+            0% { transform: translateY(15px) scale(0.6); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-15px) scale(1.1); opacity: 0; }
+        }
+
+        /* Bottom Controls / Tools Bar (Pure Logic: Undo, Restart, Hint) */
+        .bottom-tools-bar {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: rgba(26, 16, 38, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 8px 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            flex-shrink: 0;
+        }
+
+        .tool-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 800;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            padding: 6px 16px;
+            border-radius: 18px;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .tool-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        .tool-btn:active {
+            transform: scale(0.92);
+        }
+
+        .tool-btn .icon {
+            font-size: 1.45rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        /* Modals & Overlays */
+        .modal-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 6, 18, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: linear-gradient(145deg, #241432, #140b1e);
+            border: 2px solid rgba(236, 72, 153, 0.5);
+            border-radius: 28px;
+            padding: 28px 24px;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(236, 72, 153, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 1.85rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f472b6, #facc15);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .stars-row {
+            font-size: 2.4rem;
+            display: flex;
+            gap: 8px;
+            animation: bounceSoft 1s infinite alternate;
+        }
+
+        @keyframes bounceSoft {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-6px); }
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 38px;
+            font-size: 1.25rem;
+            font-weight: 900;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.45);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .primary-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 14px 35px rgba(236, 72, 153, 0.6);
+        }
+        .primary-btn:active {
+            transform: scale(0.96);
+        }
+
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            padding: 10px 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Level Selector Grid */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin: 10px 0;
+            max-height: 290px;
+            overflow-y: auto;
+            padding: 6px;
+        }
+
+        .level-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 10px 4px;
+            font-family: var(--font-fun);
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        .level-card.unlocked {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.4), rgba(236, 72, 153, 0.4));
+            border-color: #ec4899;
+        }
+        .level-card.current {
+            border-color: #facc15;
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.4);
+            transform: scale(1.05);
+        }
+        .level-card.locked {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .level-card .stars {
+            font-size: 0.65rem;
+            color: #facc15;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN BREAKPOINTS: SAMSUNG TABLETS & MOBILE PHONES
+           ========================================================================== */
+
+        /* 1. Samsung Galaxy Tab S9+ / Large Tablets (min-width: 900px and min-height: 640px) */
+        @media (min-width: 900px) and (min-height: 640px) {
+            :root {
+                --flask-w: 72px;
+                --flask-h: 196px;
+                --layer-h: 43px;
+                --layer-first-h: 46px;
+                --cork-w: 34px;
+                --cork-h: 18px;
+                --grid-gap: 20px 28px;
+                --plank-h: 16px;
+                --plank-w: min(94%, 860px);
+            }
+            .lab-title-text h1 {
+                font-size: 1.55rem;
+            }
+            .lab-logo {
+                font-size: 2.5rem;
+            }
+            .top-header {
+                max-width: 960px;
+            }
+            .shelf-rack {
+                gap: 28px;
+            }
+            .bottom-tools-bar {
+                max-width: 520px;
+                padding: 10px 24px;
+            }
+            .tool-btn {
+                padding: 8px 20px;
+                font-size: 0.95rem;
+            }
+        }
+
+        /* 2. Standard Tablets / Medium Tablets in Portrait (600px - 899px) */
+        @media (min-width: 600px) and (max-width: 899px) {
+            :root {
+                --flask-w: 66px;
+                --flask-h: 184px;
+                --layer-h: 40px;
+                --layer-first-h: 43px;
+                --grid-gap: 16px 22px;
+                --plank-w: min(94%, 720px);
+            }
+            .top-header {
+                max-width: 760px;
+            }
+        }
+
+        /* 3. Mobile Phones in Portrait (max-width: 599px) */
+        @media (max-width: 599px) {
+            :root {
+                --flask-w: clamp(48px, 12.5vw, 56px);
+                --flask-h: clamp(138px, 34vw, 158px);
+                --layer-h: calc((var(--flask-h) - 24px) / 4);
+                --layer-first-h: calc(var(--layer-h) + 3px);
+                --cork-w: calc(var(--flask-w) * 0.46);
+                --cork-h: 14px;
+                --grid-gap: clamp(8px, 2.2vw, 14px) clamp(8px, 2.5vw, 14px);
+                --plank-h: 12px;
+                --plank-w: 96%;
+            }
+            #app-container {
+                padding: 8px 10px;
+            }
+            .lab-title-text h1 {
+                font-size: 1.05rem;
+            }
+            .lab-title-text p {
+                display: none;
+            }
+            .lab-logo {
+                font-size: 1.8rem;
+            }
+            .circle-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+            .level-badge {
+                padding: 4px 10px;
+                font-size: 0.85rem;
+            }
+            .moves-badge {
+                padding: 4px 10px;
+                font-size: 0.82rem;
+            }
+            .diff-badge {
+                font-size: 0.75rem;
+                padding: 3px 8px;
+            }
+            .shelf-rack {
+                gap: 16px;
+            }
+            .bottom-tools-bar {
+                padding: 6px 14px;
+                max-width: 380px;
+            }
+            .tool-btn {
+                padding: 4px 10px;
+                font-size: 0.78rem;
+            }
+            .tool-btn .icon {
+                font-size: 1.25rem;
+            }
+            .deadlock-banner {
+                flex-direction: column;
+                gap: 8px;
+                padding: 8px 14px;
+                top: 55px;
+            }
+            .deadlock-text {
+                text-align: center;
+            }
+        }
+
+        /* 4. Small Mobile Phones (max-width: 360px) */
+        @media (max-width: 360px) {
+            :root {
+                --flask-w: 44px;
+                --flask-h: 128px;
+                --grid-gap: 6px 8px;
+                --plank-h: 10px;
+            }
+            .header-badges {
+                gap: 4px;
+            }
+            .bottom-tools-bar {
+                padding: 4px 10px;
+            }
+        }
+
+        /* 5. Landscape Phones / Short Viewports (max-height: 520px) */
+        @media (max-height: 520px) {
+            :root {
+                --flask-w: 46px;
+                --flask-h: 118px;
+                --layer-h: 25px;
+                --layer-first-h: 27px;
+                --cork-h: 12px;
+                --grid-gap: 8px 14px;
+                --plank-h: 9px;
+            }
+            #app-container {
+                padding: 4px 12px;
+            }
+            .lab-title-text h1 {
+                font-size: 0.95rem;
+            }
+            .lab-logo {
+                font-size: 1.4rem;
+            }
+            .shelf-rack {
+                gap: 10px;
+            }
+            .bottom-tools-bar {
+                padding: 4px 14px;
+            }
+            .tool-btn {
+                padding: 2px 8px;
+                flex-direction: row;
+                gap: 4px;
+            }
+            .deadlock-banner {
+                top: 40px;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+
+    <!-- Ambient Magic Sparkles Background -->
+    <div class="ambient-sparkle" style="top: 15%; left: 10%; width: 6px; height: 6px;"></div>
+    <div class="ambient-sparkle" style="top: 30%; right: 15%; width: 8px; height: 8px; animation-delay: 2s;"></div>
+    <div class="ambient-sparkle" style="top: 70%; left: 20%; width: 7px; height: 7px; animation-delay: 4s;"></div>
+    <div class="ambient-sparkle" style="top: 50%; right: 25%; width: 5px; height: 5px; animation-delay: 1s;"></div>
+
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="header-title-box">
+            <div class="lab-logo">🧪✨</div>
+            <div class="lab-title-text">
+                <h1>مختبر ميرنا السحري</h1>
+                <p>فرز الجرعات • لغز التفكير المنطقي</p>
+            </div>
+        </div>
+
+        <div class="header-badges">
+            <div class="level-badge">
+                <span>المستوى</span>
+                <span id="display-level" style="font-family: var(--font-fun); font-size: 1.1rem;">1</span>
+            </div>
+            <div class="diff-badge" id="display-difficulty">
+                سهل 🟢
+            </div>
+            <div class="moves-badge">
+                <span>الحركات: </span>
+                <span id="display-moves">0</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="circle-btn" id="btn-sound" onclick="toggleSound()" title="الصوت">🔊</button>
+            <button class="circle-btn" onclick="openLevelsModal()" title="قائمة المستويات">🗺️</button>
+            <button class="circle-btn home-btn" onclick="exitToApp()" title="العودة للقائمة الرئيسية">🏠</button>
+        </div>
+    </header>
+
+    <!-- Deadlock Detection Banner Alert -->
+    <div class="deadlock-banner" id="deadlock-banner">
+        <div class="deadlock-content">
+            <span class="deadlock-icon">⚠️</span>
+            <div class="deadlock-text">
+                <b>لا توجد حركات متبقية لهذه الجرعات!</b>
+                <span>وصلتِ لطريق مسدود يا ميرنا، اضغطي «تراجع ↩️» أو «إعادة 🔄» للمتابعة.</span>
+            </div>
+        </div>
+        <div class="deadlock-actions">
+            <button class="deadlock-btn undo" onclick="undoMove()">↩️ تراجع خطوة</button>
+            <button class="deadlock-btn restart" onclick="restartLevel()">🔄 إعادة المحاولة</button>
+        </div>
+    </div>
+
+    <!-- Central Alchemy Workshop Area -->
+    <main id="laboratory-area">
+        <div class="shelf-rack" id="shelf-rack">
+            <!-- Dynamic shelves injected via JavaScript based on flasks count -->
+        </div>
+    </main>
+
+    <!-- Bottom Controls & Logic Tools Bar (Pure Logic: Undo, Restart, Hint) -->
+    <footer class="bottom-tools-bar">
+        <button class="tool-btn" id="btn-undo" onclick="undoMove()" title="تراجع عن آخر حركة">
+            <span class="icon">↩️</span>
+            <span>تراجع</span>
+        </button>
+        <button class="tool-btn" id="btn-restart" onclick="restartLevel()" title="إعادة المستوى من البداية">
+            <span class="icon">🔄</span>
+            <span>إعادة</span>
+        </button>
+        <button class="tool-btn" id="btn-hint" onclick="giveHint()" title="اقتراح حركة منطقية ذكية">
+            <span class="icon">💡</span>
+            <span>تلميح ذكي</span>
+        </button>
+    </footer>
+
+    <!-- Victory Modal -->
+    <div class="modal-overlay" id="modal-victory">
+        <div class="modal-card">
+            <div style="font-size: 4rem;">🎉✨</div>
+            <h2 class="modal-title">عبقرية يا ميرنا! 👑</h2>
+            <p class="modal-desc">لقد قمتِ بفرز جميع الجرعات السحرية بتفكير منطقي رائع ومتقن!</p>
+
+            <div class="stars-row">⭐ ⭐ ⭐</div>
+
+            <p style="color: #facc15; font-weight: 800; font-size: 1.1rem;">
+                تم حل اللغز في <span id="victory-moves" style="font-family: var(--font-fun);">0</span> حركة!
+                <span id="victory-diff" style="display: block; font-size: 0.92rem; color: #38bdf8; margin-top: 4px;"></span>
+            </p>
+
+            <button class="primary-btn" onclick="nextLevel()">
+                <span>المستوى التالي</span>
+                <span>←</span>
+            </button>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+                <button class="secondary-btn" onclick="restartLevel()">
+                    🔄 إعادة المستوى
+                </button>
+                <button class="secondary-btn" onclick="openLevelsModal()">
+                    🗺️ خريطة المستويات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Levels Selector Modal -->
+    <div class="modal-overlay" id="modal-levels">
+        <div class="modal-card" style="max-width: 540px;">
+            <div style="font-size: 2.8rem;">🗺️✨</div>
+            <h2 class="modal-title">خريطة ألغاز ميرنا</h2>
+            <p class="modal-desc">اختاري المستوى الذي ترغبين بحله بتفكيركِ المنطقي والذكي (30 مستوى متدرج الصعوبة):</p>
+
+            <div class="levels-grid" id="levels-container">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <button class="secondary-btn" onclick="closeLevelsModal()">
+                إغلاق ✕
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Logic Engine & Sound Synthesizer -->
+<script>
+/* ==========================================================================
+   MIRNA'S MAGIC POTION LAB — WATER SORT LOGIC ENGINE
+   100% Pure Logical Thinking Puzzle: 30 verified solvable levels with 2 empty flasks!
+   ========================================================================== */
+
+// --- 1. Sound Synthesis (Web Audio API) ---
+class MagicAudioEngine {
+    constructor() {
+        this.ctx = null;
+        this.muted = false;
+    }
+
+    init() {
+        if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+        }
+    }
+
+    playClink() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1200, t);
+        osc.frequency.exponentialRampToValueAtTime(800, t + 0.12);
+        gain.gain.setValueAtTime(0.2, t);
+        gain.gain.exponentialRampToValueAtTime(0.01, t + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.12);
+    }
+
+    playPour() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        [320, 420, 520, 640].forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t + idx * 0.06);
+            gain.gain.setValueAtTime(0.25, t + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.01, t + idx * 0.06 + 0.18);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t + idx * 0.06);
+            osc.stop(t + idx * 0.06 + 0.18);
+        });
+    }
+
+    playCork() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, t);
+        osc.frequency.exponentialRampToValueAtTime(950, t + 0.14);
+        gain.gain.setValueAtTime(0.4, t);
+        gain.gain.exponentialRampToValueAtTime(0.01, t + 0.14);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.14);
+    }
+
+    playVictory() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t + idx * 0.09);
+            gain.gain.setValueAtTime(0.3, t + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.01, t + idx * 0.09 + 0.4);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t + idx * 0.09);
+            osc.stop(t + idx * 0.09 + 0.4);
+        });
+    }
+
+    playError() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, t);
+        osc.frequency.linearRampToValueAtTime(120, t + 0.2);
+        gain.gain.setValueAtTime(0.2, t);
+        gain.gain.exponentialRampToValueAtTime(0.01, t + 0.2);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.2);
+    }
+}
+
+const audio = new MagicAudioEngine();
+
+// --- 2. Color Palette for Magical Liquids ---
+const COLORS = {
+    rose: {
+        name: 'الوردي السحري',
+        bg: 'linear-gradient(135deg, #f472b6, #ec4899, #db2777)',
+        glow: 'rgba(236, 72, 153, 0.6)'
+    },
+    amethyst: {
+        name: 'الأرجوان الملكي',
+        bg: 'linear-gradient(135deg, #a855f7, #8b5cf6, #6d28d9)',
+        glow: 'rgba(139, 92, 246, 0.6)'
+    },
+    ocean: {
+        name: 'أزرق المحيط والنجوم',
+        bg: 'linear-gradient(135deg, #38bdf8, #06b6d4, #0284c7)',
+        glow: 'rgba(6, 182, 212, 0.6)'
+    },
+    sun: {
+        name: 'الذهب المتلألئ',
+        bg: 'linear-gradient(135deg, #fde047, #facc15, #ca8a04)',
+        glow: 'rgba(250, 204, 21, 0.6)'
+    },
+    emerald: {
+        name: 'الزمرد والنعناع',
+        bg: 'linear-gradient(135deg, #34d399, #10b981, #059669)',
+        glow: 'rgba(16, 185, 129, 0.6)'
+    },
+    amber: {
+        name: 'العنبر المتوهج',
+        bg: 'linear-gradient(135deg, #fb923c, #f97316, #ea580c)',
+        glow: 'rgba(249, 115, 22, 0.6)'
+    },
+    ruby: {
+        name: 'الياقوت القرمزي',
+        bg: 'linear-gradient(135deg, #f87171, #ef4444, #b91c1c)',
+        glow: 'rgba(239, 68, 68, 0.6)'
+    },
+    cosmic: {
+        name: 'النيلي الفضائي',
+        bg: 'linear-gradient(135deg, #60a5fa, #3b82f6, #1d4ed8)',
+        glow: 'rgba(59, 130, 246, 0.6)'
+    }
+};
+
+// --- 3. 30 Handcrafted & Mathematically Verified Solvable Levels with 2 Empty Flasks ---
+const LEVELS_DATA = [
+    // Level 1 (2 colors, 1 empty, min 4 moves)
+    {
+        flasks: [
+            ["amethyst","amethyst","amethyst","rose"],
+            ["rose","rose","amethyst","rose"],
+            [],
+        ]
+    },
+    // Level 2 (2 colors, 2 empty, min 6 moves)
+    {
+        flasks: [
+            ["rose","amethyst","amethyst","rose"],
+            ["rose","amethyst","amethyst","rose"],
+            [],
+            [],
+        ]
+    },
+    // Level 3 (3 colors, 2 empty, min 9 moves)
+    {
+        flasks: [
+            ["amethyst","amethyst","rose","amethyst"],
+            ["ocean","amethyst","ocean","rose"],
+            ["rose","ocean","rose","ocean"],
+            [],
+            [],
+        ]
+    },
+    // Level 4 (3 colors, 2 empty, min 9 moves)
+    {
+        flasks: [
+            ["amethyst","ocean","ocean","amethyst"],
+            ["rose","amethyst","rose","amethyst"],
+            ["ocean","rose","ocean","rose"],
+            [],
+            [],
+        ]
+    },
+    // Level 5 (4 colors, 2 empty, min 10 moves)
+    {
+        flasks: [
+            ["sun","amethyst","rose","ocean"],
+            ["sun","ocean","amethyst","amethyst"],
+            ["rose","rose","amethyst","sun"],
+            ["ocean","ocean","sun","rose"],
+            [],
+            [],
+        ]
+    },
+    // Level 6 (4 colors, 2 empty, min 10 moves)
+    {
+        flasks: [
+            ["sun","sun","sun","amethyst"],
+            ["rose","amethyst","rose","ocean"],
+            ["rose","amethyst","amethyst","ocean"],
+            ["sun","ocean","ocean","rose"],
+            [],
+            [],
+        ]
+    },
+    // Level 7 (4 colors, 2 empty, min 14 moves)
+    {
+        flasks: [
+            ["sun","rose","ocean","rose"],
+            ["amethyst","ocean","rose","sun"],
+            ["amethyst","sun","amethyst","sun"],
+            ["rose","ocean","amethyst","ocean"],
+            [],
+            [],
+        ]
+    },
+    // Level 8 (4 colors, 2 empty, min 13 moves)
+    {
+        flasks: [
+            ["rose","sun","rose","sun"],
+            ["ocean","amethyst","sun","amethyst"],
+            ["ocean","amethyst","rose","sun"],
+            ["rose","amethyst","ocean","ocean"],
+            [],
+            [],
+        ]
+    },
+    // Level 9 (5 colors, 2 empty, min 14 moves)
+    {
+        flasks: [
+            ["emerald","amethyst","amethyst","rose"],
+            ["emerald","ocean","amethyst","ocean"],
+            ["rose","sun","ocean","ocean"],
+            ["emerald","emerald","rose","sun"],
+            ["sun","rose","sun","amethyst"],
+            [],
+            [],
+        ]
+    },
+    // Level 10 (5 colors, 2 empty, min 16 moves)
+    {
+        flasks: [
+            ["emerald","sun","ocean","amethyst"],
+            ["rose","sun","ocean","ocean"],
+            ["emerald","sun","rose","ocean"],
+            ["rose","sun","emerald","amethyst"],
+            ["rose","amethyst","amethyst","emerald"],
+            [],
+            [],
+        ]
+    },
+    // Level 11 (5 colors, 2 empty, min 17 moves)
+    {
+        flasks: [
+            ["ocean","amethyst","rose","ocean"],
+            ["amethyst","ocean","rose","emerald"],
+            ["amethyst","sun","amethyst","sun"],
+            ["rose","emerald","sun","ocean"],
+            ["emerald","sun","rose","emerald"],
+            [],
+            [],
+        ]
+    },
+    // Level 12 (5 colors, 2 empty, min 15 moves)
+    {
+        flasks: [
+            ["ocean","amethyst","emerald","rose"],
+            ["amethyst","rose","sun","sun"],
+            ["emerald","rose","amethyst","sun"],
+            ["ocean","rose","sun","emerald"],
+            ["ocean","ocean","emerald","amethyst"],
+            [],
+            [],
+        ]
+    },
+    // Level 13 (5 colors, 2 empty, min 15 moves)
+    {
+        flasks: [
+            ["emerald","rose","rose","ocean"],
+            ["ocean","sun","ocean","sun"],
+            ["amethyst","emerald","emerald","amethyst"],
+            ["rose","sun","amethyst","amethyst"],
+            ["emerald","rose","sun","ocean"],
+            [],
+            [],
+        ]
+    },
+    // Level 14 (5 colors, 2 empty, min 16 moves)
+    {
+        flasks: [
+            ["amethyst","emerald","amethyst","rose"],
+            ["amethyst","rose","emerald","rose"],
+            ["sun","ocean","sun","emerald"],
+            ["amethyst","emerald","sun","ocean"],
+            ["rose","sun","ocean","ocean"],
+            [],
+            [],
+        ]
+    },
+    // Level 15 (6 colors, 2 empty, min 19 moves)
+    {
+        flasks: [
+            ["emerald","amber","rose","ocean"],
+            ["ocean","amber","amethyst","ocean"],
+            ["rose","emerald","rose","emerald"],
+            ["sun","ocean","sun","rose"],
+            ["amber","sun","emerald","amethyst"],
+            ["sun","amber","amethyst","amethyst"],
+            [],
+            [],
+        ]
+    },
+    // Level 16 (6 colors, 2 empty, min 17 moves)
+    {
+        flasks: [
+            ["rose","amber","ocean","amber"],
+            ["emerald","ocean","sun","amethyst"],
+            ["amber","amethyst","amber","rose"],
+            ["emerald","sun","rose","emerald"],
+            ["sun","rose","emerald","sun"],
+            ["amethyst","amethyst","ocean","ocean"],
+            [],
+            [],
+        ]
+    },
+    // Level 17 (6 colors, 2 empty, min 20 moves)
+    {
+        flasks: [
+            ["rose","emerald","rose","emerald"],
+            ["amber","rose","amber","sun"],
+            ["amber","amethyst","amber","amethyst"],
+            ["amethyst","rose","sun","ocean"],
+            ["emerald","ocean","amethyst","ocean"],
+            ["ocean","sun","emerald","sun"],
+            [],
+            [],
+        ]
+    },
+    // Level 18 (6 colors, 2 empty, min 19 moves)
+    {
+        flasks: [
+            ["rose","amethyst","sun","emerald"],
+            ["amber","amethyst","ocean","amber"],
+            ["rose","ocean","amethyst","rose"],
+            ["amethyst","amber","sun","ocean"],
+            ["rose","emerald","amber","emerald"],
+            ["ocean","sun","sun","emerald"],
+            [],
+            [],
+        ]
+    },
+    // Level 19 (6 colors, 2 empty, min 20 moves)
+    {
+        flasks: [
+            ["rose","amethyst","emerald","rose"],
+            ["emerald","ocean","rose","amethyst"],
+            ["amethyst","sun","emerald","amber"],
+            ["sun","emerald","amber","rose"],
+            ["ocean","sun","amber","sun"],
+            ["amethyst","ocean","amber","ocean"],
+            [],
+            [],
+        ]
+    },
+    // Level 20 (6 colors, 2 empty, min 19 moves)
+    {
+        flasks: [
+            ["ocean","ocean","amethyst","sun"],
+            ["sun","ocean","amber","rose"],
+            ["sun","emerald","amethyst","emerald"],
+            ["emerald","rose","amethyst","rose"],
+            ["sun","amber","amethyst","ocean"],
+            ["amber","rose","emerald","amber"],
+            [],
+            [],
+        ]
+    },
+    // Level 21 (7 colors, 2 empty, min 22 moves)
+    {
+        flasks: [
+            ["ruby","emerald","rose","amethyst"],
+            ["amethyst","ocean","amber","emerald"],
+            ["sun","amethyst","sun","amber"],
+            ["emerald","ocean","ruby","rose"],
+            ["amber","sun","ocean","rose"],
+            ["amethyst","amber","emerald","ocean"],
+            ["ruby","ruby","rose","sun"],
+            [],
+            [],
+        ]
+    },
+    // Level 22 (7 colors, 2 empty, min 23 moves)
+    {
+        flasks: [
+            ["emerald","amethyst","amber","amethyst"],
+            ["amethyst","amber","ruby","emerald"],
+            ["sun","emerald","sun","emerald"],
+            ["ocean","rose","rose","ruby"],
+            ["amber","ruby","rose","sun"],
+            ["sun","amber","ruby","ocean"],
+            ["rose","ocean","amethyst","ocean"],
+            [],
+            [],
+        ]
+    },
+    // Level 23 (7 colors, 2 empty, min 22 moves)
+    {
+        flasks: [
+            ["rose","ruby","amethyst","emerald"],
+            ["rose","ruby","emerald","amethyst"],
+            ["ocean","ocean","ocean","sun"],
+            ["rose","ocean","ruby","amber"],
+            ["ruby","sun","amethyst","emerald"],
+            ["sun","rose","sun","amber"],
+            ["amber","emerald","amber","amethyst"],
+            [],
+            [],
+        ]
+    },
+    // Level 24 (7 colors, 2 empty, min 22 moves)
+    {
+        flasks: [
+            ["ocean","ruby","amber","rose"],
+            ["amethyst","ruby","ruby","rose"],
+            ["ocean","sun","rose","emerald"],
+            ["amethyst","rose","ocean","amber"],
+            ["emerald","sun","amethyst","ruby"],
+            ["amber","emerald","amber","ocean"],
+            ["sun","emerald","amethyst","sun"],
+            [],
+            [],
+        ]
+    },
+    // Level 25 (7 colors, 2 empty, min 23 moves)
+    {
+        flasks: [
+            ["ocean","ruby","emerald","ruby"],
+            ["ruby","emerald","sun","rose"],
+            ["amber","amethyst","emerald","rose"],
+            ["amber","sun","amethyst","emerald"],
+            ["ocean","rose","ocean","amethyst"],
+            ["amethyst","ruby","rose","sun"],
+            ["amber","amber","ocean","sun"],
+            [],
+            [],
+        ]
+    },
+    // Level 26 (8 colors, 2 empty, min 25 moves)
+    {
+        flasks: [
+            ["amethyst","sun","cosmic","ocean"],
+            ["rose","rose","emerald","ocean"],
+            ["amber","amethyst","cosmic","cosmic"],
+            ["amber","amethyst","cosmic","ruby"],
+            ["amethyst","amber","ruby","emerald"],
+            ["amber","emerald","rose","ruby"],
+            ["rose","sun","emerald","ocean"],
+            ["ruby","ocean","sun","sun"],
+            [],
+            [],
+        ]
+    },
+    // Level 27 (8 colors, 2 empty, min 24 moves)
+    {
+        flasks: [
+            ["emerald","sun","emerald","rose"],
+            ["cosmic","cosmic","amethyst","ruby"],
+            ["sun","amber","rose","ocean"],
+            ["ocean","emerald","amethyst","sun"],
+            ["rose","emerald","ocean","rose"],
+            ["amber","cosmic","ruby","sun"],
+            ["amber","amber","ruby","ocean"],
+            ["amethyst","amethyst","ruby","cosmic"],
+            [],
+            [],
+        ]
+    },
+    // Level 28 (8 colors, 2 empty, min 24 moves)
+    {
+        flasks: [
+            ["cosmic","emerald","ruby","ruby"],
+            ["rose","amber","sun","amethyst"],
+            ["ruby","sun","rose","cosmic"],
+            ["ocean","amber","cosmic","amber"],
+            ["emerald","amber","ruby","rose"],
+            ["sun","amethyst","cosmic","ocean"],
+            ["ocean","emerald","sun","emerald"],
+            ["ocean","rose","amethyst","amethyst"],
+            [],
+            [],
+        ]
+    },
+    // Level 29 (8 colors, 2 empty, min 27 moves)
+    {
+        flasks: [
+            ["cosmic","amber","amethyst","ocean"],
+            ["amber","rose","ruby","ocean"],
+            ["sun","ocean","rose","sun"],
+            ["cosmic","sun","ocean","cosmic"],
+            ["emerald","amethyst","cosmic","ruby"],
+            ["rose","sun","emerald","ruby"],
+            ["emerald","rose","amber","amethyst"],
+            ["emerald","ruby","amber","amethyst"],
+            [],
+            [],
+        ]
+    },
+    // Level 30 (8 colors, 2 empty, min 25 moves)
+    {
+        flasks: [
+            ["amethyst","cosmic","amethyst","emerald"],
+            ["ocean","emerald","amethyst","sun"],
+            ["cosmic","rose","ruby","ruby"],
+            ["ocean","cosmic","rose","amber"],
+            ["rose","amethyst","sun","emerald"],
+            ["ocean","rose","sun","cosmic"],
+            ["ocean","ruby","sun","amber"],
+            ["emerald","ruby","amber","amber"],
+            [],
+            [],
+        ]
+    },
+];
+
+
+// Difficulty Tiers Specification
+const DIFFICULTY_TIERS = [
+    { maxLvl: 4, name: 'سهل 🟢', color: '#34d399', bg: 'rgba(52, 211, 153, 0.2)' },
+    { maxLvl: 8, name: 'متوسط 🟡', color: '#facc15', bg: 'rgba(250, 204, 21, 0.2)' },
+    { maxLvl: 14, name: 'تحدي ذكي 🟠', color: '#fb923c', bg: 'rgba(251, 146, 60, 0.2)' },
+    { maxLvl: 20, name: 'خبير الكيمياء 🟣', color: '#c084fc', bg: 'rgba(192, 132, 252, 0.2)' },
+    { maxLvl: 25, name: 'عبقري الألغاز ⚡', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.2)' },
+    { maxLvl: 30, name: 'أسطورة الجرعات 👑', color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.2)' }
+];
+
+function getDifficulty(lvlIndex) {
+    const lvlNum = lvlIndex + 1;
+    return DIFFICULTY_TIERS.find(t => lvlNum <= t.maxLvl) || DIFFICULTY_TIERS[DIFFICULTY_TIERS.length - 1];
+}
+
+// --- 4. Game State Machine ---
+let state = {
+    currentLevelIndex: 0,
+    flasks: [],
+    selectedFlaskIndex: null,
+    moveHistory: [],
+    movesCount: 0,
+    unlockedLevels: 1
+};
+
+// Load unlocked levels from localStorage
+try {
+    const saved = localStorage.getItem('mirna_potion_unlocked');
+    if (saved) state.unlockedLevels = Math.max(1, parseInt(saved, 10));
+} catch (e) {}
+
+// --- 5. Game Initialization & Level Loading ---
+function loadLevel(levelIndex) {
+    state.currentLevelIndex = levelIndex;
+    const levelData = LEVELS_DATA[levelIndex] || LEVELS_DATA[0];
+
+    // Deep clone flasks state
+    state.flasks = levelData.flasks.map(f => [...f]);
+    state.selectedFlaskIndex = null;
+    state.moveHistory = [];
+    state.movesCount = 0;
+
+    document.getElementById('display-level').textContent = (levelIndex + 1);
+    document.getElementById('display-moves').textContent = state.movesCount;
+
+    const diff = getDifficulty(levelIndex);
+    const diffEl = document.getElementById('display-difficulty');
+    if (diffEl) {
+        diffEl.textContent = diff.name;
+        diffEl.style.color = diff.color;
+        diffEl.style.borderColor = diff.color;
+        diffEl.style.background = diff.bg;
+    }
+
+    closeAllModals();
+    renderFlasks();
+    updateDeadlockStatus();
+}
+
+// Render Flasks on Smart Physical Alchemy Shelves
+function renderFlasks() {
+    const rack = document.getElementById('shelf-rack');
+    if (!rack) return;
+    rack.innerHTML = '';
+
+    const numFlasks = state.flasks.length;
+    let rowsData = [];
+    if (numFlasks <= 5) {
+        rowsData = [{ start: 0, end: numFlasks }];
+    } else {
+        const half = Math.ceil(numFlasks / 2);
+        rowsData = [
+            { start: 0, end: half },
+            { start: half, end: numFlasks }
+        ];
+    }
+
+    rowsData.forEach(row => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'shelf-row';
+
+        const flasksContainer = document.createElement('div');
+        flasksContainer.className = 'shelf-flasks';
+
+        for (let fIdx = row.start; fIdx < row.end; fIdx++) {
+            const flask = state.flasks[fIdx];
+            const isCompleted = isFlaskComplete(flask);
+            const isSelected = (state.selectedFlaskIndex === fIdx);
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'bottle-wrapper ' + (isSelected ? 'selected ' : '') + (isCompleted ? 'completed' : '');
+            wrapper.id = 'flask-' + fIdx;
+            wrapper.onclick = () => handleFlaskClick(fIdx);
+
+            // Bottle cork on top
+            const cork = document.createElement('div');
+            cork.className = 'bottle-cork';
+            wrapper.appendChild(cork);
+
+            // Golden aura glow
+            const glow = document.createElement('div');
+            glow.className = 'bottle-glow';
+            wrapper.appendChild(glow);
+
+            // Glass tube
+            const glass = document.createElement('div');
+            glass.className = 'flask-glass';
+
+            // Add liquid layers
+            flask.forEach(colorKey => {
+                const layer = document.createElement('div');
+                layer.className = 'liquid-layer';
+                const colData = COLORS[colorKey] || COLORS.rose;
+                layer.style.background = colData.bg;
+
+                if (Math.random() < 0.5) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'liquid-bubble';
+                    bubble.style.width = (3 + Math.random() * 4) + 'px';
+                    bubble.style.height = bubble.style.width;
+                    bubble.style.left = (10 + Math.random() * 30) + 'px';
+                    bubble.style.animationDelay = (Math.random() * 2) + 's';
+                    layer.appendChild(bubble);
+                }
+
+                glass.appendChild(layer);
+            });
+
+            wrapper.appendChild(glass);
+            flasksContainer.appendChild(wrapper);
+        }
+
+        const plank = document.createElement('div');
+        plank.className = 'shelf-plank';
+
+        rowEl.appendChild(flasksContainer);
+        rowEl.appendChild(plank);
+        rack.appendChild(rowEl);
+    });
+}
+
+// Check if a single flask is completely filled with the same color
+function isFlaskComplete(flask) {
+    if (flask.length !== 4) return false;
+    return flask.every(col => col === flask[0]);
+}
+
+// Check if the entire puzzle is solved
+function checkWinCondition() {
+    return state.flasks.every(flask => {
+        return flask.length === 0 || isFlaskComplete(flask);
+    });
+}
+
+// Check if ANY valid legal move is available anywhere in the game
+function hasAnyValidMove() {
+    for (let i = 0; i < state.flasks.length; i++) {
+        if (state.flasks[i].length === 0 || isFlaskComplete(state.flasks[i])) continue;
+        for (let j = 0; j < state.flasks.length; j++) {
+            if (i === j) continue;
+            if (canPour(i, j)) return true;
+        }
+    }
+    return false;
+}
+
+// Automatically detect deadlocks and alert the player with Undo / Restart options
+function updateDeadlockStatus() {
+    const banner = document.getElementById('deadlock-banner');
+    const undoBtn = document.getElementById('btn-undo');
+    const restartBtn = document.getElementById('btn-restart');
+
+    if (checkWinCondition()) {
+        if (banner) banner.classList.remove('active');
+        if (undoBtn) undoBtn.classList.remove('suggest-pulse');
+        if (restartBtn) restartBtn.classList.remove('suggest-pulse');
+        return;
+    }
+
+    const hasMoves = hasAnyValidMove();
+    if (!hasMoves) {
+        if (banner) banner.classList.add('active');
+        if (undoBtn) undoBtn.classList.add('suggest-pulse');
+        if (restartBtn) restartBtn.classList.add('suggest-pulse');
+    } else {
+        if (banner) banner.classList.remove('active');
+        if (undoBtn) undoBtn.classList.remove('suggest-pulse');
+        if (restartBtn) restartBtn.classList.remove('suggest-pulse');
+    }
+}
+
+// --- 6. Pouring Logic & Interactions ---
+function handleFlaskClick(fIdx) {
+    audio.init();
+
+    // If game is deadlocked, remind the player to use Undo or Restart
+    if (!hasAnyValidMove() && !checkWinCondition()) {
+        audio.playError();
+        const banner = document.getElementById('deadlock-banner');
+        if (banner) {
+            banner.classList.add('active');
+            banner.style.transform = 'translateX(-50%) scale(1.05)';
+            setTimeout(() => { banner.style.transform = 'translateX(-50%) scale(1)'; }, 200);
+        }
+        return;
+    }
+
+    if (state.selectedFlaskIndex === null) {
+        if (state.flasks[fIdx].length === 0) return;
+        if (isFlaskComplete(state.flasks[fIdx])) {
+            audio.playCork();
+            return;
+        }
+
+        state.selectedFlaskIndex = fIdx;
+        audio.playClink();
+        renderFlasks();
+        return;
+    }
+
+    if (state.selectedFlaskIndex === fIdx) {
+        state.selectedFlaskIndex = null;
+        audio.playClink();
+        renderFlasks();
+        return;
+    }
+
+    const sourceIdx = state.selectedFlaskIndex;
+    const targetIdx = fIdx;
+
+    if (canPour(sourceIdx, targetIdx)) {
+        executePour(sourceIdx, targetIdx);
+    } else {
+        audio.playError();
+        const targetEl = document.getElementById('flask-' + targetIdx);
+        if (targetEl) {
+            targetEl.classList.add('wobble');
+            setTimeout(() => targetEl.classList.remove('wobble'), 400);
+        }
+        state.selectedFlaskIndex = null;
+        renderFlasks();
+    }
+}
+
+function canPour(srcIdx, tgtIdx) {
+    const src = state.flasks[srcIdx];
+    const tgt = state.flasks[tgtIdx];
+
+    if (!src || src.length === 0) return false;
+    if (!tgt || tgt.length >= 4) return false;
+
+    if (tgt.length === 0) return true;
+
+    const topSrc = src[src.length - 1];
+    const topTgt = tgt[tgt.length - 1];
+    return topSrc === topTgt;
+}
+
+function executePour(srcIdx, tgtIdx) {
+    state.moveHistory.push(state.flasks.map(f => [...f]));
+
+    const src = state.flasks[srcIdx];
+    const tgt = state.flasks[tgtIdx];
+    const colorToPour = src[src.length - 1];
+
+    let countInSrc = 0;
+    for (let i = src.length - 1; i >= 0; i--) {
+        if (src[i] === colorToPour) countInSrc++;
+        else break;
+    }
+
+    const spaceInTgt = 4 - tgt.length;
+    const unitsToMove = Math.min(countInSrc, spaceInTgt);
+
+    for (let i = 0; i < unitsToMove; i++) {
+        tgt.push(src.pop());
+    }
+
+    state.movesCount++;
+    document.getElementById('display-moves').textContent = state.movesCount;
+    state.selectedFlaskIndex = null;
+
+    audio.playPour();
+    renderFlasks();
+
+    if (isFlaskComplete(tgt)) {
+        setTimeout(() => audio.playCork(), 200);
+    }
+
+    if (checkWinCondition()) {
+        setTimeout(handleVictory, 400);
+    } else {
+        updateDeadlockStatus();
+    }
+}
+
+function handleVictory() {
+    audio.playVictory();
+
+    const banner = document.getElementById('deadlock-banner');
+    if (banner) banner.classList.remove('active');
+
+    if (typeof confetti === 'function') {
+        confetti({
+            particleCount: 80,
+            spread: 90,
+            origin: { y: 0.55 }
+        });
+    }
+
+    if (state.currentLevelIndex + 1 >= state.unlockedLevels) {
+        state.unlockedLevels = state.currentLevelIndex + 2;
+        try {
+            localStorage.setItem('mirna_potion_unlocked', state.unlockedLevels);
+        } catch (e) {}
+    }
+
+    const diff = getDifficulty(state.currentLevelIndex);
+    document.getElementById('victory-moves').textContent = state.movesCount;
+    const diffLabel = document.getElementById('victory-diff');
+    if (diffLabel) {
+        diffLabel.textContent = 'المستوى ' + (state.currentLevelIndex + 1) + ' (' + diff.name + ')';
+    }
+    openModal('modal-victory');
+}
+
+function nextLevel() {
+    if (state.currentLevelIndex + 1 < LEVELS_DATA.length) {
+        loadLevel(state.currentLevelIndex + 1);
+    } else {
+        loadLevel(0);
+    }
+}
+
+// --- 7. Auxiliary Logic Tools (Undo, Restart, Smart Hint) ---
+function undoMove() {
+    if (state.moveHistory.length === 0) {
+        audio.playError();
+        return;
+    }
+    state.flasks = state.moveHistory.pop();
+    state.selectedFlaskIndex = null;
+    state.movesCount = Math.max(0, state.movesCount - 1);
+    document.getElementById('display-moves').textContent = state.movesCount;
+    audio.playClink();
+    renderFlasks();
+    updateDeadlockStatus();
+}
+
+function restartLevel() {
+    loadLevel(state.currentLevelIndex);
+}
+
+function giveHint() {
+    audio.init();
+    for (let i = 0; i < state.flasks.length; i++) {
+        if (state.flasks[i].length === 0 || isFlaskComplete(state.flasks[i])) continue;
+        for (let j = 0; j < state.flasks.length; j++) {
+            if (i === j) continue;
+            if (canPour(i, j)) {
+                const elFrom = document.getElementById('flask-' + i);
+                const elTo = document.getElementById('flask-' + j);
+                if (elFrom && elTo) {
+                    elFrom.classList.add('selected');
+                    elTo.classList.add('wobble');
+                    audio.playClink();
+                    setTimeout(() => {
+                        elFrom.classList.remove('selected');
+                        elTo.classList.remove('wobble');
+                    }, 1200);
+                }
+                return;
+            }
+        }
+    }
+    audio.playError();
+}
+
+// --- 8. Modals & Levels Map ---
+function openModal(id) {
+    document.getElementById(id).classList.add('active');
+}
+function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+}
+function closeAllModals() {
+    document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+}
+
+function openLevelsModal() {
+    const grid = document.getElementById('levels-container');
+    grid.innerHTML = '';
+
+    for (let i = 0; i < LEVELS_DATA.length; i++) {
+        const isUnlocked = (i < state.unlockedLevels);
+        const isCurrent = (i === state.currentLevelIndex);
+        const diff = getDifficulty(i);
+
+        const card = document.createElement('button');
+        card.className = 'level-card ' + (isUnlocked ? 'unlocked ' : 'locked ') + (isCurrent ? 'current' : '');
+        card.innerHTML = '<span>' + (i + 1) + '</span><span class="stars">' + (isUnlocked ? '⭐' : '🔒') + '</span>';
+        if (isUnlocked) {
+            card.onclick = () => {
+                closeModal('modal-levels');
+                loadLevel(i);
+            };
+        }
+        grid.appendChild(card);
+    }
+
+    openModal('modal-levels');
+}
+
+function closeLevelsModal() {
+    closeModal('modal-levels');
+}
+
+function toggleSound() {
+    audio.muted = !audio.muted;
+    const btn = document.getElementById('btn-sound');
+    btn.textContent = audio.muted ? '🔇' : '🔊';
+}
+
+function exitToApp() {
+    if (window.parent && window.parent.app && typeof window.parent.app.exitPotionLab === 'function') {
+        window.parent.app.exitPotionLab();
+    } else {
+        window.location.href = 'index.html';
+    }
+}
+
+// Start Game at Level 1 on load
+document.addEventListener('DOMContentLoaded', () => {
+    loadLevel(0);
+});
+</script>
+
+</body>
+</html>

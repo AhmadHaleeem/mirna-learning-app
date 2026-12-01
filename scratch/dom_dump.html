@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق ميرنا للغة العربية</title>
+    <meta name="description" content="تطبيق ميرنا التعليمي - تعلم العربية والرياضيات والدين بطريقة ممتعة وتفاعلية للأطفال">
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+
+    <!-- Confetti JS -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/math.css">
+    <link rel="stylesheet" href="css/islamic.css">
+    <link rel="stylesheet" href="css/clock.css">
+    <link rel="stylesheet" href="css/mirnasShop.css">
+    <link rel="stylesheet" href="css/magicBoard.css">
+    <link rel="stylesheet" href="css/magicMosaic.css">
+    <link rel="stylesheet" href="css/shapeBuilder.css">
+    <link rel="stylesheet" href="css/fallingWords.css">
+    <link rel="stylesheet" href="css/spotlightReader.css">
+    <link rel="stylesheet" href="css/mathGames.css">
+    <link rel="stylesheet" href="css/wordHunt.css">
+    <link rel="stylesheet" href="css/spelling.css">
+    <link rel="stylesheet" href="css/reading.css">
+    <link rel="stylesheet" href="css/grammar.css">
+    <link rel="stylesheet" href="css/listeningQuiz.css">
+    <link rel="stylesheet" href="css/speedReading.css">
+    <link rel="stylesheet" href="css/dictation.css">
+    <link rel="stylesheet" href="css/quranDictation.css">
+    <link rel="stylesheet" href="css/pluralsGame.css">
+    <link rel="stylesheet" href="css/prophetStory.css">
+    <link rel="stylesheet" href="css/verticalMath.css">
+</head>
+
+<body>
+    <!-- Floating particles background -->
+    <div class="particles-container" aria-hidden="true"><div class="particle" style="left: 74.1391%; animation-duration: 17.9213s; animation-delay: 10.4194s; font-size: 0.863146rem; opacity: 0.313435;">🦋</div><div class="particle" style="left: 16.9318%; animation-duration: 18.1387s; animation-delay: 8.33883s; font-size: 1.96895rem; opacity: 0.251341;">💎</div><div class="particle" style="left: 93.6172%; animation-duration: 13.8242s; animation-delay: 9.03445s; font-size: 1.53298rem; opacity: 0.256154;">⭐</div><div class="particle" style="left: 10.2122%; animation-duration: 21.4863s; animation-delay: 8.01215s; font-size: 1.09876rem; opacity: 0.169798;">🎈</div><div class="particle" style="left: 86.1683%; animation-duration: 11.5936s; animation-delay: 6.93204s; font-size: 1.61327rem; opacity: 0.344738;">🦋</div><div class="particle" style="left: 40.3193%; animation-duration: 11.4059s; animation-delay: 6.54854s; font-size: 1.70208rem; opacity: 0.343437;">🎈</div><div class="particle" style="left: 23.2076%; animation-duration: 17.617s; animation-delay: 10.0036s; font-size: 1.25785rem; opacity: 0.188285;">💎</div><div class="particle" style="left: 38.983%; animation-duration: 16.6357s; animation-delay: 2.08055s; font-size: 1.21989rem; opacity: 0.337437;">🌟</div><div class="particle" style="left: 3.54576%; animation-duration: 13.6384s; animation-delay: 9.10092s; font-size: 1.59277rem; opacity: 0.396947;">💫</div><div class="particle" style="left: 6.12529%; animation-duration: 10.8258s; animation-delay: 11.5419s; font-size: 1.68748rem; opacity: 0.222223;">🦋</div><div class="particle" style="left: 78.2801%; animation-duration: 15.7024s; animation-delay: 3.32627s; font-size: 1.88756rem; opacity: 0.21667;">🎈</div><div class="particle" style="left: 49.1106%; animation-duration: 13.5115s; animation-delay: 5.25309s; font-size: 1.19702rem; opacity: 0.281234;">🦋</div><div class="particle" style="left: 3.69686%; animation-duration: 14.3929s; animation-delay: 5.91107s; font-size: 1.68124rem; opacity: 0.352579;">🎈</div><div class="particle" style="left: 17.6035%; animation-duration: 17.3564s; animation-delay: 6.37557s; font-size: 1.1644rem; opacity: 0.26572;">🦋</div><div class="particle" style="left: 14.2842%; animation-duration: 14.3089s; animation-delay: 8.25245s; font-size: 1.20825rem; opacity: 0.223056;">🌸</div><div class="particle" style="left: 31.9635%; animation-duration: 9.95837s; animation-delay: 7.57201s; font-size: 1.72095rem; opacity: 0.196951;">💫</div><div class="particle" style="left: 15.6942%; animation-duration: 11.7393s; animation-delay: 4.43106s; font-size: 1.69201rem; opacity: 0.257908;">✨</div><div class="particle" style="left: 61.6821%; animation-duration: 19.8019s; animation-delay: 9.61622s; font-size: 1.67033rem; opacity: 0.260906;">⭐</div></div>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Audio Elements -->
+    <audio id="bg-music" loop=""></audio>
+    <audio id="correct-sound">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="wrong-sound">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2997/2997-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Dashboard Overlay -->
+    <div id="dashboard-overlay" class="dashboard-overlay hidden" role="dialog" aria-modal="true" aria-label="لوحة التقدم">
+        <div class="dashboard-panel">
+            <button id="dashboard-close" class="dashboard-close-btn" aria-label="إغلاق">✕</button>
+            <h2 class="dashboard-title">📊 لوحة التقدم</h2>
+
+            <div class="db-stats-grid">
+                <div class="db-stat-card">
+                    <div class="db-stat-icon">⭐</div>
+                    <div class="db-stat-value" id="db-stars">0</div>
+                    <div class="db-stat-label">إجمالي النجوم</div>
+                </div>
+                <div class="db-stat-card">
+                    <div class="db-stat-icon">🎯</div>
+                    <div class="db-stat-value" id="db-level">1</div>
+                    <div class="db-stat-label">المستوى الحالي</div>
+                </div>
+                <div class="db-stat-card">
+                    <div class="db-stat-icon">🔥</div>
+                    <div class="db-stat-value" id="db-streak">0</div>
+                    <div class="db-stat-label">يوم متتالي</div>
+                </div>
+                <div class="db-stat-card">
+                    <div class="db-stat-icon">⚡</div>
+                    <div class="db-stat-value" id="db-xp">0</div>
+                    <div class="db-stat-label">إجمالي XP</div>
+                </div>
+            </div>
+
+            <div class="db-xp-section">
+                <div class="db-xp-label">تقدم المستوى</div>
+                <div class="db-xp-track">
+                    <div class="db-xp-fill" id="db-xp-bar"></div>
+                </div>
+            </div>
+
+            <h3 class="db-ach-title">🏆 الإنجازات</h3>
+            <div class="db-achievements" id="db-achievements">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header / Progress Bar -->
+        <header class="top-bar">
+            <div class="user-info">
+                <div class="avatar-ring">
+                    <div class="avatar" id="avatar">👧🏽</div>
+                </div>
+                <div class="greeting">
+                    <h1 id="greeting-text">☀️ صباح الخير يا ميرنا!</h1>
+                    <div class="level-info">المستوى: <span id="level-display">1</span></div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div id="streak-badge" class="streak-badge">
+                    🔥 <span id="streak-display">1</span>
+                </div>
+                <div class="stars-container">
+                    ⭐ <span id="stars-display">0</span>
+                </div>
+                <button id="dashboard-btn" class="icon-btn" aria-label="لوحة التقدم" title="لوحة التقدم">📊</button>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="xp-bar" style="width: 0%;"></div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+
+            <!-- Welcome View (First Run) -->
+            <section id="view-welcome" class="view hidden" style="text-align: center;">
+                <div class="welcome-card">
+                    <div class="welcome-emoji-anim">🌟</div>
+                    <h2 class="section-title" style="margin-bottom: 10px;">أهلاً بكِ في عالم ميرنا! ✨</h2>
+                    <p style="font-size: 1.3rem; color: #636e72; margin-bottom: 25px;">ما هو اسمكِ الجميل؟</p>
+                    <input type="text" id="player-name-input" placeholder="اكتبي اسمكِ هنا..." class="name-input" autocomplete="off">
+
+                    <div class="avatar-picker">
+                        <p style="font-size: 1.1rem; color: #888; margin-bottom: 12px;">اختاري شخصيتكِ:</p>
+                        <div class="avatar-picker-grid">
+                            <div class="avatar-picker-option selected">👧🏽</div>
+                            <div class="avatar-picker-option">👩🏽‍🎓</div>
+                            <div class="avatar-picker-option">🦸🏽‍♀️</div>
+                            <div class="avatar-picker-option">🧚🏽‍♀️</div>
+                            <div class="avatar-picker-option">👸🏽</div>
+                            <div class="avatar-picker-option">🦊</div>
+                            <div class="avatar-picker-option">🐱</div>
+                            <div class="avatar-picker-option">🌸</div>
+                        </div>
+                    </div>
+
+                    <br>
+                    <button class="primary-btn" onclick="app.saveNameAndStart()" style="margin-top: 20px; font-size: 1.5rem;">هيا نبدأ! 🚀</button>
+                </div>
+            </section>
+
+            <!-- Category Selection Menu -->
+            <section id="view-home" class="view hidden">
+                <h2 class="section-title">ماذا تريدين أن تتعلمي اليوم؟ 📚</h2>
+
+                <!-- Continue Banner -->
+                <div id="continue-banner" class="continue-banner hidden">
+                    <div class="continue-inner">
+                        <span class="continue-icon" id="continue-game-icon">🎮</span>
+                        <div class="continue-text">
+                            <div class="continue-label">استمري من حيث توقفتِ</div>
+                            <div class="continue-game" id="continue-game-name">اللعبة</div>
+                        </div>
+                        <div class="continue-arrow">← استمري</div>
+                    </div>
+                </div>
+
+                <!-- Daily Challenge Card -->
+                <div id="daily-challenge-card" class="daily-challenge-card">
+                    <div class="dc-badge">تحدي اليوم ⚡</div>
+                    <div class="dc-icon" id="dc-game-icon">⏰</div>
+                    <div class="dc-game-name" id="dc-game-name">تعلم الساعة</div>
+                    <div class="dc-status dc-active" id="dc-status">مكافأة ×٢ ⚡</div>
+                </div>
+
+                <div class="games-grid">
+                    <button class="game-card spelling-card" onclick="app.loadCategoryMap('spelling')">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">🔤</div>
+                        <h3>تحدي الإملاء</h3>
+                        <p>هيا نكتب الكلمات التي نسمعها!</p>
+                    </button>
+                    <button class="game-card grammar-card" onclick="app.loadCategoryMap('grammar')">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">🧩</div>
+                        <h3>لعبة الجمل</h3>
+                        <p>رتبي الكلمات لتكوين جملة مفيدة.</p>
+                    </button>
+                    <button class="game-card reading-card" onclick="app.loadCategoryMap('reading')">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">🎤</div>
+                        <h3>تحدي قراءة الجمل</h3>
+                        <p>اقرئي الجمل بصوتكِ الجميل!</p>
+                    </button>
+                    <button class="game-card reading-word-card" onclick="app.loadCategoryMap('readingWord')">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">⭐</div>
+                        <h3>تحدي قراءة الكلمات</h3>
+                        <p>اقرئي كلمة واحدة بشكل صحيح!</p>
+                    </button>
+                    <button class="game-card falling-words-card" onclick="app.loadCategoryMap('fallingWords')">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">🌧️</div>
+                        <h3>الكلمات المتساقطة</h3>
+                        <p>التقطي الكلمة الصحيحة قبل أن تسقط!</p>
+                    </button>
+                    <button class="game-card math-worlds-card" onclick="app.loadMathMap()">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">🧮</div>
+                        <h3>عوالم الرياضيات</h3>
+                        <p>الأرقام والجمع الرأسي (SplashMath) والمزيد!</p>
+                    </button>
+                    <button class="game-card" style="background: linear-gradient(135deg, #8e44ad, #9b59b6); border-color: #8e44ad;" onclick="app.startIslamicQuiz()">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">🕌</div>
+                        <h3 style="color: white;">رحلة ميرنا الإيمانية</h3>
+                        <p style="color: rgba(255,255,255,0.9);">تعلمي دينكِ بحب ومرح!</p>
+                    </button>
+                    <button class="game-card clock-card" style="background: linear-gradient(135deg, #ff9a9e, #fecfef); border-color: #ff9a9e;" onclick="app.startClockGame()">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">⏰</div>
+                        <h3 style="color: #d63031;">تعلم الساعة</h3>
+                        <p style="color: #d63031;">هيا نتعلم قراءة الوقت!</p>
+                    </button>
+                    <button class="game-card shop-card" style="background: linear-gradient(135deg, #fdf6e3, #faedcd); border-color: #d4a373;" onclick="app.startMirnasShop()">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">🛒</div>
+                        <h3 style="color: #d35400;">دُكّان ميرنا</h3>
+                        <p style="color: #d35400;">هيا نبيع ونشتري!</p>
+                    </button>
+                    <button class="game-card board-card" style="background: linear-gradient(135deg, #f8f9fa, #e1e4e8); border-color: #9b59b6;" onclick="app.startMagicBoard()">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">🖍️</div>
+                        <h3 style="color: #8e44ad;">السبورة السحرية</h3>
+                        <p style="color: #8e44ad;">هيا نكتب بخط جميل!</p>
+                    </button>
+                    <button class="game-card mosaic-card" style="background: linear-gradient(135deg, #d4fc79, #96e6a1); border-color: #2ecc71;" onclick="app.startMagicMosaic()">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">🧩</div>
+                        <h3 style="color: #27ae60;">الفسيفساء السحرية</h3>
+                        <p style="color: #27ae60;">طابقي القطع لكشف الصورة!</p>
+                    </button>
+                    <button class="game-card builder-card" style="background: linear-gradient(135deg, #fbc2eb, #a6c1ee); border-color: #8e44ad;" onclick="app.startShapeBuilder()">
+                        <div class="card-glow"></div>
+                        <div class="game-icon">🤖</div>
+                        <h3 style="color: #6c5ce7;">باني الأشكال السحري</h3>
+                        <p style="color: #6c5ce7;">هيا نبني آلياً جميلاً!</p>
+                    </button>
+                    <!-- Spotlight Reader (replaced Adventure Library) -->
+                    <button class="game-card spotlight-card new-badge-card" style="background: linear-gradient(135deg, #e8e0ff, #c7ceff); border-color: #6c5ce7;" onclick="app.startSpotlightReader()">
+                        <div class="card-glow"></div>
+                        <div class="new-badge" style="background:linear-gradient(135deg,#fd79a8,#e84393);">مُحَسَّن! 💖</div>
+                        <div class="game-icon">📖</div>
+                        <h3 style="color: #5a3fc0;">قارئة الأضواء</h3>
+                        <p style="color: #5a3fc0;">اقرئي، رتبي، وتعلمي كلمات جديدة!</p>
+                    </button>
+                    <!-- NEW: Word Hunt Game -->
+                    <button class="game-card hunt-card new-badge-card" style="background: linear-gradient(135deg, #e0c3fc, #8ec5fc); border-color: #6c5ce7;" onclick="app.startWordHunt()">
+                        <div class="card-glow"></div>
+                        <div class="new-badge">جديد! ✨</div>
+                        <div class="game-icon">🔍</div>
+                        <h3 style="color: #5a3fc0;">صيد الكلمات</h3>
+                        <p style="color: #5a3fc0;">اصطادي الكلمات المخفية في الشبكة!</p>
+                    </button>
+
+                    <!-- Listening & Reading Quiz -->
+                    <button class="game-card listening-card new-badge-card" style="background: linear-gradient(135deg, #dfe6ff, #c8d8ff); border-color: #6c5ce7;" onclick="app.startListeningQuiz()">
+                        <div class="card-glow"></div>
+                        <div class="new-badge" style="background:linear-gradient(135deg,#6c5ce7,#a29bfe);">جديد! 🆕</div>
+                        <div class="game-icon">🎧</div>
+                        <h3 style="color: #4a3fa0;">مسابقة الاستماع والقراءة</h3>
+                        <p style="color: #4a3fa0;">استمعي واكتبي، اقرئي ورتبي!</p>
+                    </button>
+
+                    <!-- Speed Reading -->
+                    <button class="game-card speed-card new-badge-card" style="background: linear-gradient(135deg, #1e1e3f, #2d2d5e); border-color: #a29bfe;" onclick="app.startSpeedReading()">
+                        <div class="card-glow"></div>
+                        <div class="new-badge" style="background:linear-gradient(135deg,#fd79a8,#e84393);">جديد! 🆕</div>
+                        <div class="game-icon">⚡</div>
+                        <h3 style="color: #a29bfe;">القارئة السريعة</h3>
+                        <p style="color: rgba(162,155,254,0.8);">اقرئي الكلمات بسرعة البرق!</p>
+                    </button>
+
+                    <!-- Progressive Arabic Dictation Journey -->
+                    <button class="game-card dictation-card new-badge-card" style="background: linear-gradient(135deg, #1e3a5f, #2d5986); border-color: #4a9fd4;" onclick="app.startDictation()">
+                        <div class="card-glow"></div>
+                        <div class="new-badge" style="background:linear-gradient(135deg,#f39c12,#e67e22);">رحلة جديدة! 🏰</div>
+                        <div class="game-icon">✍️</div>
+                        <h3 style="color: #74b9ff;">رحلة الإملاء العربية</h3>
+                        <p style="color: rgba(116,185,255,0.8);">استمعي، اكتبي، وتقدمي حتى قصر الكاتبة!</p>
+                    </button>
+
+                    <!-- Quran Dictation — Surah Al-Alaq QUIZ ALERT -->
+                    <button class="game-card quran-dict-card new-badge-card" style="background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 50%, #0d3320 100%); border-color: #f1c40f;" onclick="app.startQuranDictation()">
+                        <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(241,196,15,0.5), transparent);"></div>
+                        <div class="new-badge" style="background:linear-gradient(135deg,#e74c3c,#c0392b);">⚠️ اختبار الأحد!</div>
+                        <div class="game-icon" style="background: rgba(241,196,15,0.15); font-size: 2.5rem;">☽</div>
+                        <h3 style="color: #f1c40f; font-size: 1.4rem;">إملاء سورة العلق</h3>
+                        <p style="color: rgba(241,196,15,0.75);">تعلّمي الآيات ١–٥ وتدرّبي على إملائها قبل اختبار الأحد!</p>
+                    </button>
+
+                    <!-- Plurals & Singles -->
+                    <button class="game-card" style="background: linear-gradient(135deg, #6c3483 0%, #8e44ad 50%, #1a5276 100%); border: 2.5px solid #a29bfe; position:relative; overflow:hidden;" onclick="app.startPluralsGame()">
+                        <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(162,155,254,0.4), transparent);"></div>
+                        <div class="new-badge" style="background:linear-gradient(135deg,#6c5ce7,#a29bfe);color:#1a1a1a;">✨ قسم جديد!</div>
+                        <div class="game-icon" style="background: rgba(162,155,254,0.15); font-size: 2.5rem;">📚</div>
+                        <h3 style="color: #a29bfe; font-size: 1.4rem;">المفرد والجمع</h3>
+                        <p style="color: rgba(162,155,254,0.8);">500 كلمة عربية في 5 مستويات — بطاقات ذكية، تحدي سريع، ومطابقة!</p>
+                    </button>
+
+                    <!-- Prophet Stories — Stories of the Prophets (Mohammad ﷺ) — placed directly next to Plurals & Singles -->
+                    <button class="game-card prophet-story-card new-badge-card" style="background: linear-gradient(135deg, #062319 0%, #0d3829 50%, #16533c 100%); border: 2.5px solid #f1c40f; position: relative; overflow: hidden;" onclick="app.startProphetStory()">
+                        <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(241,196,15,0.45), transparent);"></div>
+                        <div class="new-badge" style="background: linear-gradient(135deg, #f1c40f, #e67e22); color: #062319; font-weight: 800;">✨ صوت بشري حقيقي! 🌙</div>
+                        <div class="game-icon" style="background: rgba(241,196,15,0.18); font-size: 2.5rem;">🌙</div>
+                        <h3 style="color: #f1c40f; font-size: 1.4rem; font-family: 'Amiri', serif;">قصص الأنبياء — محمد ﷺ</h3>
+                        <p style="color: rgba(255,255,255,0.92); font-size: 0.95rem;">١٠ محطات مباركة مع صور حقيقية وقراءة صوتية بشرية واختبار فهم ذكي لميرنا!</p>
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="danger-btn" onclick="app.resetProgress()">🔄 إعادة ضبط المستويات</button>
+                </div>
+            </section>
+
+            <!-- Quran Dictation View -->
+            <section id="view-quran-dictation" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitQuranDictation()">🔙 العودة للأقسام</button>
+                </div>
+                <div id="quran-dictation-container" style="padding: 8px 4px;"></div>
+            </section>
+
+            <!-- Plurals Game View -->
+            <section id="view-plurals-game" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitPluralsGame()">🔙 العودة للأقسام</button>
+                </div>
+                <div id="plurals-game-container" style="padding: 8px 4px;"></div>
+            </section>
+
+            <!-- Prophet Stories View -->
+            <section id="view-prophet-story" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitProphetStory()">🔙 العودة للأقسام</button>
+                </div>
+                <div id="prophet-story-container" style="padding: 8px 4px;"></div>
+            </section>
+
+
+            <!-- Journey Map View -->
+            <section id="view-map" class="view hidden">
+                <button class="back-btn" onclick="app.goHome()">🔙 العودة للأقسام</button>
+                <h2 class="section-title" id="map-title">خريطة التعلم 🗺️</h2>
+                <div class="journey-map" id="journey-map-container">
+                    <!-- Journey nodes will be injected here -->
+                </div>
+            </section>
+
+            <!-- Game Views (Injected dynamically) -->
+            <section id="view-game" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.goToMap()">🔙 العودة للخريطة</button>
+                </div>
+                <div id="game-container" class="game-area">
+                    <!-- Game content goes here -->
+                </div>
+            </section>
+
+            <!-- Listening Quiz View -->
+            <section id="view-listening-quiz" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.goHome()">🔙 العودة للأقسام</button>
+                    <h2 class="section-title" style="margin:0;">مسابقة الاستماع والقراءة 🎧📖</h2>
+                </div>
+                <div id="listening-quiz-container" class="game-area"></div>
+            </section>
+
+            <!-- Speed Reading View -->
+            <section id="view-speed-reading" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.goHome()">🔙 العودة للأقسام</button>
+                    <h2 class="section-title" style="margin:0;">القارئة السريعة ⚡</h2>
+                </div>
+                <div id="speed-reading-container" class="game-area"></div>
+            </section>
+
+            <section id="view-math-map" class="view hidden">
+                <button class="back-btn" onclick="app.goHome()">🔙 العودة للأقسام</button>
+                <h2 class="section-title">اختاري عالم الأرقام 🗺️</h2>
+                <div class="math-worlds-grid">
+                    <button class="math-world-card" style="background:linear-gradient(135deg,#eff6ff,#dbeafe); border:2.5px solid #2563eb; position:relative; box-shadow: 0 8px 24px rgba(37,99,235,0.18);" onclick="app.startVerticalMath()">
+                        <div style="position:absolute;top:8px;right:8px;background:#2563eb;color:white;font-size:0.75rem;font-weight:800;padding:3px 8px;border-radius:20px;">جديد ومميز! ⭐</div>
+                        <div class="world-icon">➕</div>
+                        <h3 style="color:#1e3a8a;">الجمع والطرح الرأسي</h3>
+                        <p style="color:#2563eb;">5 و 6 خانات مع إعادة التجميع (SplashMath)</p>
+                    </button>
+                    <button class="math-world-card world-4" onclick="app.startMathWorld(4)">
+                        <div class="world-icon">🦋</div>
+                        <h3>عالم الفراشات</h3>
+                        <p>جدول 4</p>
+                    </button>
+                    <button class="math-world-card world-6" onclick="app.startMathWorld(6)">
+                        <div class="world-icon">🐝</div>
+                        <h3>عالم النحل السداسي</h3>
+                        <p>جدول 6</p>
+                    </button>
+                    <button class="math-world-card world-7" onclick="app.startMathWorld(7)">
+                        <div class="world-icon">🌈</div>
+                        <h3>عالم ألوان الطيف</h3>
+                        <p>جدول 7</p>
+                    </button>
+                    <button class="math-world-card world-8" onclick="app.startMathWorld(8)">
+                        <div class="world-icon">🐙</div>
+                        <h3>عالم الأخطبوط المائي</h3>
+                        <p>جدول 8</p>
+                    </button>
+                    <button class="math-world-card world-master locked" onclick="app.startMathWorld('master')">
+                        <div class="world-icon">🏆</div>
+                        <h3>تحدي الأبطال</h3>
+                        <p>مراجعة (6, 7, 8)</p>
+                    </button>
+                    <!-- NEW Math Games -->
+                    <button class="math-world-card" style="background:linear-gradient(135deg,#1a1a2e,#16213e); color:white; border:2px solid #fdcb6e; position:relative;" onclick="app.startNumberCannon()">
+                        <div style="position:absolute;top:8px;right:8px;background:#fdcb6e;color:#6d3a00;font-size:0.75rem;font-weight:800;padding:3px 8px;border-radius:20px;">جديد!</div>
+                        <div class="world-icon">🎯</div>
+                        <h3 style="color:#fdcb6e;">رامية الأرقام</h3>
+                        <p style="color:rgba(255,255,255,0.7);">اضربي الإجابة الصحيحة!</p>
+                    </button>
+                    <button class="math-world-card" style="background:linear-gradient(135deg,#fff5eb,#fde8d0); border:2px solid #e17055; position:relative;" onclick="app.startFractionKitchen()">
+                        <div style="position:absolute;top:8px;right:8px;background:#e17055;color:white;font-size:0.75rem;font-weight:800;padding:3px 8px;border-radius:20px;">جديد!</div>
+                        <div class="world-icon">🍕</div>
+                        <h3 style="color:#7b2c00;">طبّاخة الكسور</h3>
+                        <p style="color:#d35400;">تعلمي الكسور بشكل مرئي!</p>
+                    </button>
+                    <button class="math-world-card" style="background:linear-gradient(135deg,#e8e0ff,#d4c8ff); border:2px solid #6c5ce7; position:relative;" onclick="app.startNumberBuilder()">
+                        <div style="position:absolute;top:8px;right:8px;background:#6c5ce7;color:white;font-size:0.75rem;font-weight:800;padding:3px 8px;border-radius:20px;">جديد!</div>
+                        <div class="world-icon">🧱</div>
+                        <h3 style="color:#4834d4;">بنّاءة الأرقام</h3>
+                        <p style="color:#6c5ce7;">ابني الأرقام بالمكعبات!</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Math Game View -->
+            <section id="view-math-game" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.goToMathMap()">🔙 العودة لعوالم الرياضيات</button>
+                    <h2 id="math-stage-title" class="math-stage-title">المرحلة</h2>
+                </div>
+                <div id="math-game-container" class="math-game-area">
+                    <div id="premium-math-session" class="premium-math-session">
+                        <!-- Premium Math UI injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Islamic Game View -->
+            <section id="view-islamic-quiz" class="view hidden">
+                <!-- Content handled by islamicQuiz.js -->
+            </section>
+
+            <!-- Clock Game View -->
+            <section id="view-clock-game" class="view hidden">
+                <!-- Content handled by clockGame.js -->
+            </section>
+
+            <!-- Smart Dictation View -->
+            <section id="view-dictation" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitDictation()">🔙 العودة للأقسام</button>
+                </div>
+                <div id="dictation-extra-panels">
+                    <section id="learning-session-selector" class="learning-session-panel" aria-labelledby="learning-session-title">
+                        <div class="learning-session-heading">
+                            <div class="learning-session-icon" aria-hidden="true">✍️</div>
+                            <div>
+                                <span class="learning-session-eyebrow">استوديو الإملاء العربي</span>
+                                <h3 id="learning-session-title">اختاري طول نص الإملاء</h3>
+                                <p id="learning-session-summary">جملة مركزة لبناء الدقة والثقة · 8–15 كلمة</p>
+                            </div>
+                            <span class="learning-method-badge">تعلّم متدرّج 🧠</span>
+                        </div>
+                        <div class="learning-profile-options" role="group" aria-label="طول نص الإملاء">
+                            <button data-profile="short" onclick="LearningEngine.setProfile('short')" aria-pressed="true" class="active">
+                                <span>🌱</span><strong>نص قصير</strong><small>8–15 كلمة</small>
+                            </button>
+                            <button data-profile="medium" onclick="LearningEngine.setProfile('medium')" aria-pressed="false">
+                                <span>🌿</span><strong>نص متوسط</strong><small>20–35 كلمة</small>
+                            </button>
+                            <button data-profile="long" onclick="LearningEngine.setProfile('long')" aria-pressed="false">
+                                <span>🌳</span><strong>نص طويل</strong><small>45–70 كلمة</small>
+                            </button>
+                        </div>
+                    </section>
+
+                    <aside class="learning-coach-card" aria-live="polite">
+                        <div class="learning-coach-avatar" aria-hidden="true">🦉</div>
+                        <div>
+                            <span class="learning-coach-eyebrow">نصيحة اليوم</span>
+                            <strong>المدرّبة لُغتي</strong>
+                            <p id="coach-message">ابدئي بنص قصير، واستمعي إلى الجملة كاملة قبل كتابتها.</p>
+                        </div>
+                        <div class="learning-coach-actions">
+                            <div class="learning-due-badge"><span id="coach-due-count">0</span><small>محطات ناجحة</small></div>
+                            <button class="learning-start-btn" onclick="SmartDictation._startNextLevel()">ابدئي الآن <span aria-hidden="true">←</span></button>
+                        </div>
+                    </aside>
+                </div>
+                <div id="dictation-container" style="padding: 8px 4px;"></div>
+            </section>
+
+            <!-- Mirnas Shop View -->
+            <section id="view-mirnas-shop" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitMirnasShop()">🔙 العودة للأقسام</button>
+                </div>
+                <div id="mirnas-shop-container" style="padding: 8px 4px;"></div>
+            </section>
+
+            <!-- Magic Board View -->
+            <section id="view-magic-board" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitMagicBoard()">🔙 العودة للأقسام</button>
+                </div>
+                <div class="magic-board-container">
+                    <div class="magic-board-header">
+                        <h2 class="magic-board-title">🪄 السبورة السحرية</h2>
+                    </div>
+
+                    <!-- Word display card (populated by JS) -->
+                    <div id="mb-word-card" class="mb-word-card">
+                        <div class="mb-word-label">اكتبي هذه الكلمة:</div>
+                        <div class="mb-word-display" id="mb-word-display">ميرنا</div>
+                        <button class="mb-word-speak-btn" onclick="MagicBoard.speakWord()">🔊</button>
+                    </div>
+
+                    <!-- Progress dots -->
+                    <div class="mb-progress-dots" id="mb-progress-dots"></div>
+
+                    <!-- Tools bar -->
+                    <div class="board-tools">
+                        <div class="tool-group">
+                            <span class="mb-tool-label">اللون:</span>
+                            <button class="color-btn active" style="background:#ff9ff3;" data-color="#ff9ff3" aria-label="وردي"></button>
+                            <button class="color-btn" style="background:#ff6b6b;" data-color="#ff6b6b" aria-label="أحمر"></button>
+                            <button class="color-btn" style="background:#feca57;" data-color="#feca57" aria-label="أصفر"></button>
+                            <button class="color-btn" style="background:#1dd1a1;" data-color="#1dd1a1" aria-label="أخضر"></button>
+                            <button class="color-btn" style="background:#48dbfb;" data-color="#48dbfb" aria-label="سماوي"></button>
+                            <button class="color-btn" style="background:#5f27cd;" data-color="#5f27cd" aria-label="بنفسجي"></button>
+                            <button class="color-btn" style="background:#ff9f43;" data-color="#ff9f43" aria-label="برتقالي"></button>
+                            <button class="color-btn" style="background:#2d3436;" data-color="#2d3436" aria-label="أسود"></button>
+                        </div>
+                        <div class="tool-group">
+                            <span class="mb-tool-label">الحجم:</span>
+                            <button class="size-btn active" data-size="10">رفيع</button>
+                            <button class="size-btn" data-size="22">متوسط</button>
+                            <button class="size-btn" data-size="38">سميك</button>
+                        </div>
+                        <div class="tool-group">
+                            <button class="eraser-btn" aria-label="ممحاة">🧽</button>
+                        </div>
+                    </div>
+
+                    <!-- Drawing canvas -->
+                    <div class="magic-board-wrapper">
+                        <canvas id="bg-canvas" class="magic-canvas"></canvas>
+                        <canvas id="draw-canvas" class="magic-canvas"></canvas>
+                    </div>
+
+                    <div id="board-feedback-msg" class="board-feedback">تَتَبَّعِي الْحُرُوفَ يَا بَطَلَة! ✨</div>
+
+                    <div class="board-actions">
+                        <button id="board-btn-clear" class="action-btn btn-clear">↩ مسح</button>
+                        <button id="board-btn-check" class="action-btn btn-check">✔ تحقق</button>
+                        <button id="board-btn-next" class="action-btn btn-next">التالي ➡</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Magic Mosaic View -->
+            <section id="view-magic-mosaic" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitMagicMosaic()">🔙 العودة للأقسام</button>
+                </div>
+                <div class="mosaic-container">
+                    <header class="mosaic-header">
+                        <h1 class="mosaic-title">لوحة الفسيفساء السحرية 🧩</h1>
+                        <p class="mosaic-subtitle">طابقي الإجابة مع السؤال للكشف عن الصورة المخفية!</p>
+                    </header>
+                    <main class="mosaic-game-area">
+                        <div id="mosaic-board" class="mosaic-board">
+                            <!-- Slots will be generated here -->
+                        </div>
+                        <div id="mosaic-pieces-container" class="mosaic-pieces-container">
+                            <!-- Draggable pieces will be generated here -->
+                        </div>
+                        <button id="mosaic-next-btn" class="primary-btn hidden" style="margin-top:20px; z-index:100; font-size: 1.5rem;" onclick="app.exitMagicMosaic()">ممتاز! العودة للأقسام</button>
+                    </main>
+                </div>
+            </section>
+
+            <!-- Magic Shape Builder View -->
+            <section id="view-shape-builder" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitShapeBuilder()">🔙 العودة للأقسام</button>
+                </div>
+                <div class="builder-container">
+                    <header class="builder-header" id="builder-static-header">
+                        <h1>شكلومتر 🔷</h1>
+                        <p>تعلَّمي الأشكال بطريقة ممتعة!</p>
+                    </header>
+                    <main class="builder-game-area">
+                        <!-- Drop zones (Robot Silhouette) -->
+                        <svg class="robot-silhouette" id="robot-silhouette" width="300" height="400" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Generated in JS -->
+                        </svg>
+                        
+                        <!-- Draggable SVG shapes -->
+                        <div id="builder-shapes-container" class="builder-shapes-container">
+                            <!-- Generated in JS -->
+                        </div>
+                    </main>
+                </div>
+            </section>
+
+            <!-- Spotlight Reader View (replaces Adventure Library) -->
+            <section id="view-spotlight-reader" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitSpotlightReader()">🔙 العودة للأقسام</button>
+                </div>
+                <div id="spotlight-reader-container" style="max-width:720px; margin:0 auto;">
+                    <!-- Generated by SpotlightReader JS -->
+                </div>
+            </section>
+
+            <!-- Number Cannon View -->
+            <section id="view-number-cannon" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitNumberCannon()">🔙 العودة للرياضيات</button>
+                </div>
+                <div id="cannon-game-area" style="max-width:680px; margin:0 auto;"></div>
+            </section>
+
+            <!-- Fraction Kitchen View -->
+            <section id="view-fraction-kitchen" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitFractionKitchen()">🔙 العودة للرياضيات</button>
+                </div>
+                <div id="fraction-kitchen-area" style="max-width:680px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:16px;"></div>
+            </section>
+
+            <!-- Number Builder View -->
+            <section id="view-number-builder" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitNumberBuilder()">🔙 العودة للرياضيات</button>
+                </div>
+                <div id="number-builder-area" style="max-width:680px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:16px;"></div>
+            </section>
+
+            <!-- Word Hunt Game View -->
+            <section id="view-word-hunt" class="view hidden">
+                <div class="game-top-actions">
+                    <button class="back-btn" onclick="app.exitWordHunt()">🔙 العودة للأقسام</button>
+                </div>
+                <div id="word-hunt-game-container" class="game-area" style="padding: 15px;">
+                    <!-- Generated by WordHunt JS -->
+                </div>
+            </section>
+
+            <!-- Vertical Math View (SplashMath Vertical Addition & Subtraction) -->
+            <section id="view-vertical-math" class="view active">
+                <div id="vertical-math-container">
+            <div class="vm-container">
+                <!-- Top Navigation & Action Bar -->
+                <div class="vm-top-bar">
+                    <button class="vm-back-btn" onclick="app.exitVerticalMath()">
+                        <span>🔙</span> العودة لعوالم الرياضيات
+                    </button>
+                    <div class="vm-quick-tools">
+                        <button class="vm-tool-btn " onclick="VerticalMath.togglePlaceValues()">
+                            <span>🏷️</span> أسماء الخانات
+                        </button>
+                        <button class="vm-tool-btn " onclick="VerticalMath.toggleKeypad()" title="لوحة أرقام مساعدة للأجهزة اللوحية">
+                            <span>🔢</span> لوحة الأرقام للأطفال
+                        </button>
+                        <button class="vm-tool-btn " id="vm-top-scratchpad-btn" onclick="VerticalMath.toggleScratchpad()" title="مسوّدة ذكية للحسابات والرسم بالقلم">
+                            <span>✏️</span> مسوّدة ميرنا الذكية
+                        </button>
+                        <button class="vm-tool-btn" onclick="window.print()">
+                            <span>🖨️</span> طباعة ورقة العمل
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SplashMath Worksheet Header Card -->
+                <div class="vm-worksheet-header">
+                    <div class="vm-header-meta">
+                        <div class="vm-name-box">
+                            <div class="vm-avatar-circle">👧</div>
+                            <div>
+                                <span class="vm-name-label">NAME / الاسم:</span>
+                                <input type="text" class="vm-name-input" id="vm-name-input" value="ميرنا 🌸" onchange="VerticalMath.updateName(this.value)">
+                            </div>
+                        </div>
+
+                        <!-- 3 Stars Rating Badge from SplashMath Worksheet -->
+                        <div class="vm-stars-badge" id="vm-stars-counter" title="نجوم ميرنا المحققة">
+                            <span class="vm-star-icon ">★</span>
+                            <span class="vm-star-icon ">★</span>
+                            <span class="vm-star-icon ">★</span>
+                            <span class="vm-stars-count">0 نجمة ⭐</span>
+                        </div>
+                    </div>
+
+                    <div class="vm-header-titles">
+                        <h1 class="vm-main-title">
+                            <span>الجمع والطرح الرأسي مع إعادة التجميع</span>
+                            <span class="vm-academy-pill">SplashMath Edition ⭐</span>
+                        </h1>
+                        <p class="vm-subtitle">اجمعي واطرحي لإيجاد الناتج الصحيح (أعداد 5 و 6 خانات مع الحمل والاستلاف)</p>
+                        <div class="vm-english-subtitle">Add and Subtract 6-Digit and 5-Digit Numbers with Regrouping</div>
+                    </div>
+                </div>
+
+                <!-- Category Mode Tabs (Start first with PLUS as requested!) -->
+                <div class="vm-mode-selector">
+                    <button class="vm-mode-tab tab-add active" onclick="VerticalMath.setMode('addition')">
+                        <span>➕</span> أمثلة الجمع (SplashMath Plus)
+                    </button>
+                    <button class="vm-mode-tab tab-sub " onclick="VerticalMath.setMode('subtraction')">
+                        <span>➖</span> أمثلة الطرح (SplashMath Minus)
+                    </button>
+                    <button class="vm-mode-tab tab-sheet " onclick="VerticalMath.setMode('worksheet')">
+                        <span>📑</span> ورقة العمل الكاملة (8 مسائل)
+                    </button>
+                    <button class="vm-mode-tab tab-gen " onclick="VerticalMath.setMode('generator')">
+                        <span>🎲</span> تمارين متجددة لا نهائية
+                    </button>
+                </div>
+
+                <!-- Optional Place Value Guide Banner -->
+                
+
+                <!-- Problems Grid -->
+                <div class="vm-problems-grid" id="vm-problems-grid">
+                    
+            <div class="vm-card " id="vm-card-0">
+                <div class="vm-card-header">
+                    <span class="vm-card-badge badge-add">
+                        <span>#1</span> جمع ➕
+                    </span>
+                    <div class="vm-card-actions">
+                        <button class="vm-icon-btn" title="استمع للمسألة" onclick="VerticalMath.speakProblem(0)">
+                            🔊
+                        </button>
+                        
+                        <button class="vm-icon-btn" title="شرح الحل خطوة بخطوة" onclick="VerticalMath.showSolutionModal(0)">
+                            💡
+                        </button>
+                    </div>
+                </div>
+
+                <!-- The Vertical Math Board -->
+                <div class="vm-math-board">
+                    <!-- Column Place-Value Titles (Optional Guide) -->
+                    
+
+                    <!-- Regrouping / Carry & Borrow Row (صناديق الحمل والاستلاف بالأعلى) -->
+                    <div class="vm-carries-row">
+                        
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-0-5" data-pindex="0" data-col="5" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-0-4" data-pindex="0" data-col="4" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-0-3" data-pindex="0" data-col="3" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-0-2" data-pindex="0" data-col="2" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-0-1" data-pindex="0" data-col="1" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            <div class="vm-carry-box"></div>
+                    </div>
+
+                    <!-- Row 1: First Number (Top) + empty right operator slot -->
+                    <div class="vm-number-row">
+                        
+                            <div class="vm-digit-cell ">1</div>
+                        
+                            <div class="vm-digit-cell ">1</div>
+                        
+                            <div class="vm-digit-cell ">4</div>
+                        
+                            <div class="vm-digit-cell ">0</div>
+                        
+                            <div class="vm-digit-cell ">7</div>
+                        
+                            <div class="vm-digit-cell ">5</div>
+                        
+                        <div class="vm-operator-cell"></div>
+                    </div>
+
+                    <!-- Row 2: Second Number (Bottom) + OPERATOR ON THE RIGHT SIDE! -->
+                    <div class="vm-number-row">
+                        
+                            <div class="vm-digit-cell empty"></div>
+                        
+                            <div class="vm-digit-cell ">1</div>
+                        
+                            <div class="vm-digit-cell ">1</div>
+                        
+                            <div class="vm-digit-cell ">4</div>
+                        
+                            <div class="vm-digit-cell ">3</div>
+                        
+                            <div class="vm-digit-cell ">4</div>
+                        
+                        <!-- CRITICAL USER REQUIREMENT: Plus sign on the RIGHT side! -->
+                        <div class="vm-operator-cell plus-sign">+</div>
+                    </div>
+
+                    <!-- Calculation Line Divider -->
+                    <div class="vm-divider-bar"></div>
+
+                    <!-- Row 3: Mirna's Answer Digit Inputs -->
+                    <div class="vm-answer-row">
+                        
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-0-5" data-pindex="0" data-col="5" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-0-4" data-pindex="0" data-col="4" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-0-3" data-pindex="0" data-col="3" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-0-2" data-pindex="0" data-col="2" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-0-1" data-pindex="0" data-col="1" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-0-0" data-pindex="0" data-col="0" data-type="answer">
+                            
+                    </div>
+                </div>
+
+                <!-- Footer & Verification Feedback -->
+                <div class="vm-card-footer">
+                    <button class="vm-verify-btn " id="vm-verify-btn-0" onclick="VerticalMath.verifyProblem(0)">
+                        ✨ تحقق من الإجابة
+                    </button>
+
+                    <div class="vm-feedback-message " id="vm-feedback-0">
+                        
+                    </div>
+
+                    
+                        <button class="vm-hint-btn" onclick="VerticalMath.showSolutionModal(0)">
+                            <span>💡</span> شرح الحل خطوة بخطوة
+                        </button>
+                    
+                </div>
+            </div>
+        
+            <div class="vm-card " id="vm-card-1">
+                <div class="vm-card-header">
+                    <span class="vm-card-badge badge-add">
+                        <span>#2</span> جمع ➕
+                    </span>
+                    <div class="vm-card-actions">
+                        <button class="vm-icon-btn" title="استمع للمسألة" onclick="VerticalMath.speakProblem(1)">
+                            🔊
+                        </button>
+                        
+                        <button class="vm-icon-btn" title="شرح الحل خطوة بخطوة" onclick="VerticalMath.showSolutionModal(1)">
+                            💡
+                        </button>
+                    </div>
+                </div>
+
+                <!-- The Vertical Math Board -->
+                <div class="vm-math-board">
+                    <!-- Column Place-Value Titles (Optional Guide) -->
+                    
+
+                    <!-- Regrouping / Carry & Borrow Row (صناديق الحمل والاستلاف بالأعلى) -->
+                    <div class="vm-carries-row">
+                        
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-1-5" data-pindex="1" data-col="5" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-1-4" data-pindex="1" data-col="4" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-1-3" data-pindex="1" data-col="3" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-1-2" data-pindex="1" data-col="2" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-1-1" data-pindex="1" data-col="1" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            <div class="vm-carry-box"></div>
+                    </div>
+
+                    <!-- Row 1: First Number (Top) + empty right operator slot -->
+                    <div class="vm-number-row">
+                        
+                            <div class="vm-digit-cell ">6</div>
+                        
+                            <div class="vm-digit-cell ">0</div>
+                        
+                            <div class="vm-digit-cell ">3</div>
+                        
+                            <div class="vm-digit-cell ">6</div>
+                        
+                            <div class="vm-digit-cell ">6</div>
+                        
+                            <div class="vm-digit-cell ">1</div>
+                        
+                        <div class="vm-operator-cell"></div>
+                    </div>
+
+                    <!-- Row 2: Second Number (Bottom) + OPERATOR ON THE RIGHT SIDE! -->
+                    <div class="vm-number-row">
+                        
+                            <div class="vm-digit-cell empty"></div>
+                        
+                            <div class="vm-digit-cell ">6</div>
+                        
+                            <div class="vm-digit-cell ">1</div>
+                        
+                            <div class="vm-digit-cell ">6</div>
+                        
+                            <div class="vm-digit-cell ">6</div>
+                        
+                            <div class="vm-digit-cell ">5</div>
+                        
+                        <!-- CRITICAL USER REQUIREMENT: Plus sign on the RIGHT side! -->
+                        <div class="vm-operator-cell plus-sign">+</div>
+                    </div>
+
+                    <!-- Calculation Line Divider -->
+                    <div class="vm-divider-bar"></div>
+
+                    <!-- Row 3: Mirna's Answer Digit Inputs -->
+                    <div class="vm-answer-row">
+                        
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-1-5" data-pindex="1" data-col="5" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-1-4" data-pindex="1" data-col="4" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-1-3" data-pindex="1" data-col="3" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-1-2" data-pindex="1" data-col="2" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-1-1" data-pindex="1" data-col="1" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-1-0" data-pindex="1" data-col="0" data-type="answer">
+                            
+                    </div>
+                </div>
+
+                <!-- Footer & Verification Feedback -->
+                <div class="vm-card-footer">
+                    <button class="vm-verify-btn " id="vm-verify-btn-1" onclick="VerticalMath.verifyProblem(1)">
+                        ✨ تحقق من الإجابة
+                    </button>
+
+                    <div class="vm-feedback-message " id="vm-feedback-1">
+                        
+                    </div>
+
+                    
+                        <button class="vm-hint-btn" onclick="VerticalMath.showSolutionModal(1)">
+                            <span>💡</span> شرح الحل خطوة بخطوة
+                        </button>
+                    
+                </div>
+            </div>
+        
+            <div class="vm-card " id="vm-card-2">
+                <div class="vm-card-header">
+                    <span class="vm-card-badge badge-add">
+                        <span>#3</span> جمع ➕
+                    </span>
+                    <div class="vm-card-actions">
+                        <button class="vm-icon-btn" title="استمع للمسألة" onclick="VerticalMath.speakProblem(2)">
+                            🔊
+                        </button>
+                        
+                        <button class="vm-icon-btn" title="شرح الحل خطوة بخطوة" onclick="VerticalMath.showSolutionModal(2)">
+                            💡
+                        </button>
+                    </div>
+                </div>
+
+                <!-- The Vertical Math Board -->
+                <div class="vm-math-board">
+                    <!-- Column Place-Value Titles (Optional Guide) -->
+                    
+
+                    <!-- Regrouping / Carry & Borrow Row (صناديق الحمل والاستلاف بالأعلى) -->
+                    <div class="vm-carries-row">
+                        
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-2-5" data-pindex="2" data-col="5" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-2-4" data-pindex="2" data-col="4" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-2-3" data-pindex="2" data-col="3" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-2-2" data-pindex="2" data-col="2" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-2-1" data-pindex="2" data-col="1" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            <div class="vm-carry-box"></div>
+                    </div>
+
+                    <!-- Row 1: First Number (Top) + empty right operator slot -->
+                    <div class="vm-number-row">
+                        
+                            <div class="vm-digit-cell ">3</div>
+                        
+                            <div class="vm-digit-cell ">0</div>
+                        
+                            <div class="vm-digit-cell ">2</div>
+                        
+                            <div class="vm-digit-cell ">3</div>
+                        
+                            <div class="vm-digit-cell ">9</div>
+                        
+                            <div class="vm-digit-cell ">4</div>
+                        
+                        <div class="vm-operator-cell"></div>
+                    </div>
+
+                    <!-- Row 2: Second Number (Bottom) + OPERATOR ON THE RIGHT SIDE! -->
+                    <div class="vm-number-row">
+                        
+                            <div class="vm-digit-cell empty"></div>
+                        
+                            <div class="vm-digit-cell ">2</div>
+                        
+                            <div class="vm-digit-cell ">7</div>
+                        
+                            <div class="vm-digit-cell ">8</div>
+                        
+                            <div class="vm-digit-cell ">9</div>
+                        
+                            <div class="vm-digit-cell ">2</div>
+                        
+                        <!-- CRITICAL USER REQUIREMENT: Plus sign on the RIGHT side! -->
+                        <div class="vm-operator-cell plus-sign">+</div>
+                    </div>
+
+                    <!-- Calculation Line Divider -->
+                    <div class="vm-divider-bar"></div>
+
+                    <!-- Row 3: Mirna's Answer Digit Inputs -->
+                    <div class="vm-answer-row">
+                        
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-2-5" data-pindex="2" data-col="5" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-2-4" data-pindex="2" data-col="4" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-2-3" data-pindex="2" data-col="3" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-2-2" data-pindex="2" data-col="2" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-2-1" data-pindex="2" data-col="1" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-2-0" data-pindex="2" data-col="0" data-type="answer">
+                            
+                    </div>
+                </div>
+
+                <!-- Footer & Verification Feedback -->
+                <div class="vm-card-footer">
+                    <button class="vm-verify-btn " id="vm-verify-btn-2" onclick="VerticalMath.verifyProblem(2)">
+                        ✨ تحقق من الإجابة
+                    </button>
+
+                    <div class="vm-feedback-message " id="vm-feedback-2">
+                        
+                    </div>
+
+                    
+                        <button class="vm-hint-btn" onclick="VerticalMath.showSolutionModal(2)">
+                            <span>💡</span> شرح الحل خطوة بخطوة
+                        </button>
+                    
+                </div>
+            </div>
+        
+            <div class="vm-card " id="vm-card-3">
+                <div class="vm-card-header">
+                    <span class="vm-card-badge badge-add">
+                        <span>#4</span> جمع ➕
+                    </span>
+                    <div class="vm-card-actions">
+                        <button class="vm-icon-btn" title="استمع للمسألة" onclick="VerticalMath.speakProblem(3)">
+                            🔊
+                        </button>
+                        
+                        <button class="vm-icon-btn" title="شرح الحل خطوة بخطوة" onclick="VerticalMath.showSolutionModal(3)">
+                            💡
+                        </button>
+                    </div>
+                </div>
+
+                <!-- The Vertical Math Board -->
+                <div class="vm-math-board">
+                    <!-- Column Place-Value Titles (Optional Guide) -->
+                    
+
+                    <!-- Regrouping / Carry & Borrow Row (صناديق الحمل والاستلاف بالأعلى) -->
+                    <div class="vm-carries-row">
+                        
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-3-5" data-pindex="3" data-col="5" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-3-4" data-pindex="3" data-col="4" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-3-3" data-pindex="3" data-col="3" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-3-2" data-pindex="3" data-col="2" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            
+                                <div class="vm-carry-box">
+                                    <input type="text" class="vm-carry-input  " maxlength="1" inputmode="numeric" placeholder="💭" value="" id="vm-carry-3-1" data-pindex="3" data-col="1" data-type="carry" title="الرقم المحمول">
+                                </div>
+                            <div class="vm-carry-box"></div>
+                    </div>
+
+                    <!-- Row 1: First Number (Top) + empty right operator slot -->
+                    <div class="vm-number-row">
+                        
+                            <div class="vm-digit-cell ">7</div>
+                        
+                            <div class="vm-digit-cell ">8</div>
+                        
+                            <div class="vm-digit-cell ">5</div>
+                        
+                            <div class="vm-digit-cell ">5</div>
+                        
+                            <div class="vm-digit-cell ">4</div>
+                        
+                            <div class="vm-digit-cell ">1</div>
+                        
+                        <div class="vm-operator-cell"></div>
+                    </div>
+
+                    <!-- Row 2: Second Number (Bottom) + OPERATOR ON THE RIGHT SIDE! -->
+                    <div class="vm-number-row">
+                        
+                            <div class="vm-digit-cell empty"></div>
+                        
+                            <div class="vm-digit-cell ">3</div>
+                        
+                            <div class="vm-digit-cell ">6</div>
+                        
+                            <div class="vm-digit-cell ">3</div>
+                        
+                            <div class="vm-digit-cell ">9</div>
+                        
+                            <div class="vm-digit-cell ">2</div>
+                        
+                        <!-- CRITICAL USER REQUIREMENT: Plus sign on the RIGHT side! -->
+                        <div class="vm-operator-cell plus-sign">+</div>
+                    </div>
+
+                    <!-- Calculation Line Divider -->
+                    <div class="vm-divider-bar"></div>
+
+                    <!-- Row 3: Mirna's Answer Digit Inputs -->
+                    <div class="vm-answer-row">
+                        
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-3-5" data-pindex="3" data-col="5" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-3-4" data-pindex="3" data-col="4" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-3-3" data-pindex="3" data-col="3" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-3-2" data-pindex="3" data-col="2" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-3-1" data-pindex="3" data-col="1" data-type="answer">
+                            
+                                <input type="text" class="vm-answer-input " maxlength="1" inputmode="numeric" value="" id="vm-input-3-0" data-pindex="3" data-col="0" data-type="answer">
+                            
+                    </div>
+                </div>
+
+                <!-- Footer & Verification Feedback -->
+                <div class="vm-card-footer">
+                    <button class="vm-verify-btn " id="vm-verify-btn-3" onclick="VerticalMath.verifyProblem(3)">
+                        ✨ تحقق من الإجابة
+                    </button>
+
+                    <div class="vm-feedback-message " id="vm-feedback-3">
+                        
+                    </div>
+
+                    
+                        <button class="vm-hint-btn" onclick="VerticalMath.showSolutionModal(3)">
+                            <span>💡</span> شرح الحل خطوة بخطوة
+                        </button>
+                    
+                </div>
+            </div>
+        
+                </div>
+
+                <!-- Bottom Floating Action Toolbar -->
+                <div class="vm-bottom-toolbar">
+                    <div class="vm-action-group">
+                        <button type="button" class="vm-primary-action" id="vm-verify-all-btn" onclick="VerticalMath.verifyAll()">
+                            <span>🌟</span> التحقق من جميع المسائل
+                        </button>
+                        <button type="button" class="vm-secondary-action" onclick="VerticalMath.resetCurrentSheet()">
+                            <span>🔄</span> مسح وإعادة المحاولة
+                        </button>
+                        
+                    </div>
+
+                    <!-- Interactive Solved Counter Badge -->
+                    <button type="button" class="vm-solved-badge" id="vm-solved-badge" onclick="VerticalMath.focusNextUnsolved()" title="انقري للانتقال إلى المسألة التالية">
+                        <span class="vm-badge-dot"></span>
+                        <span>تم حل: </span>
+                        <strong id="vm-solved-count" class="vm-solved-num">0</strong>
+                        <span> / </span>
+                        <strong id="vm-total-count" class="vm-total-num">4</strong>
+                        <span class="vm-badge-jump-icon">🎯</span>
+                    </button>
+                </div>
+
+                <!-- Floating Toolbar Toast Notification -->
+                <div id="vm-toolbar-toast" class="vm-toolbar-toast hidden"></div>
+
+                <!-- On-Screen Kid-Friendly Math Keypad (تظهر عند الرغبة مع شاشة لحظية تؤكد الرقم مباشرة) -->
+                
+
+                <!-- Step-by-Step Solution Modal -->
+                <div class="vm-modal-overlay hidden" id="vm-solution-modal" onclick="VerticalMath.closeModalOnBackdrop(event)">
+                    <div class="vm-modal-box">
+                        <div class="vm-modal-header">
+                            <h2 class="vm-modal-title">
+                                <span>💡</span> طريقة الحل خطوة بخطوة مع إعادة التجميع
+                            </h2>
+                            <button class="vm-modal-close" onclick="VerticalMath.closeModal()">✕</button>
+                        </div>
+                        <div class="vm-steps-list" id="vm-modal-steps-container"></div>
+                    </div>
+                </div>
+
+                <!-- Floating Smart Scratchpad (مسوّدة ميرنا الذكية) -->
+                <div class="vm-scratchpad-modal hidden" id="vm-scratchpad">
+                    <div class="vm-scratchpad-header">
+                        <div class="vm-scratchpad-title-group">
+                            <span>✏️</span>
+                            <span class="vm-scratchpad-title">مسوّدة ميرنا الذكية</span>
+                        </div>
+                        <div class="vm-scratchpad-tabs">
+                            <button type="button" class="vm-sp-tab active" onclick="VerticalMath.setScratchpadMode('draw')" title="الرسم الحر بالقلم">
+                                ✍️ قلم ورسم
+                            </button>
+                            <button type="button" class="vm-sp-tab " onclick="VerticalMath.setScratchpadMode('type')" title="الكتابة بلوحة المفاتيح">
+                                ⌨️ كتابة وحسابات
+                            </button>
+                        </div>
+                        <button type="button" class="vm-keypad-close-btn" onclick="VerticalMath.toggleScratchpad()" title="إغلاق المسودة">✕</button>
+                    </div>
+
+                    <!-- Mode 1: Freehand Drawing Canvas -->
+                    <div class="vm-canvas-container " id="vm-canvas-container">
+                        <canvas id="vm-canvas" class="vm-scratchpad-canvas"></canvas>
+                    </div>
+
+                    <!-- Mode 2: Interactive Typing Notebook Textarea -->
+                    <div class="vm-scratchpad-text-container hidden" id="vm-scratchpad-text-container">
+                        <textarea id="vm-scratchpad-textarea" class="vm-scratchpad-textarea" placeholder="اكتبي خطوات الحسابات هنا يا ميرنا...
+مثال:
+  125
++ 340
+-----
+  465" oninput="VerticalMath.handleScratchpadTextInput(this.value)"></textarea>
+                    </div>
+
+                    <!-- Drawing Tools Toolbar (Visible when in Draw Mode) -->
+                    <div class="vm-scratchpad-tools " id="vm-draw-tools">
+                        <div class="vm-pencil-colors">
+                            <div class="vm-color-dot active" style="background:#1e293b;" title="قلم أسود" onclick="VerticalMath.setPenColor('#1e293b', this)"></div>
+                            <div class="vm-color-dot " style="background:#2563eb;" title="قلم أزرق" onclick="VerticalMath.setPenColor('#2563eb', this)"></div>
+                            <div class="vm-color-dot " style="background:#e11d48;" title="قلم وردي" onclick="VerticalMath.setPenColor('#e11d48', this)"></div>
+                            <div class="vm-color-dot " style="background:#059669;" title="قلم أخضر" onclick="VerticalMath.setPenColor('#059669', this)"></div>
+                            <div class="vm-color-dot " style="background:#7c3aed;" title="قلم بنفسجي" onclick="VerticalMath.setPenColor('#7c3aed', this)"></div>
+                        </div>
+                        <div class="vm-scratchpad-actions">
+                            <button type="button" class="vm-tool-btn " id="vm-eraser-btn" onclick="VerticalMath.toggleEraser()" title="ممحاة لتعديل الخطوات">
+                                <span>🧼</span> ممحاة
+                            </button>
+                            <button type="button" class="vm-tool-btn" onclick="VerticalMath.clearCanvas()" title="مسح المسودة بالكامل">
+                                <span>🗑️</span> مسح الرسم
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Typing & Calculation Tools Toolbar (Visible when in Type Mode) -->
+                    <div class="vm-scratchpad-tools hidden" id="vm-type-tools">
+                        <div class="vm-scratchpad-quick-math">
+                            <button type="button" class="vm-quick-char-btn" onclick="VerticalMath.insertScratchpadMath('+')">+</button>
+                            <button type="button" class="vm-quick-char-btn" onclick="VerticalMath.insertScratchpadMath('-')">-</button>
+                            <button type="button" class="vm-quick-char-btn" onclick="VerticalMath.insertScratchpadMath('=')">=</button>
+                            <button type="button" class="vm-quick-char-btn" onclick="VerticalMath.insertScratchpadMath('
+')">↵ سطر</button>
+                        </div>
+                        <div class="vm-scratchpad-actions">
+                            <button type="button" class="vm-quick-calc-btn" onclick="VerticalMath.calculateScratchpad()" title="احسب ناتج المسألة المكتوبة فوراً">
+                                <span>⚡</span> احسب الناتج
+                            </button>
+                            <button type="button" class="vm-tool-btn" onclick="VerticalMath.clearScratchpadText()" title="مسح النص">
+                                <span>🗑️</span> مسح
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            </section>
+
+        </main>
+
+        <!-- Feedback Modal -->
+        <div id="feedback-modal" class="modal hidden">
+            <div class="modal-content">
+                <div id="feedback-icon" class="feedback-icon"></div>
+                <h2 id="feedback-title"></h2>
+                <p id="feedback-message"></p>
+                <button id="feedback-btn" class="primary-btn">متابعة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data/levels.js"></script>
+    <script src="js/learning.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/games/spellingBee.js"></script>
+    <script src="js/games/grammarFun.js"></script>
+    <script src="js/games/readingComp.js"></script>
+    <script src="js/games/readingWord.js"></script>
+    <script src="js/games/fallingWords.js"></script>
+    <script src="js/math/mathWorldsData.js"></script>
+    <script src="js/math/premiumMath.js"></script>
+    <script src="js/games/islamicQuiz.js"></script>
+    <script src="js/games/clockGame.js"></script>
+    <script src="js/games/mirnasShop.js"></script>
+    <script src="js/games/magicBoard.js"></script>
+    <script src="js/games/magicMosaic.js"></script>
+    <script src="js/games/shapeBuilder.js"></script>
+    <script src="js/games/spotlightReader.js"></script>
+    <script src="js/games/wordHunt.js"></script>
+    <script src="js/math/numberCannon.js"></script>
+    <script src="js/math/fractionKitchen.js"></script>
+    <script src="js/math/numberBuilder.js"></script>
+    <script src="js/games/listeningQuiz.js"></script>
+    <script src="js/games/speedReading.js"></script>
+    <script src="js/games/dictation.js"></script>
+    <script src="js/games/quranDictation.js"></script>
+    <script src="js/games/pluralsGame.js"></script>
+    <script src="js/games/prophetStory.js"></script>
+    <script src="js/math/verticalMath.js"></script>
+
+    <script src="js/app.js"></script>
+
+
+</body></html>
