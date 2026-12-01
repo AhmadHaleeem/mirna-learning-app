@@ -2582,10 +2582,10 @@
             }
         };
 
-        const DEFAULT_OPENAI_KEY = '';
+        const OPEN_KEY = '';
 
         let openAISettings = {
-            apiKey: localStorage.getItem('mirna_openai_api_key') || DEFAULT_OPENAI_KEY,
+            apiKey: localStorage.getItem('mirna_openai_api_key') || OPEN_KEY,
             model: localStorage.getItem('mirna_openai_model') || 'gpt-4o-mini-tts',
             voice: localStorage.getItem('mirna_openai_voice') || 'marin',
             enabled: localStorage.getItem('mirna_openai_enabled') !== 'false'

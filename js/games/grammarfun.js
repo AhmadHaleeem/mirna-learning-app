@@ -10,7 +10,7 @@ const GrammarFun = (() => {
     'use strict';
 
     const STORAGE_KEY = 'mirna_sentence_map_progress_v2';
-    const DEFAULT_OPENAI_KEY = '';
+    const OPEN_KEY = '';
 
     // ── 1. STATE ──────────────────────────────────────────────────────────
     let state = {
@@ -47,7 +47,7 @@ const GrammarFun = (() => {
     }
 
     async function streamOpenAIAudio(text) {
-        const apiKey = localStorage.getItem('mirna_openai_api_key') || DEFAULT_OPENAI_KEY;
+        const apiKey = localStorage.getItem('mirna_openai_api_key') || OPEN_KEY;
         const voice = localStorage.getItem('mirna_openai_voice') || 'marin';
         const cacheKey = `${voice}_${text.trim()}`;
 
