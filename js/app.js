@@ -92,7 +92,7 @@ const app = {
         { key: 'arabWorld',      label: 'أطلس العالم العربي',        icon: '🌍🗺️', action: () => app.startArabWorld() },
         { key: 'wordProblems',   label: 'مختبر مسائل الجمع والطرح', icon: '➕➖', action: () => app.startWordProblems() },
         { key: 'geometryLab',    label: 'مملكة الهندسة والأشكال',   icon: '📐✨', action: () => app.startGeometryLab() },
-        { key: 'geometryAtelier',label: 'مرسم الأوريغامي والهندسة الحية', icon: '🦋📐', action: () => app.startGeometryAtelier() },
+        { key: 'geometryAtelier',label: 'مغامرة النور والورق (الهندسة بالصوت)', icon: '🔦🦋', action: () => app.startGeometryAtelier() },
         { key: 'scienceExam',    label: 'مختبر العلوم والمغناطيس', icon: '🔬🧲', action: () => app.startScienceExam() },
         { key: 'songGarden',     label: 'حديقة أنشودة الفيحاء', icon: '🌼🎤', action: () => app.startSongGarden() },
     ],
