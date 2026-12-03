@@ -62,6 +62,7 @@
     <link rel="stylesheet" href="css/geometrylab.css?v=20261112journey1">
     <link rel="stylesheet" href="css/scienceexammaster.css?v=20261115exam1">
     <link rel="stylesheet" href="css/songgarden.css?v=20261124a">
+    <link rel="stylesheet" href="css/geometryatelier.css?v=20261203atelier1">
 </head>
 
 <body>
@@ -224,7 +225,7 @@
                     <button type="button" class="cat-pill" data-category="math" onclick="app.filterCategory('math')">
                         <span class="cat-pill-icon">🧮</span>
                         <span class="cat-pill-text">الرياضيات والأرقام</span>
-                        <span class="cat-pill-count">٨</span>
+                        <span class="cat-pill-count">٩</span>
                     </button>
                     <button type="button" class="cat-pill" data-category="logic" onclick="app.filterCategory('logic')">
                         <span class="cat-pill-icon">🧠</span>
@@ -435,11 +436,22 @@
                             </div>
                         </div>
                         <div class="hub-header-meta">
-                            <span class="hub-count-chip">٨ ألعاب حسابية وهندسية 🔢📐</span>
+                            <span class="hub-count-chip">٩ ألعاب حسابية وهندسية 🔢📐</span>
                         </div>
                     </div>
 
                     <div class="hub-cards-grid">
+                        <!-- Featured New: Geometry Origami & Architect Atelier (مرسم الأوريغامي والمعمارية الصغيرة — سبر الهندسة ٣٥/٣٥) -->
+                        <button type="button" class="game-card new-badge-card"
+                            style="background: linear-gradient(135deg, #fbf8f1 0%, #f3ede0 55%, #e6f4f1 100%); border: 2.5px solid #0f766e; position: relative; overflow: hidden; box-shadow: 0 8px 24px rgba(15,118,110,0.18);"
+                            onclick="app.startGeometryAtelier()">
+                            <div class="card-glow"></div>
+                            <div class="new-badge" style="background: linear-gradient(135deg, #d95d39, #b7791f); color: #ffffff; font-weight: 900;">🦋 جديد • سبر الهندسة ٣٥/٣٥</div>
+                            <div class="game-icon dual-icon" style="font-size: 2.2rem;"><span>🦋</span><span>🧊</span></div>
+                            <h3 style="color: #0f766e;">مرسم الأوريغامي والمعمارية الصغيرة</h3>
+                            <p style="color: #374151;">تعلّمي الهندسة باللمس والطيّ! الخريطة الحية، مجسمات 3D قابلة للتدوير، طيّ التناظر الياباني، محكمة تصحيح الأخطاء، وسبر البطلة الكامل ٣٥/٣٥!</p>
+                        </button>
+
                         <!-- New: Magic Geometry Kingdom (مملكة الهندسة السحرية: المستقيم، الشعاع، القطعة المستقيمة، والزاوية) -->
                         <button type="button" class="game-card new-badge-card"
                             style="background: linear-gradient(135deg, #1e1b4b 0%, #172554 50%, #0369a1 100%); border: 2.5px solid #38bdf8; position: relative; overflow: hidden; box-shadow: 0 0 24px rgba(56,189,248,0.3);"
@@ -1485,6 +1497,11 @@
                 <div id="geometry-lab-container"></div>
             </section>
 
+            <!-- Mirna's Geometry Origami & Architect Atelier (مرسم الأوريغامي والمعمارية الصغيرة — سبر الهندسة ٣٥/٣٥) -->
+            <section id="view-geometry-atelier" class="view hidden">
+                <div id="geometry-atelier-container"></div>
+            </section>
+
             <!-- Mirna's Science Exam Master View (مختبر العلوم ومراجعة امتحان الغد) -->
             <section id="view-science-exam" class="view hidden">
                 <div id="science-exam-container"></div>
@@ -1555,11 +1572,12 @@
     <script src="js/math/wordproblemslab.js?v=20261106addsub2"></script>
     <script src="js/games/geometryjourney.js?v=20261112journey1"></script>
     <script src="js/games/geometrylab.js?v=20261112journey1"></script>
+    <script src="js/games/geometryatelier.js?v=20261203atelier1"></script>
     <script src="js/games/scienceexammaster.js?v=20261115exam1"></script>
     <script src="js/data/songgardendata.js?v=20261124a"></script>
     <script src="js/games/songgarden.js?v=20261124a"></script>
 
-    <script src="js/app.js?v=20261124song1"></script>
+    <script src="js/app.js?v=20261203atelier1"></script>
 </body>
 
 </html>
