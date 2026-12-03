@@ -92,6 +92,7 @@ const app = {
         { key: 'arabWorld',      label: 'أطلس العالم العربي',        icon: '🌍🗺️', action: () => app.startArabWorld() },
         { key: 'wordProblems',   label: 'مختبر مسائل الجمع والطرح', icon: '➕➖', action: () => app.startWordProblems() },
         { key: 'geometryLab',    label: 'مملكة الهندسة والأشكال',   icon: '📐✨', action: () => app.startGeometryLab() },
+        { key: 'geometryAtelier',label: 'مرسم الأوريغامي والهندسة الحية', icon: '🦋📐', action: () => app.startGeometryAtelier() },
         { key: 'scienceExam',    label: 'مختبر العلوم والمغناطيس', icon: '🔬🧲', action: () => app.startScienceExam() },
         { key: 'songGarden',     label: 'حديقة أنشودة الفيحاء', icon: '🌼🎤', action: () => app.startSongGarden() },
     ],
@@ -166,6 +167,8 @@ const app = {
             app.startWordProblems(urlParams.get('tab'));
         } else if (gameParam === 'geometryLab' || gameParam === 'geometry' || gameParam === 'geo') {
             app.startGeometryLab(urlParams.get('tab'));
+        } else if (gameParam === 'geometryAtelier' || gameParam === 'geometry-atelier' || gameParam === 'atelier' || gameParam === 'origami') {
+            app.startGeometryAtelier(urlParams.get('station') || urlParams.get('tab'));
         } else if (gameParam === 'scienceExam' || gameParam === 'science-exam' || gameParam === 'magnet') {
             app.startScienceExam(urlParams.get('tab'));
         } else if (gameParam === 'songGarden' || gameParam === 'fayhaa' || gameParam === 'song') {
@@ -1665,6 +1668,36 @@ const app = {
         const lab = (typeof GeometryLab !== 'undefined') ? GeometryLab : (typeof window !== 'undefined' ? window.GeometryLab : null);
         if (lab && typeof lab.cleanup === 'function') {
             lab.cleanup();
+        }
+        app.activeGameInstance = null;
+        app.goHome();
+    },
+
+    // --- Mirna's Geometry Origami & Architect Atelier (مرسم الأوريغامي والمعمارية الصغيرة — سبر الهندسة ٣٥/٣٥) ---
+    startGeometryAtelier: (initialStation) => {
+        app._cleanupActiveGame();
+        app.trackLastPlayed('geometryAtelier', false);
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'none';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'none';
+
+        app.switchView('view-geometry-atelier');
+        const container = document.getElementById('geometry-atelier-container');
+        const atelier = (typeof GeometryAtelier !== 'undefined') ? GeometryAtelier : (typeof window !== 'undefined' ? window.GeometryAtelier : null);
+        if (atelier && typeof atelier.init === 'function') {
+            atelier.init(container, initialStation);
+            app.activeGameInstance = atelier;
+        } else {
+            console.error('GeometryAtelier module not found!');
+        }
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    },
+
+    exitGeometryAtelier: () => {
+        const atelier = (typeof GeometryAtelier !== 'undefined') ? GeometryAtelier : (typeof window !== 'undefined' ? window.GeometryAtelier : null);
+        if (atelier && typeof atelier.cleanup === 'function') {
+            atelier.cleanup();
         }
         app.activeGameInstance = null;
         app.goHome();
