@@ -55,7 +55,7 @@ function check(cond, msg) {
     if (!cond) throw new Error('Assertion failed: ' + msg);
 }
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mirna-atelier-chrome-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mirna-lightpaper-chrome-'));
 let chrome, cdp;
 
 (async () => {
@@ -83,101 +83,140 @@ let chrome, cdp;
         await sleep(150);
     }
 
-    // 1. Open Geometry Atelier from the home Math realm
-    await cdp.eval('localStorage.clear(); app.startGeometryAtelier();');
-    await sleep(500);
-    check(await cdp.eval('document.querySelector("#view-geometry-atelier").classList.contains("active")'), 'Atelier view activates');
-    check(await cdp.eval('document.querySelectorAll("#view-geometry-atelier .ga-station-card").length === 4'), 'Home displays all 4 interactive training stations');
-
-    // Optional visual verification screenshots in /tmp when CAPTURE_SHOTS=1
     const shot = async (name) => {
         if (process.env.CAPTURE_SHOTS !== '1') return;
         const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' });
-        fs.writeFileSync(`/tmp/ga_${name}.png`, Buffer.from(data, 'base64'));
+        fs.writeFileSync(`/tmp/ga2_${name}.png`, Buffer.from(data, 'base64'));
     };
-    await shot('home_tablet');
 
-    // 2. Station 1: Live Blueprint Explorer (tap ع then م -> segment [ع م])
-    await cdp.click('[data-ga-action="nav"][data-ga-val="blueprint"]');
+    // 1. Living Island Map (6 glowing islands, zero text wall)
+    await cdp.eval('localStorage.clear(); app.startGeometryAtelier();');
+    await sleep(500);
+    check(await cdp.eval('document.querySelector("#view-geometry-atelier").classList.contains("active")'), 'Adventure world activates');
+    check(await cdp.eval('document.querySelectorAll("#view-geometry-atelier .ga-island").length === 6'), 'Map displays all 6 illustrated adventure islands');
+    await shot('map_tablet');
+
+    // 2. World 1: Laser Gates Sandbox + Live Lantern Map (Q1)
+    await cdp.click('[data-ga-action="go-world"][data-ga-val="laser"]');
+    await cdp.click('[data-ga-action="gate-mode"][data-ga-val="ray"]');
+    check(await cdp.eval('document.querySelector(".ga-laser-svg").textContent.includes("نِصْفُ مُسْتَقِيم")'), 'Laser gate sandbox demonstrates ray [ ع م )');
+    await cdp.click('[data-ga-action="gate-mode"][data-ga-val="dot"]');
+    check(await cdp.eval('document.querySelector(".ga-laser-svg").textContent.includes("النُّقْطَةُ")'), 'Pencil-dot sandbox demonstrates point');
+    await cdp.click('[data-ga-action="laser-to-missions"]');
     await cdp.eval(`(() => {
         document.querySelector('[data-ga-action="bp-point"][data-ga-val="ع"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
         document.querySelector('[data-ga-action="bp-point"][data-ga-val="م"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
     })()`);
     await sleep(50);
     await cdp.click('[data-ga-action="bp-check"]');
-    check(await cdp.eval('document.querySelector(".ga-feedback.ok") !== null'), 'Blueprint accepts valid segment [ع م]');
-    await shot('blueprint_tablet');
+    check(await cdp.eval('document.querySelector(".ga-banner.ok") !== null'), 'Lantern map accepts valid segment [ع م]');
+    await shot('laser_tablet');
 
-    // 3. Station 2: 3D Polyhedra & Perpendicular Lines
-    await cdp.click('[data-ga-action="nav"][data-ga-val="solids"]');
-    await cdp.click('[data-ga-action="cube-paint"]');
-    await cdp.click('[data-ga-action="cube-paint"]');
-    await shot('cube_tablet');
-    await cdp.click('[data-ga-action="cube-unfold"]');
-    check(await cdp.eval('document.querySelector(".ga-3d-svg").textContent.includes("شبكة المكعب")'), 'Cube unfolds to 2D net');
-    await cdp.click('[data-ga-action="solid-mode"][data-ga-val="cuboid"]');
-    await cdp.click('[data-ga-action="cuboid-edges"]');
-    await cdp.click('[data-ga-action="cuboid-edges"]');
-    await cdp.click('[data-ga-action="cuboid-edges"]');
-    check(await cdp.eval('document.querySelector("#view-geometry-atelier").textContent.includes("١٢ / ١٢")'), 'Cuboid highlights all 12 edges');
-    await cdp.click('[data-ga-action="solid-mode"][data-ga-val="lines"]');
-    await cdp.click('[data-ga-action="lines-preset"][data-ga-val="90"]');
-    check(await cdp.eval('document.querySelector(".ga-3d-svg").textContent.includes("٤ زوايا طبوقة")'), 'Perpendicular lines show 4 congruent right angles');
-    await shot('solids_tablet');
-
-    // 4. Station 3: Origami Symmetry Fold Studio (face_square trap + left_triangle horizontal!)
-    await cdp.click('[data-ga-action="nav"][data-ga-val="origami"]');
+    // 3. World 2: Real Finger-Swipe Origami Slicer (face_square trap + left_triangle horizontal swipe!)
+    await cdp.click('[data-ga-action="go-world"][data-ga-val="origami"]');
     await cdp.click('[data-ga-action="origami-pick"][data-ga-val="3"]'); // face_square
-    await cdp.click('[data-ga-action="origami-axis"][data-ga-val="horizontal"]');
-    await cdp.click('[data-ga-action="origami-fold"]');
-    check(await cdp.eval('document.querySelector(".ga-feedback.warn") !== null'), 'Face-square rejects horizontal fold with clear visual feedback');
-    await cdp.click('[data-ga-action="origami-axis"][data-ga-val="vertical"]');
-    await cdp.click('[data-ga-action="origami-fold"]');
-    check(await cdp.eval('document.querySelector(".ga-feedback.ok") !== null'), 'Face-square accepts vertical fold');
-    await cdp.click('[data-ga-action="origami-pick"][data-ga-val="4"]'); // left_triangle
-    await cdp.click('[data-ga-action="origami-axis"][data-ga-val="horizontal"]');
-    await cdp.click('[data-ga-action="origami-fold"]');
-    check(await cdp.eval('document.querySelector(".ga-feedback.ok") !== null'), 'Left-pointing triangle accepts horizontal fold');
+    // Simulate real horizontal finger swipe -> must show warning (eyes on mouth!)
+    await cdp.eval(`(() => {
+        const svg = document.querySelector('[data-ga-origami-pad]');
+        const r = svg.getBoundingClientRect();
+        svg.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: r.left + 30, clientY: r.top + r.height / 2 }));
+        window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.right - 30, clientY: r.top + r.height / 2 }));
+        window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    })()`);
+    await sleep(60);
+    check(await cdp.eval('document.querySelector(".ga-banner.warn") !== null'), 'Real horizontal finger-swipe on face_square triggers clear visual warning');
+    // Now real vertical finger swipe -> success!
+    await cdp.eval(`(() => {
+        const svg = document.querySelector('[data-ga-origami-pad]');
+        const r = svg.getBoundingClientRect();
+        svg.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + 20 }));
+        window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.left + r.width / 2, clientY: r.bottom - 20 }));
+        window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    })()`);
+    await sleep(60);
+    check(await cdp.eval('document.querySelector(".ga-banner.ok") !== null'), 'Real vertical finger-swipe on face_square succeeds');
     await shot('origami_tablet');
 
-    // 5. Station 4: Court & Error Surgeon (s4 false statement + fix!)
-    await cdp.click('[data-ga-action="nav"][data-ga-val="court"]');
-    await cdp.click('[data-ga-action="court-tab"][data-ga-val="tf"]');
-    await cdp.click('[data-ga-action="court-tf-step"][data-ga-val="1"]'); // tf2 (parallel lines false)
-    await cdp.click('[data-ga-action="court-tf-mark"][data-ga-val="false"]');
-    await cdp.click('[data-ga-action="court-tf-fix"][data-ga-val="لا يلتقيان أبداً"]');
-    check(await cdp.eval('document.querySelector(".ga-feedback.ok") !== null && document.querySelector(".ga-fixed-highlight") !== null'), 'Error surgeon highlights and heals corrected statement');
-
-    // 6. Station 5: Complete 35/35 Official Exam in the DOM
-    await cdp.click('[data-ga-action="nav"][data-ga-val="exam"]');
+    // Left-pointing triangle -> horizontal swipe succeeds!
+    await cdp.click('[data-ga-action="origami-pick"][data-ga-val="4"]');
     await cdp.eval(`(() => {
-        const setSel = (sec, qid, val) => {
-            const el = document.querySelector(\`select[data-ga-exam="\${sec}"][data-ga-qid="\${qid}"]\`);
-            el.value = val;
-            el.dispatchEvent(new Event('change', { bubbles: true }));
+        const svg = document.querySelector('[data-ga-origami-pad]');
+        const r = svg.getBoundingClientRect();
+        svg.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: r.left + 30, clientY: r.top + r.height / 2 }));
+        window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.right - 30, clientY: r.top + r.height / 2 }));
+        window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    })()`);
+    await sleep(60);
+    check(await cdp.eval('document.querySelector(".ga-banner.ok") !== null'), 'Real horizontal finger-swipe on left_triangle succeeds');
+
+    // 4. World 3: 3D Tactile Workshop & Train Tracks
+    await cdp.click('[data-ga-action="go-world"][data-ga-val="solids"]');
+    await cdp.click('[data-ga-action="cube-stamp"]');
+    await cdp.click('[data-ga-action="cube-stamp"]');
+    await cdp.click('[data-ga-action="cube-unfold"]');
+    check(await cdp.eval('document.querySelector(".ga-3d-svg").textContent.includes("٦ سُطوحٍ")'), 'Cube unfolds to 6 flat squares');
+    await cdp.click('[data-ga-action="solid-tab"][data-ga-val="cuboid"]');
+    await cdp.click('[data-ga-action="cuboid-light"]');
+    await cdp.click('[data-ga-action="cuboid-light"]');
+    await cdp.click('[data-ga-action="cuboid-light"]');
+    check(await cdp.eval('document.querySelector("#view-geometry-atelier").textContent.includes("١٢ / ١٢")'), 'Cuboid lights all 12 edges');
+    await cdp.click('[data-ga-action="solid-tab"][data-ga-val="pyramid"]');
+    await cdp.click('[data-ga-action="pyramid-crown"]');
+    check(await cdp.eval('document.querySelector("#view-geometry-atelier").textContent.includes("قاعِدَةٌ وَرَأْسٌ واحِد")'), 'Pyramid crowns single apex');
+    await cdp.click('[data-ga-action="solid-tab"][data-ga-val="lines"]');
+    await cdp.click('[data-ga-action="lines-set"][data-ga-val="90"]');
+    check(await cdp.eval('document.querySelector(".ga-3d-svg").textContent.includes("٤ زَوايا طَبوقَة")'), 'Perpendicular lines display 4 congruent right angles');
+
+    // 5. World 4: Visual Trickster Theater (Q4 — catch trick + repair!)
+    await cdp.click('[data-ga-action="go-world"][data-ga-val="trickster"]');
+    await cdp.click('[data-ga-action="trick-judge"][data-ga-val="true"]'); // tf1 is true
+    check(await cdp.eval('document.querySelector(".ga-banner.ok") !== null'), 'Trickster accepts true claim tf1');
+    await cdp.click('[data-ga-action="trick-next"]'); // tf2 parallel crash (false)
+    await cdp.click('[data-ga-action="trick-judge"][data-ga-val="false"]');
+    await cdp.click('[data-ga-action="trick-fix"][data-ga-val="لا يلتقيان أبداً"]');
+    check(await cdp.eval('document.querySelector(".ga-fixed-word") !== null && document.querySelector(".ga-banner.ok") !== null'), 'Trickster heals false parallel claim');
+    await shot('trickster_tablet');
+
+    // 6. World 5: Audio-Picture Word Bridge (Q3 shapes + Q2 MCQ)
+    await cdp.click('[data-ga-action="go-world"][data-ga-val="bridge"]');
+    await cdp.click('[data-ga-action="bridge-shape-pick"][data-ga-val="خط منحني مفتوح"]');
+    check(await cdp.eval('document.querySelector(".ga-banner.ok") !== null'), 'Word bridge matches Q3 open_curve shape');
+    await cdp.click('[data-ga-action="bridge-mode"][data-ga-val="mcq"]');
+    await cdp.click('[data-ga-action="bridge-mcq-pick"][data-ga-val="٦ سطوح"]');
+    check(await cdp.eval('document.querySelector(".ga-banner.ok") !== null'), 'Word bridge matches Q2 cube 6 faces MCQ');
+
+    // 7. World 6: Complete 35/35 Audio-Assisted Exam + Parent Modal
+    await cdp.click('[data-ga-action="go-world"][data-ga-val="exam"]');
+    await cdp.eval(`(() => {
+        const pick = (sec, qid, val) => {
+            const el = document.querySelector(\`[data-ga-action="exam-pick"][data-ga-sec="\${sec}"][data-ga-qid="\${qid}"][data-ga-val="\${val}"]\`);
+            if (!el) throw new Error('Missing exam pill: ' + sec + '/' + qid + '/' + val);
+            el.click();
         };
-        GeometryAtelier.EXAM_Q1_ITEMS.forEach(it => setSel('q1', it.id, it.correctText));
-        GeometryAtelier.MCQ_QUESTIONS.forEach(q => {
-            document.querySelector(\`[data-ga-action="exam-q2"][data-ga-qid="\${q.id}"][data-ga-val="\${q.correct}"]\`).click();
-        });
-        GeometryAtelier.SHAPE_ID_ITEMS.forEach(sh => setSel('q3', sh.id, sh.label));
+        GeometryAtelier.EXAM_Q1_ITEMS.forEach(it => pick('q1', it.id, it.correctText));
+        GeometryAtelier.MCQ_QUESTIONS.forEach(q => pick('q2', q.id, q.correct));
+        GeometryAtelier.SHAPE_ID_ITEMS.forEach(sh => pick('q3', sh.id, sh.label));
         GeometryAtelier.TF_STATEMENTS.forEach(st => {
-            const mark = st.isTrue ? 'true' : 'false';
-            document.querySelector(\`[data-ga-action="exam-q4-mark"][data-ga-qid="\${st.id}"][data-ga-val="\${mark}"]\`).click();
-            if (!st.isTrue) setSel('q4fix', st.id, st.correctFix);
+            pick('q4Mark', st.id, st.isTrue ? 'true' : 'false');
+            if (!st.isTrue) pick('q4Fix', st.id, st.correctFix);
         });
-        GeometryAtelier.ORIGAMI_SHAPES.forEach(sh => setSel('q5', sh.id, sh.validAxes[0]));
+        GeometryAtelier.ORIGAMI_SHAPES.forEach(sh => pick('q5', sh.id, sh.validAxes[0]));
     })()`);
     await sleep(80);
     await cdp.click('[data-ga-action="exam-submit"]');
-    check(await cdp.eval('document.querySelector(".ga-result-score").textContent.includes("٣٥ / ٣٥")'), 'Exam awards exact 35/35 score in UI');
-    check(await cdp.eval('document.querySelector(".ga-certificate") !== null'), 'Certificate renders after exam');
-    check(await cdp.eval('JSON.parse(localStorage.getItem("mirna_geometry_atelier_v1")).bestExamScore === 35'), 'Best exam score 35 persists in localStorage');
-    check(await cdp.eval('app.state.stars >= 10'), 'Perfect exam awards app stars via app.addReward');
-    // Dismiss any level-up celebration modal before responsive screenshot pass
+    check(await cdp.eval('document.querySelector(".ga-result-score").textContent.includes("٣٥ / ٣٥")'), 'Exam awards exact 35/35 score');
+    check(await cdp.eval('document.querySelector(".ga-certificate") !== null'), 'Certificate renders');
+    check(await cdp.eval('JSON.parse(localStorage.getItem("mirna_geometry_atelier_v1")).bestExamScore === 35'), 'Best score 35 persists in localStorage');
+    check(await cdp.eval('app.state.stars >= 10'), 'Perfect exam awards stars via app.addReward');
+    // Dismiss any level-up modal
     await cdp.eval('const m = document.getElementById("feedback-modal"); if (m) m.classList.add("hidden");');
 
-    // 7. Responsive layout audit across Phone, Tablet & Desktop viewports (zero horizontal overflow!)
+    // Open & close Parent Mastery Modal
+    await cdp.click('[data-ga-action="open-parent"]');
+    check(await cdp.eval('document.querySelector(".ga-modal-card") !== null && document.querySelector(".ga-modal-card").textContent.includes("٣٥ / ٣٥")'), 'Parent mastery report modal shows live 35/35 progress');
+    await cdp.click('[data-ga-action="close-parent"]');
+
+    // 8. Responsive audit across 8 Phone, Tablet & Desktop viewports (zero horizontal overflow!)
     const viewports = [
         [320, 740, true],
         [360, 800, true],
@@ -190,20 +229,21 @@ let chrome, cdp;
     ];
     for (const [w, h, mobile] of viewports) {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
-        for (const st of ['home', 'blueprint', 'solids', 'origami', 'court', 'exam']) {
-            await cdp.click(`[data-ga-action="nav"][data-ga-val="${st}"]`);
+        for (const wld of ['map', 'laser', 'origami', 'solids', 'trickster', 'bridge', 'exam']) {
+            await cdp.click(`[data-ga-action="go-world"][data-ga-val="${wld}"]`);
             const overflow = await cdp.eval('document.documentElement.scrollWidth - window.innerWidth');
-            check(overflow <= 2, `No horizontal overflow at ${w}x${h} on station=${st} (overflow=${overflow}px)`);
-            if (w === 390 && st === 'origami') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('origami_phone'); }
-            if (w === 390 && st === 'blueprint') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('blueprint_phone'); }
+            check(overflow <= 2, `No horizontal overflow at ${w}x${h} on world=${wld} (overflow=${overflow}px)`);
+            if (w === 390 && wld === 'map') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('map_phone'); }
+            if (w === 390 && wld === 'origami') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('origami_phone'); }
         }
     }
 
-    // 8. Clean exit back to home
+    // 9. Clean exit back to app home
+    await cdp.click('[data-ga-action="go-world"][data-ga-val="map"]');
     await cdp.click('[data-ga-action="exit-app"]');
     check(await cdp.eval('document.querySelector("#view-home").classList.contains("active")'), 'Exit returns cleanly to home');
     check(cdp.errors.length === 0, 'Zero browser exceptions: ' + cdp.errors.join('\n'));
-    console.log(`Geometry Atelier browser checks passed (${assertions} assertions across 8 viewports).`);
+    console.log(`Light & Paper Geometry Adventure browser checks passed (${assertions} assertions across 8 viewports).`);
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => {
     if (cdp) cdp.ws.close();
     if (chrome && chrome.exitCode === null) {
