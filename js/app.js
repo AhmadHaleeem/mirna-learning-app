@@ -880,6 +880,16 @@ const app = {
 
     filterCategory: (category = 'all') => {
         app.state.selectedCategoryFilter = category;
+        const searchInput = document.getElementById('home-search-input');
+        const searchClear = document.getElementById('home-search-clear');
+        const emptyBox = document.getElementById('home-search-empty');
+        if (searchInput && searchInput.value) {
+            searchInput.value = '';
+            if (searchClear) searchClear.classList.add('hidden');
+            if (emptyBox) emptyBox.classList.add('hidden');
+            document.querySelectorAll('#view-home .search-hidden').forEach(el => el.classList.remove('search-hidden'));
+        }
+
         const pills = document.querySelectorAll('.cat-pill');
         pills.forEach(p => {
             if (p.getAttribute('data-category') === category) {
@@ -910,6 +920,53 @@ const app = {
                 targetBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         }
+    },
+
+    searchHomeGames: (rawQuery = '') => {
+        const normalize = (s) => {
+            const base = (typeof Utils !== 'undefined' && typeof Utils.normalizeArabic === 'function')
+                ? Utils.normalizeArabic(s)
+                : String(s || '').trim();
+            return base.toLowerCase();
+        };
+        const q = normalize(rawQuery);
+        const clearBtn = document.getElementById('home-search-clear');
+        const emptyBox = document.getElementById('home-search-empty');
+        const boxes = document.querySelectorAll('#view-home .hub-realm-box');
+
+        if (clearBtn) clearBtn.classList.toggle('hidden', q.length === 0);
+
+        if (!q) {
+            document.querySelectorAll('#view-home .search-hidden').forEach(el => el.classList.remove('search-hidden'));
+            if (emptyBox) emptyBox.classList.add('hidden');
+            return;
+        }
+
+        // Reveal all realms during cross-library search so Mirna finds any game immediately
+        boxes.forEach(b => b.classList.remove('is-hidden'));
+        let totalMatches = 0;
+
+        boxes.forEach(box => {
+            const items = box.querySelectorAll('.game-card, .arabic-kingdom-banner-card, .science-showcase-card, .french-club-banner-card, .english-studio-banner-card');
+            let realmMatches = 0;
+            items.forEach(item => {
+                const hay = normalize(item.textContent || '');
+                const matched = hay.includes(q);
+                item.classList.toggle('search-hidden', !matched);
+                if (matched) realmMatches++;
+            });
+            box.classList.toggle('search-hidden', realmMatches === 0);
+            totalMatches += realmMatches;
+        });
+
+        if (emptyBox) emptyBox.classList.toggle('hidden', totalMatches > 0);
+    },
+
+    clearHomeSearch: () => {
+        const input = document.getElementById('home-search-input');
+        if (input) input.value = '';
+        app.searchHomeGames('');
+        app.filterCategory('all');
     },
 
     // --- Math Worlds Methods ---

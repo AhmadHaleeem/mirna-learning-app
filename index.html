@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تطبيق ميرنا للغة العربية</title>
     <meta name="description" content="تطبيق ميرنا التعليمي - تعلم العربية والرياضيات والدين بطريقة ممتعة وتفاعلية للأطفال">
-    <meta name="theme-color" content="#6c5ce7">
+    <meta name="theme-color" content="#faf5ea">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E">
 
@@ -63,6 +63,7 @@
     <link rel="stylesheet" href="css/scienceexammaster.css?v=20261115exam1">
     <link rel="stylesheet" href="css/songgarden.css?v=20261124a">
     <link rel="stylesheet" href="css/geometryatelier.css?v=20261203atelier2">
+    <link rel="stylesheet" href="css/homelibrary.css?v=20261209library1">
 </head>
 
 <body>
@@ -182,11 +183,42 @@
             <!-- Thematic Realm Hubs Home View -->
             <section id="view-home" class="view active">
 
-                <!-- 1. Hero Welcome Header -->
-                <div class="home-hero-container">
-                    <div class="home-hero-badge">🌟 مرحباً بكِ يا ميرنا البطلة 🌟✨</div>
-                    <h2 class="home-hero-title">عوالم ميرنا التعليمية الممتعة</h2>
-                    <p class="home-hero-subtitle">استكشفي الأقسام ونمّي ذكاءكِ ومعارفكِ في كل خطوة باللعب والمرح والتحديات المشوقة!</p>
+                <!-- 1. Editorial Wonder Library Hero Spread -->
+                <div class="wonder-hero">
+                    <div class="wonder-hero-copy">
+                        <div class="wonder-hero-kicker">🦉 مكتبة الصف الثالث الاستكشافية</div>
+                        <h2 class="wonder-hero-title">مَكْتَبَةُ ميرنا العَجيبَة</h2>
+                        <p class="wonder-hero-subtitle">اختاري كتابكِ أو مغامرتكِ اليوم — كل جناح يفتح لكِ عالماً من القصص والهندسة والعلوم باللعب والصوت!</p>
+
+                        <!-- Smart Instant Search across all 40+ adventures -->
+                        <div class="wonder-search-wrap">
+                            <span class="wonder-search-icon" aria-hidden="true">🔍</span>
+                            <input type="search" id="home-search-input" class="wonder-search-input"
+                                placeholder="ابحثي عن أي مغامرة: هندسة، إملاء، قرآن، English..."
+                                aria-label="البحث في مغامرات مكتبة ميرنا"
+                                oninput="app.searchHomeGames(this.value)">
+                            <button type="button" id="home-search-clear" class="wonder-search-clear hidden"
+                                aria-label="مسح البحث" onclick="app.clearHomeSearch()">✕</button>
+                        </div>
+
+                        <!-- Curated Reading Desk Bookmarks -->
+                        <div class="wonder-picks" aria-label="مختارات اليوم">
+                            <span class="wonder-picks-label">مختارات اليوم:</span>
+                            <button type="button" class="wonder-pick-btn is-primary" onclick="app.startGeometryAtelier()">
+                                <span>🔦</span><span>مغامرة النور والورق</span>
+                            </button>
+                            <button type="button" class="wonder-pick-btn" onclick="app.startSongGarden()">
+                                <span>🌼</span><span>أنشودة الفيحاء</span>
+                            </button>
+                            <button type="button" class="wonder-pick-btn" onclick="app.startQuranJourney()">
+                                <span>📖</span><span>رحلة السور القصيرة</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="wonder-hero-art">
+                        <img src="images/wonder_library_hero.jpg" alt="مكتبة ميرنا العجيبة المضيئة بالكتب والبومة الحكيمة والكرة الأرضية وفراشة الأوريغامي" loading="eager">
+                    </div>
                 </div>
 
                 <!-- 2. Action Dock (Continue Banner & Daily Challenge) -->
@@ -210,11 +242,11 @@
                     </div>
                 </div>
 
-                <!-- 3. Interactive Category Filter Nav Bar -->
-                <nav class="category-nav-bar" aria-label="تصنيفات الأقسام">
+                <!-- 3. Interactive Library Wing Filter Bar -->
+                <nav class="category-nav-bar" aria-label="أجنحة المكتبة">
                     <button type="button" class="cat-pill active" data-category="all" onclick="app.filterCategory('all')">
-                        <span class="cat-pill-icon">🌟</span>
-                        <span class="cat-pill-text">جميع العوالم</span>
+                        <span class="cat-pill-icon">🏛️</span>
+                        <span class="cat-pill-text">جميع الأجنحة</span>
                         <span class="cat-pill-count">٨</span>
                     </button>
                     <button type="button" class="cat-pill" data-category="arabic" onclick="app.filterCategory('arabic')">
@@ -229,7 +261,7 @@
                     </button>
                     <button type="button" class="cat-pill" data-category="logic" onclick="app.filterCategory('logic')">
                         <span class="cat-pill-icon">🧠</span>
-                        <span class="cat-pill-text">ألعاب الذكاء والمنطق</span>
+                        <span class="cat-pill-text">الذكاء والمنطق</span>
                         <span class="cat-pill-count">٥</span>
                     </button>
                     <button type="button" class="cat-pill" data-category="science" onclick="app.filterCategory('science')">
@@ -262,8 +294,16 @@
                 <!-- Filter Reset Strip (Visible when filtered) -->
                 <div id="filter-reset-strip" class="filter-reset-strip">
                     <button type="button" class="filter-reset-btn" onclick="app.filterCategory('all')">
-                        <span>🌟 عرض جميع العوالم التعليمية</span>
+                        <span>🏛️ عرض جميع أجنحة المكتبة</span>
                     </button>
+                </div>
+
+                <!-- Smart Search Empty State -->
+                <div id="home-search-empty" class="wonder-search-empty hidden" role="status">
+                    <div style="font-size: 2.6rem;">🦉</div>
+                    <h3>لم نجد كتاباً بهذا الاسم بعد!</h3>
+                    <p>جربي كلمة أقصر مثل: هندسة، إملاء، ساعة، قرآن، أو اضغطي لعرض المكتبة كاملة.</p>
+                    <button type="button" class="wonder-pick-btn is-primary" onclick="app.clearHomeSearch()">🏛️ عرض جميع الأجنحة</button>
                 </div>
 
                 <!-- =========================================================
@@ -442,8 +482,7 @@
 
                     <div class="hub-cards-grid">
                         <!-- Featured New: Mirna's Light & Paper Geometry Adventure (مغامرة النور والورق — الهندسة باللعب والصوت ٣٥/٣٥) -->
-                        <button type="button" class="game-card new-badge-card"
-                            style="background: linear-gradient(135deg, #fbf6eb 0%, #f3ebd9 55%, #e6f6f3 100%); border: 2.5px solid #0f766e; position: relative; overflow: hidden; box-shadow: 0 8px 24px rgba(15,118,110,0.18);"
+                        <button type="button" class="game-card new-badge-card book-card-featured"
                             onclick="app.startGeometryAtelier()">
                             <div class="card-glow"></div>
                             <div class="new-badge" style="background: linear-gradient(135deg, #e05a3a, #d98218); color: #ffffff; font-weight: 900;">🔦 بالصوت واللعب • سبر ٣٥/٣٥</div>
@@ -961,7 +1000,7 @@
                 </div>
 
                 <!-- Bottom Reset Button -->
-                <div style="text-align: center; margin-top: 40px; margin-bottom: 20px;">
+                <div class="home-footer-reset">
                     <button type="button" class="danger-btn" onclick="app.resetProgress()">🔄 إعادة ضبط المستويات</button>
                 </div>
             </section>
@@ -1577,7 +1616,7 @@
     <script src="js/data/songgardendata.js?v=20261124a"></script>
     <script src="js/games/songgarden.js?v=20261124a"></script>
 
-    <script src="js/app.js?v=20261203atelier2"></script>
+    <script src="js/app.js?v=20261209library1"></script>
 </body>
 
 </html>
