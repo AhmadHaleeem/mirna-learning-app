@@ -93,6 +93,7 @@ const app = {
         { key: 'wordProblems',   label: 'مختبر مسائل الجمع والطرح', icon: '➕➖', action: () => app.startWordProblems() },
         { key: 'geometryLab',    label: 'مملكة الهندسة والأشكال',   icon: '📐✨', action: () => app.startGeometryLab() },
         { key: 'geometryAtelier',label: 'مغامرة النور والورق (الهندسة بالصوت)', icon: '🔦🦋', action: () => app.startGeometryAtelier() },
+        { key: 'wordDetective',  label: 'وكالة ميرنا لفك الشيفرات وكنز الكلمات', icon: '🕵️‍♀️💎', action: () => app.startWordDetective() },
         { key: 'scienceExam',    label: 'مختبر العلوم والمغناطيس', icon: '🔬🧲', action: () => app.startScienceExam() },
         { key: 'songGarden',     label: 'حديقة أنشودة الفيحاء', icon: '🌼🎤', action: () => app.startSongGarden() },
     ],
@@ -169,6 +170,8 @@ const app = {
             app.startGeometryLab(urlParams.get('tab'));
         } else if (gameParam === 'geometryAtelier' || gameParam === 'geometry-atelier' || gameParam === 'atelier' || gameParam === 'origami') {
             app.startGeometryAtelier(urlParams.get('station') || urlParams.get('tab'));
+        } else if (gameParam === 'wordDetective' || gameParam === 'word-detective' || gameParam === 'detective' || gameParam === 'codes') {
+            app.startWordDetective(urlParams.get('mode') || urlParams.get('tab'));
         } else if (gameParam === 'scienceExam' || gameParam === 'science-exam' || gameParam === 'magnet') {
             app.startScienceExam(urlParams.get('tab'));
         } else if (gameParam === 'songGarden' || gameParam === 'fayhaa' || gameParam === 'song') {
@@ -1755,6 +1758,36 @@ const app = {
         const atelier = (typeof GeometryAtelier !== 'undefined') ? GeometryAtelier : (typeof window !== 'undefined' ? window.GeometryAtelier : null);
         if (atelier && typeof atelier.cleanup === 'function') {
             atelier.cleanup();
+        }
+        app.activeGameInstance = null;
+        app.goHome();
+    },
+
+    // --- Mirna's Word-Detective Agency (وكالة ميرنا لفك الشيفرات وكنز الكلمات) ---
+    startWordDetective: (initialMode) => {
+        app._cleanupActiveGame();
+        app.trackLastPlayed('wordDetective', false);
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'none';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'none';
+
+        app.switchView('view-word-detective');
+        const container = document.getElementById('word-detective-container');
+        const mod = (typeof WordDetective !== 'undefined') ? WordDetective : (typeof window !== 'undefined' ? window.WordDetective : null);
+        if (mod && typeof mod.init === 'function') {
+            mod.init(container, initialMode);
+            app.activeGameInstance = mod;
+        } else {
+            console.error('WordDetective module not found!');
+        }
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    },
+
+    exitWordDetective: () => {
+        const mod = (typeof WordDetective !== 'undefined') ? WordDetective : (typeof window !== 'undefined' ? window.WordDetective : null);
+        if (mod && typeof mod.cleanup === 'function') {
+            mod.cleanup();
         }
         app.activeGameInstance = null;
         app.goHome();

@@ -147,11 +147,11 @@ let chrome, cdp;
     await sleep(60);
     check(await cdp.eval('document.querySelectorAll("#view-home .hub-realm-box:not(.is-hidden)").length === 8'), 'Filtering to All restores all 8 wings');
 
-    // 4. Test Quick-Launch Bookmark opens Geometry Adventure & exits cleanly
+    // 4. Test Quick-Launch Bookmark opens Word-Detective Agency & exits cleanly
     await cdp.eval('document.querySelector(".wonder-pick-btn.is-primary").click();');
     await sleep(150);
-    check(await cdp.eval('document.querySelector("#view-geometry-atelier").classList.contains("active")'), 'Quick-launch bookmark opens Light & Paper Geometry Adventure');
-    await cdp.eval('app.exitGeometryAtelier();');
+    check(await cdp.eval('document.querySelector("#view-word-detective").classList.contains("active")'), 'Quick-launch bookmark opens Word-Detective Agency');
+    await cdp.eval('app.exitWordDetective();');
     await sleep(150);
     check(await cdp.eval('document.querySelector("#view-home").classList.contains("active")'), 'Returning from game restores Wonder Library home cleanly');
 

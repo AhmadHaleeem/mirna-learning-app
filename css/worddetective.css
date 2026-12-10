@@ -1,0 +1,825 @@
+/* ==========================================================================
+   Mirna's Word-Detective Agency (وَكالَةُ ميرنا لِفَكِّ الشِّيْفْرات وَكَنْزِ الكَلِمات)
+   Dutch Basisschool Play Pedagogy (Speurtocht + Woordtrap + Woordspin + Context)
+   Warm sunlit detective parchment & antique brass aesthetic.
+   Strictly scoped under #view-word-detective.
+   ========================================================================== */
+
+#view-word-detective {
+    --wd-desk: #fbf5e9;
+    --wd-desk-deep: #f2e7d2;
+    --wd-paper: #fffdf8;
+    --wd-manila: #f8f0df;
+    --wd-ink: #1e293b;
+    --wd-ink-soft: #4b5563;
+    --wd-border: #e3d5ba;
+    --wd-border-strong: #cfb992;
+    --wd-crimson: #b8432e;
+    --wd-crimson-soft: #fdefeb;
+    --wd-teal: #0f766e;
+    --wd-teal-soft: #e6f6f3;
+    --wd-brass: #c97e14;
+    --wd-brass-soft: #fef6df;
+    --wd-indigo: #1d4e89;
+    --wd-indigo-soft: #e9f2fc;
+    --wd-sage: #2b7a4b;
+    --wd-sage-soft: #e7f6ed;
+    --wd-shadow-sm: 0 6px 18px rgba(45, 34, 18, 0.07);
+    --wd-shadow-md: 0 14px 32px rgba(45, 34, 18, 0.11);
+
+    background: radial-gradient(circle at 12% 8%, #fffaf0 0%, var(--wd-desk) 50%, var(--wd-desk-deep) 100%);
+    min-height: 100vh;
+    padding: 14px 14px 48px;
+    color: var(--wd-ink);
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    direction: rtl;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+#view-word-detective *,
+#view-word-detective *::before,
+#view-word-detective *::after {
+    box-sizing: border-box;
+}
+
+#view-word-detective .wd-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+/* ── TOP AGENCY HUD ──────────────────────────────────────────────────────── */
+#view-word-detective .wd-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--wd-paper);
+    border: 1.5px solid var(--wd-border);
+    border-radius: 22px;
+    padding: 10px 14px;
+    box-shadow: var(--wd-shadow-sm);
+    margin-bottom: 16px;
+}
+
+#view-word-detective .wd-hud-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#view-word-detective .wd-hud-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--wd-border);
+    background: var(--wd-manila);
+    color: var(--wd-ink);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+#view-word-detective .wd-hud-btn:hover {
+    transform: translateY(-1px);
+    background: var(--wd-brass-soft);
+    border-color: var(--wd-brass);
+}
+
+#view-word-detective .wd-hud-btn.is-voice-on {
+    background: var(--wd-teal-soft);
+    border-color: var(--wd-teal);
+    color: var(--wd-teal);
+}
+
+#view-word-detective .wd-hud-btn.is-vault {
+    background: var(--wd-brass-soft);
+    border-color: #e4c174;
+    color: #8a5207;
+}
+
+#view-word-detective .wd-hud-btn.is-parent {
+    background: var(--wd-indigo-soft);
+    border-color: #bfd6f6;
+    color: var(--wd-indigo);
+}
+
+#view-word-detective .wd-rank-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--wd-crimson-soft);
+    border: 1.5px solid #f0c2b5;
+    color: var(--wd-crimson);
+    font-size: 0.88rem;
+    font-weight: 900;
+}
+
+/* ── HQ HERO: DAILY 3-KEY ESCAPE MISSION (SPEURTOCHT) ────────────────────── */
+#view-word-detective .wd-hq-card {
+    background: var(--wd-paper);
+    border: 1.5px solid var(--wd-border);
+    border-inline-start: 6px solid var(--wd-crimson);
+    border-radius: 26px;
+    padding: 22px 24px;
+    box-shadow: var(--wd-shadow-md);
+    margin-bottom: 18px;
+}
+
+#view-word-detective .wd-hq-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+#view-word-detective .wd-hq-title {
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+    font-weight: 700;
+    color: var(--wd-ink);
+    margin: 0 0 6px;
+    line-height: 1.25;
+}
+
+#view-word-detective .wd-hq-sub {
+    margin: 0;
+    color: var(--wd-ink-soft);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.65;
+    max-width: 54ch;
+}
+
+#view-word-detective .wd-escape-box {
+    margin-top: 18px;
+    background: linear-gradient(135deg, #fffdf8 0%, #fef6df 100%);
+    border: 1.5px solid #e7ca88;
+    border-radius: 20px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+#view-word-detective .wd-keys-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+#view-word-detective .wd-key-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid var(--wd-border);
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--wd-ink-soft);
+}
+
+#view-word-detective .wd-key-chip.got {
+    background: var(--wd-sage-soft);
+    border-color: var(--wd-sage);
+    color: #14532d;
+}
+
+/* 4 Gadget Doors Grid */
+#view-word-detective .wd-doors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#view-word-detective .wd-door {
+    position: relative;
+    background: var(--wd-paper);
+    border: 1.5px solid var(--wd-border);
+    border-top: 5px solid var(--door-color, var(--wd-teal));
+    border-radius: 22px;
+    padding: 20px 18px;
+    text-align: right;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--wd-ink);
+    box-shadow: var(--wd-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#view-word-detective .wd-door:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--wd-shadow-md);
+}
+
+#view-word-detective .wd-door-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#view-word-detective .wd-door-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: var(--door-soft, var(--wd-teal-soft));
+    border: 1.5px solid var(--wd-border);
+    display: grid;
+    place-items: center;
+    font-size: 1.85rem;
+}
+
+#view-word-detective .wd-door-count {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--door-soft, var(--wd-teal-soft));
+    color: var(--door-color, var(--wd-teal));
+    font-size: 0.84rem;
+    font-weight: 900;
+}
+
+#view-word-detective .wd-door h3 {
+    margin: 2px 0 0;
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: var(--wd-ink);
+}
+
+#view-word-detective .wd-door p {
+    margin: 0;
+    font-size: 0.91rem;
+    font-weight: 600;
+    color: var(--wd-ink-soft);
+    line-height: 1.58;
+}
+
+/* ── SHARED STAGE PANEL & BUTTONS ────────────────────────────────────────── */
+#view-word-detective .wd-stage {
+    background: var(--wd-paper);
+    border: 1.5px solid var(--wd-border);
+    border-radius: 26px;
+    padding: 20px;
+    box-shadow: var(--wd-shadow-md);
+}
+
+#view-word-detective .wd-stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1.5px dashed var(--wd-border);
+}
+
+#view-word-detective .wd-stage-title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--wd-ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#view-word-detective .wd-stage-sub {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--wd-ink-soft);
+}
+
+#view-word-detective .wd-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#view-word-detective .wd-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e5d8c0;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+#view-word-detective .wd-dot.done {
+    background: var(--wd-sage);
+}
+
+#view-word-detective .wd-dot.now {
+    background: var(--wd-crimson);
+    transform: scale(1.25);
+}
+
+#view-word-detective .wd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 15px;
+    border: 1.5px solid transparent;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+#view-word-detective .wd-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+}
+
+#view-word-detective .wd-btn-crimson {
+    background: var(--wd-crimson);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(184, 67, 46, 0.28);
+}
+
+#view-word-detective .wd-btn-teal {
+    background: var(--wd-teal);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+}
+
+#view-word-detective .wd-btn-brass {
+    background: var(--wd-brass);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(201, 126, 20, 0.26);
+}
+
+#view-word-detective .wd-btn-soft {
+    background: var(--wd-manila);
+    border-color: var(--wd-border-strong);
+    color: var(--wd-ink);
+}
+
+#view-word-detective .wd-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+#view-word-detective .wd-ear-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    border: 1.5px solid #bfd6f6;
+    background: var(--wd-indigo-soft);
+    color: var(--wd-indigo);
+    font-size: 1.15rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#view-word-detective .wd-banner {
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    line-height: 1.55;
+}
+
+#view-word-detective .wd-banner.ok {
+    background: var(--wd-sage-soft);
+    border: 1.5px solid #86efac;
+    color: #14532d;
+}
+
+#view-word-detective .wd-banner.warn {
+    background: var(--wd-crimson-soft);
+    border: 1.5px solid #fca5a5;
+    color: #991b1b;
+}
+
+#view-word-detective .wd-banner.hint {
+    background: var(--wd-brass-soft);
+    border: 1.5px solid #f5d076;
+    color: #78350f;
+}
+
+/* ── GADGET 1: EXAM-VERB CODE BREAKER ────────────────────────────────────── */
+#view-word-detective .wd-exam-slip {
+    background: linear-gradient(180deg, #fffdf9 0%, var(--wd-manila) 100%);
+    border: 2px solid var(--wd-border-strong);
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+}
+
+#view-word-detective .wd-exam-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+#view-word-detective .wd-subject-chip {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--wd-indigo-soft);
+    color: var(--wd-indigo);
+    font-size: 0.82rem;
+    font-weight: 900;
+}
+
+#view-word-detective .wd-exam-qtext {
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: var(--wd-ink);
+    line-height: 1.65;
+    margin: 0;
+}
+
+#view-word-detective .wd-key-verb {
+    background: #fef08a;
+    color: #9a3412;
+    padding: 2px 10px;
+    border-radius: 10px;
+    border-bottom: 3px solid var(--wd-brass);
+}
+
+#view-word-detective .wd-gadget-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#view-word-detective .wd-gadget-btn {
+    background: #ffffff;
+    border: 2px solid var(--wd-border);
+    border-radius: 18px;
+    padding: 14px 14px;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+    font-family: inherit;
+    color: var(--wd-ink);
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+#view-word-detective .wd-gadget-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--wd-teal);
+    background: var(--wd-teal-soft);
+}
+
+#view-word-detective .wd-gadget-ico {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--wd-manila);
+    display: grid;
+    place-items: center;
+    font-size: 1.7rem;
+    flex-shrink: 0;
+}
+
+#view-word-detective .wd-action-box {
+    margin-top: 14px;
+    background: var(--wd-teal-soft);
+    border: 2px solid #9fd4c9;
+    border-radius: 20px;
+    padding: 16px;
+}
+
+#view-word-detective .wd-action-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#view-word-detective .wd-action-chip {
+    min-height: 48px;
+    padding: 8px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--wd-teal);
+    background: #ffffff;
+    color: var(--wd-ink);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+#view-word-detective .wd-action-chip:hover {
+    background: var(--wd-teal);
+    color: #fff;
+}
+
+/* ── GADGET 2: DUTCH WORD-STRENGTH LADDER (WOORDTRAP) ────────────────────── */
+#view-word-detective .wd-ladder-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 18px;
+    align-items: start;
+}
+
+#view-word-detective .wd-ladder-frame {
+    background: linear-gradient(180deg, #fef9ec 0%, #f5e9cf 100%);
+    border: 2px solid #dfc89d;
+    border-radius: 22px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#view-word-detective .wd-rung {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 58px;
+    padding: 8px 12px;
+    border-radius: 15px;
+    border: 2px dashed #ccb283;
+    background: rgba(255, 255, 255, 0.72);
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+    text-align: right;
+    color: var(--wd-ink);
+}
+
+#view-word-detective .wd-rung.filled {
+    border-style: solid;
+    border-color: var(--wd-brass);
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(201, 126, 20, 0.12);
+}
+
+#view-word-detective .wd-rung-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--wd-brass);
+    color: #fff;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+#view-word-detective .wd-word-bank {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#view-word-detective .wd-bank-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #ffffff;
+    border: 2px solid var(--wd-border-strong);
+    border-radius: 16px;
+    padding: 8px 12px;
+    min-height: 58px;
+}
+
+#view-word-detective .wd-bank-card.used {
+    opacity: 0.42;
+    pointer-events: none;
+}
+
+#view-word-detective .wd-bank-pick {
+    flex: 1;
+    border: none;
+    background: transparent;
+    text-align: right;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: var(--wd-ink);
+    cursor: pointer;
+    min-height: 44px;
+}
+
+/* ── GADGET 3: DUTCH WORD-SPIDER & ROOT TREE (WOORDSPIN) ─────────────────── */
+#view-word-detective .wd-spider-center {
+    text-align: center;
+    padding: 18px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--wd-indigo-soft), #fffdf8);
+    border: 2px solid #bdd4f5;
+    margin-bottom: 16px;
+}
+
+#view-word-detective .wd-spider-word {
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--wd-indigo);
+    margin: 4px 0;
+}
+
+#view-word-detective .wd-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+#view-word-detective .wd-slot-card {
+    background: var(--wd-manila);
+    border: 2px solid var(--wd-border);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+}
+
+#view-word-detective .wd-slot-card.active {
+    border-color: var(--wd-indigo);
+    background: var(--wd-indigo-soft);
+}
+
+#view-word-detective .wd-slot-card.done {
+    border-color: var(--wd-sage);
+    background: var(--wd-sage-soft);
+}
+
+/* ── GADGET 4: CONTEXT-CLUE MAGNIFYING LENS ──────────────────────────────── */
+#view-word-detective .wd-story-card {
+    background: linear-gradient(180deg, #fffdf9 0%, #f7efe0 100%);
+    border: 2px solid var(--wd-border-strong);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+#view-word-detective .wd-story-text {
+    font-size: 1.28rem;
+    font-weight: 800;
+    line-height: 1.85;
+    color: var(--wd-ink);
+    margin: 0 0 12px;
+}
+
+#view-word-detective .wd-target-word {
+    background: var(--wd-crimson-soft);
+    color: var(--wd-crimson);
+    border-bottom: 3px solid var(--wd-crimson);
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-weight: 900;
+}
+
+#view-word-detective .wd-clue-lit {
+    background: #fef08a;
+    color: #78350f;
+    padding: 2px 8px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 2px #f59e0b;
+}
+
+/* ── TREASURE VAULT & PARENT WEEKLY WORDS MODAL ──────────────────────────── */
+#view-word-detective .wd-vault-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+#view-word-detective .wd-vault-card {
+    background: var(--wd-manila);
+    border: 1.5px solid var(--wd-border-strong);
+    border-top: 4px solid var(--wd-brass);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+#view-word-detective .wd-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.56);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 1200;
+}
+
+#view-word-detective .wd-modal-card {
+    background: var(--wd-paper);
+    border: 2px solid var(--wd-border-strong);
+    border-radius: 24px;
+    padding: 20px;
+    max-width: 580px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+#view-word-detective .wd-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+#view-word-detective .wd-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--wd-border-strong);
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--wd-ink);
+}
+
+#view-word-detective .wd-custom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--wd-manila);
+    border: 1px solid var(--wd-border);
+    margin-bottom: 8px;
+}
+
+/* ── RESPONSIVE TABLET & MOBILE ──────────────────────────────────────────── */
+@media (max-width: 820px) {
+    #view-word-detective .wd-ladder-layout {
+        grid-template-columns: 1fr;
+    }
+    #view-word-detective .wd-slots-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    #view-word-detective {
+        padding: 10px 8px 36px;
+    }
+    #view-word-detective .wd-doors-grid,
+    #view-word-detective .wd-gadget-grid,
+    #view-word-detective .wd-form-grid {
+        grid-template-columns: 1fr;
+    }
+    #view-word-detective .wd-hq-card,
+    #view-word-detective .wd-stage {
+        padding: 14px 12px;
+        border-radius: 20px;
+    }
+    #view-word-detective .wd-exam-qtext,
+    #view-word-detective .wd-story-text {
+        font-size: 1.1rem;
+    }
+    #view-word-detective .wd-hud-btn {
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: 0.84rem;
+    }
+}
