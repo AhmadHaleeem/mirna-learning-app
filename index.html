@@ -64,6 +64,7 @@
     <link rel="stylesheet" href="css/songgarden.css?v=20261124a">
     <link rel="stylesheet" href="css/geometryatelier.css?v=20261203atelier2">
     <link rel="stylesheet" href="css/homelibrary.css?v=20261209library1">
+    <link rel="stylesheet" href="css/worddetective.css?v=20261210detective1">
 </head>
 
 <body>
@@ -204,7 +205,10 @@
                         <!-- Curated Reading Desk Bookmarks -->
                         <div class="wonder-picks" aria-label="مختارات اليوم">
                             <span class="wonder-picks-label">مختارات اليوم:</span>
-                            <button type="button" class="wonder-pick-btn is-primary" onclick="app.startGeometryAtelier()">
+                            <button type="button" class="wonder-pick-btn is-primary" onclick="app.startWordDetective()">
+                                <span>🕵️‍♀️</span><span>وكالة الشيفرات</span>
+                            </button>
+                            <button type="button" class="wonder-pick-btn" onclick="app.startGeometryAtelier()">
                                 <span>🔦</span><span>مغامرة النور والورق</span>
                             </button>
                             <button type="button" class="wonder-pick-btn" onclick="app.startSongGarden()">
@@ -252,7 +256,7 @@
                     <button type="button" class="cat-pill" data-category="arabic" onclick="app.filterCategory('arabic')">
                         <span class="cat-pill-icon">📚</span>
                         <span class="cat-pill-text">لغتي العربية</span>
-                        <span class="cat-pill-count">٩</span>
+                        <span class="cat-pill-count">١٠</span>
                     </button>
                     <button type="button" class="cat-pill" data-category="math" onclick="app.filterCategory('math')">
                         <span class="cat-pill-icon">🧮</span>
@@ -365,6 +369,13 @@
 
                     <!-- Arabic Activities Grid -->
                     <div class="hub-cards-grid">
+                        <button type="button" class="game-card new-badge-card book-card-featured"
+                            onclick="app.startWordDetective()">
+                            <div class="new-badge">🕵️‍♀️ جديد • أسلوب هولندا باللعب</div>
+                            <div class="game-icon dual-icon"><span>🕵️‍♀️</span><span>💎</span></div>
+                            <h3>وكالة ميرنا لفك الشيفرات وكنز الكلمات</h3>
+                            <p>افهمي مفاتيح أسئلة الامتحان (استخرج، علّل، تصاعدياً...)، وتسلّقي سلالم الكلمات الفصيحة، وحلّي ألغاز العدسة مع إضافة كلمات درس الأسبوع!</p>
+                        </button>
                         <button type="button" class="game-card new-badge-card"
                             style="background: linear-gradient(135deg, #fff8e9, #d6efe1); border: 2.5px solid #469477;"
                             onclick="app.startSongGarden()">
@@ -1541,6 +1552,11 @@
                 <div id="geometry-atelier-container"></div>
             </section>
 
+            <!-- Mirna's Word-Detective Agency (وكالة ميرنا لفك الشيفرات وكنز الكلمات) -->
+            <section id="view-word-detective" class="view hidden">
+                <div id="word-detective-container"></div>
+            </section>
+
             <!-- Mirna's Science Exam Master View (مختبر العلوم ومراجعة امتحان الغد) -->
             <section id="view-science-exam" class="view hidden">
                 <div id="science-exam-container"></div>
@@ -1612,11 +1628,12 @@
     <script src="js/games/geometryjourney.js?v=20261112journey1"></script>
     <script src="js/games/geometrylab.js?v=20261112journey1"></script>
     <script src="js/games/geometryatelier.js?v=20261203atelier2"></script>
+    <script src="js/games/worddetective.js?v=20261210detective1"></script>
     <script src="js/games/scienceexammaster.js?v=20261115exam1"></script>
     <script src="js/data/songgardendata.js?v=20261124a"></script>
     <script src="js/games/songgarden.js?v=20261124a"></script>
 
-    <script src="js/app.js?v=20261209library1"></script>
+    <script src="js/app.js?v=20261210detective1"></script>
 </body>
 
 </html>
