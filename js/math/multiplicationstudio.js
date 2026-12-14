@@ -1,10 +1,12 @@
 /* ==========================================================================
    Mirna's Magical Multiplication Kingdom (مَمْلَكَةُ جَداوِلِ الضَّرْبِ السِّحْرِيَّة ١ ← ١٠)
    Inspired by Elite Global Academies (Montessori, Waldorf, Singapore Math,
-   Japanese Musical Rhythm):
+   Japanese Musical Call-and-Response):
      1. 10 Living Storybook Worlds (Tables 1..10) with Concrete Visual Slider,
-        Musical Xylophone Melody, Floating Bubble Pop Game & Active-Recall Numpad
-     2. Waldorf Sacred-Geometry Star Mandala Weaver (10-Point Golden Circle)
+        Calm Speech-Synchronized "Listen & Repeat" Lesson, Full 10-Row Living
+        Table Board, Floating Bubble Pop Game & Active-Recall Numpad
+     2. Waldorf Ones-Digit Pattern & Star Mandala Weaver (Calm Step-by-Step
+        Guided Weaving with Visual Tens/Ones Split & Animated Golden Thread)
      3. Interactive 10-Finger Folding Trick Studio for Table 9
      4. Multiplication Memory Match Flip-Cards (Unique-Product Guaranteed!)
    100% Pure Arabic UI — Zero Scary Algebra, Zero Bidi Bugs, Zero Foreign Words.
@@ -49,7 +51,8 @@ const MultiplicationStudio = (function () {
             name: 'جَزيرَةُ المِرْآةِ السِّحْرِيَّة',
             short: 'كُلُّ رَقْمٍ يَرى نَفْسَهُ كَما هُوَ',
             secret: 'الضَّرْبُ فِي ١ مِثْلُ المِرْآةِ تَماماً: أَيُّ عَدَدٍ يَبْقى كَما هُوَ!',
-            mandalaNote: 'جَدْوَلُ ١ يَمْشي خُطْوَةً خُطْوَةً حَوْلَ الدّائِرَةِ الكامِلَةِ!',
+            mandalaNote: 'جَدْوَلُ ١ يَمْشي خُطْوَةً خُطْوَةً حَوْلَ الدّائِرَةِ الكامِلَةِ (١، ٢، ٣... ٠)!',
+            patternRule: 'نَواتِجُ جَدْوَلِ ١ تَزيدُ واحِداً كُلَّ مَرَّةٍ، فَيَمْشي الخَيْطُ بِالتَّرْتيبِ حَوْلَ الدّائِرَةِ كُلِّها!',
             accent: '#0f766e', border: '#99d5cc', bg: 'linear-gradient(155deg, #fffdf9, #e6f7f4)'
         },
         {
@@ -57,15 +60,17 @@ const MultiplicationStudio = (function () {
             name: 'بُسْتانُ الكَرَزِ التَّوْأَم',
             short: 'كَرَزَتانِ فِي كُلِّ غُصْنٍ',
             secret: 'الضَّرْبُ فِي ٢ يَعْني جَمْعَ العَدَدِ مَعَ تَوْأَمِهِ! مِثْل: ٦ + ٦ = ١٢.',
-            mandalaNote: 'واو! جَدْوَلُ ٢ يَرْسُمُ شَكْلاً خُماسِيّاً ذَهَبِيّاً ساحِراً (⬠)!',
+            mandalaNote: 'جَدْوَلُ ٢ يَزورُ الأَرْقامَ الزَّوْجِيَّةَ فَقَط (٢، ٤، ٦، ٨، ٠) وَيَرْسُمُ شَكْلاً خُماسِيّاً ذَهَبِيّاً!',
+            patternRule: 'نَواتِجُ جَدْوَلِ ٢ تَنْتَهي دائِماً بِرَقْمٍ زَوْجِيٍّ (2، 4، 6، 8، 0) وَتَتَكَرَّرُ مَرَّتَيْنِ — مستحيل أَنْ يَنْتَهِيَ بِرَقْمٍ فَرْدِيّ!',
             accent: '#be123c', border: '#f4b4c2', bg: 'linear-gradient(155deg, #fffdf9, #ffeef2)'
         },
         {
             n: 3, icon: '🍀', itemIcon: '🍀', groupUnit: 'زَهْرَة نَفَل',
             name: 'غابَةُ أَوْراقِ النَّفَل',
             short: '٣ وَرَقاتٍ فِي كُلِّ زَهْرَةٍ',
-            secret: 'اِقْفِزي ثَلاثَ خُطُواتٍ مُوسيقِيَّةٍ: ٣، ٦، ٩، ١٢، ١٥، ١٨...',
-            mandalaNote: 'مُذْهِل! جَدْوَلُ ٣ يَنْسِجُ نَجْمَةً عُشارِيَّةً رائِعَةً مِثْلَ جَدْوَلِ ٧ تَماماً!',
+            secret: 'اِقْفِزي ثَلاثَ خُطُواتٍ هادِئَةٍ كُلَّ مَرَّةٍ: ٣، ٦، ٩، ١٢، ١٥، ١٨...',
+            mandalaNote: 'مُذْهِل! جَدْوَلُ ٣ يَزورُ كُلَّ الأَرْقامِ العَشَرَةِ فَيَنْسِجُ نَجْمَةً عُشارِيَّةً رائِعَةً!',
+            patternRule: 'جَدْوَلُ ٣ يَقْفِزُ ٣ خُطُواتٍ عَلى الدّائِرَةِ كُلَّ مَرَّةٍ، فَيَزورُ جَميعَ الأَرْقامِ وَيَرْسُمُ نَجْمَةً مِن ١٠ رُؤوس!',
             accent: '#15803d', border: '#a7dfb8', bg: 'linear-gradient(155deg, #fffdf9, #e9f9ee)'
         },
         {
@@ -73,15 +78,17 @@ const MultiplicationStudio = (function () {
             name: 'وادي الفَراشاتِ السِّحْرِيّ',
             short: '٤ أَجْنِحَةٍ لِكُلِّ فَراشَةٍ',
             secret: 'سِرُّ جَدْوَلِ ٤ السَّهْلُ: ضاعِفي العَدَدَ مَرَّةً، ثُمَّ ضاعِفيهِ مَرَّةً ثانِيَةً!',
-            mandalaNote: 'رائِع! جَدْوَلُ ٤ يَرْسُمُ نَجْمَةً خُماسِيَّةً ذَهَبِيَّةً (⭐) مِثْلَ جَدْوَلِ ٦!',
+            mandalaNote: 'رائِع! جَدْوَلُ ٤ يَرْسُمُ نَجْمَةً خُماسِيَّةً ذَهَبِيَّةً (⭐) مِنَ الأَرْقامِ الزَّوْجِيَّةِ فَقَط!',
+            patternRule: 'انْظُري لِلسِّحْرِ! آحادُ جَدْوَلِ ٤ هِيَ دائِماً (4 → 8 → 2 → 6 → 0) ثُمَّ تَتَكَرَّرُ نَفْسُها تَماماً فَتَرْسُمُ نَجْمَةً خُماسِيَّةً ⭐ — مستحيل أَنْ يَنْتَهِيَ بِرَقْمٍ فَرْدِيّ!',
             accent: '#0284c7', border: '#a4d7f5', bg: 'linear-gradient(155deg, #fffdf9, #e8f5fe)'
         },
         {
             n: 5, icon: '⭐', itemIcon: '⭐', groupUnit: 'سَحابَة نُجوم',
             name: 'سَماءُ النُّجومِ الخُماسِيَّة',
             short: '٥ رُؤوسٍ فِي كُلِّ نَجْمَةٍ',
-            secret: 'مِثْلُ قَفَزاتِ السّاعَةِ: ٥، ١٠، ١٥، ٢٠... يَنْتَهي دائِماً بِـ ٠ أَوْ ٥!',
-            mandalaNote: 'جَدْوَلُ ٥ يَقْفِزُ ذَهاباً وَإِياباً بَيْنَ ٥ وَ ٠ فَقَط!',
+            secret: 'مِثْلُ قَفَزاتِ السّاعَةِ: ٥، ١٠، ١٥، ٢٠... يَنْتَهي دائِماً بِـ ٥ أَوْ ٠!',
+            mandalaNote: 'جَدْوَلُ ٥ يَرْسُمُ خَطّاً مُسْتَقيماً يَقْفِزُ ذَهاباً وَإِياباً بَيْنَ ٥ وَ ٠ فَقَط!',
+            patternRule: 'أَسْهَلُ نَمَطٍ فِي العالَمِ! كُلُّ نَواتِجِ جَدْوَلِ ٥ تَنْتَهي بِـ (5) أَوْ (0) فَقَط، لِذلِكَ يَتَحَرَّكُ الخَيْطُ بَيْنَ 5 وَ 0 فَقَط!',
             accent: '#c97d14', border: '#edd08c', bg: 'linear-gradient(155deg, #fffdf9, #fef7df)'
         },
         {
@@ -90,6 +97,7 @@ const MultiplicationStudio = (function () {
             short: '٦ نَحْلاتٍ فِي كُلِّ خَلِيَّةٍ',
             secret: 'جَدْوَلُ ٦ يَزيدُ بِـ ٦ كُلَّ خَلِيَّةٍ: ٦، ١٢، ١٨، ٢٤، ٣٠، ٣٦...',
             mandalaNote: 'اِكْتِشافٌ عَبْقَرِيّ! جَدْوَلُ ٦ يَرْسُمُ نَفْسَ النَّجْمَةِ الخُماسِيَّةِ لِجَدْوَلِ ٤ بِالاتِّجاهِ المُعاكِس!',
+            patternRule: 'آحادُ جَدْوَلِ ٦ زَوْجِيَّةٌ دائِماً (6 → 2 → 8 → 4 → 0) وَتَتَكَرَّرُ مَرَّتَيْنِ فَتَرْسُمُ نَجْمَةً خُماسِيَّةً ذَهَبِيَّةً ⭐!',
             accent: '#b45309', border: '#f0cb8b', bg: 'linear-gradient(155deg, #fffdf9, #fef3dc)'
         },
         {
@@ -97,7 +105,8 @@ const MultiplicationStudio = (function () {
             name: 'عالَمُ أَلْوانِ الطَّيْفِ السَّبْعَة',
             short: '٧ أَلْوانٍ فِي كُلِّ قَوْسِ قُزَح',
             secret: 'قَوْسُ قُزَح يَحْمِلُ ٧ أَلْوانٍ: ٧، ١٤، ٢١، ٢٨، ٣٥، ٤٢، ٤٩، ٥٦، ٦٣، ٧٠!',
-            mandalaNote: 'سِحْرٌ حَقيقِيّ! جَدْوَلُ ٧ يَنْسِجُ نَفْسَ النَّجْمَةِ العُشارِيَّةِ لِجَدْوَلِ ٣ تَماماً!',
+            mandalaNote: 'سِحْرٌ حَقيقِيّ! جَدْوَلُ ٧ يَنْسِجُ نَفْسَ النَّجْمَةِ العُشارِيَّةِ لِجَدْوَلِ ٣ تَماماً بِالعَكْس!',
+            patternRule: 'جَدْوَلُ ٧ يَزورُ كُلَّ الأَرْقامِ العَشَرَةِ بِعَكْسِ اتِّجاهِ جَدْوَلِ ٣ (7، 4، 1، 8، 5، 2، 9، 6، 3، 0) فَيَنْسِجُ نَجْمَةً عُشارِيَّةً كامِلَةً!',
             accent: '#9333ea', border: '#d8b4fe', bg: 'linear-gradient(155deg, #fffdf9, #f5ecfe)'
         },
         {
@@ -106,6 +115,7 @@ const MultiplicationStudio = (function () {
             short: '٨ أَذْرُعٍ لِكُلِّ أُخْطُبوطٍ',
             secret: 'جَدْوَلُ ٨ هُوَ ضِعْفُ جَدْوَلِ ٤ تَماماً: ٨، ١٦، ٢٤، ٣٢، ٤٠، ٤٨، ٥٦، ٦٤!',
             mandalaNote: 'مُدْهِش! جَدْوَلُ ٨ يَرْسُمُ نَفْسَ الشَّكْلِ الخُماسِيِّ لِجَدْوَلِ ٢ بِالعَكْس!',
+            patternRule: 'لاحِظي السِّرَّ السَّهْلَ: آحادُ جَدْوَلِ ٨ تَنْقُصُ ٢ كُلَّ مَرَّةٍ (8 → 6 → 4 → 2 → 0) وَتَتَكَرَّرُ مَرَّتَيْنِ — لا يَنْتَهي بِرَقْمٍ فَرْدِيٍّ أَبَداً!',
             accent: '#0e7490', border: '#9adbe6', bg: 'linear-gradient(155deg, #fffdf9, #e5f7fa)'
         },
         {
@@ -113,7 +123,8 @@ const MultiplicationStudio = (function () {
             name: 'سِحْرُ الأَصابِعِ العَشَرَة',
             short: 'خُدْعَةُ اليَدَيْنِ لِجَدْوَلِ ٩',
             secret: 'اِثْني الإِصْبَعَ رَقْمَ العَدَدِ: الأَصابِعُ عَلى اليَسارِ هِيَ العَشَراتُ، وَعَلى اليَمينِ هِيَ الآحادُ!',
-            mandalaNote: 'جَدْوَلُ ٩ يَدورُ حَوْلَ الدّائِرَةِ بِالعَكْسِ: ٩، ٨، ٧، ٦، ٥، ٤، ٣، ٢، ١، ٠!',
+            mandalaNote: 'جَدْوَلُ ٩ يَدورُ حَوْلَ الدّائِرَةِ بِالعَكْسِ خُطْوَةً خُطْوَةً: ٩، ٨، ٧، ٦، ٥، ٤، ٣، ٢، ١، ٠!',
+            patternRule: 'أَجْمَلُ نَمَطٍ: في جَدْوَلِ ٩ يَنْقُصُ رَقْمُ الآحادِ واحِداً كُلَّ مَرَّةٍ (9، 8، 7، 6...) بَيْنَما تَزيدُ العَشَراتُ واحِداً!',
             accent: '#d95d39', border: '#f4b5a2', bg: 'linear-gradient(155deg, #fffdf9, #feefe9)'
         },
         {
@@ -121,14 +132,44 @@ const MultiplicationStudio = (function () {
             name: 'قَلْعَةُ العَشَراتِ الذَّهَبِيَّة',
             short: '١٠ جَواهِرَ فِي كُلِّ صُنْدوقٍ',
             secret: 'أَسْهَلُ سِرٍّ فِي العالَمِ: أَضيفي صِفْراً ذَهَبِيّاً عَلى يَمينِ العَدَدِ فَقَط!',
-            mandalaNote: 'جَدْوَلُ ١٠ يَهْبِطُ دائِماً عَلى النُّقْطَةِ الذَّهَبِيَّةِ ٠!',
+            mandalaNote: 'جَدْوَلُ ١٠ يَبْقى دائِماً عِنْدَ النُّقْطَةِ الذَّهَبِيَّةِ ٠ لأَنَّ آحادَهُ دائِماً صِفْر!',
+            patternRule: 'كُلُّ نَواتِجِ جَدْوَلِ ١٠ تَنْتَهي بِالصِّفْرِ دائِماً (10، 20، 30...) لِذلِكَ يَثْبُتُ الخَيْطُ عِنْدَ النُّقْطَةِ (0)!',
             accent: '#1d4e89', border: '#adc9ee', bg: 'linear-gradient(155deg, #fffdf9, #eaf2fd)'
         }
     ];
 
     const WORLD_MAP = Object.fromEntries(WORLDS.map(w => [w.n, w]));
 
-    /* ── PURE MATHEMATICAL & GAME HELPERS (EXPORTED FOR UNIT TESTS) ──────── */
+    /* ── PURE MATHEMATICAL & PACING HELPERS (EXPORTED FOR UNIT TESTS) ────── */
+    function splitProductDigits(product) {
+        const p = Math.max(0, Math.round(Number(product) || 0));
+        const ones = p % 10;
+        const tensPrefix = p >= 10 ? Math.floor(p / 10) : null;
+        return { product: p, tensPrefix, ones };
+    }
+
+    function getPacingTimings(speedMode) {
+        if (speedMode === 'normal') {
+            return {
+                mode: 'normal',
+                ttsRate: 0.92,
+                songListenMinMs: 1650,
+                songRepeatMs: 1500,
+                mandalaStepMinMs: 1650,
+                mandalaObserveMs: 1150
+            };
+        }
+        // Default: 'slow' — calm, child-friendly pedagogical pacing!
+        return {
+            mode: 'slow',
+            ttsRate: 0.85,
+            songListenMinMs: 2250,
+            songRepeatMs: 2600,
+            mandalaStepMinMs: 2350,
+            mandalaObserveMs: 1750
+        };
+    }
+
     function computeStarMandalaPoints(tableNum, stepCount) {
         const n = Math.max(1, Math.min(10, Math.round(Number(tableNum) || 1)));
         const steps = Math.max(0, Math.min(10, Math.round(stepCount === undefined ? 10 : Number(stepCount))));
@@ -234,7 +275,6 @@ const MultiplicationStudio = (function () {
                 pool.push({ a, b, product: a * b });
             }
         }
-        // Shuffle pool
         for (let i = pool.length - 1; i > 0; i--) {
             const j = Math.floor(rand() * (i + 1));
             [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -293,38 +333,47 @@ const MultiplicationStudio = (function () {
     /* ── SVG RENDERERS: WALDORF STAR MANDALA & 10-FINGER HANDS ───────────── */
     function renderMandalaSVG(tableNum, steps, targetDigit) {
         const data = computeStarMandalaPoints(tableNum, steps);
+        const lastSeg = data.segments.length > 0 ? data.segments[data.segments.length - 1] : null;
+
         const lines = data.segments.map((s, idx) => {
             const isLatest = idx === data.segments.length - 1;
-            return `<line x1="${s.x1}" y1="${s.y1}" x2="${s.x2}" y2="${s.y2}" ` +
-                `stroke="${isLatest ? '#fde047' : '#f59e0b'}" stroke-width="${isLatest ? 3.8 : 2.5}" ` +
-                `stroke-linecap="round" opacity="${isLatest ? 1 : 0.82}"/>`;
+            const animAttr = isLatest ? 'class="mw-mandala-line-latest" pathLength="100"' : '';
+            return `<line ${animAttr} x1="${s.x1}" y1="${s.y1}" x2="${s.x2}" y2="${s.y2}" ` +
+                `stroke="${isLatest ? '#fde047' : '#f59e0b'}" stroke-width="${isLatest ? 4.2 : 2.5}" ` +
+                `stroke-linecap="round" opacity="${isLatest ? 1 : 0.78}"/>`;
         }).join('');
 
         const nodesSvg = data.nodes.map(nd => {
             const isTarget = targetDigit !== null && nd.digit === targetDigit;
-            const isLastVisited = data.segments.length > 0 && data.segments[data.segments.length - 1].to === nd.digit;
-            const fill = isLastVisited ? '#22c55e' : isTarget ? '#f97316' : '#1e3a5f';
-            const stroke = isTarget ? '#fde047' : '#eab308';
+            const isLastTo = lastSeg && lastSeg.to === nd.digit;
+            const isLastFrom = lastSeg && lastSeg.from === nd.digit && !isLastTo;
+            const fill = isLastTo ? '#16a34a' : isTarget ? '#ea580c' : isLastFrom ? '#0284c7' : '#1e3a5f';
+            const stroke = isLastTo ? '#bbf7d0' : isTarget ? '#fde047' : '#eab308';
             return `<g class="mw-mandala-node" data-mw-action="mandala-tap" data-mw-digit="${nd.digit}">
-                ${isTarget ? `<circle cx="${nd.x}" cy="${nd.y}" r="25" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/>` : ''}
+                ${isTarget ? `<circle cx="${nd.x}" cy="${nd.y}" r="26" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="4 3" opacity="0.9"/>` : ''}
+                ${isLastTo ? `<circle cx="${nd.x}" cy="${nd.y}" r="26" fill="none" stroke="#4ade80" stroke-width="2.2" opacity="0.85"/>` : ''}
                 <circle cx="${nd.x}" cy="${nd.y}" r="20" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
                 <text x="${nd.x}" y="${(nd.y + 6).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900" font-family="Cairo,sans-serif">${nd.digit}</text>
             </g>`;
         }).join('');
 
+        const centerBadge = lastSeg
+            ? `<rect x="${data.cx - 46}" y="${data.cy - 28}" width="92" height="56" rx="16" fill="rgba(15,23,42,0.88)" stroke="#f59e0b" stroke-width="1.6"/>
+               <text x="${data.cx}" y="${data.cy - 4}" text-anchor="middle" fill="#fde68a" font-size="17" font-weight="900" font-family="Cairo,sans-serif" direction="ltr">${tableNum} × ${lastSeg.step} = ${lastSeg.product}</text>
+               <text x="${data.cx}" y="${data.cy + 17}" text-anchor="middle" fill="#86efac" font-size="12.5" font-weight="900" font-family="Cairo,sans-serif">آحادُهُ (${lastSeg.to})</text>`
+            : `<circle cx="${data.cx}" cy="${data.cy}" r="36" fill="rgba(255,255,255,0.06)" stroke="rgba(253,224,71,0.35)" stroke-width="1.5"/>
+               <text x="${data.cx}" y="${data.cy + 8}" text-anchor="middle" fill="#fde68a" font-size="22" font-weight="900" font-family="Cairo,sans-serif" direction="ltr">×${tableNum}</text>`;
+
         return `<svg class="mw-mandala-svg" viewBox="0 0 380 380" role="img" aria-label="نجمة جدول ${tableNum} السحرية">
             <circle cx="${data.cx}" cy="${data.cy}" r="${data.r}" fill="none" stroke="rgba(253,224,71,0.28)" stroke-width="2" stroke-dasharray="5 5"/>
-            <circle cx="${data.cx}" cy="${data.cy}" r="34" fill="rgba(255,255,255,0.06)" stroke="rgba(253,224,71,0.35)" stroke-width="1.5"/>
-            <text x="${data.cx}" y="${data.cy + 8}" text-anchor="middle" fill="#fde68a" font-size="22" font-weight="900" font-family="Cairo,sans-serif" direction="ltr">×${tableNum}</text>
             ${lines}
+            ${centerBadge}
             ${nodesSvg}
         </svg>`;
     }
 
     function renderTenFingersSVG(bentFinger, interactive) {
         const info = bentFinger ? computeNineFingers(bentFinger) : null;
-        // 10 crisp stylized fingers across Left Hand (1..5) and Right Hand (6..10)
-        // Layout left-to-right: Left Pinky(1), Ring(2), Middle(3), Index(4), Thumb(5) | Right Thumb(6), Index(7), Middle(8), Ring(9), Pinky(10)
         const specs = [
             // Left hand
             { id: 1, x: 52,  topY: 72,  h: 82, w: 30 },
@@ -384,9 +433,11 @@ const MultiplicationStudio = (function () {
         const w = WORLD_MAP[tableNum] || WORLDS[0];
         const pods = [];
         for (let g = 1; g <= count; g++) {
+            const isNewest = count > 1 && g === count;
             const icons = Array.from({ length: tableNum }, () => w.itemIcon).join('');
             pods.push(`
-                <div class="mw-group-pod" style="--w-accent:${w.accent};--w-border:${w.border};">
+                <div class="mw-group-pod ${isNewest ? 'is-latest' : ''}" style="--w-accent:${w.accent};--w-border:${w.border};">
+                    ${isNewest ? `<span class="mw-pod-new-tag">+${tableNum} جَديدَة</span>` : ''}
                     <div class="mw-pod-icons">${icons}</div>
                     <span class="mw-pod-sum">${g * tableNum}</span>
                 </div>`);
@@ -394,24 +445,26 @@ const MultiplicationStudio = (function () {
         return `<div class="mw-groups-stage">${pods.join('')}</div>`;
     }
 
-    /* ── RUNTIME STATE, AUDIO & STORAGE ──────────────────────────────────── */
+    /* ── RUNTIME STATE, CALM SPEECH-SYNCED TIMERS & STORAGE ──────────────── */
     let containerEl = null;
     let progress = cleanProgress(null);
     let audioCtx = null;
     let voiceOn = true;
-    let songTimer = null;
-    let mandalaTimer = null;
+    let playbackToken = 0;
+    let stepTimeout = null;
     let memoryFlipTimer = null;
-    let bubbleNextTimer = null;
 
     const state = {
         mode: 'hub', // 'hub' | 'world' | 'mandala' | 'fingers' | 'memory'
+        paceSpeed: 'slow', // 'slow' (default calm & clear) | 'normal'
 
         // World Journey (Tables 1..10)
         worldNum: 4,
         phase: 'discover', // 'discover' | 'bubbles' | 'numpad' | 'crown'
-        sliderVal: 3,
+        sliderVal: 1,
         isSinging: false,
+        songStage: 'idle', // 'idle' | 'listen' | 'repeat' | 'done'
+        visitedRows: { 1: true },
 
         // Bubble Pop Arena
         bubbleQueue: [],
@@ -431,10 +484,10 @@ const MultiplicationStudio = (function () {
         numpadShowPicture: false,
 
         // Waldorf Star Mandala
-        mandalaNum: 3,
+        mandalaNum: 4,
         mandalaSteps: 0,
         mandalaAuto: false,
-        mandalaHint: false,
+        mandalaHint: true,
         mandalaFeedback: null,
 
         // Table 9 Interactive 10-Finger Studio
@@ -479,7 +532,7 @@ const MultiplicationStudio = (function () {
 
     const SCALE_NOTES = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
 
-    function playNote(freq, dur = 0.22, wave = 'sine') {
+    function playNote(freq, dur = 0.24, wave = 'sine') {
         try {
             if (typeof window === 'undefined') return;
             const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -492,7 +545,7 @@ const MultiplicationStudio = (function () {
             osc.type = wave;
             osc.frequency.setValueAtTime(freq, now);
             gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.1, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02);
             gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
@@ -524,31 +577,170 @@ const MultiplicationStudio = (function () {
             window.speechSynthesis.cancel();
             const u = new SpeechSynthesisUtterance(String(text));
             u.lang = 'ar-SA';
-            u.rate = 0.92;
+            u.rate = getPacingTimings(state.paceSpeed).ttsRate;
             window.speechSynthesis.speak(u);
         } catch (e) {}
     }
 
+    function waitCalmMs(ms, token) {
+        return new Promise(resolve => {
+            if (token !== playbackToken) { resolve(false); return; }
+            stepTimeout = setTimeout(() => {
+                resolve(token === playbackToken);
+            }, ms);
+        });
+    }
+
+    // Never cuts off speech mid-sentence! Resolves ONLY after speech finishes AND minMs has elapsed.
+    function speakAndWait(text, minMs, rate, token) {
+        return new Promise(resolve => {
+            if (token !== playbackToken) { resolve(false); return; }
+            const startedAt = Date.now();
+            let finished = false;
+            let safetyTimer = null;
+
+            const done = () => {
+                if (finished) return;
+                finished = true;
+                if (safetyTimer) clearTimeout(safetyTimer);
+                if (token !== playbackToken) { resolve(false); return; }
+                const elapsed = Date.now() - startedAt;
+                const remaining = Math.max(0, minMs - elapsed);
+                if (remaining > 0) {
+                    stepTimeout = setTimeout(() => resolve(token === playbackToken), remaining);
+                } else {
+                    resolve(true);
+                }
+            };
+
+            if (!voiceOn || typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+                stepTimeout = setTimeout(() => resolve(token === playbackToken), minMs);
+                return;
+            }
+
+            try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(String(text));
+                u.lang = 'ar-SA';
+                u.rate = rate || 0.85;
+                u.onend = done;
+                u.onerror = done;
+                safetyTimer = setTimeout(done, Math.max(minMs + 900, 5800));
+                window.speechSynthesis.speak(u);
+            } catch (e) {
+                done();
+            }
+        });
+    }
+
     function stopTimers() {
-        if (songTimer) { clearInterval(songTimer); songTimer = null; }
-        if (mandalaTimer) { clearInterval(mandalaTimer); mandalaTimer = null; }
+        playbackToken += 1;
+        if (stepTimeout) { clearTimeout(stepTimeout); stepTimeout = null; }
         if (memoryFlipTimer) { clearTimeout(memoryFlipTimer); memoryFlipTimer = null; }
-        if (bubbleNextTimer) { clearTimeout(bubbleNextTimer); bubbleNextTimer = null; }
+        try {
+            if (typeof window !== 'undefined' && window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+        } catch (e) {}
         state.isSinging = false;
+        if (state.songStage === 'listen' || state.songStage === 'repeat') {
+            state.songStage = 'idle';
+        }
         state.mandalaAuto = false;
         state.memoryLock = false;
     }
 
     function cleanup() {
         stopTimers();
-        try {
-            if (typeof window !== 'undefined' && window.speechSynthesis) {
-                window.speechSynthesis.cancel();
-            }
-        } catch (e) {}
         if (audioCtx && audioCtx.state !== 'closed') {
             audioCtx.close().catch(() => {});
             audioCtx = null;
+        }
+    }
+
+    /* ── CALM SPEECH-SYNCED GUIDED TABLE LESSON RUNNER ───────────────────── */
+    async function runCalmTableLesson(startStep) {
+        stopTimers();
+        const token = playbackToken;
+        state.isSinging = true;
+        state.sliderVal = Math.max(1, Math.min(10, Number(startStep) || 1));
+
+        while (token === playbackToken && state.isSinging && state.mode === 'world' && state.phase === 'discover') {
+            const k = state.sliderVal;
+            const n = state.worldNum;
+            const product = n * k;
+            const timings = getPacingTimings(state.paceSpeed);
+
+            state.visitedRows[k] = true;
+            state.songStage = 'listen';
+            playNote(SCALE_NOTES[(k - 1) % SCALE_NOTES.length], 0.3);
+            render();
+
+            const spoken = `${n} ضرب ${k} يساوي ${product}`;
+            const okListen = await speakAndWait(spoken, timings.songListenMinMs, timings.ttsRate, token);
+            if (!okListen || !state.isSinging) return;
+
+            // Phase B: Give Mirna a calm, unhurried pause to repeat the equation out loud!
+            state.songStage = 'repeat';
+            render();
+            const okRepeat = await waitCalmMs(timings.songRepeatMs, token);
+            if (!okRepeat || !state.isSinging) return;
+
+            if (k >= 10) {
+                state.isSinging = false;
+                state.songStage = 'done';
+                playTone('ok');
+                render();
+                return;
+            }
+            state.sliderVal = k + 1;
+        }
+    }
+
+    /* ── CALM SPEECH-SYNCED MANDALA STEP-BY-STEP WEAVER ──────────────────── */
+    function buildMandalaSpokenStep(tableNum, item) {
+        if (item.product < 10) {
+            return `${tableNum} ضرب ${item.step} يساوي ${item.product}، نصل الخيط الذهبي إلى الرقم ${item.digit}`;
+        }
+        return `${tableNum} ضرب ${item.step} يساوي ${item.product}، رقم آحاده ${item.digit}، نصل الخيط إلى ${item.digit}`;
+    }
+
+    async function runCalmMandalaWeave() {
+        stopTimers();
+        const token = playbackToken;
+        if (state.mandalaSteps >= 10) state.mandalaSteps = 0;
+        state.mandalaAuto = true;
+        state.mandalaFeedback = null;
+        render();
+
+        while (token === playbackToken && state.mandalaAuto && state.mode === 'mandala') {
+            if (state.mandalaSteps >= 10) {
+                state.mandalaAuto = false;
+                progress.mandalaDone[state.mandalaNum] = true;
+                saveProgress();
+                playTone('ok');
+                render();
+                return;
+            }
+
+            const data = computeStarMandalaPoints(state.mandalaNum, state.mandalaSteps);
+            const item = data.sequence[state.mandalaSteps];
+            const timings = getPacingTimings(state.paceSpeed);
+
+            state.mandalaSteps += 1;
+            playNote(SCALE_NOTES[(state.mandalaSteps - 1) % SCALE_NOTES.length], 0.32);
+            if (state.mandalaSteps >= 10) {
+                progress.mandalaDone[state.mandalaNum] = true;
+                saveProgress();
+            }
+            render();
+
+            const speechText = buildMandalaSpokenStep(state.mandalaNum, item);
+            const okSpeak = await speakAndWait(speechText, timings.mandalaStepMinMs, timings.ttsRate, token);
+            if (!okSpeak || !state.mandalaAuto) return;
+
+            const okObserve = await waitCalmMs(timings.mandalaObserveMs, token);
+            if (!okObserve || !state.mandalaAuto) return;
         }
     }
 
@@ -558,7 +750,9 @@ const MultiplicationStudio = (function () {
         const w = WORLD_MAP[Number(n)] || WORLDS[3];
         state.worldNum = w.n;
         state.mode = 'world';
-        state.sliderVal = 3;
+        state.sliderVal = 1;
+        state.songStage = 'idle';
+        state.visitedRows = { 1: true };
         if (startPhase === 'bubbles') startBubblePhase();
         else if (startPhase === 'numpad') startNumpadPhase();
         else state.phase = 'discover';
@@ -568,7 +762,6 @@ const MultiplicationStudio = (function () {
     function startBubblePhase() {
         stopTimers();
         state.phase = 'bubbles';
-        // 8 playful bubble questions spanning 2..9 in gentle shuffled order
         const factors = [2, 3, 4, 5, 6, 7, 8, 9];
         for (let i = factors.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -668,10 +861,10 @@ const MultiplicationStudio = (function () {
                     <div>
                         <h1 class="mw-hero-title">✨ مَمْلَكَةُ جَداوِلِ الضَّرْبِ السِّحْرِيَّة (١ ← ١٠)</h1>
                         <p class="mw-hero-sub">
-                            أَهْلاً يا ميرنا! هُنا تَتَعَلَّمينَ كُلَّ جَداوِلِ الضَّرْبِ بِالمُوسيقى، وَرَسْمِ النُّجومِ الذَّهَبِيَّةِ، وَسِحْرِ الأَصابِعِ، وَفُقّاعاتِ اللَّعِبِ، وَبِطاقاتِ الذّاكِرَةِ — بِلا أَيِّ صُعوبَةٍ أَوْ مَلَل!
+                            أَهْلاً يا ميرنا! هُنا تَتَعَلَّمينَ كُلَّ جَداوِلِ الضَّرْبِ خُطْوَةً خُطْوَةً بِهُدوءٍ تامٍّ، مَعَ التَّكْرارِ الصَّوْتِيِّ، وَنَجْمَةِ أَسْرارِ الآحادِ، وَسِحْرِ الأَصابِعِ، وَفُقّاعاتِ اللَّعِبِ، وَبِطاقاتِ الذّاكِرَةِ!
                         </p>
                     </div>
-                    <button type="button" class="mw-ear-btn" data-mw-action="speak" data-mw-text="أهلاً بكِ يا ميرنا في مملكة جداول الضرب السحرية! اختاري أي عالم تحبينه، أو ارسمي النجمة الذهبية، أو جربي سحر الأصابع لجدول تسعة!" aria-label="استمعي للترحيب">🔊</button>
+                    <button type="button" class="mw-ear-btn" data-mw-action="speak" data-mw-text="أهلاً بكِ يا ميرنا في مملكة جداول الضرب السحرية! اختاري أي عالم لتتعلميه خطوة بخطوة بهدوء، أو اكتشفي نمط الآحاد، أو سحر الأصابع لجدول تسعة!" aria-label="استمعي للترحيب">🔊</button>
                 </div>
             </section>
 
@@ -679,10 +872,10 @@ const MultiplicationStudio = (function () {
                 <button type="button" class="mw-studio-card" style="--sc-accent:#c97d14;--sc-soft:#fef7e0;" data-mw-action="go-mode" data-mw-val="mandala">
                     <div class="mw-studio-head">
                         <div class="mw-studio-ico">🌀</div>
-                        <span class="mw-studio-tag">فَنٌّ وَمُوسيقى</span>
+                        <span class="mw-studio-tag">سِرُّ خانَةِ الآحاد</span>
                     </div>
-                    <h3>مَرْسَمُ نُجومِ الضَّرْبِ السِّحْرِيَّة</h3>
-                    <p>اِنْسِجي بِالخُيوطِ الذَّهَبِيَّةِ النَّجْمَةَ السِّرِّيَّةَ لِكُلِّ جَدْوَلٍ عَلى دائِرَةِ الأَرْقامِ وَاسْتَمِعي لِلْقِيثارَةِ!</p>
+                    <h3>نَجْمَةُ أَسْرارِ الآحادِ فِي الضَّرْب</h3>
+                    <p>اِكْتَشِفي خُطْوَةً خُطْوَةً كَيْفَ تَتَكَرَّرُ أَرْقامُ الآحادِ فِي كُلِّ جَدْوَلٍ وَتَرْسُمُ نَجْمَةً تَحْميكِ مِنَ الخَطَأ!</p>
                 </button>
 
                 <button type="button" class="mw-studio-card" style="--sc-accent:#e05a36;--sc-soft:#fef0ec;" data-mw-action="go-mode" data-mw-val="fingers">
@@ -715,7 +908,7 @@ const MultiplicationStudio = (function () {
         const w = WORLD_MAP[state.worldNum] || WORLDS[0];
         const phaseTabs = `
             <div class="mw-phase-tabs">
-                <button type="button" class="mw-phase-tab ${state.phase === 'discover' ? 'active' : ''}" data-mw-action="world-phase" data-mw-val="discover">١. ✨ اِسْتَكْشِفي وَاسْمَعي اللَّحْن</button>
+                <button type="button" class="mw-phase-tab ${state.phase === 'discover' ? 'active' : ''}" data-mw-action="world-phase" data-mw-val="discover">١. ✨ اِفْهَمي وَرَدِّدي بُهُدوء</button>
                 <button type="button" class="mw-phase-tab ${state.phase === 'bubbles' ? 'active' : ''}" data-mw-action="world-phase" data-mw-val="bubbles">٢. 🎈 فُقّاعاتُ الجَدْوَل</button>
                 <button type="button" class="mw-phase-tab ${state.phase === 'numpad' ? 'active' : ''}" data-mw-action="world-phase" data-mw-val="numpad">٣. 🎹 لَوْحَةُ الأَرْقام</button>
             </div>`;
@@ -743,9 +936,16 @@ const MultiplicationStudio = (function () {
     function renderWorldDiscover(w) {
         const k = state.sliderVal;
         const total = w.n * k;
+        const prevTotal = w.n * (k - 1);
+        const timings = getPacingTimings(state.paceSpeed);
+
         const stepPills = Array.from({ length: 10 }, (_, i) => i + 1).map(num =>
             `<button type="button" class="mw-step-pill ${k === num ? 'active' : ''}" data-mw-action="slider-set" data-mw-val="${num}">${num}</button>`
         ).join('');
+
+        const bridgeHtml = k === 1
+            ? `<div class="mw-step-bridge">🌱 البِدايَة: مَجموعَةٌ واحِدَةٌ فيها <strong>${toArabicDigits(w.n)}</strong> (${w.itemIcon}) = <span class="mw-inline-eq">${total}</span></div>`
+            : `<div class="mw-step-bridge">➕ زِدْنا مَجموعَةً جَديدَةً: <span class="mw-inline-eq">${prevTotal} + ${w.n} = ${total}</span></div>`;
 
         const visualBlock = w.n === 9
             ? `<div class="mw-hands-box" style="margin:10px 0;">
@@ -757,26 +957,67 @@ const MultiplicationStudio = (function () {
                </div>`
             : renderVisualGroupsHTML(w.n, k);
 
+        let cueHtml = '';
+        if (state.isSinging && state.songStage === 'listen') {
+            cueHtml = `<div class="mw-coach-cue listen">👂 اِسْمَعي وَشاهِدي المَجموعَةَ الجَديدَة: <span class="mw-inline-eq">${w.n} × ${k} = ${total}</span></div>`;
+        } else if (state.isSinging && state.songStage === 'repeat') {
+            cueHtml = `<div class="mw-coach-cue repeat" style="--rep-ms:${timings.songRepeatMs}ms;">
+                <div>🎤 دَوْرُكِ يا ميرنا! رَدِّدي بِصَوْتِكِ الآن: <span class="mw-inline-eq">${w.n} × ${k} = ${total}</span></div>
+                <div class="mw-repeat-progress"><div class="mw-repeat-fill"></div></div>
+            </div>`;
+        } else if (state.songStage === 'done') {
+            cueHtml = `<div class="mw-coach-cue repeat">🎉 أَحْسَنْتِ يا بَطَلَة! أَكْمَلْتِ قِراءَةَ جَدْوَلِ ${toArabicDigits(w.n)} كامِلاً بُهُدوء! جَرِّبي الآنَ فُقّاعاتِ اللَّعِب!</div>`;
+        }
+
+        const fullTableRows = Array.from({ length: 10 }, (_, i) => i + 1).map(num => {
+            const isAct = num === k;
+            const isVis = Boolean(state.visitedRows[num]) && !isAct;
+            return `<button type="button" class="mw-table-row-btn ${isAct ? 'active' : isVis ? 'visited' : ''}" data-mw-action="slider-set" data-mw-val="${num}">
+                <span>${w.n} × ${num} = <strong>${w.n * num}</strong></span>
+                <span>${isAct ? '🔊' : isVis ? '✓' : '•'}</span>
+            </button>`;
+        }).join('');
+
         return `
             <div class="mw-discover-box" style="--w-bg:${w.bg};--w-border:${w.border};--w-accent:${w.accent};">
                 ${renderEquationHTML(w.n, k, total)}
-                <div style="font-size:0.95rem;font-weight:800;color:#475569;margin-bottom:6px;">
-                    ${toArabicDigits(k)} مَجموعاتٍ × ${toArabicDigits(w.n)} (${w.itemIcon}) = <strong>${toArabicDigits(total)}</strong>
-                </div>
+                ${bridgeHtml}
                 ${visualBlock}
+
+                <div class="mw-guided-player">
+                    <p class="mw-guided-title">🎵 دَرْسُ الحِفْظِ الصَّوْتِيِّ الهَادِئ — نَسْمَعُ كُلَّ سَطْرٍ كامِلاً ثُمَّ نُرَدِّدُهُ بِصَوْتِنا!</p>
+                    ${cueHtml}
+                    <div class="mw-btn-row" style="margin-top:6px;">
+                        <button type="button" class="mw-btn mw-btn-soft" data-mw-action="song-prev" ${k <= 1 ? 'disabled' : ''}>⏮️ السّابِق</button>
+                        <button type="button" class="mw-btn ${state.isSinging ? 'mw-btn-coral' : 'mw-btn-gold'}" data-mw-action="toggle-song">
+                            ${state.isSinging ? '⏸️ إيقاف مُؤَقَّت' : '▶️ اِسْمَعي وَرَدِّدي بُهُدوء (١ ← ١٠)'}
+                        </button>
+                        <button type="button" class="mw-btn mw-btn-soft" data-mw-action="song-next" ${k >= 10 ? 'disabled' : ''}>⏭️ الخُطْوَةُ التّالِيَة</button>
+                    </div>
+                    <div class="mw-speed-row">
+                        <span style="font-size:0.84rem;font-weight:800;color:#475569;">سُرْعَةُ الشَّرْح:</span>
+                        <button type="button" class="mw-speed-chip ${state.paceSpeed === 'slow' ? 'active' : ''}" data-mw-action="set-speed" data-mw-val="slow">🐢 بطيء وواضح لِلْفَهْم</button>
+                        <button type="button" class="mw-speed-chip ${state.paceSpeed === 'normal' ? 'active' : ''}" data-mw-action="set-speed" data-mw-val="normal">🚶 مُتَوَسِّط</button>
+                    </div>
+                </div>
+
                 <div class="mw-slider-wrap">
+                    <div style="font-size:0.86rem;font-weight:800;color:#475569;margin-bottom:6px;">أَوْ حَرِّكي الشَّريطَ بِيَدِكِ لِتَجْرِبَةِ أَيِّ رَقْمٍ (١ ← ١٠):</div>
                     <input type="range" min="1" max="10" value="${k}" class="mw-range" data-mw-slider="1" aria-label="شريط استكشاف جدول ${w.n}">
                     <div class="mw-step-pills">${stepPills}</div>
                 </div>
-                <div class="mw-btn-row">
-                    <button type="button" class="mw-btn ${state.isSinging ? 'mw-btn-coral' : 'mw-btn-gold'}" data-mw-action="toggle-song">
-                        ${state.isSinging ? '⏹️ أَوْقِفي اللَّحْن' : '🎵 اِعْزِفي لَحْنَ الجَدْوَل (١ ← ١٠)'}
-                    </button>
-                    <button type="button" class="mw-btn ms-btn-blue mw-btn-blue" data-mw-action="open-world-mandala">
-                        🌀 اُرْسُمي نَجْمَةَ جَدْوَلِ ${toArabicDigits(w.n)}
-                    </button>
+
+                <div class="mw-full-table-card">
+                    <div style="font-size:0.94rem;font-weight:900;color:#1e293b;">📋 لَوْحَةُ جَدْوَلِ ${toArabicDigits(w.n)} الكامِلَة (اِضْغَطي عَلى أَيِّ سَطْرٍ لِسَماعِهِ وَرُؤْيَتِهِ):</div>
+                    <div class="mw-table-rows-grid">${fullTableRows}</div>
+                </div>
+
+                <div class="mw-btn-row" style="margin-top:16px;">
                     <button type="button" class="mw-btn mw-btn-teal" data-mw-action="world-phase" data-mw-val="bubbles">
-                        🎈 هَيّا نَلْعَبُ فُقّاعاتِ الجَدْوَل!
+                        🎈 هَيّا نَلْعَبُ فُقّاعاتِ جَدْوَلِ ${toArabicDigits(w.n)}!
+                    </button>
+                    <button type="button" class="mw-btn mw-btn-blue" data-mw-action="open-world-mandala">
+                        🌀 اِكْتَشِفي نَمَطَ الآحادِ وَنَجْمَةَ جَدْوَلِ ${toArabicDigits(w.n)}
                     </button>
                 </div>
                 <div class="mw-secret-note">💡 ${escapeHtml(w.secret)}</div>
@@ -901,37 +1142,98 @@ const MultiplicationStudio = (function () {
                     لَقَدْ تَوَّجْتِ <strong>${escapeHtml(w.name)} (جَدْوَلُ ${toArabicDigits(w.n)})</strong> بِالتّاجِ الذَّهَبِيِّ عَلى الخَريطَةِ!
                 </p>
                 <div class="mw-btn-row">
-                    <button type="button" class="mw-btn mw-btn-gold" data-mw-action="open-world-mandala">🌀 اُرْسُمي نَجْمَةَ جَدْوَلِ ${toArabicDigits(w.n)}</button>
+                    <button type="button" class="mw-btn mw-btn-gold" data-mw-action="open-world-mandala">🌀 اِكْتَشِفي نَجْمَةَ جَدْوَلِ ${toArabicDigits(w.n)}</button>
                     <button type="button" class="mw-btn mw-btn-teal" data-mw-action="open-world" data-mw-val="${nextN}">🚀 العالَمُ التّالي (×${toArabicDigits(nextN)})</button>
                     <button type="button" class="mw-btn mw-btn-soft" data-mw-action="go-mode" data-mw-val="hub">🗺️ خَريطَةُ العَوالِم</button>
                 </div>
             </div>`;
     }
 
-    /* ── STUDIO 2: WALDORF STAR MANDALA WEAVER ───────────────────────────── */
+    /* ── STUDIO 2: WALDORF ONES-DIGIT PATTERN & STAR MANDALA WEAVER ─────── */
+    function renderDigitSplitBoxesHTML(product) {
+        const sp = splitProductDigits(product);
+        const tensBox = sp.tensPrefix !== null
+            ? `<div class="mw-digit-box tens"><span class="mw-digit-num">${sp.tensPrefix}</span><span class="mw-digit-lbl">العَشَرات</span></div>`
+            : '';
+        const onesBox = `<div class="mw-digit-box ones"><span class="mw-digit-num">${sp.ones}</span><span class="mw-digit-lbl">الآحاد ⭐</span></div>`;
+        return `<div class="mw-digit-split">${tensBox}${onesBox}</div>`;
+    }
+
     function renderMandala() {
-        const w = WORLD_MAP[state.mandalaNum] || WORLDS[2];
+        const w = WORLD_MAP[state.mandalaNum] || WORLDS[3];
         const data = computeStarMandalaPoints(w.n, state.mandalaSteps);
         const done = state.mandalaSteps >= 10;
+        const lastDrawn = state.mandalaSteps > 0 ? data.sequence[state.mandalaSteps - 1] : null;
+        const lastSeg = data.segments.length > 0 ? data.segments[data.segments.length - 1] : null;
         const nextItem = !done ? data.sequence[state.mandalaSteps] : null;
-        const targetDigit = nextItem ? nextItem.digit : null;
+        const targetDigit = (!state.mandalaAuto && nextItem) ? nextItem.digit : null;
 
         const selectorBtns = WORLDS.map(item =>
             `<button type="button" class="mw-step-pill ${item.n === w.n ? 'active' : ''}" data-mw-action="mandala-table" data-mw-val="${item.n}">×${item.n}</button>`
         ).join('');
 
-        const ribbon = data.sequence.map((s, idx) =>
-            `<span class="mw-mult-badge ${idx < state.mandalaSteps ? 'lit' : ''}">${s.product}</span>`
-        ).join('');
+        // Spotlight Box: clearly shows the step that was JUST drawn (or Step 1 ready to start)
+        let spotlightHtml = '';
+        if (lastDrawn && lastSeg) {
+            spotlightHtml = `
+                <div class="mw-ones-spotlight">
+                    <div style="font-size:0.86rem;font-weight:900;color:#0f766e;margin-bottom:6px;">
+                        ✅ الخُطْوَةُ المَرْسومَةُ الآن (${toArabicDigits(state.mandalaSteps)} مِنْ ١٠):
+                    </div>
+                    ${renderEquationHTML(w.n, lastDrawn.step, lastDrawn.product)}
+                    <div>${renderDigitSplitBoxesHTML(lastDrawn.product)}</div>
+                    <p style="margin:6px 0 0;font-size:0.96rem;font-weight:800;color:#1e293b;line-height:1.55;">
+                        النّاتِجُ <span class="mw-inline-eq">${lastDrawn.product}</span> يَنْتَهي بِرَقْمِ الآحادِ <span class="mw-inline-eq">${lastDrawn.digit}</span>
+                        ← لِذلِكَ اِمْتَدَّ الخَيْطُ الذَّهَبِيُّ مِنَ الرَّقْمِ <span class="mw-inline-eq">${lastSeg.from}</span> إِلى الرَّقْمِ <span class="mw-inline-eq" style="background:#dcfce7;color:#14532d;">${lastSeg.to}</span>!
+                    </p>
+                    ${(!done && !state.mandalaAuto && nextItem)
+                        ? `<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #e5d7bd;font-size:0.9rem;font-weight:800;color:#9a3412;">
+                            👉 الخُطْوَةُ التّالِيَة <span class="mw-inline-eq">${w.n} × ${nextItem.step} = ${nextItem.product}</span>: اِضْغَطي عَلى الرَّقْمِ المُضيءِ <span class="mw-inline-eq">${nextItem.digit}</span> عَلى الدّائِرَةِ أَوْ اِضْغَطي <strong>«⏭️ خُطْوَة واحِدَة»</strong>!
+                           </div>`
+                        : ''
+                    }
+                </div>`;
+        } else if (nextItem) {
+            spotlightHtml = `
+                <div class="mw-ones-spotlight">
+                    <div style="font-size:0.88rem;font-weight:900;color:#7c4807;margin-bottom:6px;">
+                        🌱 لِنَبْدَأْ مِنَ الخُطْوَةِ الأُولى (١ مِنْ ١٠):
+                    </div>
+                    ${renderEquationHTML(w.n, nextItem.step, nextItem.product)}
+                    <div>${renderDigitSplitBoxesHTML(nextItem.product)}</div>
+                    <p style="margin:6px 0 0;font-size:0.95rem;font-weight:800;color:#1e293b;line-height:1.55;">
+                        رَقْمُ الآحادِ هُوَ <span class="mw-inline-eq">${nextItem.digit}</span>! اِضْغَطي عَلى الدّائِرَةِ البُرْتُقالِيَّةِ <span class="mw-inline-eq">${nextItem.digit}</span> أَوْ زِرِّ <strong>«⏭️ خُطْوَة واحِدَة»</strong> أَوْ <strong>«▶️ اُرْسُمي بُهُدوء مَعَ الشَّرْح»</strong>!
+                    </p>
+                </div>`;
+        }
+
+        // 10-Cell Pattern Table highlighting the repeating ones digit in gold!
+        const patternCells = data.sequence.map((s, idx) => {
+            const sp = splitProductDigits(s.product);
+            const isCur = idx === state.mandalaSteps - 1;
+            const isLit = idx < state.mandalaSteps;
+            const prodMarkup = sp.tensPrefix !== null
+                ? `<span>${sp.tensPrefix}</span><span class="mw-ones-pill">${sp.ones}</span>`
+                : `<span class="mw-ones-pill">${sp.ones}</span>`;
+            return `<div class="mw-pattern-cell ${isCur ? 'current' : isLit ? 'lit' : ''}">
+                <div style="font-size:0.74rem;opacity:0.85;">${w.n}×${s.step}</div>
+                <div style="margin-top:2px;">${prodMarkup}</div>
+            </div>`;
+        }).join('');
 
         return `
             <section class="mw-stage">
                 <div class="mw-stage-head">
                     <div>
-                        <h2 class="mw-stage-title">🌀 مَرْسَمُ نُجومِ الضَّرْبِ السِّحْرِيَّة</h2>
-                        <p class="mw-stage-sub">كُلُّ جَدْوَلِ ضَرْبٍ يَخْبِئُ نَجْمَةً هَنْدَسِيَّةً سِحْرِيَّةً! اِضْغَطي عَلى رَقْمِ الآحادِ عَلى الدّائِرَةِ لِتَنْسِجي الخُيوطَ الذَّهَبِيَّةَ!</p>
+                        <h2 class="mw-stage-title">🌀 نَجْمَةُ أَسْرارِ الآحادِ — جَدْوَلُ ${toArabicDigits(w.n)}</h2>
+                        <p class="mw-stage-sub">اِكْتَشِفي بِهُدوءٍ وَخُطْوَةً خُطْوَةً النَّمَطَ السِّحْرِيَّ لِخانَةِ الآحادِ فِي نَواتِجِ جَدْوَلِ ${toArabicDigits(w.n)}!</p>
                     </div>
-                    <button type="button" class="mw-ear-btn" data-mw-action="speak" data-mw-text="${escapeHtml(w.mandalaNote)}" aria-label="استمعي لسر النجمة">🔊</button>
+                    <button type="button" class="mw-ear-btn" data-mw-action="speak" data-mw-text="${escapeHtml(w.patternRule)}" aria-label="استمعي لسر النجمة">🔊</button>
+                </div>
+
+                <div class="mw-story-explainer">
+                    <div>💡 <strong>ما فائِدَةُ هذِهِ الدّائِرَةِ؟</strong> نَأْخُذُ فَقَط <strong>رَقْمَ الآحادِ المُلَوَّنَ بِالأَصْفَرِ</strong> مِنْ ناتِجِ الضَّرْبِ وَنَمُدُّ إِلَيْهِ خَيْطاً ذَهَبِيّاً عَلى الدّائِرَةِ (٠ ← ٩).</div>
+                    <div style="margin-top:4px;">🎯 <strong>سِرُّ جَدْوَلِ ${toArabicDigits(w.n)}:</strong> ${escapeHtml(w.patternRule)}</div>
                 </div>
 
                 <div class="mw-step-pills" style="margin-top:0;margin-bottom:14px;">${selectorBtns}</div>
@@ -942,28 +1244,33 @@ const MultiplicationStudio = (function () {
                     </div>
 
                     <div>
-                        ${nextItem
-                            ? `<div style="text-align:center;">
-                                ${renderEquationHTML(w.n, nextItem.step, nextItem.product)}
-                                <p style="font-size:1.05rem;font-weight:900;color:#1e293b;margin:4px 0 10px;">
-                                    ✨ اِضْغَطي عَلى النُّقْطَةِ <strong style="color:#d95d39;font-size:1.25rem;" dir="ltr">${nextItem.digit}</strong> (آحادُ العَدَدِ <span dir="ltr">${nextItem.product}</span>) لِتَمُدّي الخَيْطَ الذَّهَبِيَّ!
-                                </p>
+                        ${spotlightHtml}
+
+                        ${done
+                            ? `<div class="mw-banner ok" style="margin-top:0;margin-bottom:12px;">
+                                <span>🌟 اِكْتَمَلَتْ نَجْمَةُ جَدْوَلِ ${toArabicDigits(w.n)}! ${escapeHtml(w.mandalaNote)}</span>
                                </div>`
-                            : `<div class="mw-banner ok" style="margin-top:0;">
-                                <span>🌟 اِكْتَمَلَتْ نَجْمَةُ جَدْوَلِ ${toArabicDigits(w.n)} السِّحْرِيَّة! ${escapeHtml(w.mandalaNote)}</span>
-                               </div>`
+                            : ''
                         }
 
-                        <div class="mw-btn-row">
-                            <button type="button" class="mw-btn mw-btn-gold" data-mw-action="mandala-auto">
-                                ${state.mandalaAuto ? '⏹️ أَوْقِفي الرَّسْم' : '✨ اُرْسُمي النَّجْمَةَ بِاللَّحْنِ تِلْقائِيّاً'}
+                        <div class="mw-btn-row" style="margin-top:8px;">
+                            <button type="button" class="mw-btn mw-btn-soft" data-mw-action="mandala-prev" ${state.mandalaSteps <= 0 ? 'disabled' : ''}>⏮️ السّابِق</button>
+                            <button type="button" class="mw-btn ${state.mandalaAuto ? 'mw-btn-coral' : 'mw-btn-gold'}" data-mw-action="mandala-auto">
+                                ${state.mandalaAuto ? '⏸️ إيقاف مُؤَقَّت' : '▶️ اُرْسُمي بُهُدوء مَعَ الشَّرْح'}
                             </button>
-                            <button type="button" class="mw-btn mw-btn-soft" data-mw-action="mandala-reset">🔄 اِبْدَئي مِنْ جَديد</button>
+                            <button type="button" class="mw-btn mw-btn-teal" data-mw-action="mandala-step" ${done ? 'disabled' : ''}>⏭️ خُطْوَةٌ واحِدَة</button>
+                            <button type="button" class="mw-btn mw-btn-soft" data-mw-action="mandala-reset">🔄 إِعادَة</button>
+                        </div>
+
+                        <div class="mw-speed-row">
+                            <span style="font-size:0.84rem;font-weight:800;color:#475569;">سُرْعَةُ الرَّسْمِ التِّلْقائِيّ:</span>
+                            <button type="button" class="mw-speed-chip ${state.paceSpeed === 'slow' ? 'active' : ''}" data-mw-action="set-speed" data-mw-val="slow">🐢 هادِئ جِدّاً مَعَ الشَّرْح</button>
+                            <button type="button" class="mw-speed-chip ${state.paceSpeed === 'normal' ? 'active' : ''}" data-mw-action="set-speed" data-mw-val="normal">🚶 مُتَوَسِّط</button>
                         </div>
 
                         <div style="margin-top:14px;">
-                            <div style="font-weight:900;font-size:0.92rem;color:#475569;margin-bottom:6px;">🎵 مُضاعَفاتُ جَدْوَلِ ${toArabicDigits(w.n)}:</div>
-                            <div class="mw-mandala-ribbon">${ribbon}</div>
+                            <div style="font-weight:900;font-size:0.9rem;color:#475569;">📋 لاحِظي تَكْرارَ رَقْمِ الآحادِ المُلَوَّنِ بِالذَّهَبِيِّ (١ ← ١٠):</div>
+                            <div class="mw-pattern-grid">${patternCells}</div>
                         </div>
 
                         ${state.mandalaFeedback
@@ -1095,13 +1402,40 @@ const MultiplicationStudio = (function () {
     }
 
     /* ── EVENT HANDLERS ──────────────────────────────────────────────────── */
+    function setDiscoverStep(nextVal, speakIt) {
+        stopTimers();
+        state.songStage = 'idle';
+        state.sliderVal = Math.max(1, Math.min(10, Number(nextVal) || 1));
+        state.visitedRows[state.sliderVal] = true;
+        playNote(SCALE_NOTES[(state.sliderVal - 1) % SCALE_NOTES.length], 0.22);
+        if (speakIt) {
+            speakArabic(`${state.worldNum} ضرب ${state.sliderVal} يساوي ${state.worldNum * state.sliderVal}`);
+        }
+        render();
+    }
+
+    function advanceSingleMandalaStep() {
+        stopTimers();
+        if (state.mandalaSteps >= 10) return;
+        const data = computeStarMandalaPoints(state.mandalaNum, state.mandalaSteps);
+        const item = data.sequence[state.mandalaSteps];
+        state.mandalaSteps += 1;
+        state.mandalaFeedback = null;
+        playNote(SCALE_NOTES[(state.mandalaSteps - 1) % SCALE_NOTES.length], 0.28);
+        speakArabic(buildMandalaSpokenStep(state.mandalaNum, item));
+        if (state.mandalaSteps >= 10) {
+            progress.mandalaDone[state.mandalaNum] = true;
+            saveProgress();
+            awardAppStars(6, 15);
+            playTone('ok');
+        }
+        render();
+    }
+
     function onContainerInput(ev) {
         const slider = ev.target.closest('[data-mw-slider]');
         if (!slider) return;
-        stopTimers();
-        state.sliderVal = Math.max(1, Math.min(10, Number(slider.value) || 1));
-        playNote(SCALE_NOTES[(state.sliderVal - 1) % SCALE_NOTES.length], 0.16);
-        render();
+        setDiscoverStep(slider.value, false);
     }
 
     function onContainerClick(ev) {
@@ -1129,6 +1463,11 @@ const MultiplicationStudio = (function () {
         }
         if (action === 'speak') {
             speakArabic(btn.dataset.mwText || '', true);
+            return;
+        }
+        if (action === 'set-speed') {
+            state.paceSpeed = val === 'normal' ? 'normal' : 'slow';
+            render();
             return;
         }
         if (action === 'go-mode') {
@@ -1175,13 +1514,17 @@ const MultiplicationStudio = (function () {
             return;
         }
 
-        // Phase 1: Discovery Slider & Musical Xylophone Song
+        // Phase 1: Calm Guided Table Lesson & Step Controls
         if (action === 'slider-set') {
-            stopTimers();
-            state.sliderVal = Math.max(1, Math.min(10, Number(val) || 1));
-            playNote(SCALE_NOTES[(state.sliderVal - 1) % SCALE_NOTES.length], 0.18);
-            speakArabic(`${state.worldNum} ضرب ${state.sliderVal} يساوي ${state.worldNum * state.sliderVal}`);
-            render();
+            setDiscoverStep(val, true);
+            return;
+        }
+        if (action === 'song-prev') {
+            if (state.sliderVal > 1) setDiscoverStep(state.sliderVal - 1, true);
+            return;
+        }
+        if (action === 'song-next') {
+            if (state.sliderVal < 10) setDiscoverStep(state.sliderVal + 1, true);
             return;
         }
         if (action === 'toggle-song') {
@@ -1190,28 +1533,8 @@ const MultiplicationStudio = (function () {
                 render();
                 return;
             }
-            stopTimers();
-            state.isSinging = true;
-            state.sliderVal = 1;
-            const singStep = () => {
-                playNote(SCALE_NOTES[(state.sliderVal - 1) % SCALE_NOTES.length], 0.25);
-                speakArabic(`${state.worldNum} ضرب ${state.sliderVal} يساوي ${state.worldNum * state.sliderVal}`);
-                render();
-            };
-            singStep();
-            songTimer = setInterval(() => {
-                if (!state.isSinging || state.mode !== 'world' || state.phase !== 'discover') {
-                    stopTimers();
-                    return;
-                }
-                if (state.sliderVal >= 10) {
-                    stopTimers();
-                    render();
-                    return;
-                }
-                state.sliderVal += 1;
-                singStep();
-            }, 1350);
+            const startFrom = (state.songStage === 'done' || state.sliderVal >= 10) ? 1 : state.sliderVal;
+            runCalmTableLesson(startFrom);
             return;
         }
 
@@ -1316,10 +1639,10 @@ const MultiplicationStudio = (function () {
             return;
         }
 
-        // Studio 2: Waldorf Star Mandala
+        // Studio 2: Waldorf Ones-Digit Pattern & Star Mandala
         if (action === 'mandala-table') {
             stopTimers();
-            state.mandalaNum = Number(val) || 3;
+            state.mandalaNum = Number(val) || 4;
             state.mandalaSteps = 0;
             state.mandalaHint = true;
             state.mandalaFeedback = null;
@@ -1333,6 +1656,20 @@ const MultiplicationStudio = (function () {
             render();
             return;
         }
+        if (action === 'mandala-prev') {
+            stopTimers();
+            if (state.mandalaSteps > 0) {
+                state.mandalaSteps -= 1;
+                state.mandalaFeedback = null;
+                playNote(SCALE_NOTES[Math.max(0, state.mandalaSteps - 1) % SCALE_NOTES.length], 0.18);
+                render();
+            }
+            return;
+        }
+        if (action === 'mandala-step') {
+            advanceSingleMandalaStep();
+            return;
+        }
         if (action === 'mandala-tap') {
             if (state.mandalaSteps >= 10) return;
             stopTimers();
@@ -1340,23 +1677,15 @@ const MultiplicationStudio = (function () {
             const expected = data.sequence[state.mandalaSteps];
             const tapped = Number(btn.dataset.mwDigit);
             if (tapped === expected.digit) {
-                playNote(SCALE_NOTES[state.mandalaSteps % SCALE_NOTES.length], 0.25);
-                state.mandalaSteps += 1;
-                state.mandalaFeedback = null;
-                if (state.mandalaSteps >= 10) {
-                    progress.mandalaDone[state.mandalaNum] = true;
-                    saveProgress();
-                    awardAppStars(6, 15);
-                    playTone('ok');
-                }
+                advanceSingleMandalaStep();
             } else {
                 playTone('err');
                 state.mandalaFeedback = {
                     ok: false,
-                    text: `💡 نَبْحَثُ عَنِ النُّقْطَةِ ${toArabicDigits(expected.digit)} (آحادُ العَدَدِ ${toArabicDigits(expected.product)}) — اُنْظُري لِلدّائِرَةِ المُضيئَةِ!`
+                    text: `💡 ناتِجُ ${toArabicDigits(state.mandalaNum)} × ${toArabicDigits(expected.step)} هُوَ ${toArabicDigits(expected.product)}، وَرَقْمُ آحادِهِ هُوَ (${toArabicDigits(expected.digit)}) — اِضْغَطي عَلى الدّائِرَةِ البُرْتُقالِيَّةِ (${toArabicDigits(expected.digit)})!`
                 };
+                render();
             }
-            render();
             return;
         }
         if (action === 'mandala-auto') {
@@ -1365,27 +1694,7 @@ const MultiplicationStudio = (function () {
                 render();
                 return;
             }
-            stopTimers();
-            if (state.mandalaSteps >= 10) state.mandalaSteps = 0;
-            state.mandalaAuto = true;
-            state.mandalaFeedback = null;
-            mandalaTimer = setInterval(() => {
-                if (!state.mandalaAuto || state.mode !== 'mandala') {
-                    stopTimers();
-                    return;
-                }
-                if (state.mandalaSteps >= 10) {
-                    stopTimers();
-                    progress.mandalaDone[state.mandalaNum] = true;
-                    saveProgress();
-                    render();
-                    return;
-                }
-                playNote(SCALE_NOTES[state.mandalaSteps % SCALE_NOTES.length], 0.22);
-                state.mandalaSteps += 1;
-                render();
-            }, 420);
-            render();
+            runCalmMandalaWeave();
             return;
         }
 
@@ -1476,7 +1785,7 @@ const MultiplicationStudio = (function () {
                         state.memoryFlipped = [];
                         state.memoryLock = false;
                         render();
-                    }, 820);
+                    }, 850);
                     return;
                 }
             }
@@ -1524,6 +1833,8 @@ const MultiplicationStudio = (function () {
         WORLDS,
         toArabicDigits,
         renderEquationHTML,
+        splitProductDigits,
+        getPacingTimings,
         computeStarMandalaPoints,
         computeNineFingers,
         generateBubbleChoices,
