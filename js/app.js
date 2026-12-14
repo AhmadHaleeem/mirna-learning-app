@@ -55,7 +55,7 @@ const app = {
         { key: 'reading',     label: 'تحدي قراءة الجمل',     icon: '🎤', action: () => app.loadCategoryMap('reading') },
         { key: 'readingWord', label: 'تحدي قراءة الكلمات',   icon: '⭐', action: () => app.loadCategoryMap('readingWord') },
         { key: 'fallingWords',label: 'الكلمات المتساقطة',     icon: '🌧️', action: () => app.loadCategoryMap('fallingWords') },
-        { key: 'math',        label: 'مملكة جداول الضرب 3D',  icon: '🧊', action: () => app.loadMathMap() },
+        { key: 'math',        label: 'مملكة جداول الضرب السحرية (١ ← ١٠)', icon: '✨', action: () => app.loadMathMap() },
         { key: 'verticalMath',label: 'الجمع والطرح الرأسي',  icon: '➕', action: () => app.startVerticalMath() },
         { key: 'builder_num', label: 'بنّاءة الأرقام',        icon: '🧱', action: () => app.startNumberBuilder() },
         { key: 'islamic',     label: 'رحلة ميرنا الإيمانية', icon: '🕌', action: () => app.startIslamicQuiz() },
@@ -1014,15 +1014,15 @@ const app = {
 
     startMathWorld: (worldId) => {
         if (worldId === 'master') {
-            app.loadMathMap('blitz');
+            app.loadMathMap('memory');
             return;
         }
         const n = Number(worldId);
         if (n >= 1 && n <= 10) {
-            app.loadMathMap('play-table', n);
+            app.loadMathMap('world', n);
             return;
         }
-        app.loadMathMap('tables');
+        app.loadMathMap('hub');
     },
 
     unlockNextMathWorld: (currentWorldId) => {
