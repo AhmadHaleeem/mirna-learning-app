@@ -59,7 +59,7 @@ const app = {
         { key: 'verticalMath',label: 'الجمع والطرح الرأسي',  icon: '➕', action: () => app.startVerticalMath() },
         { key: 'builder_num', label: 'بنّاءة الأرقام',        icon: '🧱', action: () => app.startNumberBuilder() },
         { key: 'islamic',     label: 'رحلة ميرنا الإيمانية', icon: '🕌', action: () => app.startIslamicQuiz() },
-        { key: 'clock',       label: 'تعلم الساعة',           icon: '⏰', action: () => app.startClockGame() },
+        { key: 'clock',       label: 'أكاديمية الساعة الهولندية', icon: '🕰️⏳', action: () => app.startClockGame() },
         { key: 'shop',        label: 'دُكّان ميرنا',           icon: '🛒', action: () => app.startMirnasShop() },
         { key: 'board',       label: 'السبورة السحرية',       icon: '🖍️', action: () => app.startMagicBoard() },
         { key: 'mosaic',      label: 'الفسيفساء السحرية',     icon: '🧩', action: () => app.startMagicMosaic() },
@@ -172,6 +172,8 @@ const app = {
             app.startGeometryAtelier(urlParams.get('station') || urlParams.get('tab'));
         } else if (gameParam === 'wordDetective' || gameParam === 'word-detective' || gameParam === 'detective' || gameParam === 'codes') {
             app.startWordDetective(urlParams.get('mode') || urlParams.get('tab'));
+        } else if (gameParam === 'clock' || gameParam === 'klok' || gameParam === 'time') {
+            app.startClockGame(urlParams.get('mode') || urlParams.get('tab'));
         } else if (gameParam === 'scienceExam' || gameParam === 'science-exam' || gameParam === 'magnet') {
             app.startScienceExam(urlParams.get('tab'));
         } else if (gameParam === 'songGarden' || gameParam === 'fayhaa' || gameParam === 'song') {
@@ -1045,16 +1047,26 @@ const app = {
         app.goHome();
     },
 
-    // --- Clock Game Methods ---
-    startClockGame: () => {
+    // --- Mirna's Dutch Clock & Time Studio ---
+    startClockGame: (initialMode) => {
         app._cleanupActiveGame();
-        app.trackLastPlayed('clock');
+        app.trackLastPlayed('clock', false);
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'none';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'none';
+
         app.switchView('view-clock-game');
-        ClockGame.init();
+        ClockGame.init(initialMode);
         app.activeGameInstance = ClockGame;
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     },
 
     exitClockGame: () => {
+        if (typeof ClockGame !== 'undefined' && typeof ClockGame.cleanup === 'function') {
+            ClockGame.cleanup();
+        }
+        app.activeGameInstance = null;
         app.goHome();
     },
 
