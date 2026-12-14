@@ -55,11 +55,11 @@ const app = {
         { key: 'reading',     label: 'تحدي قراءة الجمل',     icon: '🎤', action: () => app.loadCategoryMap('reading') },
         { key: 'readingWord', label: 'تحدي قراءة الكلمات',   icon: '⭐', action: () => app.loadCategoryMap('readingWord') },
         { key: 'fallingWords',label: 'الكلمات المتساقطة',     icon: '🌧️', action: () => app.loadCategoryMap('fallingWords') },
-        { key: 'math',        label: 'عوالم الرياضيات',       icon: '🧮', action: () => app.loadMathMap() },
+        { key: 'math',        label: 'مملكة جداول الضرب 3D',  icon: '🧊', action: () => app.loadMathMap() },
         { key: 'verticalMath',label: 'الجمع والطرح الرأسي',  icon: '➕', action: () => app.startVerticalMath() },
         { key: 'builder_num', label: 'بنّاءة الأرقام',        icon: '🧱', action: () => app.startNumberBuilder() },
         { key: 'islamic',     label: 'رحلة ميرنا الإيمانية', icon: '🕌', action: () => app.startIslamicQuiz() },
-        { key: 'clock',       label: 'أكاديمية الساعة الهولندية', icon: '🕰️⏳', action: () => app.startClockGame() },
+        { key: 'clock',       label: 'أكاديمية الساعة الذكية', icon: '🕰️⏳', action: () => app.startClockGame() },
         { key: 'shop',        label: 'دُكّان ميرنا',           icon: '🛒', action: () => app.startMirnasShop() },
         { key: 'board',       label: 'السبورة السحرية',       icon: '🖍️', action: () => app.startMagicBoard() },
         { key: 'mosaic',      label: 'الفسيفساء السحرية',     icon: '🧩', action: () => app.startMagicMosaic() },
@@ -172,8 +172,11 @@ const app = {
             app.startGeometryAtelier(urlParams.get('station') || urlParams.get('tab'));
         } else if (gameParam === 'wordDetective' || gameParam === 'word-detective' || gameParam === 'detective' || gameParam === 'codes') {
             app.startWordDetective(urlParams.get('mode') || urlParams.get('tab'));
-        } else if (gameParam === 'clock' || gameParam === 'klok' || gameParam === 'time') {
+        } else if (gameParam === 'clock' || gameParam === 'time') {
             app.startClockGame(urlParams.get('mode') || urlParams.get('tab'));
+        } else if (gameParam === 'multiplication' || gameParam === 'tables' || gameParam === 'math') {
+            const tbl = urlParams.get('table') ? parseInt(urlParams.get('table'), 10) : null;
+            app.loadMathMap(urlParams.get('mode') || urlParams.get('tab'), tbl);
         } else if (gameParam === 'scienceExam' || gameParam === 'science-exam' || gameParam === 'magnet') {
             app.startScienceExam(urlParams.get('tab'));
         } else if (gameParam === 'songGarden' || gameParam === 'fayhaa' || gameParam === 'song') {
@@ -974,45 +977,52 @@ const app = {
         app.filterCategory('all');
     },
 
-    // --- Math Worlds Methods ---
+    // --- Mirna's 3D Multiplication Architects Studio (1..10) ---
 
-    loadMathMap: () => {
+    loadMathMap: (initialMode, tableNum) => {
         app._cleanupActiveGame();
-        app.trackLastPlayed('math');
+        app.trackLastPlayed('math', false);
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'none';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'none';
+
         app.switchView('view-math-map');
-        app.renderMathMap();
+        const container = document.getElementById('multiplication-studio-container') || document.getElementById('view-math-map');
+        if (typeof MultiplicationStudio !== 'undefined' && typeof MultiplicationStudio.init === 'function') {
+            MultiplicationStudio.init(container, initialMode, tableNum);
+            app.activeGameInstance = MultiplicationStudio;
+        }
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     },
 
     renderMathMap: () => {
-        const worlds = [4, 6, 7, 8, 'master'];
-        worlds.forEach(w => {
-            const card = document.querySelector(`.math-world-card.world-${w}`);
-            if (card) {
-                if (app.state.unlockedMathWorlds[w]) {
-                    card.classList.remove('locked');
-                } else {
-                    card.classList.add('locked');
-                }
-            }
-        });
+        // Rendered dynamically by MultiplicationStudio inside #view-math-map
     },
 
     goToMathMap: () => {
-        app._cleanupActiveGame();
-        app.switchView('view-math-map');
-        app.renderMathMap();
+        app.loadMathMap('hub');
+    },
+
+    exitMultiplicationStudio: () => {
+        if (typeof MultiplicationStudio !== 'undefined' && typeof MultiplicationStudio.cleanup === 'function') {
+            MultiplicationStudio.cleanup();
+        }
+        app.activeGameInstance = null;
+        app.goHome();
     },
 
     startMathWorld: (worldId) => {
-        if (!app.state.unlockedMathWorlds[worldId]) {
-            Utils.showFeedback(false, "هذا العالم مقفل حالياً. عليكِ إنهاء العوالم السابقة أولاً!");
+        if (worldId === 'master') {
+            app.loadMathMap('blitz');
             return;
         }
-
-        app._cleanupActiveGame();
-        app.switchView('view-math-game');
-        PremiumMath.init(worldId);
-        app.activeGameInstance = PremiumMath;
+        const n = Number(worldId);
+        if (n >= 1 && n <= 10) {
+            app.loadMathMap('play-table', n);
+            return;
+        }
+        app.loadMathMap('tables');
     },
 
     unlockNextMathWorld: (currentWorldId) => {
@@ -1020,11 +1030,9 @@ const app = {
         if (currentWorldId === 6) app.state.unlockedMathWorlds[7] = true;
         if (currentWorldId === 7) app.state.unlockedMathWorlds[8] = true;
         if (currentWorldId === 8) app.state.unlockedMathWorlds['master'] = true;
-        
+
         Utils.storage.set('unlockedMathWorlds', app.state.unlockedMathWorlds);
         Utils.storage.set('mathStars', app.mathState.stars);
-        
-        app.renderMathMap();
     },
 
     resetProgress: () => {
@@ -1047,7 +1055,7 @@ const app = {
         app.goHome();
     },
 
-    // --- Mirna's Dutch Clock & Time Studio ---
+    // --- Mirna's Smart Clock & Time Studio ---
     startClockGame: (initialMode) => {
         app._cleanupActiveGame();
         app.trackLastPlayed('clock', false);
@@ -1290,6 +1298,10 @@ const app = {
     // --- Number Cannon Methods ---
     startNumberCannon: () => {
         app._cleanupActiveGame();
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'flex';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'block';
         app.trackLastPlayed('cannon');
         app.switchView('view-number-cannon');
         if (typeof NumberCannon !== 'undefined') {
@@ -1321,6 +1333,10 @@ const app = {
     // --- Number Builder Methods ---
     startNumberBuilder: () => {
         app._cleanupActiveGame();
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'flex';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'block';
         app.trackLastPlayed('builder_num');
         app.switchView('view-number-builder');
         if (typeof NumberBuilder !== 'undefined') {

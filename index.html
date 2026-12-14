@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="css/style.css?v=20261028dockicons1">
     <link rel="stylesheet" href="css/math.css">
     <link rel="stylesheet" href="css/islamic.css">
-    <link rel="stylesheet" href="css/clock.css?v=20261214dutch1">
+    <link rel="stylesheet" href="css/clock.css?v=20261214mult1">
     <link rel="stylesheet" href="css/mirnasshop.css">
     <link rel="stylesheet" href="css/magicboard.css">
     <link rel="stylesheet" href="css/magicmosaic.css">
@@ -65,6 +65,7 @@
     <link rel="stylesheet" href="css/geometryatelier.css?v=20261203atelier2">
     <link rel="stylesheet" href="css/homelibrary.css?v=20261209library1">
     <link rel="stylesheet" href="css/worddetective.css?v=20261210detective1">
+    <link rel="stylesheet" href="css/multiplicationstudio.css?v=20261214mult1">
 </head>
 
 <body>
@@ -371,7 +372,7 @@
                     <div class="hub-cards-grid">
                         <button type="button" class="game-card new-badge-card book-card-featured"
                             onclick="app.startWordDetective()">
-                            <div class="new-badge">🕵️‍♀️ جديد • أسلوب هولندا باللعب</div>
+                            <div class="new-badge">🕵️‍♀️ جديد • باللعب الذكي</div>
                             <div class="game-icon dual-icon"><span>🕵️‍♀️</span><span>💎</span></div>
                             <h3>وكالة ميرنا لفك الشيفرات وكنز الكلمات</h3>
                             <p>افهمي مفاتيح أسئلة الامتحان (استخرج، علّل، تصاعدياً...)، وتسلّقي سلالم الكلمات الفصيحة، وحلّي ألغاز العدسة مع إضافة كلمات درس الأسبوع!</p>
@@ -523,15 +524,13 @@
                             <h3 style="color: #fef08a;">مختبر حل المسائل 3D</h3>
                             <p style="color: rgba(240,249,255,0.92);">مسائل الجمع والطرح بالنماذج المتحركة! افهمي الكل والجزء والمقارنة، ثم جرّبي تحدّي الامتحان ومسائل الكتاب.</p>
                         </button>
-                        <!-- 1. Math Worlds Gateway (Multiplication) -->
-                        <button type="button" class="game-card math-worlds-card"
-                            style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2.5px solid #2563eb;"
+                        <!-- 1. Mirna's 3D Multiplication Architects Studio (1..10) -->
+                        <button type="button" class="game-card math-worlds-card new-badge-card book-card-featured"
                             onclick="app.loadMathMap()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background:linear-gradient(135deg,#2563eb,#3b82f6);">خريطة الأبطال 🗺️</div>
-                            <div class="game-icon">🧮</div>
-                            <h3 style="color: #1e3a8a;">عوالم الرياضيات</h3>
-                            <p style="color: #1d4ed8;">جداول الضرب (٤، ٦، ٧، ٨) وتحدي الأبطال والجمع الرأسي!</p>
+                            <div class="new-badge">🧊 جديد • أبراج 3D (١ ← ١٠)</div>
+                            <div class="game-icon dual-icon"><span>🧊</span><span>✂️</span></div>
+                            <h3>مملكة جداول الضرب 3D (١ ← ١٠)</h3>
+                            <p>ابنِي أبراجاً ثلاثية الأبعاد، قصّي الأرقام الصعبة بذكاء، اقلبي الأبراج، وتسابقي في البرق الذكي مع خريطة العبقرية ١٠×١٠ وشهادة الدبلوم!</p>
                         </button>
 
                         <!-- 2. Place Value Kingdom -->
@@ -556,13 +555,13 @@
                             <p style="color: #2563eb;">حل المسائل خطوة بخطوة مع إعادة التجميع (SplashMath)!</p>
                         </button>
 
-                        <!-- 4. Dutch Clock & Time Studio -->
+                        <!-- 4. Smart Clock & Time Studio -->
                         <button type="button" class="game-card clock-card new-badge-card book-card-featured"
                             onclick="app.startClockGame()">
-                            <div class="new-badge">🕰️ جديد • أسلوب هولندا + تايمر</div>
+                            <div class="new-badge">🕰️ جديد • تفاعلي + تايمر</div>
                             <div class="game-icon dual-icon"><span>🕰️</span><span>⏳</span></div>
-                            <h3>أكاديمية الساعة الهولندية</h3>
-                            <p>حرّكي العقارب بيدكِ مع ألوان «و / إلّا»، ٦ مستويات لدبلوم الساعة، سباق التايمر، محطة قطار هولندا، ومؤقّت ميرنا البصري الحقيقي!</p>
+                            <h3>أكاديمية الساعة الذكية</h3>
+                            <p>حرّكي العقارب بيدكِ مع ألوان «و / إلّا»، ٦ مستويات لدبلوم الساعة، سباق التايمر، محطة القطار السريع، ومؤقّت ميرنا البصري الحقيقي!</p>
                         </button>
 
                         <!-- 5. Mirna's Shop -->
@@ -1218,66 +1217,7 @@
             </section>
 
             <section id="view-math-map" class="view hidden">
-                <button type="button" class="back-btn" onclick="app.goHome()">🔙 العودة للأقسام</button>
-                <h2 class="section-title">اختاري عالم الأرقام 🗺️</h2>
-                <div class="math-worlds-grid">
-                    <button type="button" class="math-world-card" style="background:linear-gradient(135deg,#faf5ff,#ede9fe); border:2.5px solid #8b5cf6; position:relative; box-shadow: 0 8px 24px rgba(139,92,246,0.18);" onclick="app.startPlaceValueGame()">
-                        <div style="position:absolute;top:8px;right:8px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:white;font-size:0.75rem;font-weight:800;padding:3px 8px;border-radius:20px;">جديد وحصري! 🏰</div>
-                        <div class="world-icon">🏰</div>
-                        <h3 style="color:#4c1d95;">مملكة الخانات والقيمة المكانية</h3>
-                        <p style="color:#7c3aed;">آحاد، عشرات، مئات، آحاد وعشرات ومئات الألوف</p>
-                    </button>
-                    <button type="button" class="math-world-card" style="background:linear-gradient(135deg,#eff6ff,#dbeafe); border:2.5px solid #2563eb; position:relative; box-shadow: 0 8px 24px rgba(37,99,235,0.18);" onclick="app.startVerticalMath()">
-                        <div style="position:absolute;top:8px;right:8px;background:#2563eb;color:white;font-size:0.75rem;font-weight:800;padding:3px 8px;border-radius:20px;">جديد ومميز! ⭐</div>
-                        <div class="world-icon">➕</div>
-                        <h3 style="color:#1e3a8a;">الجمع والطرح الرأسي</h3>
-                        <p style="color:#2563eb;">5 و 6 خانات مع إعادة التجميع (SplashMath)</p>
-                    </button>
-                    <button type="button" class="math-world-card world-4" onclick="app.startMathWorld(4)">
-                        <div class="world-icon">🦋</div>
-                        <h3>عالم الفراشات</h3>
-                        <p>جدول 4</p>
-                    </button>
-                    <button type="button" class="math-world-card world-6" onclick="app.startMathWorld(6)">
-                        <div class="world-icon">🐝</div>
-                        <h3>عالم النحل السداسي</h3>
-                        <p>جدول 6</p>
-                    </button>
-                    <button type="button" class="math-world-card world-7" onclick="app.startMathWorld(7)">
-                        <div class="world-icon">🌈</div>
-                        <h3>عالم ألوان الطيف</h3>
-                        <p>جدول 7</p>
-                    </button>
-                    <button type="button" class="math-world-card world-8" onclick="app.startMathWorld(8)">
-                        <div class="world-icon">🐙</div>
-                        <h3>عالم الأخطبوط المائي</h3>
-                        <p>جدول 8</p>
-                    </button>
-                    <button type="button" class="math-world-card world-master locked" onclick="app.startMathWorld('master')">
-                        <div class="world-icon">🏆</div>
-                        <h3>تحدي الأبطال</h3>
-                        <p>مراجعة (6, 7, 8)</p>
-                    </button>
-                    <!-- NEW Math Games -->
-                    <button type="button" class="math-world-card" style="background:linear-gradient(135deg,#1a1a2e,#16213e); color:white; border:2px solid #fdcb6e; position:relative;" onclick="app.startNumberCannon()">
-                        <div style="position:absolute;top:8px;right:8px;background:#fdcb6e;color:#6d3a00;font-size:0.75rem;font-weight:800;padding:3px 8px;border-radius:20px;">جديد!</div>
-                        <div class="world-icon">🎯</div>
-                        <h3 style="color:#fdcb6e;">رامية الأرقام</h3>
-                        <p style="color:rgba(255,255,255,0.7);">اضربي الإجابة الصحيحة!</p>
-                    </button>
-                    <button type="button" class="math-world-card" style="background:linear-gradient(135deg,#fff5eb,#fde8d0); border:2px solid #e17055; position:relative;" onclick="app.startFractionKitchen()">
-                        <div style="position:absolute;top:8px;right:8px;background:#e17055;color:white;font-size:0.75rem;font-weight:800;padding:3px 8px;border-radius:20px;">جديد!</div>
-                        <div class="world-icon">🍕</div>
-                        <h3 style="color:#7b2c00;">طبّاخة الكسور</h3>
-                        <p style="color:#d35400;">تعلمي الكسور بشكل مرئي!</p>
-                    </button>
-                    <button type="button" class="math-world-card" style="background:linear-gradient(135deg,#e8e0ff,#d4c8ff); border:2px solid #6c5ce7; position:relative;" onclick="app.startNumberBuilder()">
-                        <div style="position:absolute;top:8px;right:8px;background:#6c5ce7;color:white;font-size:0.75rem;font-weight:800;padding:3px 8px;border-radius:20px;">جديد!</div>
-                        <div class="world-icon">🧱</div>
-                        <h3 style="color:#4834d4;">بنّاءة الأرقام</h3>
-                        <p style="color:#6c5ce7;">ابني الأرقام بالمكعبات!</p>
-                    </button>
-                </div>
+                <div id="multiplication-studio-container"></div>
             </section>
 
             <!-- Math Game View -->
@@ -1588,8 +1528,9 @@
     <script src="js/games/fallingwords.js"></script>
     <script src="js/math/mathworldsdata.js"></script>
     <script src="js/math/premiummath.js"></script>
+    <script src="js/math/multiplicationstudio.js?v=20261214mult1"></script>
     <script src="js/games/islamicquiz.js"></script>
-    <script src="js/games/clockgame.js?v=20261214dutch1"></script>
+    <script src="js/games/clockgame.js?v=20261214mult1"></script>
     <script src="js/games/mirnasshop.js"></script>
     <script src="js/games/magicboard.js"></script>
     <script src="js/games/magicmosaic.js"></script>
@@ -1627,12 +1568,12 @@
     <script src="js/games/geometryjourney.js?v=20261112journey1"></script>
     <script src="js/games/geometrylab.js?v=20261112journey1"></script>
     <script src="js/games/geometryatelier.js?v=20261203atelier2"></script>
-    <script src="js/games/worddetective.js?v=20261210detective1"></script>
+    <script src="js/games/worddetective.js?v=20261214mult1"></script>
     <script src="js/games/scienceexammaster.js?v=20261115exam1"></script>
     <script src="js/data/songgardendata.js?v=20261124a"></script>
     <script src="js/games/songgarden.js?v=20261124a"></script>
 
-    <script src="js/app.js?v=20261214dutch1"></script>
+    <script src="js/app.js?v=20261214mult1"></script>
 </body>
 
 </html>

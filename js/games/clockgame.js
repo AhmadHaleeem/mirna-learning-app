@@ -34,41 +34,41 @@
 
     const LEVELS = [
         {
-            id: 1, icon: '🕐', title: 'السّاعاتُ الكامِلَةُ', dutch: 'Hele uren',
+            id: 1, icon: '🕐', title: 'السّاعاتُ الكامِلَةُ', tag: 'المَهارَةُ الأُولى',
             desc: 'العَقْرَبُ الطَّويلُ عَلى ١٢، وَالقَصيرُ يَدُلُّ عَلى السّاعَةِ تَماماً!',
             showZones: true, showFives: true, require24h: false
         },
         {
-            id: 2, icon: '🕧', title: 'السّاعاتُ وَالنِّصْفُ', dutch: 'Halve uren',
+            id: 2, icon: '🕧', title: 'السّاعاتُ وَالنِّصْفُ', tag: 'المَهارَةُ الثّانِيَةُ',
             desc: 'عِنْدَ «وَالنِّصْفِ» يَقِفُ الطَّويلُ عَلى ٦ وَيَمْشي القَصيرُ في مُنْتَصَفِ الطَّريق!',
             showZones: true, showFives: true, require24h: false
         },
         {
-            id: 3, icon: '🕒', title: 'وَرُبْعٌ وَإِلّا رُبْعاً', dutch: 'Kwartieren',
+            id: 3, icon: '🕒', title: 'وَرُبْعٌ وَإِلّا رُبْعاً', tag: 'المَهارَةُ الثّالِثَةُ',
             desc: 'الأَخْضَرُ «وَرُبْع» (١٥) — وَالبُرْتُقالِيُّ «إِلّا رُبْعاً» قَبْلَ السّاعَةِ التّالِيَةِ (٤٥)!',
             showZones: true, showFives: true, require24h: false
         },
         {
-            id: 4, icon: '🐾', title: 'قَفَزاتُ الـ ٥ دَقائِق', dutch: 'Sprongen van 5',
+            id: 4, icon: '🐾', title: 'قَفَزاتُ الـ ٥ دَقائِق', tag: 'المَهارَةُ الرّابِعَةُ',
             desc: 'اِقْفِزي خَمْساً خَمْساً (٥، ١٠، ١٥، ٢٠...) وَأَتْقِني وَثُلْثاً وَإِلّا عَشْراً!',
             showZones: true, showFives: true, require24h: false
         },
         {
-            id: 5, icon: '📟', title: 'الرَّقْمِيَّةُ وَ ٢٤ ساعَة', dutch: 'Analoog ⇄ Digitaal',
+            id: 5, icon: '📟', title: 'الرَّقْمِيَّةُ وَ ٢٤ ساعَة', tag: 'المَهارَةُ الخامِسَةُ',
             desc: 'اِرْبِطي ساعَةَ العَقارِبِ بِالسّاعَةِ الرَّقْمِيَّةِ (مِثْلَ ١٦:٤٥ = ٤:٤٥ مَساءً)!',
             showZones: false, showFives: false, require24h: true
         },
         {
-            id: 6, icon: '⏳', title: 'حِسابُ الفَرْقِ الزَّمَنِيّ', dutch: 'Tijdsduur',
+            id: 6, icon: '⏳', title: 'حِسابُ الفَرْقِ الزَّمَنِيّ', tag: 'المَهارَةُ السّادِسَةُ',
             desc: 'كَمْ تَكونُ السّاعَةُ بَعْدَ ٢٠ أَو ٣٠ أَو ٤٥ دَقيقَة؟ شاهِدي قَوْسَ الوَقْتِ المُلَوَّن!',
             showZones: false, showFives: true, require24h: false
         }
     ];
 
-    // 8 Dutch NS Railway Station Clock Stories (NS Stationsklok)
+    // 8 Express Railway Station Clock Stories
     const TRAIN_MISSIONS = [
         {
-            id: 'tr1', kind: 'countdown', train: 'قِطارُ حَديقَةِ التّوليب 🌷', platform: 'رَصيف ٢',
+            id: 'tr1', kind: 'countdown', train: 'قِطارُ حَديقَةِ الزُّهور 🌷', platform: 'رَصيف ٢',
             nowH: 9, nowM: 15, depH: 9, depM: 30,
             prompt: 'السّاعَةُ الآنَ ٩:١٥، وَيُغادِرُ القِطارُ السّاعَةَ ٩:٣٠. كَمْ دَقيقَةً بَقِيَتْ؟',
             options: ['١٥ دَقيقَة', '٣٠ دَقيقَة', '٤٥ دَقيقَة', '١٠ دَقائِق'], answer: '١٥ دَقيقَة',
@@ -101,7 +101,7 @@
             explain: '١٥ دَقيقَة حَتّى ٤:٠٠ + ١٥ دَقيقَة بَعْدَها = ٣٠ دَقيقَة (نِصْفُ ساعَة)!'
         },
         {
-            id: 'tr6', kind: 'set', train: 'قِطارُ الطّواحينِ الهُولَنْدِيَّة 🌬️', platform: 'رَصيف ٦',
+            id: 'tr6', kind: 'set', train: 'قِطارُ السُّحُبِ وَالمُغامَرات ☁️', platform: 'رَصيف ٦',
             nowH: 16, nowM: 50, addMins: 20, targetH: 17, targetM: 10,
             prompt: 'يَنْطَلِقُ القِطارُ ٤:٥٠ وَتَسْتَغْرِقُ الرِّحْلَةُ ٢٠ دَقيقَة. اِضْبِطي ساعَةَ الوُصول!',
             explain: '٤:٥٠ + ١٠ دَقائِق = ٥:٠٠، ثُمَّ + ١٠ دَقائِق = ٥:١٠!'
@@ -679,15 +679,15 @@
         <section class="ck-hero">
             <div class="ck-hero-top">
                 <div>
-                    <h1 class="ck-hero-title">🕰️ أَكادِيمِيَّةُ السّاعَةِ الهُولَنْدِيَّةِ — مَصْنَعُ الوَقْتِ</h1>
+                    <h1 class="ck-hero-title">🕰️ أَكادِيمِيَّةُ السّاعَةِ الذَّكِيَّةِ — مَصْنَعُ الوَقْتِ</h1>
                     <p class="ck-hero-sub">حَرِّكي العَقارِبَ بِيَدِكِ، تَعَلَّمي «و» وَ«إِلّا» بِالأَلْوان، تَسَابَقي مَعَ التّايمَر، قودي قِطارَ المَواعيد، وَاحْصُلي عَلى دِبْلومِ السّاعَة!</p>
                 </div>
-                <button type="button" class="ck-ear-btn" data-ck-action="speak" data-ck-val="أَهْلاً بِكِ يا ميرنا في أَكادِيمِيَّةِ السّاعَةِ الهُولَنْدِيَّة! اِخْتاري اللُّعْبَةَ الَّتي تُحِبِّينَها وَلْنَبْدَأ!">🔊</button>
+                <button type="button" class="ck-ear-btn" data-ck-action="speak" data-ck-val="أَهْلاً بِكِ يا ميرنا في أَكادِيمِيَّةِ السّاعَةِ الذَّكِيَّة! اِخْتاري اللُّعْبَةَ الَّتي تُحِبِّينَها وَلْنَبْدَأ!">🔊</button>
             </div>
 
             <div class="ck-diploma-ribbon">
                 <div>
-                    <strong style="color:#78350f;font-size:0.98rem;">🎓 خَتْمُ دِبْلومِ السّاعَة (Klokdiploma — ٦ مُسْتَوَيات):</strong>
+                    <strong style="color:#78350f;font-size:0.98rem;">🎓 أَخْتامُ دِبْلومِ السّاعَة (٦ مُسْتَوَيات):</strong>
                     <div class="ck-seals-row" style="margin-top:6px;">
                         ${LEVELS.map(lv => `
                             <button type="button" class="ck-seal ${progress.levelsDone[lv.id] ? 'done' : ''}" data-ck-action="start-level" data-ck-val="${lv.id}">
@@ -734,22 +734,22 @@
                     <span class="ck-world-ico">🚂</span>
                     <span class="ck-world-badge">${toAr(trains)} / ${toAr(TRAIN_MISSIONS.length)} قِطارات</span>
                 </div>
-                <h3>٤. مَحَطَّةُ القِطارِ الهُولَنْدِيَّة (NS)</h3>
+                <h3>٤. مَحَطَّةُ القِطارِ السَّريعِ</h3>
                 <p>أَنْتِ مُديرَةُ المَحَطَّة! اِحْسِبي مَوْعِدَ مُغادَرَةِ وَوُصولِ القِطاراتِ بِقَوْسِ الوَقْتِ المُلَوَّن!</p>
             </button>
 
             <button type="button" class="ck-world-card" style="--wk-accent:#c97d14;--wk-soft:#fef6df;" data-ck-action="go-mode" data-ck-val="timer">
                 <div class="ck-world-head">
                     <span class="ck-world-ico">⏳</span>
-                    <span class="ck-world-badge">Time Timer حَقيقي</span>
+                    <span class="ck-world-badge">مُؤَقِّتٌ بَصَرِيٌّ حَقيقي</span>
                 </div>
                 <h3>٥. مُؤَقِّتُ ميرنا البَصَرِيّ</h3>
-                <p>نَفْسُ المُؤَقِّتِ المُلَوَّنِ في مَدارِسِ هولَندا! شاهِدي الوَقْتَ يَتَناقَصُ أَمامَ عَيْنَيْكِ أَثْناءَ الدِّراسَةِ أَو القِراءَة!</p>
+                <p>مُؤَقِّتٌ مُلَوَّنٌ ذَكِيٌّ يَجْعَلُكِ تَرَيْنَ الوَقْتَ يَتَناقَصُ أَمامَ عَيْنَيْكِ أَثْناءَ الدِّراسَةِ أَو القِراءَة!</p>
             </button>
         </div>`;
     }
 
-    // World 1: Dutch Interactive Gear & Sky Sandbox Lab
+    // World 1: Interactive Gear & Sky Sandbox Lab
     function renderLab() {
         const sky = getSkyPeriod(ui.hour24);
         const phrase = formatArabicTime(ui.hour24, ui.minute);
@@ -822,7 +822,7 @@
         <section class="ck-stage">
             <div class="ck-stage-head">
                 <div>
-                    <h2 class="ck-stage-title">🎯 مُسْتَوَياتُ دِبْلومِ السّاعَة (٦ مُسْتَوَيات هُولَنْدِيَّة)</h2>
+                    <h2 class="ck-stage-title">🎯 مُسْتَوَياتُ دِبْلومِ السّاعَة (٦ مُسْتَوَيات مُتَدَرِّجَة)</h2>
                     <p class="ck-stage-sub">أَتْمِمي كُلَّ مُسْتَوىً لِتَحْصُلي عَلى خَتْمِهِ الذَّهَبِيِّ في دِبْلومِكِ الخاصّ!</p>
                 </div>
             </div>
@@ -837,7 +837,7 @@
                             <span class="ck-world-badge">${done ? '⭐ مُتْقَن' : `مُسْتَوى ${toAr(lv.id)}`}</span>
                         </div>
                         <strong style="font-size:1.1rem;">${lv.title}</strong>
-                        <span style="font-size:0.78rem;color:#0f766e;font-weight:800;">${lv.dutch}</span>
+                        <span style="font-size:0.78rem;color:#0f766e;font-weight:800;">${lv.tag}</span>
                         <span style="font-size:0.86rem;color:#4b5563;font-weight:600;line-height:1.5;">${lv.desc}</span>
                     </button>`;
                 }).join('')}
@@ -1058,7 +1058,7 @@
         <section class="ck-stage">
             <div class="ck-stage-head">
                 <div>
-                    <h2 class="ck-stage-title">🚂 مَحَطَّةُ القِطارِ الهُولَنْدِيَّةِ (NS Stationsklok)</h2>
+                    <h2 class="ck-stage-title">🚂 مَحَطَّةُ القِطارِ السَّريعِ</h2>
                     <p class="ck-stage-sub">اِسْتَخْدِمي قَوْسَ الوَقْتِ الذَّهَبِيَّ لِتَحْسِبي مَواعيدَ القِطاراتِ بِذَكاء!</p>
                 </div>
                 <div class="ck-dots">
@@ -1068,12 +1068,12 @@
 
             <div class="ck-ns-board">
                 <div class="ck-ns-header">
-                    <span class="ck-ns-badge">NS 🚆 لَوْحَةُ المَواعيد • ${m.platform}</span>
+                    <span class="ck-ns-badge">🚆 لَوْحَةُ المَواعيد • ${m.platform}</span>
                     <button type="button" class="ck-ear-btn" data-ck-action="speak" data-ck-val="${esc(m.train + '. ' + m.prompt)}">🔊</button>
                 </div>
                 <div class="ck-ns-row">
                     <span>${m.train}</span>
-                    <span class="ck-ns-time-pill">${isCountdown ? `${formatDigitalTime(m.nowH, m.nowM, true)} → ${formatDigitalTime(m.depH, m.depM, true)}` : `${formatDigitalTime(m.nowH, m.nowM, true)} + ${m.addMins}m`}</span>
+                    <span class="ck-ns-time-pill">${isCountdown ? `${formatDigitalTime(m.nowH, m.nowM, true)} → ${formatDigitalTime(m.depH, m.depM, true)}` : `${formatDigitalTime(m.nowH, m.nowM, true)} + ${m.addMins} د`}</span>
                 </div>
             </div>
 
@@ -1124,7 +1124,7 @@
         </section>`;
     }
 
-    // World 5: Real Working Dutch Classroom Visual Time Timer
+    // World 5: Real Working Visual Classroom Timer
     function renderVisualTimer() {
         const mins = Math.floor(ui.timerLeftSec / 60);
         const secs = ui.timerLeftSec % 60;
@@ -1135,7 +1135,7 @@
             <div class="ck-stage-head">
                 <div>
                     <h2 class="ck-stage-title">⏳ مُؤَقِّتُ ميرنا البَصَرِيُّ</h2>
-                    <p class="ck-stage-sub">نَفْسُ المُؤَقِّتِ الهُولَنْدِيِّ المَشْهورِ (<span dir="ltr">Time Timer</span>) — اِخْتاري عَدَدَ الدَّقائِقِ وَشاهِدي المِساحَةَ الحَمْراءَ تَتَناقَصُ بِهُدوء!</p>
+                    <p class="ck-stage-sub">اِخْتاري عَدَدَ الدَّقائِقِ وَشاهِدي المِساحَةَ الحَمْراءَ تَتَناقَصُ بِهُدوءٍ أَمامَ عَيْنَيْكِ!</p>
                 </div>
             </div>
 
@@ -1169,14 +1169,14 @@
         </section>`;
     }
 
-    // World 6: Printable Dutch Klokdiploma
+    // World 6: Printable Clock Mastery Diploma
     function renderDiploma() {
         const seals = Object.keys(progress.levelsDone).length;
         return `
         <section class="ck-stage">
             <div class="ck-diploma-cert">
                 <div style="font-size:2.8rem;">🎓🕰️👑</div>
-                <h2 style="font-family:'Amiri','Cairo',serif;font-size:2rem;color:#0f766e;margin:8px 0;">شَهادَةُ دِبْلومِ السّاعَةِ الهُولَنْدِيَّةِ (Klokdiploma)</h2>
+                <h2 style="font-family:'Amiri','Cairo',serif;font-size:2rem;color:#0f766e;margin:8px 0;">شَهادَةُ دِبْلومِ السّاعَةِ الذَّهَبِيِّ</h2>
                 <p style="font-size:1.08rem;font-weight:800;color:#1e293b;">تُشْهَدُ أَكادِيمِيَّةُ السّاعَةِ أَنَّ البَطَلَةَ <strong>ميرنا</strong> أَتْمَمَتْ <strong>${toAr(seals)} / ٦</strong> مُسْتَوَياتٍ وَسَجَّلَتْ <strong>${toAr(progress.bestBlitz)}</strong> في سِباقِ الوَقْت!</p>
 
                 <div class="ck-seals-row" style="justify-content:center;margin:18px 0;">
