@@ -693,7 +693,7 @@
             <div class="wd-hq-top">
                 <div>
                     <h1 class="wd-hq-title">🕵️‍♀️ وَكالَةُ ميرنا لِفَكِّ الشِّيْفْرات وَكَنْزِ الكَلِمات</h1>
-                    <p class="wd-hq-sub">افهمي أَسْئِلَةَ المَدْرَسَةِ في ثَوانٍ، واكْتَشِفي أَقْوى المُفْرَداتِ الفَصيحَةِ بِاللَّعِبِ الهولَندِيّ!</p>
+                    <p class="wd-hq-sub">افهمي أَسْئِلَةَ المَدْرَسَةِ في ثَوانٍ، واكْتَشِفي أَقْوى المُفْرَداتِ الفَصيحَةِ بِاللَّعِبِ الذَّكِيّ!</p>
                 </div>
                 <button type="button" class="wd-ear-btn" data-wd-action="speak" data-wd-val="أَهْلاً بِالمُحَقِّقَةِ ميرنا! اِخْتاري أَداةَ التَّحَرّي أَوِ ابْدَئي قَضِيَّةَ اليَوْمِ لِفَتْحِ الخَزْنَةِ الذَّهَبِيَّة!">🔊</button>
             </div>
@@ -729,7 +729,7 @@
                     <span class="wd-door-icon">🪜</span>
                     <span class="wd-door-count">${toAr(Object.keys(progress.laddersSolved).length)} / ${toAr(WORD_LADDERS.length)}</span>
                 </div>
-                <h3>٢. سُلَّمُ قُوَّةِ الكَلِمات (Woordtrap)</h3>
+                <h3>٢. سُلَّمُ قُوَّةِ الكَلِمات</h3>
                 <p>رَتِّبي ٤ كَلِماتٍ فَصيحَةٍ مِنَ الأَهْدَأِ إِلى الأَقْوى: هَمَسَ ← تَكَلَّمَ ← صاحَ ← زَأَرَ!</p>
             </button>
 
@@ -738,7 +738,7 @@
                     <span class="wd-door-icon">🕸️</span>
                     <span class="wd-door-count">${toAr(Object.keys(progress.spidersSolved).length)} / ${toAr(WORD_SPIDERS.length)}</span>
                 </div>
-                <h3>٣. عَنْكَبوتُ الكَلِمات وَالجُذور (Woordspin)</h3>
+                <h3>٣. عَنْكَبوتُ الكَلِمات وَالجُذور</h3>
                 <p>اِبْني شَبَكَةَ المُرادِفِ وَالضِّدِّ وَجُذورِ العَرَبِيَّةِ (ك-ت-ب، ع-ل-م) وَاطْرُدي الكَلِمَةَ الدَّخيلَة!</p>
             </button>
 

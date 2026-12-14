@@ -1,0 +1,662 @@
+/* ==========================================================================
+   Mirna's 3D Multiplication Architects Studio (مَمْلَكَةُ جَداوِلِ الضَّرْبِ 3D)
+   100% Pure Arabic UI — Zero Foreign Jargon.
+   Warm sunlit drafting-studio aesthetic with real 3D isometric cube towers,
+   smart anchor splitting, frog-hop number lines, adaptive speed blitz,
+   10x10 mastery heatmap, and printable golden diploma.
+   Strictly scoped under #view-math-map.
+   ========================================================================== */
+
+#view-math-map {
+    --ms-bg-top: #fbf6ec;
+    --ms-bg-bot: #efe6d4;
+    --ms-card: #fffdf8;
+    --ms-paper: #f7f0e1;
+    --ms-ink: #1e293b;
+    --ms-ink-soft: #4b5563;
+    --ms-border: #e3d5ba;
+    --ms-border-strong: #ccb78e;
+    --ms-teal: #0f766e;
+    --ms-teal-soft: #e6f6f3;
+    --ms-coral: #d95d39;
+    --ms-coral-soft: #fdefea;
+    --ms-indigo: #1d4e89;
+    --ms-indigo-soft: #eaf2fc;
+    --ms-amber: #c97d14;
+    --ms-amber-soft: #fef6df;
+    --ms-sage: #2b7a4b;
+    --ms-sage-soft: #e7f6ed;
+    --ms-shadow-sm: 0 6px 18px rgba(42, 32, 16, 0.07);
+    --ms-shadow-md: 0 14px 34px rgba(42, 32, 16, 0.11);
+
+    background: radial-gradient(circle at 12% 8%, #fffaf0 0%, var(--ms-bg-top) 48%, var(--ms-bg-bot) 100%) !important;
+    min-height: 100vh;
+    padding: 14px 14px 48px !important;
+    color: var(--ms-ink);
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    direction: rtl;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+#view-math-map *,
+#view-math-map *::before,
+#view-math-map *::after {
+    box-sizing: border-box;
+}
+
+#view-math-map .ms-shell {
+    max-width: 1060px;
+    margin: 0 auto;
+}
+
+/* ── TOP STUDIO HUD ──────────────────────────────────────────────────────── */
+#view-math-map .ms-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--ms-card);
+    border: 1.5px solid var(--ms-border);
+    border-radius: 22px;
+    padding: 10px 14px;
+    box-shadow: var(--ms-shadow-sm);
+    margin-bottom: 16px;
+}
+
+#view-math-map .ms-hud-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#view-math-map .ms-hud-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--ms-border);
+    background: var(--ms-paper);
+    color: var(--ms-ink);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+#view-math-map .ms-hud-btn:hover {
+    transform: translateY(-1px);
+    background: var(--ms-amber-soft);
+    border-color: var(--ms-amber);
+}
+
+#view-math-map .ms-hud-btn.is-voice-on {
+    background: var(--ms-teal-soft);
+    border-color: var(--ms-teal);
+    color: var(--ms-teal);
+}
+
+#view-math-map .ms-hud-btn.is-gold {
+    background: var(--ms-amber-soft);
+    border-color: #e4c174;
+    color: #8a5207;
+}
+
+#view-math-map .ms-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--ms-indigo-soft);
+    border: 1.5px solid #bfd6f6;
+    color: var(--ms-indigo);
+    font-size: 0.88rem;
+    font-weight: 900;
+}
+
+/* ── HUB HERO & 10-TABLE SEAL BAR ────────────────────────────────────────── */
+#view-math-map .ms-hero {
+    background: var(--ms-card);
+    border: 1.5px solid var(--ms-border);
+    border-inline-start: 6px solid var(--ms-indigo);
+    border-radius: 26px;
+    padding: 22px 24px;
+    box-shadow: var(--ms-shadow-md);
+    margin-bottom: 18px;
+}
+
+#view-math-map .ms-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+#view-math-map .ms-hero-title {
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: var(--ms-ink);
+    margin: 0 0 6px;
+    line-height: 1.25;
+}
+
+#view-math-map .ms-hero-sub {
+    margin: 0;
+    color: var(--ms-ink-soft);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.65;
+    max-width: 56ch;
+}
+
+#view-math-map .ms-tables-ribbon {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #fffdf8 0%, #fef6df 100%);
+    border: 1.5px solid #e7ca88;
+    border-radius: 18px;
+    padding: 14px 16px;
+}
+
+#view-math-map .ms-ten-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+#view-math-map .ms-table-chip {
+    min-width: 58px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 13px;
+    border: 1.5px solid var(--ms-border-strong);
+    background: #ffffff;
+    color: var(--ms-ink);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+#view-math-map .ms-table-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--ms-teal);
+}
+
+#view-math-map .ms-table-chip.done {
+    background: var(--ms-sage-soft);
+    border-color: var(--ms-sage);
+    color: #14532d;
+}
+
+/* 5 Studio World Cards */
+#view-math-map .ms-worlds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+}
+
+#view-math-map .ms-world-card {
+    background: var(--ms-card);
+    border: 1.5px solid var(--ms-border);
+    border-top: 5px solid var(--mw-accent, var(--ms-teal));
+    border-radius: 22px;
+    padding: 20px 18px;
+    text-align: right;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ms-ink);
+    box-shadow: var(--ms-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#view-math-map .ms-world-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ms-shadow-md);
+}
+
+#view-math-map .ms-world-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#view-math-map .ms-world-ico {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: var(--mw-soft, var(--ms-teal-soft));
+    border: 1.5px solid var(--ms-border);
+    display: grid;
+    place-items: center;
+    font-size: 1.85rem;
+}
+
+#view-math-map .ms-world-badge {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--mw-soft, var(--ms-teal-soft));
+    color: var(--mw-accent, var(--ms-teal));
+    font-size: 0.8rem;
+    font-weight: 900;
+}
+
+#view-math-map .ms-world-card h3 {
+    margin: 2px 0 0;
+    font-size: 1.16rem;
+    font-weight: 900;
+}
+
+#view-math-map .ms-world-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ms-ink-soft);
+    line-height: 1.6;
+}
+
+/* ── STAGE PANEL & BUTTONS ───────────────────────────────────────────────── */
+#view-math-map .ms-stage {
+    background: var(--ms-card);
+    border: 1.5px solid var(--ms-border);
+    border-radius: 26px;
+    padding: 20px;
+    box-shadow: var(--ms-shadow-md);
+}
+
+#view-math-map .ms-stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1.5px dashed var(--ms-border);
+}
+
+#view-math-map .ms-stage-title {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: var(--ms-ink);
+}
+
+#view-math-map .ms-stage-sub {
+    margin: 3px 0 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ms-ink-soft);
+}
+
+#view-math-map .ms-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 20px;
+    align-items: start;
+}
+
+#view-math-map .ms-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: auto;
+    gap: 7px;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+#view-math-map .ms-btn:hover { transform: translateY(-1px); filter: brightness(1.03); }
+#view-math-map .ms-btn-teal  { background: var(--ms-teal); color: #fff; box-shadow: 0 6px 14px rgba(15, 118, 110, 0.24); }
+#view-math-map .ms-btn-coral { background: var(--ms-coral); color: #fff; box-shadow: 0 6px 14px rgba(217, 93, 57, 0.28); }
+#view-math-map .ms-btn-indigo{ background: var(--ms-indigo); color: #fff; box-shadow: 0 6px 14px rgba(29, 78, 137, 0.25); }
+#view-math-map .ms-btn-amber { background: var(--ms-amber); color: #fff; box-shadow: 0 6px 14px rgba(201, 125, 20, 0.25); }
+#view-math-map .ms-btn-soft  { background: var(--ms-paper); border-color: var(--ms-border-strong); color: var(--ms-ink); }
+#view-math-map .ms-btn-soft.active { background: var(--ms-indigo); border-color: var(--ms-indigo); color: #fff; }
+
+#view-math-map .ms-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+#view-math-map .ms-ear-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    border: 1.5px solid #bfd6f6;
+    background: var(--ms-indigo-soft);
+    color: var(--ms-indigo);
+    font-size: 1.15rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── 3D ISOMETRIC TOWER STAGE & FROG HOP LINE ────────────────────────────── */
+#view-math-map .ms-3d-frame {
+    background: linear-gradient(180deg, #fffdf9 0%, #f3ebd9 100%);
+    border: 2px solid var(--ms-border-strong);
+    border-radius: 22px;
+    padding: 14px;
+    text-align: center;
+}
+
+#view-math-map .ms-3d-svg {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+#view-math-map .ms-eq-hero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: #17263c;
+    color: #fde68a;
+    font-size: 1.7rem;
+    font-weight: 900;
+    direction: ltr;
+    unicode-bidi: isolate;
+    margin-bottom: 10px;
+}
+
+#view-math-map .ms-formula-card {
+    background: var(--ms-teal-soft);
+    border: 1.5px solid #9fd4c9;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-weight: 800;
+    color: #0f514a;
+    line-height: 1.6;
+}
+
+#view-math-map .ms-hop-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 10px;
+}
+
+#view-math-map .ms-num-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+#view-math-map .ms-num-btn {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 11px;
+    border: 1.5px solid var(--ms-border-strong);
+    background: var(--ms-paper);
+    color: var(--ms-ink);
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+#view-math-map .ms-num-btn.active {
+    background: var(--ms-teal);
+    border-color: var(--ms-teal);
+    color: #fff;
+}
+
+/* ── TABLES TIER GROUPS ──────────────────────────────────────────────────── */
+#view-math-map .ms-tier-box {
+    background: var(--ms-paper);
+    border: 1.5px solid var(--ms-border);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+#view-math-map .ms-tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#view-math-map .ms-table-card {
+    background: #ffffff;
+    border: 2px solid var(--ms-border);
+    border-radius: 18px;
+    padding: 14px;
+    text-align: right;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ms-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+#view-math-map .ms-table-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--ms-teal);
+}
+
+#view-math-map .ms-table-card.done {
+    background: var(--ms-sage-soft);
+    border-color: var(--ms-sage);
+}
+
+/* ── CHOICES, KEYPAD & BLITZ ─────────────────────────────────────────────── */
+#view-math-map .ms-choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#view-math-map .ms-choice-btn {
+    min-height: 58px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 2px solid var(--ms-border-strong);
+    background: #ffffff;
+    color: var(--ms-ink);
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+#view-math-map .ms-choice-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--ms-teal);
+    background: var(--ms-teal-soft);
+}
+
+#view-math-map .ms-blitz-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--ms-paper);
+    border: 1.5px solid var(--ms-border);
+    border-radius: 20px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+
+#view-math-map .ms-blitz-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid var(--ms-border);
+    font-weight: 900;
+}
+
+#view-math-map .ms-banner {
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    line-height: 1.55;
+}
+
+#view-math-map .ms-banner.ok   { background: var(--ms-sage-soft); border: 1.5px solid #86efac; color: #14532d; }
+#view-math-map .ms-banner.warn { background: var(--ms-coral-soft); border: 1.5px solid #fca5a5; color: #991b1b; }
+#view-math-map .ms-banner.info { background: var(--ms-amber-soft); border: 1.5px solid #f5d076; color: #78350f; }
+
+#view-math-map .ms-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#view-math-map .ms-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e3d5ba;
+}
+
+#view-math-map .ms-dot.done { background: var(--ms-sage); }
+#view-math-map .ms-dot.now  { background: var(--ms-coral); transform: scale(1.25); }
+
+/* ── 10x10 GENIUS MASTERY HEATMAP ────────────────────────────────────────── */
+#view-math-map .ms-heatmap-scroll {
+    overflow-x: auto;
+    direction: ltr;
+    padding-bottom: 6px;
+}
+
+#view-math-map .ms-heatmap-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: separate;
+    border-spacing: 4px;
+    direction: ltr;
+}
+
+#view-math-map .ms-heatmap-table th {
+    background: var(--ms-indigo);
+    color: #fff;
+    border-radius: 8px;
+    padding: 7px 4px;
+    font-size: 0.9rem;
+    font-weight: 900;
+}
+
+#view-math-map .ms-hm-cell {
+    width: 100%;
+    min-height: 40px;
+    border-radius: 9px;
+    border: 1.5px solid var(--ms-border);
+    background: #ffffff;
+    color: var(--ms-ink);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+
+#view-math-map .ms-hm-cell:hover { transform: scale(1.08); border-color: var(--ms-indigo); }
+#view-math-map .ms-hm-cell.mastered { background: #bbf7d0; border-color: #22c55e; color: #14532d; }
+#view-math-map .ms-hm-cell.learning { background: #fef08a; border-color: #eab308; color: #713f12; }
+#view-math-map .ms-hm-cell.weak     { background: #fecaca; border-color: #ef4444; color: #991b1b; }
+
+#view-math-map .ms-diploma-cert {
+    background: #fffef9;
+    border: 4px double var(--ms-amber);
+    border-radius: 22px;
+    padding: 24px 20px;
+    text-align: center;
+}
+
+/* ── RESPONSIVE TABLET & MOBILE ──────────────────────────────────────────── */
+@media (max-width: 860px) {
+    #view-math-map .ms-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    #view-math-map {
+        padding: 10px 8px 36px !important;
+    }
+    #view-math-map .ms-hero,
+    #view-math-map .ms-stage {
+        padding: 14px 12px;
+        border-radius: 20px;
+    }
+    #view-math-map .ms-worlds-grid,
+    #view-math-map .ms-choices-grid {
+        grid-template-columns: 1fr;
+    }
+    #view-math-map .ms-hud-btn {
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: 0.84rem;
+    }
+    #view-math-map .ms-eq-hero {
+        font-size: 1.35rem;
+        padding: 6px 16px;
+    }
+}
+
+@media print {
+    body * { visibility: hidden; }
+    #view-math-map .ms-diploma-cert,
+    #view-math-map .ms-diploma-cert * {
+        visibility: visible;
+    }
+    #view-math-map .ms-diploma-cert {
+        position: fixed;
+        inset: 14mm;
+    }
+}
