@@ -2,118 +2,97 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const MultiplicationStudio = require('../js/math/multiplicationstudio.js');
 
-test('Multiplication Studio covers all 10 tables (1..10) across 3 cognitive tiers and 12 tough splitter cases', () => {
-    assert.equal(MultiplicationStudio.TABLES_META.length, 10);
-    const nums = new Set(MultiplicationStudio.TABLES_META.map(t => t.n));
+test('Magical Multiplication Kingdom covers all 10 living storybook worlds (1..10) with complete metadata', () => {
+    assert.equal(MultiplicationStudio.WORLDS.length, 10);
+    const nums = new Set(MultiplicationStudio.WORLDS.map(w => w.n));
     for (let n = 1; n <= 10; n++) {
-        assert.equal(nums.has(n), true, `Missing table ${n}`);
+        assert.equal(nums.has(n), true, `Missing world for table ${n}`);
     }
-    assert.equal(MultiplicationStudio.SPLITTER_CASES.length, 12);
-    for (const c of MultiplicationStudio.SPLITTER_CASES) {
-        assert.ok(c.a >= 1 && c.a <= 10 && c.b >= 1 && c.b <= 10);
+    for (const w of MultiplicationStudio.WORLDS) {
+        assert.ok(w.name.length > 0 && w.secret.length > 0 && w.mandalaNote.length > 0);
+        // Ensure zero scary parenthesized algebraic splits exist in hints
+        assert.equal(/\(\d+\s*×\s*\d+\)\s*\+/.test(w.secret), false);
     }
 });
 
-test('computeSmartSplit produces mathematically exact decompositions for ALL 100 facts (1..10 x 1..10)', () => {
-    for (let a = 1; a <= 10; a++) {
-        for (let b = 1; b <= 10; b++) {
-            const s = MultiplicationStudio.computeSmartSplit(a, b);
-            assert.equal(s.total, a * b, `total mismatch for ${a}x${b}`);
-            if (s.kind === 'sub') {
-                assert.equal(s.p1 - s.p2, a * b, `sub split mismatch for ${a}x${b}`);
-                assert.equal(s.part1A - s.part2A, a);
-            } else {
-                assert.equal(s.p1 + s.p2, a * b, `add/direct split mismatch for ${a}x${b}`);
-                assert.equal(s.part1A + s.part2A, a);
-            }
-            assert.ok(s.title.length > 0 && s.hintAr.length > 0);
+test('renderEquationHTML enforces strict LTR structure and never embeds RTL Arabic question mark', () => {
+    const htmlBlank = MultiplicationStudio.renderEquationHTML(4, 7, '?');
+    const htmlSolved = MultiplicationStudio.renderEquationHTML(4, 7, 28);
+    assert.ok(htmlBlank.includes('dir="ltr"'));
+    assert.ok(htmlBlank.includes('<span class="mw-eq-a">4</span>'));
+    assert.ok(htmlBlank.includes('<span class="mw-eq-b">7</span>'));
+    assert.ok(htmlBlank.includes('<span class="mw-eq-blank">?</span>'));
+    assert.equal(htmlBlank.includes('؟'), false, 'Arabic RTL question mark must never appear inside LTR equation');
+    assert.ok(htmlSolved.includes('<span class="mw-eq-res">28</span>'));
+});
+
+test('computeStarMandalaPoints generates exact 10-point Waldorf geometry and mirror symmetries', () => {
+    const m3 = MultiplicationStudio.computeStarMandalaPoints(3, 10);
+    const m7 = MultiplicationStudio.computeStarMandalaPoints(7, 10);
+    assert.equal(m3.nodes.length, 10);
+    assert.equal(m3.segments.length, 10);
+    assert.deepEqual(m3.sequence.map(s => s.digit), [3, 6, 9, 2, 5, 8, 1, 4, 7, 0]);
+    assert.deepEqual(m7.sequence.map(s => s.digit), [7, 4, 1, 8, 5, 2, 9, 6, 3, 0]);
+    // Every segment of table 3 is the exact mirror reverse of table 7!
+    const edges3 = new Set(m3.segments.map(s => `${Math.min(s.from, s.to)}-${Math.max(s.from, s.to)}`));
+    const edges7 = new Set(m7.segments.map(s => `${Math.min(s.from, s.to)}-${Math.max(s.from, s.to)}`));
+    assert.deepEqual(edges3, edges7);
+});
+
+test('computeNineFingers computes exact Tens and Ones for all 10 fingers (9 x 1 through 9 x 10)', () => {
+    for (let f = 1; f <= 10; f++) {
+        const res = MultiplicationStudio.computeNineFingers(f);
+        assert.equal(res.bentFinger, f);
+        assert.equal(res.tens, f - 1);
+        assert.equal(res.ones, 10 - f);
+        assert.equal(res.tens * 10 + res.ones, 9 * f);
+        assert.equal(res.product, 9 * f);
+    }
+});
+
+test('buildMemoryDeck produces 12 cards (6 pairs) with strictly unique products to avoid ambiguous matches', () => {
+    for (const key of ['1', '4', '7', '9', 'easy', 'mid', 'hard']) {
+        const deck = MultiplicationStudio.buildMemoryDeck(key);
+        assert.equal(deck.length, 12, `Deck for ${key} must have 12 cards`);
+        const eqCards = deck.filter(c => c.kind === 'eq');
+        const ansCards = deck.filter(c => c.kind === 'ans');
+        assert.equal(eqCards.length, 6);
+        assert.equal(ansCards.length, 6);
+        const uniqueProducts = new Set(eqCards.map(c => c.product));
+        assert.equal(uniqueProducts.size, 6, `All 6 pairs in ${key} deck must have distinct products`);
+        for (const eq of eqCards) {
+            assert.equal(eq.a * eq.b, eq.product);
+            assert.ok(ansCards.some(a => a.pairId === eq.pairId && a.product === eq.product));
         }
     }
-    // Check iconic smart splits explicitly
-    const s78 = MultiplicationStudio.computeSmartSplit(7, 8);
-    assert.equal(s78.kind, 'add');
-    assert.equal(s78.part1A, 5);
-    assert.equal(s78.part2A, 2);
-    assert.equal(s78.p1, 40);
-    assert.equal(s78.p2, 16);
-    assert.equal(s78.total, 56);
-
-    const s97 = MultiplicationStudio.computeSmartSplit(9, 7);
-    assert.equal(s97.kind, 'sub');
-    assert.equal(s97.part1A, 10);
-    assert.equal(s97.part2A, 1);
-    assert.equal(s97.p1, 70);
-    assert.equal(s97.p2, 7);
-    assert.equal(s97.total, 63);
 });
 
-test('recordFactResult automatically credits commutative twin on correct answers and updates mastery counts', () => {
-    let p = MultiplicationStudio.cleanProgress(null);
-    assert.equal(MultiplicationStudio.getMasteredCount(p).mastered, 0);
-
-    // Answer 7 x 8 correctly twice -> BOTH 7x8 AND 8x7 become mastered!
-    p = MultiplicationStudio.recordFactResult(p, 7, 8, true);
-    assert.equal(MultiplicationStudio.getFactStatus(p, 7, 8), 'learning');
-    assert.equal(MultiplicationStudio.getFactStatus(p, 8, 7), 'learning');
-
-    p = MultiplicationStudio.recordFactResult(p, 7, 8, true);
-    assert.equal(MultiplicationStudio.getFactStatus(p, 7, 8), 'mastered');
-    assert.equal(MultiplicationStudio.getFactStatus(p, 8, 7), 'mastered');
-    assert.equal(MultiplicationStudio.getMasteredCount(p).mastered, 2);
-
-    // Wrong answer on 6 x 9 marks only 6x9 as weak (not mastered)
-    p = MultiplicationStudio.recordFactResult(p, 6, 9, false);
-    assert.equal(MultiplicationStudio.getFactStatus(p, 6, 9), 'weak');
-});
-
-test('pickAdaptiveFact prioritizes weak facts heavily and avoids immediate repeats', () => {
-    let p = MultiplicationStudio.cleanProgress(null);
-    // Mark all facts mastered except 7x8 which is weak
-    for (let a = 1; a <= 10; a++) {
-        for (let b = 1; b <= 10; b++) {
-            p.facts[`${a}x${b}`] = { right: 3, wrong: 0, streak: 3 };
+test('generateBubbleChoices always yields 4 unique positive answers including the exact product', () => {
+    for (let n = 1; n <= 10; n++) {
+        for (let b = 2; b <= 9; b++) {
+            const ans = n * b;
+            const choices = MultiplicationStudio.generateBubbleChoices(ans, n);
+            assert.equal(choices.length, 4);
+            assert.equal(new Set(choices).size, 4);
+            assert.ok(choices.includes(ans));
+            assert.ok(choices.every(v => v >= 1 && v <= 100));
         }
     }
-    p.facts['7x8'] = { right: 0, wrong: 3, streak: 0 };
-
-    // Deterministic sweep across 100 samples of rng
-    let weakHits = 0;
-    for (let i = 0; i < 100; i++) {
-        const pick = MultiplicationStudio.pickAdaptiveFact(p, 'adaptive', '2x2', () => i / 100);
-        assert.notEqual(`${pick.a}x${pick.b}`, '2x2');
-        if (pick.a === 7 && pick.b === 8) weakHits++;
-    }
-    assert.ok(weakHits >= 10, `Expected weak fact 7x8 to be strongly prioritized, got ${weakHits}%`);
-});
-
-test('3D Isometric Tower SVG and Frog-Hop SVG render cleanly without errors for all boundary sizes', () => {
-    const svg1 = MultiplicationStudio.render3DTowerSVG(1, 1, { splitMode: false });
-    const svg78 = MultiplicationStudio.render3DTowerSVG(7, 8, { splitMode: true });
-    const svg97 = MultiplicationStudio.render3DTowerSVG(9, 7, { splitMode: true });
-    const svg10 = MultiplicationStudio.render3DTowerSVG(10, 10, { splitMode: false });
-    const frog = MultiplicationStudio.renderFrogHopSVG(7, 8, false);
-
-    assert.ok(svg1.includes('<svg') && svg1.includes('<polygon'));
-    assert.ok(svg78.includes('5 × 8 = 40') && svg78.includes('+ 2 × 8 = 16'));
-    assert.ok(svg97.includes('10 × 7 = 70') && svg97.includes('− 1 × 7 = −7'));
-    assert.ok(svg10.includes('<svg'));
-    assert.ok(frog.includes('🐸') && frog.includes('56'));
 });
 
 test('cleanProgress safely sanitizes corrupt storage payloads', () => {
     const clean = MultiplicationStudio.cleanProgress({
-        completedTables: { 1: true, 99: true, 7: true },
-        facts: { '7x8': { right: 2, wrong: 0, streak: 2 }, 'bad': { right: 5 } },
-        splitSolved: { s1: true, fake: true },
-        bestBlitz: -5,
-        totalCorrect: 'NaN'
+        crownedWorlds: { 1: true, 4: true, 99: true },
+        mandalaDone: { 3: true, 0: true },
+        fingerWins: -3,
+        memoryWins: 'bad',
+        starsEarned: 25
     });
-    assert.equal(clean.completedTables[7], true);
-    assert.equal(clean.completedTables[99], undefined);
-    assert.equal(clean.facts['7x8'].right, 2);
-    assert.equal(clean.facts['bad'], undefined);
-    assert.equal(clean.splitSolved.s1, true);
-    assert.equal(clean.splitSolved.fake, undefined);
-    assert.equal(clean.bestBlitz, 0);
-    assert.equal(clean.totalCorrect, 0);
+    assert.equal(clean.crownedWorlds[4], true);
+    assert.equal(clean.crownedWorlds[99], undefined);
+    assert.equal(clean.mandalaDone[3], true);
+    assert.equal(clean.mandalaDone[0], undefined);
+    assert.equal(clean.fingerWins, 0);
+    assert.equal(clean.memoryWins, 0);
+    assert.equal(clean.starsEarned, 25);
 });
