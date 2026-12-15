@@ -94,6 +94,7 @@ const app = {
         { key: 'geometryLab',    label: 'مملكة الهندسة والأشكال',   icon: '📐✨', action: () => app.startGeometryLab() },
         { key: 'geometryAtelier',label: 'مغامرة النور والورق (الهندسة بالصوت)', icon: '🔦🦋', action: () => app.startGeometryAtelier() },
         { key: 'wordDetective',  label: 'وكالة ميرنا لفك الشيفرات وكنز الكلمات', icon: '🕵️‍♀️💎', action: () => app.startWordDetective() },
+        { key: 'sentenceTheater',label: 'مسرح المخرجة ميرنا (الفعل والفاعل والمفعول به)', icon: '🎭👑', action: () => app.startSentenceTheater() },
         { key: 'scienceExam',    label: 'مختبر العلوم والمغناطيس', icon: '🔬🧲', action: () => app.startScienceExam() },
         { key: 'songGarden',     label: 'حديقة أنشودة الفيحاء', icon: '🌼🎤', action: () => app.startSongGarden() },
     ],
@@ -172,6 +173,8 @@ const app = {
             app.startGeometryAtelier(urlParams.get('station') || urlParams.get('tab'));
         } else if (gameParam === 'wordDetective' || gameParam === 'word-detective' || gameParam === 'detective' || gameParam === 'codes') {
             app.startWordDetective(urlParams.get('mode') || urlParams.get('tab'));
+        } else if (gameParam === 'sentenceTheater' || gameParam === 'sentence-theater' || gameParam === 'svo' || gameParam === 'theater') {
+            app.startSentenceTheater(urlParams.get('mode') || urlParams.get('tab'));
         } else if (gameParam === 'clock' || gameParam === 'time') {
             app.startClockGame(urlParams.get('mode') || urlParams.get('tab'));
         } else if (gameParam === 'multiplication' || gameParam === 'tables' || gameParam === 'math') {
@@ -1814,6 +1817,36 @@ const app = {
 
     exitWordDetective: () => {
         const mod = (typeof WordDetective !== 'undefined') ? WordDetective : (typeof window !== 'undefined' ? window.WordDetective : null);
+        if (mod && typeof mod.cleanup === 'function') {
+            mod.cleanup();
+        }
+        app.activeGameInstance = null;
+        app.goHome();
+    },
+
+    // --- Mirna's Story-Director Theater (مسرح المخرجة ميرنا: الفعل والفاعل والمفعول به) ---
+    startSentenceTheater: (initialMode) => {
+        app._cleanupActiveGame();
+        app.trackLastPlayed('sentenceTheater', false);
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'none';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'none';
+
+        app.switchView('view-sentence-theater');
+        const container = document.getElementById('sentence-theater-container');
+        const mod = (typeof SentenceTheater !== 'undefined') ? SentenceTheater : (typeof window !== 'undefined' ? window.SentenceTheater : null);
+        if (mod && typeof mod.init === 'function') {
+            mod.init(container, initialMode);
+            app.activeGameInstance = mod;
+        } else {
+            console.error('SentenceTheater module not found!');
+        }
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    },
+
+    exitSentenceTheater: () => {
+        const mod = (typeof SentenceTheater !== 'undefined') ? SentenceTheater : (typeof window !== 'undefined' ? window.SentenceTheater : null);
         if (mod && typeof mod.cleanup === 'function') {
             mod.cleanup();
         }
