@@ -2,17 +2,32 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const MultiplicationStudio = require('../js/math/multiplicationstudio.js');
 
-test('Magical Multiplication Kingdom covers all 10 living storybook worlds (1..10) with complete metadata', () => {
+test('Magical Multiplication Kingdom covers all 10 living storybook worlds (1..10) with complete metadata and patternRule', () => {
     assert.equal(MultiplicationStudio.WORLDS.length, 10);
     const nums = new Set(MultiplicationStudio.WORLDS.map(w => w.n));
     for (let n = 1; n <= 10; n++) {
         assert.equal(nums.has(n), true, `Missing world for table ${n}`);
     }
     for (const w of MultiplicationStudio.WORLDS) {
-        assert.ok(w.name.length > 0 && w.secret.length > 0 && w.mandalaNote.length > 0);
+        assert.ok(w.name.length > 0 && w.secret.length > 0 && w.mandalaNote.length > 0 && w.patternRule.length > 0);
         // Ensure zero scary parenthesized algebraic splits exist in hints
         assert.equal(/\(\d+\s*×\s*\d+\)\s*\+/.test(w.secret), false);
     }
+});
+
+test('getPacingTimings enforces calm, human-paced durations (>= 4s per step in default slow mode) and splitProductDigits isolates ones digit cleanly', () => {
+    const slow = MultiplicationStudio.getPacingTimings('slow');
+    const normal = MultiplicationStudio.getPacingTimings('normal');
+
+    assert.equal(slow.mode, 'slow');
+    assert.ok(slow.songListenMinMs + slow.songRepeatMs >= 4500, 'Slow song mode must give >= 4.5s per table row for listening + repeating');
+    assert.ok(slow.mandalaStepMinMs + slow.mandalaObserveMs >= 4000, 'Slow mandala mode must give >= 4.0s per golden thread');
+    assert.ok(normal.songListenMinMs + normal.songRepeatMs >= 3000, 'Normal mode must still give >= 3.0s per row');
+    assert.ok(normal.mandalaStepMinMs + normal.mandalaObserveMs >= 2600, 'Normal mandala mode must still give >= 2.6s per thread');
+
+    assert.deepEqual(MultiplicationStudio.splitProductDigits(4), { product: 4, tensPrefix: null, ones: 4 });
+    assert.deepEqual(MultiplicationStudio.splitProductDigits(12), { product: 12, tensPrefix: 1, ones: 2 });
+    assert.deepEqual(MultiplicationStudio.splitProductDigits(100), { product: 100, tensPrefix: 10, ones: 0 });
 });
 
 test('renderEquationHTML enforces strict LTR structure and never embeds RTL Arabic question mark', () => {

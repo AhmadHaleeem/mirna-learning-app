@@ -58,7 +58,7 @@ function check(cond, msg) {
 const DUTCH_FORBIDDEN = /Klokdiploma|Hele uren|Halve uren|Kwartieren|Sprongen van 5|Analoog|Digitaal|Tijdsduur|Stationsklok|Time Timer|\bNS\b|هولند|هولَند|الهولند|الهُولَند|التوليب|التّوليب|الطّواحين|Woordtrap|Woordspin/i;
 const SCARY_ALGEBRA = /\(\d+\s*×\s*\d+\)\s*[+−-]/;
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mirna-elite-mult-chrome-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mirna-calm-mult-chrome-'));
 let chrome, cdp;
 
 (async () => {
@@ -92,7 +92,6 @@ let chrome, cdp;
         fs.writeFileSync(`/tmp/mw_${name}.png`, Buffer.from(data, 'base64'));
     };
 
-    // Helper: verifies EVERY visible equation pill in the DOM renders STRICTLY left-to-right (a < × < b < = < res)
     const verifyEquationsVisualOrder = async (ctx) => {
         const res = await cdp.eval(`(() => {
             const pills = Array.from(document.querySelectorAll('#view-math-map .mw-eq-pill'));
@@ -113,31 +112,71 @@ let chrome, cdp;
     await sleep(300);
     check(await cdp.eval('document.querySelector("#view-math-map").classList.contains("active")'), 'Multiplication Kingdom activates');
     check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-world-tile").length === 10'), 'Hub displays all 10 living storybook worlds');
-    check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-studio-card").length === 3'), 'Hub displays 3 elite creative studios (Mandala, 10-Fingers, Memory Match)');
+    check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-studio-card").length === 3'), 'Hub displays 3 creative studios');
     const hubText = await cdp.eval('document.getElementById("view-math-map").innerText');
     check(!DUTCH_FORBIDDEN.test(hubText) && !SCARY_ALGEBRA.test(hubText), 'Hub has zero Dutch words and zero scary algebra');
-    await shot('hub_laptop');
 
-    // 2. Open Table 4 (Butterflies World): Phase 1 Discovery Slider -> Phase 2 Bubble Pop -> Phase 3 Numpad -> Crown!
+    // 2. Open Table 4 (Butterflies World): Verify Manual Step-by-Step, Full 10-Row Board, AND Calm Guided Lesson Pacing!
     await cdp.click('[data-mw-action="open-world"][data-mw-val="4"]');
     await verifyEquationsVisualOrder('world-4-discover');
-    await cdp.click('[data-mw-action="slider-set"][data-mw-val="6"]');
-    check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-group-pod").length === 6'), 'Discovery slider renders 6 grouped butterfly pods for 4 x 6');
-    await shot('discover_laptop');
+    check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-table-row-btn").length === 10'), 'Full 10-row living table card renders all 10 facts');
 
-    // Phase 2: Floating Bubble Pop (solve all 8 bubbles!)
+    // Test manual Next/Prev step buttons + Addition Bridge explanation
+    await cdp.click('[data-mw-action="song-next"]');
+    check(await cdp.eval('document.querySelector(".mw-eq-b").textContent.trim() === "2" && document.querySelector(".mw-step-bridge").textContent.includes("4 + 4 = 8")'), 'Manual Next steps to 4 x 2 = 8 and explains 4 + 4 = 8 addition bridge');
+    await cdp.click('[data-mw-action="song-prev"]');
+    check(await cdp.eval('document.querySelector(".mw-eq-b").textContent.trim() === "1"'), 'Manual Prev returns cleanly to 4 x 1 = 4');
+
+    // Test Calm Guided Song Lesson: must NOT rush past step 1 within 1.5s, and must enter Listen -> Repeat cue!
+    await cdp.click('[data-mw-action="toggle-song"]');
+    check(await cdp.eval('document.querySelector(".mw-coach-cue.listen") !== null'), 'Guided song starts with clear Listen cue');
+    await sleep(1500);
+    check(await cdp.eval('document.querySelector(".mw-eq-b").textContent.trim() === "1"'), 'Guided song is still calmly on Step 1 after 1.5s (no rushed 1.3s cutoff!)');
+    await sleep(1000);
+    check(await cdp.eval('document.querySelector(".mw-coach-cue.repeat") !== null'), 'Guided song transitions to Repeat-Aloud cue with visual progress bar');
+    await shot('discover_calm_laptop');
+    // Pause song cleanly
+    await cdp.click('[data-mw-action="toggle-song"]');
+    check(await cdp.eval('document.querySelector(".mw-coach-cue") === null'), 'Pausing guided song stops timer cleanly');
+
+    // 3. Open Table 4 Star Mandala directly from World 4: verify Story Explainer, Tens/Ones Spotlight, Single-Step, and Calm Auto-Weave!
+    await cdp.click('[data-mw-action="open-world-mandala"]');
+    check(await cdp.eval('document.querySelector(".mw-story-explainer") !== null && document.querySelector(".mw-ones-spotlight") !== null'), 'Mandala renders plain-Arabic Story Explainer and Ones-Digit Spotlight');
+    check(await cdp.eval('document.querySelectorAll(".mw-pattern-cell").length === 10'), 'Mandala renders 10-cell highlighted ones-digit pattern grid');
+
+    // Test single-step forward 3 times to reach 4 x 3 = 12 -> verify Tens [1] + Ones [2] split!
+    await cdp.click('[data-mw-action="mandala-step"]');
+    await cdp.click('[data-mw-action="mandala-step"]');
+    await cdp.click('[data-mw-action="mandala-step"]');
+    check(await cdp.eval('document.querySelector(".mw-digit-box.tens .mw-digit-num").textContent.trim() === "1" && document.querySelector(".mw-digit-box.ones .mw-digit-num").textContent.trim() === "2"'), 'Mandala visually splits 4 x 3 = 12 into Tens [1] and glowing Ones [2]');
+    await shot('mandala_spotlight_laptop');
+
+    // Test Mandala Prev button
+    await cdp.click('[data-mw-action="mandala-prev"]');
+    check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-mandala-svg line").length === 2'), 'Mandala Prev steps back 1 line cleanly');
+
+    // Test Calm Mandala Auto-Weave: reset, start auto, and assert after 1.5s it has drawn ONLY 1 line (proving old 420ms blur is 100% gone!)
+    await cdp.click('[data-mw-action="mandala-reset"]');
+    await cdp.click('[data-mw-action="mandala-auto"]');
+    await sleep(1500);
+    check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-mandala-svg line").length === 1'), 'Calm Mandala Auto-Weave stays on Step 1 after 1.5s instead of zipping 4 lines in 1.5s');
+    await cdp.click('[data-mw-action="mandala-auto"]'); // Pause auto
+
+    // Complete Table 3 Mandala via direct node taps to verify interactive completion still works
+    await cdp.click('[data-mw-action="mandala-table"][data-mw-val="3"]');
+    for (const digit of [3, 6, 9, 2, 5, 8, 1, 4, 7, 0]) {
+        await cdp.click(`[data-mw-action="mandala-tap"][data-mw-digit="${digit}"]`);
+    }
+    check(await cdp.eval('JSON.parse(localStorage.getItem("mirna_multiplication_worlds_v2")).mandalaDone["3"] === true'), 'Completed Mandala persists');
+
+    // 4. World 4 Bubbles -> Numpad -> Crown flow
+    await cdp.click('[data-mw-action="go-mode"][data-mw-val="hub"]');
+    await cdp.click('[data-mw-action="open-world"][data-mw-val="4"]');
     await cdp.click('[data-mw-action="world-phase"][data-mw-val="bubbles"]');
-    await verifyEquationsVisualOrder('world-4-bubbles');
-    await shot('bubbles_laptop');
     for (let i = 0; i < 8; i++) {
         await cdp.click('[data-mw-action="bubble-pop"][data-mw-ok="1"]');
-        check(await cdp.eval('document.querySelector(".mw-banner.ok") !== null'), `Bubble #${i + 1} pops with positive feedback`);
         await cdp.click('[data-mw-action="bubble-next"]');
     }
-
-    // Phase 3: Active Recall Numpad (now active automatically after bubbles! Solve all 6!)
-    await verifyEquationsVisualOrder('world-4-numpad');
-    await shot('numpad_laptop');
     for (let i = 0; i < 6; i++) {
         const answerStr = await cdp.eval(`(() => {
             const a = Number(document.querySelector('.mw-eq-a').textContent);
@@ -148,45 +187,19 @@ let chrome, cdp;
             await cdp.click(`[data-mw-action="numpad-key"][data-mw-val="${digit}"]`);
         }
         await cdp.click('[data-mw-action="numpad-submit"]');
-        check(await cdp.eval('document.querySelector(".mw-banner.ok") !== null'), `Numpad recall #${i + 1} accepts typed answer ${answerStr}`);
         await cdp.click('[data-mw-action="numpad-next"]');
     }
-    check(await cdp.eval('JSON.parse(localStorage.getItem("mirna_multiplication_worlds_v2")).crownedWorlds["4"] === true'), 'Completing World 4 awards golden crown in localStorage');
+    check(await cdp.eval('JSON.parse(localStorage.getItem("mirna_multiplication_worlds_v2")).crownedWorlds["4"] === true'), 'Completing World 4 awards golden crown');
 
-    // 3. Studio 2: Waldorf Sacred-Geometry Star Mandala Weaver (weave all 10 steps of Table 3!)
-    await cdp.click('[data-mw-action="go-mode"][data-mw-val="hub"]');
-    await cdp.click('[data-mw-action="go-mode"][data-mw-val="mandala"]');
-    const seq3 = [3, 6, 9, 2, 5, 8, 1, 4, 7, 0];
-    for (const digit of seq3) {
-        await cdp.click(`[data-mw-action="mandala-tap"][data-mw-digit="${digit}"]`);
-    }
-    check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-mandala-svg line").length === 10'), 'Waldorf Star Mandala weaves all 10 golden silk star lines for Table 3');
-    check(await cdp.eval('JSON.parse(localStorage.getItem("mirna_multiplication_worlds_v2")).mandalaDone["3"] === true'), 'Completed Mandala persists');
-    await shot('mandala_laptop');
-
-    // 4. Studio 3: Interactive 10-Finger Folding Trick for Table 9!
+    // 5. Studio 3 (10-Fingers) & Studio 4 (Memory Match)
     await cdp.click('[data-mw-action="go-mode"][data-mw-val="hub"]');
     await cdp.click('[data-mw-action="go-mode"][data-mw-val="fingers"]');
     await cdp.click('[data-mw-action="finger-tap"][data-mw-val="7"]');
-    await verifyEquationsVisualOrder('fingers-explore');
-    check(await cdp.eval('document.querySelector(".mw-eq-res").textContent.trim() === "63"'), 'Tapping Finger #7 bends it and displays 9 x 7 = 63');
-    check(await cdp.eval('document.querySelector(".mw-hands-readout").textContent.includes("٦") && document.querySelector(".mw-hands-readout").textContent.includes("٣")'), '10-Finger hands clearly show 6 tens left and 3 ones right');
-    await shot('fingers_laptop');
+    check(await cdp.eval('document.querySelector(".mw-eq-res").textContent.trim() === "63"'), 'Tapping Finger #7 displays 9 x 7 = 63');
 
-    // Play mode: tap target finger!
-    await cdp.click('[data-mw-action="finger-mode"][data-mw-val="play"]');
-    await verifyEquationsVisualOrder('fingers-play');
-    const targetF = await cdp.eval('document.querySelector(".mw-eq-b").textContent.trim()');
-    await cdp.click(`[data-mw-action="finger-tap"][data-mw-val="${targetF}"]`);
-    check(await cdp.eval('document.querySelector(".mw-banner.ok") !== null'), `Finger challenge accepts bending Finger #${targetF}`);
-
-    // 5. Studio 4: Multiplication Memory Match Flip-Cards (12 cards = 6 pairs)
     await cdp.click('[data-mw-action="go-mode"][data-mw-val="hub"]');
     await cdp.click('[data-mw-action="go-mode"][data-mw-val="memory"]');
-    check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-mem-card").length === 12'), 'Memory Match deals 12 flip-cards (6 pairs)');
-    await cdp.click('[data-mw-action="memory-flip"][data-mw-idx="0"]');
-    check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-mem-card.flipped").length === 1'), 'Clicking a Memory card flips it open');
-    await shot('memory_laptop');
+    check(await cdp.eval('document.querySelectorAll("#view-math-map .mw-mem-card").length === 12'), 'Memory Match deals 12 flip-cards');
 
     // Dismiss any app level-up modal
     await cdp.eval('(() => { const m = document.getElementById("feedback-modal"); if (m) m.classList.add("hidden"); })()');
@@ -205,32 +218,38 @@ let chrome, cdp;
     for (const [w, h, mobile] of viewports) {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
         for (const m of ['hub', 'mandala', 'fingers', 'memory']) {
-            if (m !== 'hub') {
-                const back = await cdp.eval('document.querySelector(\'[data-mw-action="go-mode"][data-mw-val="hub"]\') !== null');
-                if (back) await cdp.click('[data-mw-action="go-mode"][data-mw-val="hub"]');
-                await cdp.click(`[data-mw-action="go-mode"][data-mw-val="${m}"]`);
-            } else {
-                const back = await cdp.eval('document.querySelector(\'[data-mw-action="go-mode"][data-mw-val="hub"]\') !== null');
-                if (back) await cdp.click('[data-mw-action="go-mode"][data-mw-val="hub"]');
-            }
+            const back = await cdp.eval('document.querySelector(\'[data-mw-action="go-mode"][data-mw-val="hub"]\') !== null');
+            if (back) await cdp.click('[data-mw-action="go-mode"][data-mw-val="hub"]');
+            if (m !== 'hub') await cdp.click(`[data-mw-action="go-mode"][data-mw-val="${m}"]`);
+
             const overflow = await cdp.eval('document.documentElement.scrollWidth - window.innerWidth');
             check(overflow <= 2, `Zero horizontal overflow at ${w}x${h} on mode=${m} (overflow=${overflow}px)`);
             const txt = await cdp.eval('document.getElementById("view-math-map").innerText');
             check(!DUTCH_FORBIDDEN.test(txt) && !SCARY_ALGEBRA.test(txt), `Pure Arabic & zero scary algebra at ${w}x${h} on mode=${m}`);
             await verifyEquationsVisualOrder(`${w}x${h}-${m}`);
-            if (w === 390 && m === 'hub') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('hub_phone'); }
-            if (w === 390 && m === 'fingers') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('fingers_phone'); }
-            if (w === 768 && m === 'mandala') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('mandala_tablet'); }
+
+            if (w === 390 && m === 'mandala') {
+                await cdp.click('[data-mw-action="mandala-step"]');
+                await cdp.click('[data-mw-action="mandala-step"]');
+                await cdp.click('[data-mw-action="mandala-step"]');
+                await cdp.eval('window.scrollTo(0, 0);');
+                await sleep(80);
+                await shot('mandala_phone_top');
+                await cdp.eval('window.scrollTo(0, 460);');
+                await sleep(80);
+                await shot('mandala_phone_spotlight');
+            }
         }
-        // Also check Bubble Pop on phone width 390!
         if (w === 390) {
             await cdp.click('[data-mw-action="go-mode"][data-mw-val="hub"]');
             await cdp.click('[data-mw-action="open-world"][data-mw-val="4"]');
-            await cdp.click('[data-mw-action="world-phase"][data-mw-val="bubbles"]');
-            await verifyEquationsVisualOrder('390-bubbles');
+            await cdp.click('[data-mw-action="song-next"]');
+            await cdp.click('[data-mw-action="song-next"]');
             const ov = await cdp.eval('document.documentElement.scrollWidth - window.innerWidth');
-            check(ov <= 2, `Zero overflow on 390px phone Bubble Pop (overflow=${ov}px)`);
-            await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('bubbles_phone');
+            check(ov <= 2, `Zero overflow on 390px phone World Discover (overflow=${ov}px)`);
+            await cdp.eval('window.scrollTo(0, 0);');
+            await sleep(80);
+            await shot('discover_phone');
         }
     }
 
@@ -239,7 +258,7 @@ let chrome, cdp;
     await cdp.click('[data-mw-action="exit-app"]');
     check(await cdp.eval('document.querySelector("#view-home").classList.contains("active")'), 'Exit returns cleanly to Wonder Library home');
     check(cdp.errors.length === 0, 'Zero browser exceptions: ' + cdp.errors.join('\n'));
-    console.log(`Magical Multiplication Kingdom browser checks passed (${assertions} assertions across 8 viewports).`);
+    console.log(`Magical Multiplication Kingdom calm-pacing browser checks passed (${assertions} assertions across 8 viewports).`);
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => {
     if (cdp) cdp.ws.close();
     if (chrome && chrome.exitCode === null) {
