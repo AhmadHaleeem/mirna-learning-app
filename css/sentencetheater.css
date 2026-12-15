@@ -1,10 +1,11 @@
 /* ==========================================================================
-   Mirna's Story-Director Theater (مَسْرَحُ المُخْرِجَةِ ميرنا — الفِعْل وَالفاعِل وَالمَفْعول بِه)
-   Warm Sunlit Storybook Theater Aesthetic.
-   3 Signature Grammar Colors:
-     - Verb (الفِعْل):           Emerald Teal (#0f766e)
-     - Subject / Hero (الفاعِل): Royal Honey Gold (#c97d14) + Crown of Damma (ـُ)
-     - Object (المَفْعول بِه):    Warm Rose Coral (#c83e63) + Ribbon of Fatha (ـَ)
+   Mirna's Story-Director Theater (مَسْرَحُ المُخْرِجَةِ ميرنا)
+   5-Level Progressive Grammar Ladder + Comprehensive Formal Exam (20/20):
+     - Verb (الفِعْل):              Emerald Teal (#0f766e)
+     - Subject / Hero (الفاعِل):    Royal Honey Gold (#b86f09) + Damma (ـُ)
+     - Object (المَفْعول بِه):       Warm Rose Coral (#c83e63) + Fatha (ـَ)
+     - Preposition (حَرْفُ الجَرّ):  Sapphire Magnet Blue (#1d4ed8)
+     - Prep. Noun (الاِسْمُ المَجْرور): Deep Plum Indigo (#6d28d9) + Kasra (ـِ)
    100% Pure Arabic UI. Strictly scoped under #view-sentence-theater.
    ========================================================================== */
 
@@ -30,6 +31,14 @@
     --st-obj-soft: #fdecf1;
     --st-obj-border: #ef9cb4;
 
+    --st-prep: #1d4ed8;
+    --st-prep-soft: #eaf1fe;
+    --st-prep-border: #93b4f8;
+
+    --st-mjr: #6d28d9;
+    --st-mjr-soft: #f3ecfe;
+    --st-mjr-border: #c4a5f7;
+
     --st-curtain: #9f2d38;
     --st-navy: #1a2b44;
     --st-sage: #1f7a49;
@@ -54,7 +63,7 @@
 }
 
 #view-sentence-theater .st-shell {
-    max-width: 1040px;
+    max-width: 1060px;
     margin: 0 auto;
 }
 
@@ -125,7 +134,7 @@
     font-weight: 900;
 }
 
-/* ── HERO & 3-ROLE LEGEND ────────────────────────────────────────────────── */
+/* ── HERO & 5-ROLE GRAMMAR LEGEND ────────────────────────────────────────── */
 #view-sentence-theater .st-hero {
     background: var(--st-card);
     border: 1.5px solid var(--st-border);
@@ -146,7 +155,7 @@
 
 #view-sentence-theater .st-hero-title {
     font-family: 'Amiri', 'Cairo', serif;
-    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-size: clamp(1.7rem, 3.1vw, 2.35rem);
     font-weight: 700;
     margin: 0 0 6px;
     color: var(--st-ink);
@@ -156,10 +165,10 @@
 #view-sentence-theater .st-hero-sub {
     margin: 0;
     color: var(--st-soft);
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 600;
     line-height: 1.65;
-    max-width: 60ch;
+    max-width: 64ch;
 }
 
 #view-sentence-theater .st-ear-btn {
@@ -179,53 +188,41 @@
 
 #view-sentence-theater .st-legend-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 16px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
 }
 
 #view-sentence-theater .st-legend-pill {
-    border-radius: 18px;
-    padding: 12px 14px;
+    border-radius: 16px;
+    padding: 10px 11px;
     border: 2px solid transparent;
     display: flex;
     flex-direction: column;
     gap: 3px;
 }
 
-#view-sentence-theater .st-legend-pill.verb {
-    background: var(--st-verb-soft);
-    border-color: var(--st-verb-border);
-    color: #0b554f;
-}
-
-#view-sentence-theater .st-legend-pill.subj {
-    background: var(--st-subj-soft);
-    border-color: var(--st-subj-border);
-    color: #7c4807;
-}
-
-#view-sentence-theater .st-legend-pill.obj {
-    background: var(--st-obj-soft);
-    border-color: var(--st-obj-border);
-    color: #8f2240;
-}
+#view-sentence-theater .st-legend-pill.verb { background: var(--st-verb-soft); border-color: var(--st-verb-border); color: #0b554f; }
+#view-sentence-theater .st-legend-pill.subj { background: var(--st-subj-soft); border-color: var(--st-subj-border); color: #7c4807; }
+#view-sentence-theater .st-legend-pill.obj  { background: var(--st-obj-soft);  border-color: var(--st-obj-border);  color: #8f2240; }
+#view-sentence-theater .st-legend-pill.prep { background: var(--st-prep-soft); border-color: var(--st-prep-border); color: #1e3a8a; }
+#view-sentence-theater .st-legend-pill.mjr  { background: var(--st-mjr-soft);  border-color: var(--st-mjr-border);  color: #4c1d95; }
 
 #view-sentence-theater .st-legend-pill strong {
-    font-size: 1.02rem;
+    font-size: 0.92rem;
     font-weight: 900;
 }
 
 #view-sentence-theater .st-legend-pill span {
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    line-height: 1.45;
+    line-height: 1.4;
 }
 
-/* ── 5 STATIONS HUB GRID ─────────────────────────────────────────────────── */
+/* ── 5-LEVEL PROGRESSIVE LADDER GRID ─────────────────────────────────────── */
 #view-sentence-theater .st-stations-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
     gap: 14px;
 }
 
@@ -251,6 +248,11 @@
     box-shadow: var(--st-shadow-md);
 }
 
+#view-sentence-theater .st-station-card.is-exam {
+    background: linear-gradient(155deg, #fffdf9 0%, #fef6df 100%);
+    border-color: #d4a64a;
+}
+
 #view-sentence-theater .st-station-head {
     display: flex;
     align-items: center;
@@ -266,7 +268,7 @@
     border: 1.5px solid var(--st-border);
     display: grid;
     place-items: center;
-    font-size: 1.8rem;
+    font-size: 1.75rem;
 }
 
 #view-sentence-theater .st-station-badge {
@@ -274,22 +276,22 @@
     border-radius: 999px;
     background: var(--sc-soft, var(--st-verb-soft));
     color: var(--sc-accent, var(--st-verb));
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 900;
 }
 
 #view-sentence-theater .st-station-card h3 {
     margin: 2px 0 0;
-    font-size: 1.14rem;
+    font-size: 1.12rem;
     font-weight: 900;
 }
 
 #view-sentence-theater .st-station-card p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.89rem;
     font-weight: 600;
     color: var(--st-soft);
-    line-height: 1.6;
+    line-height: 1.58;
 }
 
 /* ── STAGE PANEL, TABS & BUTTONS ─────────────────────────────────────────── */
@@ -314,13 +316,13 @@
 
 #view-sentence-theater .st-stage-title {
     margin: 0;
-    font-size: 1.32rem;
+    font-size: 1.28rem;
     font-weight: 900;
 }
 
 #view-sentence-theater .st-stage-sub {
     margin: 4px 0 0;
-    font-size: 0.92rem;
+    font-size: 0.91rem;
     font-weight: 700;
     color: var(--st-soft);
 }
@@ -333,15 +335,15 @@
 }
 
 #view-sentence-theater .st-tab {
-    flex: 1 1 170px;
+    flex: 1 1 160px;
     min-height: 44px;
-    padding: 8px 14px;
+    padding: 8px 12px;
     border-radius: 14px;
     border: 1.5px solid var(--st-border);
     background: var(--st-paper);
     color: var(--st-ink);
     font-family: inherit;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 900;
     cursor: pointer;
 }
@@ -364,20 +366,20 @@
     border-radius: 14px;
     border: 1.5px solid transparent;
     font-family: inherit;
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 900;
     cursor: pointer;
     transition: transform 0.14s ease, filter 0.14s ease;
 }
 
 #view-sentence-theater .st-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.03); }
-#view-sentence-theater .st-btn:disabled { opacity: 0.52; cursor: not-allowed; }
+#view-sentence-theater .st-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 #view-sentence-theater .st-btn-verb    { background: var(--st-verb); color: #fff; box-shadow: 0 6px 14px rgba(15, 118, 110, 0.24); }
 #view-sentence-theater .st-btn-subj    { background: var(--st-subj); color: #fff; box-shadow: 0 6px 14px rgba(184, 111, 9, 0.26); }
-#view-sentence-theater .st-btn-obj     { background: var(--st-obj); color: #fff; box-shadow: 0 6px 14px rgba(200, 62, 99, 0.25); }
+#view-sentence-theater .st-btn-prep    { background: var(--st-prep); color: #fff; box-shadow: 0 6px 14px rgba(29, 78, 216, 0.24); }
+#view-sentence-theater .st-btn-mjr     { background: var(--st-mjr); color: #fff; box-shadow: 0 6px 14px rgba(109, 40, 217, 0.24); }
 #view-sentence-theater .st-btn-curtain { background: var(--st-curtain); color: #fff; box-shadow: 0 6px 14px rgba(159, 45, 56, 0.26); }
 #view-sentence-theater .st-btn-soft    { background: var(--st-paper); border-color: var(--st-border-strong); color: var(--st-ink); }
-#view-sentence-theater .st-btn-soft.active { background: var(--st-navy); border-color: var(--st-navy); color: #fde68a; }
 
 #view-sentence-theater .st-btn-row {
     display: flex;
@@ -404,7 +406,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
     margin: 8px 0 14px;
 }
@@ -418,42 +420,31 @@
     border-radius: 20px;
     background: #ffffff;
     border: 2px solid var(--st-border);
-    min-width: 108px;
+    min-width: 104px;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 #view-sentence-theater .st-actor-bubble.is-focus {
-    transform: scale(1.07);
-    box-shadow: 0 10px 24px rgba(184, 111, 9, 0.22);
+    transform: scale(1.06);
+    box-shadow: 0 10px 22px rgba(184, 111, 9, 0.2);
 }
 
 #view-sentence-theater .st-actor-bubble.verb.is-focus { border-color: var(--st-verb); background: var(--st-verb-soft); }
 #view-sentence-theater .st-actor-bubble.subj.is-focus { border-color: var(--st-subj); background: var(--st-subj-soft); }
 #view-sentence-theater .st-actor-bubble.obj.is-focus  { border-color: var(--st-obj);  background: var(--st-obj-soft); }
+#view-sentence-theater .st-actor-bubble.prep.is-focus { border-color: var(--st-prep); background: var(--st-prep-soft); }
+#view-sentence-theater .st-actor-bubble.mjr.is-focus  { border-color: var(--st-mjr);  background: var(--st-mjr-soft); }
 
-#view-sentence-theater .st-actor-emoji {
-    font-size: 2.3rem;
-    line-height: 1.1;
-}
-
-#view-sentence-theater .st-actor-tag {
-    font-size: 0.78rem;
-    font-weight: 900;
-    color: var(--st-soft);
-}
-
-#view-sentence-theater .st-scene-arrow {
-    font-size: 1.4rem;
-    font-weight: 900;
-    color: #b86f09;
-}
+#view-sentence-theater .st-actor-emoji { font-size: 2.2rem; line-height: 1.1; }
+#view-sentence-theater .st-actor-tag   { font-size: 0.78rem; font-weight: 900; color: var(--st-soft); }
+#view-sentence-theater .st-scene-arrow { font-size: 1.35rem; font-weight: 900; color: #b86f09; }
 
 #view-sentence-theater .st-marquee-sentence {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 9px;
     margin: 10px 0;
 }
 
@@ -463,15 +454,15 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-width: 96px;
-    min-height: 64px;
-    padding: 10px 18px;
-    border-radius: 18px;
+    min-width: 88px;
+    min-height: 62px;
+    padding: 9px 15px;
+    border-radius: 17px;
     border: 2.5px solid var(--st-border-strong);
     background: #ffffff;
     color: var(--st-ink);
     font-family: 'Amiri', 'Cairo', serif;
-    font-size: clamp(1.38rem, 2.8vw, 1.75rem);
+    font-size: clamp(1.32rem, 2.6vw, 1.7rem);
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(30, 41, 59, 0.06);
@@ -483,23 +474,11 @@
     border-color: var(--st-navy);
 }
 
-#view-sentence-theater .st-word-tile.role-verb {
-    background: var(--st-verb-soft);
-    border-color: var(--st-verb);
-    color: #0b554f;
-}
-
-#view-sentence-theater .st-word-tile.role-subj {
-    background: var(--st-subj-soft);
-    border-color: var(--st-subj);
-    color: #7c4807;
-}
-
-#view-sentence-theater .st-word-tile.role-obj {
-    background: var(--st-obj-soft);
-    border-color: var(--st-obj);
-    color: #8f2240;
-}
+#view-sentence-theater .st-word-tile.role-verb { background: var(--st-verb-soft); border-color: var(--st-verb); color: #0b554f; }
+#view-sentence-theater .st-word-tile.role-subj { background: var(--st-subj-soft); border-color: var(--st-subj); color: #7c4807; }
+#view-sentence-theater .st-word-tile.role-obj  { background: var(--st-obj-soft);  border-color: var(--st-obj);  color: #8f2240; }
+#view-sentence-theater .st-word-tile.role-prep { background: var(--st-prep-soft); border-color: var(--st-prep); color: #1e3a8a; }
+#view-sentence-theater .st-word-tile.role-mjr  { background: var(--st-mjr-soft);  border-color: var(--st-mjr);  color: #4c1d95; }
 
 #view-sentence-theater .st-word-tile.is-selected {
     outline: 3px solid var(--st-navy);
@@ -514,11 +493,11 @@
 
 #view-sentence-theater .st-word-role-chip {
     font-family: 'Cairo', sans-serif;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 900;
     padding: 1px 8px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.88);
 }
 
 #view-sentence-theater .st-director-card {
@@ -529,31 +508,82 @@
     margin-top: 12px;
     text-align: right;
     line-height: 1.65;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 700;
 }
 
 #view-sentence-theater .st-director-card.verb { border-inline-start: 6px solid var(--st-verb); background: #f3fbf9; }
 #view-sentence-theater .st-director-card.subj { border-inline-start: 6px solid var(--st-subj); background: #fffbf0; }
 #view-sentence-theater .st-director-card.obj  { border-inline-start: 6px solid var(--st-obj);  background: #fff5f8; }
+#view-sentence-theater .st-director-card.prep { border-inline-start: 6px solid var(--st-prep); background: #f3f7ff; }
+#view-sentence-theater .st-director-card.mjr  { border-inline-start: 6px solid var(--st-mjr);  background: #f9f5ff; }
 
-/* ── ROLE STAMP PALETTE (STATION 2 LEVEL B) ──────────────────────────────── */
+/* ── PREPOSITIONS MAGNET MAP (LEVEL 3) ───────────────────────────────────── */
+#view-sentence-theater .st-prep-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 16px;
+}
+
+#view-sentence-theater .st-prep-card {
+    background: #ffffff;
+    border: 2px solid var(--st-prep-border);
+    border-radius: 18px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--st-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+#view-sentence-theater .st-prep-card:hover {
+    transform: translateY(-2px);
+    background: var(--st-prep-soft);
+}
+
+#view-sentence-theater .st-prep-card.active {
+    background: var(--st-prep);
+    border-color: var(--st-navy);
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(29, 78, 216, 0.28);
+}
+
+#view-sentence-theater .st-prep-word {
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+#view-sentence-theater .st-prep-kind {
+    font-size: 0.74rem;
+    font-weight: 800;
+    opacity: 0.85;
+}
+
+/* ── ROLE STAMP PALETTE ──────────────────────────────────────────────────── */
 #view-sentence-theater .st-stamp-bar {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     margin: 12px 0;
 }
 
 #view-sentence-theater .st-stamp-btn {
-    min-height: 46px;
-    padding: 8px 16px;
-    border-radius: 14px;
+    min-height: 44px;
+    padding: 7px 14px;
+    border-radius: 13px;
     border: 2.5px solid var(--st-border-strong);
     background: #ffffff;
     font-family: inherit;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 900;
     cursor: pointer;
     transition: transform 0.14s ease, box-shadow 0.14s ease;
@@ -562,15 +592,17 @@
 #view-sentence-theater .st-stamp-btn.verb { border-color: var(--st-verb); color: var(--st-verb); background: var(--st-verb-soft); }
 #view-sentence-theater .st-stamp-btn.subj { border-color: var(--st-subj); color: var(--st-subj); background: var(--st-subj-soft); }
 #view-sentence-theater .st-stamp-btn.obj  { border-color: var(--st-obj);  color: var(--st-obj);  background: var(--st-obj-soft); }
+#view-sentence-theater .st-stamp-btn.prep { border-color: var(--st-prep); color: var(--st-prep); background: var(--st-prep-soft); }
+#view-sentence-theater .st-stamp-btn.mjr  { border-color: var(--st-mjr);  color: var(--st-mjr);  background: var(--st-mjr-soft); }
 
 #view-sentence-theater .st-stamp-btn.active {
     transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 8px 18px rgba(30, 41, 59, 0.18);
+    box-shadow: 0 8px 16px rgba(30, 41, 59, 0.18);
     outline: 3px solid var(--st-navy);
     outline-offset: 2px;
 }
 
-/* ── STATION 3: SENTENCE BUILDER SLOTS & WORD BANK ───────────────────────── */
+/* ── SENTENCE BUILDER SLOTS & WORD BANK ──────────────────────────────────── */
 #view-sentence-theater .st-slots-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -578,39 +610,34 @@
     margin: 14px 0;
 }
 
+#view-sentence-theater .st-slots-grid.two-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 #view-sentence-theater .st-slot {
     border-radius: 20px;
     padding: 12px;
     border: 2.5px dashed var(--st-border-strong);
     background: #ffffff;
-    min-height: 92px;
+    min-height: 88px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     cursor: pointer;
     font-family: inherit;
-    transition: transform 0.14s ease, border-color 0.14s ease;
 }
 
 #view-sentence-theater .st-slot.verb { border-color: var(--st-verb); background: var(--st-verb-soft); }
 #view-sentence-theater .st-slot.subj { border-color: var(--st-subj); background: var(--st-subj-soft); }
 #view-sentence-theater .st-slot.obj  { border-color: var(--st-obj);  background: var(--st-obj-soft); }
 #view-sentence-theater .st-slot.filled { border-style: solid; }
-
-#view-sentence-theater .st-slot-label {
-    font-size: 0.8rem;
-    font-weight: 900;
-    color: var(--st-soft);
-}
-
-#view-sentence-theater .st-slot-word {
-    font-family: 'Amiri', 'Cairo', serif;
-    font-size: 1.55rem;
-    font-weight: 700;
-    color: var(--st-ink);
-}
+#view-sentence-theater .st-slot-label  { font-size: 0.79rem; font-weight: 900; color: var(--st-soft); }
+#view-sentence-theater .st-slot-word   { font-family: 'Amiri', 'Cairo', serif; font-size: 1.52rem; font-weight: 700; color: var(--st-ink); }
 
 #view-sentence-theater .st-bank-grid {
     display: flex;
@@ -632,24 +659,15 @@
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(30, 41, 59, 0.06);
-    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
 
-#view-sentence-theater .st-bank-chip:hover:not(:disabled) {
-    transform: translateY(-2px);
-    border-color: var(--st-verb);
-    background: var(--st-verb-soft);
-}
+#view-sentence-theater .st-bank-chip:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--st-verb); background: var(--st-verb-soft); }
+#view-sentence-theater .st-bank-chip.used { opacity: 0.4; cursor: default; }
 
-#view-sentence-theater .st-bank-chip.used {
-    opacity: 0.42;
-    cursor: default;
-}
-
-/* Free Creator 3-Column Selector */
+/* Free Creator 4-Column Selector */
 #view-sentence-theater .st-creator-cols {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin: 14px 0;
 }
@@ -661,17 +679,8 @@
     padding: 12px;
 }
 
-#view-sentence-theater .st-creator-col h4 {
-    margin: 0 0 8px;
-    font-size: 0.96rem;
-    font-weight: 900;
-}
-
-#view-sentence-theater .st-pick-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
+#view-sentence-theater .st-creator-col h4 { margin: 0 0 8px; font-size: 0.94rem; font-weight: 900; }
+#view-sentence-theater .st-pick-list { display: flex; flex-wrap: wrap; gap: 6px; }
 
 #view-sentence-theater .st-pick-btn {
     padding: 7px 12px;
@@ -681,7 +690,7 @@
     background: #ffffff;
     color: var(--st-ink);
     font-family: inherit;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 800;
     cursor: pointer;
 }
@@ -694,7 +703,7 @@
 
 #view-sentence-theater .st-storybook-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 10px;
     margin-top: 10px;
 }
@@ -711,37 +720,46 @@
     font-weight: 800;
 }
 
-/* ── STATION 4: HARAKAT CROWNS & COMEDY FIXER ────────────────────────────── */
+/* ── HARAKAT & CHOICES ───────────────────────────────────────────────────── */
 #view-sentence-theater .st-harakat-word {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 20px;
+    flex-wrap: wrap;
+    padding: 10px 20px;
     border-radius: 18px;
-    background: #1a2b44;
+    background: var(--st-navy);
     color: #fde68a;
     font-family: 'Amiri', 'Cairo', serif;
-    font-size: clamp(1.7rem, 3.6vw, 2.25rem);
+    font-size: clamp(1.6rem, 3.4vw, 2.15rem);
     font-weight: 700;
     margin: 6px 0;
 }
 
 #view-sentence-theater .st-choices-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
     margin-top: 14px;
 }
 
+#view-sentence-theater .st-choices-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#view-sentence-theater .st-choices-grid.cols-1 {
+    grid-template-columns: 1fr;
+}
+
 #view-sentence-theater .st-choice-btn {
-    min-height: 64px;
-    padding: 12px 16px;
-    border-radius: 18px;
+    min-height: 62px;
+    padding: 11px 14px;
+    border-radius: 17px;
     border: 2px solid var(--st-border-strong);
     background: #ffffff;
     color: var(--st-ink);
     font-family: inherit;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 900;
     cursor: pointer;
     line-height: 1.45;
@@ -754,16 +772,77 @@
     background: var(--st-verb-soft);
 }
 
-#view-sentence-theater .st-choice-btn.is-correct {
-    background: var(--st-sage-soft);
-    border-color: var(--st-sage);
-    color: #14532d;
+#view-sentence-theater .st-choice-btn.is-correct { background: var(--st-sage-soft); border-color: var(--st-sage); color: #14532d; }
+#view-sentence-theater .st-choice-btn.is-wrong   { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+/* ── FORMAL COMPREHENSIVE EXAM & DIAGNOSTIC REPORT CARD ──────────────────── */
+#view-sentence-theater .st-exam-section-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--st-navy);
+    color: #fde68a;
+    font-size: 0.86rem;
+    font-weight: 900;
+    margin-bottom: 10px;
 }
 
-#view-sentence-theater .st-choice-btn.is-wrong {
-    background: #fee2e2;
-    border-color: #dc2626;
-    color: #991b1b;
+#view-sentence-theater .st-report-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+    text-align: right;
+}
+
+#view-sentence-theater .st-skill-card {
+    background: #ffffff;
+    border: 2px solid var(--st-border);
+    border-radius: 18px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#view-sentence-theater .st-skill-card.ok   { border-color: #86efac; background: #f2fcf6; }
+#view-sentence-theater .st-skill-card.weak { border-color: #fcd34d; background: #fffbeb; }
+
+#view-sentence-theater .st-skill-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: #e5e7eb;
+    overflow: hidden;
+}
+
+#view-sentence-theater .st-skill-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--st-sage);
+}
+
+#view-sentence-theater .st-skill-card.weak .st-skill-fill {
+    background: #f59e0b;
+}
+
+#view-sentence-theater .st-mistake-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    text-align: right;
+}
+
+#view-sentence-theater .st-mistake-item {
+    background: #fff5f5;
+    border: 1.5px solid #fecaca;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.55;
 }
 
 /* ── FEEDBACK BANNERS, PROGRESS DOTS & CERTIFICATE ───────────────────────── */
@@ -771,7 +850,7 @@
     margin-top: 14px;
     padding: 13px 16px;
     border-radius: 16px;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -788,13 +867,13 @@
 #view-sentence-theater .st-dots {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
 }
 
 #view-sentence-theater .st-dot {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: #e3d5ba;
 }
@@ -806,19 +885,21 @@
     background: #fffef9;
     border: 4px double #d4a64a;
     border-radius: 24px;
-    padding: 24px 20px;
+    padding: 22px 18px;
     text-align: center;
 }
 
 /* ── RESPONSIVE TABLET & MOBILE ──────────────────────────────────────────── */
-@media (max-width: 820px) {
-    #view-sentence-theater .st-legend-grid,
+@media (max-width: 900px) {
+    #view-sentence-theater .st-legend-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     #view-sentence-theater .st-creator-cols {
         grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 600px) {
     #view-sentence-theater {
         padding: 10px 8px 40px !important;
     }
@@ -827,10 +908,18 @@
         padding: 14px 12px;
         border-radius: 20px;
     }
+    #view-sentence-theater .st-legend-grid,
     #view-sentence-theater .st-slots-grid,
+    #view-sentence-theater .st-slots-grid.two-cols,
     #view-sentence-theater .st-choices-grid,
-    #view-sentence-theater .st-stations-grid {
+    #view-sentence-theater .st-choices-grid.cols-2,
+    #view-sentence-theater .st-stations-grid,
+    #view-sentence-theater .st-report-grid,
+    #view-sentence-theater .st-storybook-list {
         grid-template-columns: 1fr;
+    }
+    #view-sentence-theater .st-prep-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     #view-sentence-theater .st-hud-btn {
         min-height: 40px;
@@ -838,9 +927,9 @@
         font-size: 0.84rem;
     }
     #view-sentence-theater .st-word-tile {
-        min-width: 78px;
-        min-height: 54px;
-        padding: 8px 12px;
+        min-width: 72px;
+        min-height: 52px;
+        padding: 7px 11px;
     }
 }
 
