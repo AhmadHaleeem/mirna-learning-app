@@ -340,13 +340,14 @@ const AcademyOS = (function () {
         const fac = AcademyCatalog.getFaculty(course.faculty);
         const showFacultyChip = Boolean(opts.showFacultyChip);
         const done = Boolean(opts.done);
-        const accent = fac ? fac.accent : '#0f766e';
-        const accentSoft = fac ? fac.accentSoft : '#e8f5f2';
-        const accentInk = fac ? fac.accentInk : '#0a4f4a';
+        const accent = fac ? fac.accent : '#059669';
+        const accentSoft = fac ? fac.accentSoft : '#ECFDF5';
+        const accentInk = fac ? fac.accentInk : '#047857';
+        const grad = fac ? fac.heroGradient : 'linear-gradient(135deg, #047857, #14B8A6)';
 
         return `
             <button type="button" class="aos-course-card ${course.tier === 'flagship' ? 'is-flagship' : ''} ${done ? 'is-done' : ''}"
-                style="--fac-accent:${accent};--fac-soft:${accentSoft};--fac-ink:${accentInk};"
+                style="--fac-accent:${accent};--fac-soft:${accentSoft};--fac-ink:${accentInk};--fac-grad:${grad};"
                 data-aos-action="launch" data-aos-id="${escapeHtml(course.id)}">
                 <div class="aos-course-top">
                     <span class="aos-course-icon" aria-hidden="true">${course.icon}</span>
@@ -383,7 +384,7 @@ const AcademyOS = (function () {
             const count = AcademyCatalog.getFacultyCourses(fac.id).length;
             return `
                 <button type="button" class="aos-faculty-portal"
-                    style="--fac-accent:${fac.accent};--fac-soft:${fac.accentSoft};--fac-ink:${fac.accentInk};"
+                    style="--fac-accent:${fac.accent};--fac-soft:${fac.accentSoft};--fac-ink:${fac.accentInk};--fac-grad:${fac.heroGradient};"
                     data-aos-action="open-faculty" data-aos-id="${fac.id}">
                     <div class="aos-portal-head">
                         <span class="aos-portal-icon" aria-hidden="true">${fac.icon}</span>
@@ -396,13 +397,13 @@ const AcademyOS = (function () {
         }).join('');
 
         return `
-            <!-- 1. Editorial Academy Campus Hero Spread -->
+            <!-- 1. Radiant Global Academy Hero Spread -->
             <section class="aos-hero" aria-label="ترحيب أكاديمية ميرنا العالمية">
                 <div class="aos-hero-content">
-                    <div class="aos-hero-eyebrow">أكاديمية ميرنا العالمية • الصف الثالث الاستكشافي</div>
+                    <div class="aos-hero-eyebrow">🎓 أكاديمية ميرنا العالمية • الصف الثالث الاستكشافي</div>
                     <h1 class="aos-hero-title">${escapeHtml(getGreeting())}</h1>
                     <p class="aos-hero-lead">
-                        بيئة تعليمية هادئة ومُلهِمة تجمع كلّيات العربية والرياضيات والعلوم واللغات والقرآن — اختاري مهمة اليوم أو ادخلي إحدى الكلّيات الثماني.
+                        بيئة تعليمية مشرقة وذكية تجمع كلّيات العربية والرياضيات والعلوم واللغات والقرآن — اختاري مهمة اليوم أو ادخلي إحدى الكلّيات الثماني.
                     </p>
 
                     <div class="aos-hero-progress">
@@ -434,7 +435,7 @@ const AcademyOS = (function () {
                 </div>
 
                 <div class="aos-hero-artwork">
-                    <img src="images/academy_hero_campus.jpg" alt="حرم أكاديمية ميرنا العالمية المضيء بالكتب والكرة الأرضية والأوريغامي" loading="eager">
+                    <img src="images/academy_hero_campus.jpg?v=20261215vibrant1" alt="حرم أكاديمية ميرنا العالمية المضيء بالسماء الزرقاء والكتب والكرة الأرضية والأوريغامي" loading="eager">
                 </div>
             </section>
 
@@ -501,7 +502,7 @@ const AcademyOS = (function () {
                 const topTitles = courses.slice(0, 3).map(c => c.title);
                 return `
                     <button type="button" class="aos-faculty-dir-card"
-                        style="--fac-accent:${fac.accent};--fac-soft:${fac.accentSoft};--fac-ink:${fac.accentInk};"
+                        style="--fac-accent:${fac.accent};--fac-soft:${fac.accentSoft};--fac-ink:${fac.accentInk};--fac-grad:${fac.heroGradient};"
                         data-aos-action="open-faculty" data-aos-id="${fac.id}">
                         <div class="aos-dir-top">
                             <span class="aos-portal-icon" aria-hidden="true">${fac.icon}</span>
@@ -522,7 +523,7 @@ const AcademyOS = (function () {
                         <div>
                             <div class="aos-hero-eyebrow">دليل الكلّيات والأقسام</div>
                             <h1 class="aos-page-title">كلّيات أكاديمية ميرنا الثماني</h1>
-                            <p class="aos-section-sub">كل كلّية لها قاعتها الهادئة المصنّفة بوضوح حسب المستوى والاختبارات.</p>
+                            <p class="aos-section-sub">كل كلّية لها قاعتها المشرقة المصنّفة بوضوح حسب المستوى والاختبارات.</p>
                         </div>
                         <span class="aos-stat-chip">${ar(AcademyCatalog.COURSES.length)} نشاطاً تفاعلياً</span>
                     </div>
@@ -601,7 +602,7 @@ const AcademyOS = (function () {
             const fac = AcademyCatalog.getFaculty(st.faculty);
             const prog = metrics.stageProgress[st.courseId] || { pct: 0, badge: 'جاهز للبداية' };
             return `
-                <article class="aos-roadmap-card" style="--fac-accent:${fac ? fac.accent : '#0f766e'};--fac-soft:${fac ? fac.accentSoft : '#e8f5f2'};">
+                <article class="aos-roadmap-card" style="--fac-accent:${fac ? fac.accent : '#059669'};--fac-soft:${fac ? fac.accentSoft : '#ECFDF5'};--fac-ink:${fac ? fac.accentInk : '#047857'};--fac-grad:${fac ? fac.heroGradient : 'linear-gradient(135deg, #047857, #14B8A6)'};">
                     <div class="aos-rm-step">${ar(st.step)}</div>
                     <div class="aos-rm-icon" aria-hidden="true">${st.icon}</div>
                     <div class="aos-rm-body">
@@ -613,7 +614,7 @@ const AcademyOS = (function () {
                         <p class="aos-rm-goal">${escapeHtml(st.goal)}</p>
                         <div class="aos-rm-bar-row">
                             <div class="aos-progress-track">
-                                <div class="aos-progress-fill" style="width:${prog.pct}%;background:${fac ? fac.accent : '#0f766e'};"></div>
+                                <div class="aos-progress-fill" style="width:${prog.pct}%;background:${fac ? fac.heroGradient : 'linear-gradient(90deg, #059669, #10b981)'};"></div>
                             </div>
                             <span class="aos-rm-pct">${ar(prog.pct)}٪</span>
                         </div>

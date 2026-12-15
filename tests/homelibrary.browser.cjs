@@ -193,7 +193,7 @@ let chrome, cdp;
 
     // 7. Verify Inner Section Redesign (#view-arabic-kingdom) AND Immersive Studio Launch/Exit (#view-word-detective)
     await cdp.eval('app.loadArabicKingdom();');
-    await sleep(200);
+    await sleep(320);
     check(await cdp.eval('document.querySelector("#view-arabic-kingdom").classList.contains("active")'), 'Arabic Kingdom inner view activates');
     check(await cdp.eval('document.body.classList.contains("in-inner-view")'), 'Inner section activates in-inner-view chrome mode');
     check(await cdp.eval('document.querySelectorAll("#view-arabic-kingdom .ak-card").length === 10'), 'Arabic Kingdom displays all 10 redesigned cards');

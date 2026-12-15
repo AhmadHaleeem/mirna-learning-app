@@ -25,7 +25,7 @@ const AcademyCatalog = (function () {
             .toLowerCase();
     }
 
-    /* ── THE 8 GRAND FACULTIES (الكلّيات الثماني) ──────────────────────────── */
+    /* ── THE 8 GRAND FACULTIES (الكلّيات الثماني — ألوان الأكاديميات العالمية الحيّة) ── */
     const FACULTIES = [
         {
             id: 'arabic',
@@ -34,10 +34,10 @@ const AcademyCatalog = (function () {
             icon: '📚',
             badge: 'النحو والإملاء والقراءة',
             subtitle: 'مسرح الجملة وحروف الجر، وكالة فك الشيفرات، الإملاء الذكي، الأنشودة، ومملكة لغتي الجميلة.',
-            accent: '#0f766e',
-            accentSoft: '#e8f5f2',
-            accentInk: '#0a4f4a',
-            heroGradient: 'linear-gradient(135deg, #0d3b38 0%, #0f625c 58%, #157a70 100%)',
+            accent: '#059669',
+            accentSoft: '#ECFDF5',
+            accentInk: '#047857',
+            heroGradient: 'linear-gradient(135deg, #047857 0%, #0D9488 54%, #14B8A6 100%)',
             focusLine: 'بناء الطلاقة اللغوية وفهم النحو والقراءة'
         },
         {
@@ -47,10 +47,10 @@ const AcademyCatalog = (function () {
             icon: '🧮',
             badge: 'الحساب والهندسة والوقت',
             subtitle: 'جداول الضرب السحرية، أكاديمية الساعة، مغامرة النور والورق للهندسة، حل المسائل والكسور.',
-            accent: '#1d4ed8',
-            accentSoft: '#eaf1fe',
-            accentInk: '#173896',
-            heroGradient: 'linear-gradient(135deg, #132856 0%, #1c4296 58%, #2558be 100%)',
+            accent: '#1D4ED8',
+            accentSoft: '#EFF6FF',
+            accentInk: '#1E40AF',
+            heroGradient: 'linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 54%, #3B82F6 100%)',
             focusLine: 'إتقان الضرب والهندسة والوقت والحساب الذهني'
         },
         {
@@ -60,10 +60,10 @@ const AcademyCatalog = (function () {
             icon: '🌿',
             badge: 'تجارب وكائنات حيّة',
             subtitle: 'مختبر العلوم والمغناطيس والسلاسل الغذائية، ورحلة استكشاف رعاية الحيوانات لصغارها.',
-            accent: '#15803d',
-            accentSoft: '#e9f7ee',
-            accentInk: '#11572c',
-            heroGradient: 'linear-gradient(135deg, #0f3d23 0%, #166137 58%, #1e7c46 100%)',
+            accent: '#16A34A',
+            accentSoft: '#F0FDF4',
+            accentInk: '#15803D',
+            heroGradient: 'linear-gradient(135deg, #15803D 0%, #16A34A 54%, #22C55E 100%)',
             focusLine: 'منهاج الصف الثالث بالتجارب التفاعلية'
         },
         {
@@ -73,10 +73,10 @@ const AcademyCatalog = (function () {
             icon: '🧠',
             badge: 'التفكير الاستراتيجي',
             subtitle: 'ألغاز الفرز والمنطق، استوديو البازل، الفسيفساء الهندسية، باني الأشكال وساحة إكس-أو.',
-            accent: '#6d28d9',
-            accentSoft: '#f2ecfe',
-            accentInk: '#4c1d95',
-            heroGradient: 'linear-gradient(135deg, #2d1659 0%, #4e2299 58%, #6731bd 100%)',
+            accent: '#7C3AED',
+            accentSoft: '#F5F3FF',
+            accentInk: '#5B21B6',
+            heroGradient: 'linear-gradient(135deg, #4C1D95 0%, #6D28D9 54%, #8B5CF6 100%)',
             focusLine: 'تنمية التركيز والتخطيط والتفكير البصري'
         },
         {
@@ -86,10 +86,10 @@ const AcademyCatalog = (function () {
             icon: '🇬🇧',
             badge: 'English Champions',
             subtitle: 'محاكي امتحان الصف الثالث، أبطال الضمائر، كاشف الفاعل، قواعد Is/Are، والامتحان الذهبي.',
-            accent: '#0369a1',
-            accentSoft: '#e7f4fc',
-            accentInk: '#094b72',
-            heroGradient: 'linear-gradient(135deg, #0c2c4a 0%, #0d507d 58%, #146ea3 100%)',
+            accent: '#0284C7',
+            accentSoft: '#F0F9FF',
+            accentInk: '#0369A1',
+            heroGradient: 'linear-gradient(135deg, #0369A1 0%, #0284C7 54%, #0EA5E9 100%)',
             focusLine: 'قواعد ونطق وتدريبات امتحانية للصف الثالث'
         },
         {
@@ -99,10 +99,10 @@ const AcademyCatalog = (function () {
             icon: '🇫🇷',
             badge: 'Le Club de Français',
             subtitle: 'نادي الفرنسية الناطق للوحدات ١ و٢ و٣: أدوات الصف، التعريف بالنفس، الحروف والأرقام.',
-            accent: '#be123c',
-            accentSoft: '#fdecef',
-            accentInk: '#88102e',
-            heroGradient: 'linear-gradient(135deg, #4f0e21 0%, #8c1736 58%, #b31e44 100%)',
+            accent: '#E11D48',
+            accentSoft: '#FFF1F2',
+            accentInk: '#BE123C',
+            heroGradient: 'linear-gradient(135deg, #9F1239 0%, #E11D48 54%, #FB7185 100%)',
             focusLine: 'النطق الصحيح والمفردات المدرسية بالصوت'
         },
         {
@@ -112,10 +112,10 @@ const AcademyCatalog = (function () {
             icon: '🕌',
             badge: 'تلاوة وسيرة وقيم',
             subtitle: 'رحلة حفظ ١٩ سورة قصيرة بصوت العفاسي، سيرة نبينا محمد ﷺ، وإملاء السور والمسابقات.',
-            accent: '#065f46',
-            accentSoft: '#e7f5ef',
-            accentInk: '#054433',
-            heroGradient: 'linear-gradient(135deg, #072c22 0%, #0a4d3a 58%, #106a50 100%)',
+            accent: '#0F766E',
+            accentSoft: '#F0FDFA',
+            accentInk: '#115E59',
+            heroGradient: 'linear-gradient(135deg, #065F46 0%, #0F766E 54%, #10B981 100%)',
             focusLine: 'تلاوة وحفظ القرآن والسيرة النبوية'
         },
         {
@@ -125,10 +125,10 @@ const AcademyCatalog = (function () {
             icon: '🌍',
             badge: 'دول وعواصم وأعلام',
             subtitle: 'جواز سفر ميرنا عبر ١٨ دولة عربية: استكشاف المعالم، تحدي العواصم، وصائدة الأعلام.',
-            accent: '#b45309',
-            accentSoft: '#fef5e4',
-            accentInk: '#7c3806',
-            heroGradient: 'linear-gradient(135deg, #4b2508 0%, #8a430c 58%, #b05612 100%)',
+            accent: '#D97706',
+            accentSoft: '#FFFBEB',
+            accentInk: '#B45309',
+            heroGradient: 'linear-gradient(135deg, #B45309 0%, #D97706 54%, #F59E0B 100%)',
             focusLine: 'معرفة أوطاننا وعواصمها وأعلامها'
         }
     ];
