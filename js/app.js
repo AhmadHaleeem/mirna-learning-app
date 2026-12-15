@@ -132,6 +132,10 @@ const app = {
         app.updateStreak();
         app.ensureDailyChallenge();
 
+        if (typeof AcademyOS !== 'undefined' && typeof AcademyOS.init === 'function') {
+            AcademyOS.init();
+        }
+
         if (!app.state.userName) {
             app.openProfileEditor();
         } else {
@@ -378,6 +382,10 @@ const app = {
         app.state.lastPlayedGame = { key: config.key, label: config.label, icon: config.icon };
         Utils.storage.set('lastPlayedGame', app.state.lastPlayedGame);
 
+        if (typeof AcademyOS !== 'undefined' && typeof AcademyOS.onActivityPlayed === 'function') {
+            AcademyOS.onActivityPlayed(gameKey);
+        }
+
         // Only complete on open if explicitly requested (rewards normally complete + double stars in addReward)
         const dc = app.state.dailyChallenge;
         if (completeOnOpen && dc && dc.gameKey === gameKey && !dc.completed) {
@@ -525,6 +533,10 @@ const app = {
             if (streakBadge) {
                 streakBadge.classList.toggle('streak-on-fire', app.state.streak >= 3);
             }
+        }
+
+        if (typeof AcademyOS !== 'undefined' && typeof AcademyOS.updateChromeState === 'function') {
+            AcademyOS.updateChromeState();
         }
     },
 
@@ -871,6 +883,9 @@ const app = {
             target.classList.remove('hidden');
             target.classList.add('active');
         }
+        if (typeof AcademyOS !== 'undefined' && typeof AcademyOS.onViewSwitched === 'function') {
+            AcademyOS.onViewSwitched(viewId);
+        }
         window.scrollTo(0, 0);
     },
 
@@ -878,9 +893,9 @@ const app = {
         app.state.openedFromArabicKingdom = false;
         app.state.activeGameKey = null;
         const globalTopBar = document.querySelector('.top-bar');
-        if (globalTopBar) globalTopBar.style.display = 'flex';
+        if (globalTopBar) globalTopBar.style.display = '';
         const globalProgress = document.querySelector('.progress-container');
-        if (globalProgress) globalProgress.style.display = 'block';
+        if (globalProgress) globalProgress.style.display = '';
 
         app._cleanupActiveGame();
         app.switchView('view-home');
@@ -892,93 +907,25 @@ const app = {
 
     filterCategory: (category = 'all') => {
         app.state.selectedCategoryFilter = category;
-        const searchInput = document.getElementById('home-search-input');
-        const searchClear = document.getElementById('home-search-clear');
-        const emptyBox = document.getElementById('home-search-empty');
-        if (searchInput && searchInput.value) {
-            searchInput.value = '';
-            if (searchClear) searchClear.classList.add('hidden');
-            if (emptyBox) emptyBox.classList.add('hidden');
-            document.querySelectorAll('#view-home .search-hidden').forEach(el => el.classList.remove('search-hidden'));
-        }
-
-        const pills = document.querySelectorAll('.cat-pill');
-        pills.forEach(p => {
-            if (p.getAttribute('data-category') === category) {
-                p.classList.add('active');
+        if (typeof AcademyOS !== 'undefined') {
+            if (!category || category === 'all') {
+                AcademyOS.goTab('faculties');
             } else {
-                p.classList.remove('active');
-            }
-        });
-
-        const boxes = document.querySelectorAll('.hub-realm-box');
-        const resetStrip = document.getElementById('filter-reset-strip');
-
-        if (category === 'all') {
-            boxes.forEach(b => b.classList.remove('is-hidden'));
-            if (resetStrip) resetStrip.classList.remove('visible');
-        } else {
-            boxes.forEach(b => {
-                if (b.getAttribute('data-realm') === category) {
-                    b.classList.remove('is-hidden');
-                } else {
-                    b.classList.add('is-hidden');
-                }
-            });
-            if (resetStrip) resetStrip.classList.add('visible');
-
-            const targetBox = document.getElementById(`hub-${category}`);
-            if (targetBox) {
-                targetBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                AcademyOS.openFaculty(category);
             }
         }
     },
 
     searchHomeGames: (rawQuery = '') => {
-        const normalize = (s) => {
-            const base = (typeof Utils !== 'undefined' && typeof Utils.normalizeArabic === 'function')
-                ? Utils.normalizeArabic(s)
-                : String(s || '').trim();
-            return base.toLowerCase();
-        };
-        const q = normalize(rawQuery);
-        const clearBtn = document.getElementById('home-search-clear');
-        const emptyBox = document.getElementById('home-search-empty');
-        const boxes = document.querySelectorAll('#view-home .hub-realm-box');
-
-        if (clearBtn) clearBtn.classList.toggle('hidden', q.length === 0);
-
-        if (!q) {
-            document.querySelectorAll('#view-home .search-hidden').forEach(el => el.classList.remove('search-hidden'));
-            if (emptyBox) emptyBox.classList.add('hidden');
-            return;
+        if (typeof AcademyOS !== 'undefined' && typeof AcademyOS.search === 'function') {
+            AcademyOS.search(rawQuery);
         }
-
-        // Reveal all realms during cross-library search so Mirna finds any game immediately
-        boxes.forEach(b => b.classList.remove('is-hidden'));
-        let totalMatches = 0;
-
-        boxes.forEach(box => {
-            const items = box.querySelectorAll('.game-card, .arabic-kingdom-banner-card, .science-showcase-card, .french-club-banner-card, .english-studio-banner-card');
-            let realmMatches = 0;
-            items.forEach(item => {
-                const hay = normalize(item.textContent || '');
-                const matched = hay.includes(q);
-                item.classList.toggle('search-hidden', !matched);
-                if (matched) realmMatches++;
-            });
-            box.classList.toggle('search-hidden', realmMatches === 0);
-            totalMatches += realmMatches;
-        });
-
-        if (emptyBox) emptyBox.classList.toggle('hidden', totalMatches > 0);
     },
 
     clearHomeSearch: () => {
-        const input = document.getElementById('home-search-input');
-        if (input) input.value = '';
-        app.searchHomeGames('');
-        app.filterCategory('all');
+        if (typeof AcademyOS !== 'undefined' && typeof AcademyOS.clearSearch === 'function') {
+            AcademyOS.clearSearch();
+        }
     },
 
     // --- Mirna's 3D Multiplication Architects Studio (1..10) ---

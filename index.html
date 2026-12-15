@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق ميرنا للغة العربية</title>
-    <meta name="description" content="تطبيق ميرنا التعليمي - تعلم العربية والرياضيات والدين بطريقة ممتعة وتفاعلية للأطفال">
-    <meta name="theme-color" content="#faf5ea">
+    <title>أكاديمية ميرنا العالمية — الصف الثالث الاستكشافي</title>
+    <meta name="description" content="أكاديمية ميرنا العالمية — منصة تعليمية متكاملة للغة العربية والرياضيات والهندسة والعلوم واللغات والقرآن باللعب الذكي">
+    <meta name="theme-color" content="#f7f3eb">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E">
 
-    <!-- Google Fonts: Cairo -->
+    <!-- Google Fonts: Cairo & Amiri -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -53,7 +53,6 @@
     <link rel="stylesheet" href="css/potionlab.css?v=20261011">
     <link rel="stylesheet" href="css/puzzlestudio.css?v=20261013v9">
     <link rel="stylesheet" href="css/frenchclub.css?v=20261025letters">
-    <link rel="stylesheet" href="css/homehubs.css?v=20261028dockicons1">
     <link rel="stylesheet" href="css/aispellingmap.css?v=20261013v1">
     <link rel="stylesheet" href="css/xoarena.css?v=20261013v1">
     <link rel="stylesheet" href="css/englishstudio.css?v=20261110exam2">
@@ -63,14 +62,14 @@
     <link rel="stylesheet" href="css/scienceexammaster.css?v=20261115exam1">
     <link rel="stylesheet" href="css/songgarden.css?v=20261124a">
     <link rel="stylesheet" href="css/geometryatelier.css?v=20261203atelier2">
-    <link rel="stylesheet" href="css/homelibrary.css?v=20261209library1">
     <link rel="stylesheet" href="css/worddetective.css?v=20261210detective1">
     <link rel="stylesheet" href="css/multiplicationstudio.css?v=20261214calm2">
     <link rel="stylesheet" href="css/sentencetheater.css?v=20261215jar2">
+    <link rel="stylesheet" href="css/academyos.css?v=20261215aos1">
 </head>
 
 <body>
-    <!-- Floating particles background -->
+    <!-- Floating particles container (kept dormant in Academy OS) -->
     <div class="particles-container" aria-hidden="true"></div>
 
     <!-- Toast container -->
@@ -122,905 +121,136 @@
         </div>
     </div>
 
-    <div class="app-container">
-        <!-- Header / Progress Bar -->
-        <header class="top-bar">
-            <div class="user-info">
-                <button type="button" class="avatar-ring" id="edit-profile-btn" aria-label="تعديل الاسم والشخصية" title="تعديل الاسم والشخصية" style="border:none; cursor:pointer;">
-                    <div class="avatar" id="avatar">👧🏽</div>
+    <!-- Mirna Global Academy — Learning OS App Shell -->
+    <div class="app-container aos-shell">
+        <!-- Persistent Desktop Navigation Rail (Royal Oxford Navy) -->
+        <aside class="aos-sidebar" aria-label="التنقّل الرئيسي في الأكاديمية">
+            <div class="aos-brand">
+                <div class="aos-brand-crest" aria-hidden="true">🎓</div>
+                <div>
+                    <div class="aos-brand-name">أكاديمية ميرنا</div>
+                    <div class="aos-brand-tag">الصف الثالث الاستكشافي</div>
+                </div>
+            </div>
+
+            <button type="button" class="aos-rail-profile" id="edit-profile-btn" aria-label="تعديل الاسم والشخصية" title="تعديل الاسم والشخصية">
+                <span class="aos-rail-avatar" id="aos-rail-avatar">👧🏽</span>
+                <span class="aos-rail-pinfo">
+                    <span class="aos-rail-pname" id="aos-rail-name">ميرنا</span>
+                    <span class="aos-rail-plvl" id="aos-rail-level">المستوى ١</span>
+                    <span class="aos-rail-xp-track"><span class="aos-rail-xp-fill" id="aos-rail-xp"></span></span>
+                </span>
+            </button>
+
+            <nav class="aos-rail-nav" aria-label="أبواب الأكاديمية">
+                <span class="aos-rail-label">مساحات التعلّم</span>
+                <button type="button" class="aos-nav-item active" data-aos-nav="today">
+                    <span class="aos-nav-ico">🏠</span><span>يومي في الأكاديمية</span>
                 </button>
-                <div class="greeting">
-                    <h1 id="greeting-text">أهلاً!</h1>
-                    <div class="level-info">المستوى: <span id="level-display">1</span></div>
+                <button type="button" class="aos-nav-item" data-aos-nav="faculties">
+                    <span class="aos-nav-ico">🏛️</span><span>الكلّيات والأقسام</span>
+                </button>
+                <button type="button" class="aos-nav-item" data-aos-nav="roadmap">
+                    <span class="aos-nav-ico">🗺️</span><span>مسار الصف الثالث</span>
+                </button>
+                <button type="button" class="aos-nav-item" data-aos-nav="vault">
+                    <span class="aos-nav-ico">🏆</span><span>خزنة الإنجازات والقصص</span>
+                </button>
+                <button type="button" class="aos-nav-item" data-aos-nav="planner">
+                    <span class="aos-nav-ico">👨‍👧</span><span>ركن بابا (خطة اليوم)</span>
+                </button>
+            </nav>
+
+            <div class="aos-rail-foot">
+                <button type="button" class="aos-rail-util" onclick="document.getElementById('dashboard-btn').click()">
+                    <span>📊</span><span>التقدّم</span>
+                </button>
+                <button type="button" class="aos-rail-util" onclick="document.getElementById('mute-btn').click()">
+                    <span>🔊</span><span>الصوت</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Column -->
+        <div class="aos-main-col">
+            <!-- Slim Architectural Top Command Bar -->
+            <header class="aos-topbar top-bar">
+                <div class="aos-topbar-start">
+                    <button type="button" class="aos-mobile-crest" onclick="AcademyOS.goTab('today')">
+                        <span>🎓</span><span>أكاديمية ميرنا</span>
+                    </button>
+                    <div class="aos-breadcrumb" id="aos-breadcrumb">
+                        <span class="aos-crumb-brand">أكاديمية ميرنا</span>
+                        <span class="aos-crumb-sep">/</span>
+                        <span class="aos-crumb-cur">يومي في الأكاديمية</span>
+                    </div>
                 </div>
+
+                <div class="aos-search-wrap">
+                    <span class="aos-search-ico" aria-hidden="true">🔍</span>
+                    <input type="search" id="home-search-input" class="aos-search-input"
+                        placeholder="ابحثي في ٤٤ مغامرة: جملة، حروف جر، ضرب، هندسة، ساعة..."
+                        aria-label="البحث الشامل في أكاديمية ميرنا"
+                        oninput="app.searchHomeGames(this.value)">
+                    <button type="button" id="home-search-clear" class="aos-search-clear hidden"
+                        aria-label="مسح البحث" onclick="app.clearHomeSearch()">✕</button>
+                </div>
+
+                <div class="aos-topbar-stats">
+                    <span id="greeting-text" class="sr-only">أهلاً يا ميرنا!</span>
+                    <span id="level-display" class="sr-only">1</span>
+                    <span id="avatar" class="sr-only">👧🏽</span>
+                    <div id="streak-badge" class="aos-stat-pill" title="أيام متتالية">
+                        🔥 <span id="streak-display">0</span>
+                    </div>
+                    <div class="aos-stat-pill is-stars" title="نجوم ميرنا">
+                        ⭐ <span id="stars-display">0</span>
+                    </div>
+                    <button type="button" id="mute-btn" class="aos-icon-btn" aria-label="كتم أو تشغيل الصوت" title="الصوت" aria-pressed="false">🔊</button>
+                    <button type="button" id="dashboard-btn" class="aos-icon-btn" aria-label="لوحة التقدم" title="لوحة التقدم">📊</button>
+                </div>
+            </header>
+
+            <div class="progress-container aos-xp-hairline">
+                <div class="progress-bar" id="xp-bar"></div>
             </div>
 
-            <div class="stats">
-                <div id="streak-badge" class="streak-badge">
-                    🔥 <span id="streak-display">0</span>
-                </div>
-                <div class="stars-container">
-                    ⭐ <span id="stars-display">0</span>
-                </div>
-                <button type="button" id="mute-btn" class="icon-btn" aria-label="كتم أو تشغيل الصوت" title="الصوت" aria-pressed="false">🔊</button>
-                <button type="button" id="dashboard-btn" class="icon-btn" aria-label="لوحة التقدم" title="لوحة التقدم">📊</button>
-            </div>
-        </header>
+            <!-- Main Content Area -->
+            <main id="main-content">
 
-        <div class="progress-container">
-            <div class="progress-bar" id="xp-bar"></div>
-        </div>
+                <!-- Welcome View (First Run / Profile Edit) -->
+                <section id="view-welcome" class="view hidden" style="text-align: center;">
+                    <div class="welcome-card">
+                        <div class="welcome-emoji-anim">🎓</div>
+                        <h2 class="section-title" style="margin-bottom: 10px;">أهلاً بكِ في أكاديمية ميرنا العالمية ✨</h2>
+                        <label for="player-name-input" style="display:block; font-size: 1.25rem; color: #4c5c72; margin-bottom: 22px;">ما هو اسمكِ الجميل؟</label>
+                        <input type="text" id="player-name-input" placeholder="اكتبي اسمكِ هنا..." class="name-input"
+                            autocomplete="off">
 
-        <!-- Main Content Area -->
-        <main id="main-content">
-
-            <!-- Welcome View (First Run / Profile Edit) -->
-            <section id="view-welcome" class="view hidden" style="text-align: center;">
-                <div class="welcome-card">
-                    <div class="welcome-emoji-anim">🌟</div>
-                    <h2 class="section-title" style="margin-bottom: 10px;">أهلاً بكِ في عالم ميرنا! ✨</h2>
-                    <label for="player-name-input" style="display:block; font-size: 1.3rem; color: #475569; margin-bottom: 25px;">ما هو اسمكِ الجميل؟</label>
-                    <input type="text" id="player-name-input" placeholder="اكتبي اسمكِ هنا..." class="name-input"
-                        autocomplete="off">
-
-                    <div class="avatar-picker">
-                        <p style="font-size: 1.1rem; color: #475569; margin-bottom: 12px;">اختاري شخصيتكِ:</p>
-                        <div class="avatar-picker-grid">
-                            <div class="avatar-picker-option selected" role="button" tabindex="0">👧🏽</div>
-                            <div class="avatar-picker-option" role="button" tabindex="0">👩🏽‍🎓</div>
-                            <div class="avatar-picker-option" role="button" tabindex="0">🦸🏽‍♀️</div>
-                            <div class="avatar-picker-option" role="button" tabindex="0">🧚🏽‍♀️</div>
-                            <div class="avatar-picker-option" role="button" tabindex="0">👸🏽</div>
-                            <div class="avatar-picker-option" role="button" tabindex="0">🦊</div>
-                            <div class="avatar-picker-option" role="button" tabindex="0">🐱</div>
-                            <div class="avatar-picker-option" role="button" tabindex="0">🌸</div>
-                        </div>
-                    </div>
-
-                    <br>
-                    <button type="button" class="primary-btn" onclick="app.saveNameAndStart()"
-                        style="margin-top: 20px; font-size: 1.5rem;">هيا نبدأ! 🚀</button>
-                </div>
-            </section>
-
-            <!-- Thematic Realm Hubs Home View -->
-            <section id="view-home" class="view active">
-
-                <!-- 1. Editorial Wonder Library Hero Spread -->
-                <div class="wonder-hero">
-                    <div class="wonder-hero-copy">
-                        <div class="wonder-hero-kicker">🦉 مكتبة الصف الثالث الاستكشافية</div>
-                        <h2 class="wonder-hero-title">مَكْتَبَةُ ميرنا العَجيبَة</h2>
-                        <p class="wonder-hero-subtitle">اختاري كتابكِ أو مغامرتكِ اليوم — كل جناح يفتح لكِ عالماً من القصص والهندسة والعلوم باللعب والصوت!</p>
-
-                        <!-- Smart Instant Search across all 40+ adventures -->
-                        <div class="wonder-search-wrap">
-                            <span class="wonder-search-icon" aria-hidden="true">🔍</span>
-                            <input type="search" id="home-search-input" class="wonder-search-input"
-                                placeholder="ابحثي عن أي مغامرة: هندسة، إملاء، قرآن، English..."
-                                aria-label="البحث في مغامرات مكتبة ميرنا"
-                                oninput="app.searchHomeGames(this.value)">
-                            <button type="button" id="home-search-clear" class="wonder-search-clear hidden"
-                                aria-label="مسح البحث" onclick="app.clearHomeSearch()">✕</button>
-                        </div>
-
-                        <!-- Curated Reading Desk Bookmarks -->
-                        <div class="wonder-picks" aria-label="مختارات اليوم">
-                            <span class="wonder-picks-label">مختارات اليوم:</span>
-                            <button type="button" class="wonder-pick-btn is-primary" onclick="app.startWordDetective()">
-                                <span>🕵️‍♀️</span><span>وكالة الشيفرات</span>
-                            </button>
-                            <button type="button" class="wonder-pick-btn" onclick="app.startGeometryAtelier()">
-                                <span>🔦</span><span>مغامرة النور والورق</span>
-                            </button>
-                            <button type="button" class="wonder-pick-btn" onclick="app.startSongGarden()">
-                                <span>🌼</span><span>أنشودة الفيحاء</span>
-                            </button>
-                            <button type="button" class="wonder-pick-btn" onclick="app.startQuranJourney()">
-                                <span>📖</span><span>رحلة السور القصيرة</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="wonder-hero-art">
-                        <img src="images/wonder_library_hero.jpg" alt="مكتبة ميرنا العجيبة المضيئة بالكتب والبومة الحكيمة والكرة الأرضية وفراشة الأوريغامي" loading="eager">
-                    </div>
-                </div>
-
-                <!-- 2. Action Dock (Continue Banner & Daily Challenge) -->
-                <div class="home-action-dock">
-                    <div id="continue-banner" class="continue-banner hidden" role="button" tabindex="0">
-                        <div class="continue-inner">
-                            <span class="continue-icon" id="continue-game-icon"><span class="icon-glyph">🎮</span></span>
-                            <div class="continue-text">
-                                <div class="continue-label">استمري من حيث توقفتِ</div>
-                                <div class="continue-game" id="continue-game-name">اللعبة</div>
-                            </div>
-                            <div class="continue-arrow">← استمري</div>
-                        </div>
-                    </div>
-
-                    <div id="daily-challenge-card" class="daily-challenge-card" role="button" tabindex="0">
-                        <div class="dc-badge">تحدي اليوم ⚡</div>
-                        <div class="dc-icon" id="dc-game-icon"><span class="icon-glyph">🎯</span></div>
-                        <div class="dc-game-name" id="dc-game-name">جارٍ التحميل...</div>
-                        <div class="dc-status dc-active" id="dc-status">مكافأة ×٢ ⚡</div>
-                    </div>
-                </div>
-
-                <!-- 3. Interactive Library Wing Filter Bar -->
-                <nav class="category-nav-bar" aria-label="أجنحة المكتبة">
-                    <button type="button" class="cat-pill active" data-category="all" onclick="app.filterCategory('all')">
-                        <span class="cat-pill-icon">🏛️</span>
-                        <span class="cat-pill-text">جميع الأجنحة</span>
-                        <span class="cat-pill-count">٨</span>
-                    </button>
-                    <button type="button" class="cat-pill" data-category="arabic" onclick="app.filterCategory('arabic')">
-                        <span class="cat-pill-icon">📚</span>
-                        <span class="cat-pill-text">لغتي العربية</span>
-                        <span class="cat-pill-count">١٠</span>
-                    </button>
-                    <button type="button" class="cat-pill" data-category="math" onclick="app.filterCategory('math')">
-                        <span class="cat-pill-icon">🧮</span>
-                        <span class="cat-pill-text">الرياضيات والأرقام</span>
-                        <span class="cat-pill-count">٩</span>
-                    </button>
-                    <button type="button" class="cat-pill" data-category="logic" onclick="app.filterCategory('logic')">
-                        <span class="cat-pill-icon">🧠</span>
-                        <span class="cat-pill-text">الذكاء والمنطق</span>
-                        <span class="cat-pill-count">٥</span>
-                    </button>
-                    <button type="button" class="cat-pill" data-category="science" onclick="app.filterCategory('science')">
-                        <span class="cat-pill-icon">🌿</span>
-                        <span class="cat-pill-text">واحة العلوم</span>
-                        <span class="cat-pill-count">٢</span>
-                    </button>
-                    <button type="button" class="cat-pill" data-category="french" onclick="app.filterCategory('french')">
-                        <span class="cat-pill-icon">🇫🇷</span>
-                        <span class="cat-pill-text">نادي الفرنسية</span>
-                        <span class="cat-pill-count">١</span>
-                    </button>
-                    <button type="button" class="cat-pill" data-category="english" onclick="app.filterCategory('english')">
-                        <span class="cat-pill-icon">🇬🇧</span>
-                        <span class="cat-pill-text">أبطال الإنجليزية</span>
-                        <span class="cat-pill-count">٥</span>
-                    </button>
-                    <button type="button" class="cat-pill" data-category="faith" onclick="app.filterCategory('faith')">
-                        <span class="cat-pill-icon">🕌</span>
-                        <span class="cat-pill-text">الواحة الإيمانية</span>
-                        <span class="cat-pill-count">٥</span>
-                    </button>
-                    <button type="button" class="cat-pill" data-category="geography" onclick="app.filterCategory('geography')">
-                        <span class="cat-pill-icon">🌍</span>
-                        <span class="cat-pill-text">العالم العربي</span>
-                        <span class="cat-pill-count">٣</span>
-                    </button>
-                </nav>
-
-                <!-- Filter Reset Strip (Visible when filtered) -->
-                <div id="filter-reset-strip" class="filter-reset-strip">
-                    <button type="button" class="filter-reset-btn" onclick="app.filterCategory('all')">
-                        <span>🏛️ عرض جميع أجنحة المكتبة</span>
-                    </button>
-                </div>
-
-                <!-- Smart Search Empty State -->
-                <div id="home-search-empty" class="wonder-search-empty hidden" role="status">
-                    <div style="font-size: 2.6rem;">🦉</div>
-                    <h3>لم نجد كتاباً بهذا الاسم بعد!</h3>
-                    <p>جربي كلمة أقصر مثل: هندسة، إملاء، ساعة، قرآن، أو اضغطي لعرض المكتبة كاملة.</p>
-                    <button type="button" class="wonder-pick-btn is-primary" onclick="app.clearHomeSearch()">🏛️ عرض جميع الأجنحة</button>
-                </div>
-
-                <!-- =========================================================
-                     BOX 1: 📚 مملكة لغتي الجميلة والقراءة (Arabic Realm)
-                     ========================================================= -->
-                <div class="hub-realm-box realm-arabic" id="hub-arabic" data-realm="arabic">
-                    <div class="hub-ambient-glow"></div>
-                    <div class="hub-header">
-                        <div class="hub-header-main">
-                            <div class="hub-icon-wrapper">📚</div>
-                            <div class="hub-title-group">
-                                <div class="hub-title-row">
-                                    <h3 class="hub-title">مملكة لغتي الجميلة والقراءة</h3>
-                                    <span class="hub-badge">👑 النحو والإملاء والقراءة</span>
-                                </div>
-                                <p class="hub-subtitle">تعلّمي قواعد لغتنا الجميلة، انطلقي في رحلات الإملاء، وأتقني القراءة والتعبير بطلاقة!</p>
+                        <div class="avatar-picker">
+                            <p style="font-size: 1.08rem; color: #4c5c72; margin-bottom: 12px;">اختاري شخصيتكِ:</p>
+                            <div class="avatar-picker-grid">
+                                <div class="avatar-picker-option selected" role="button" tabindex="0">👧🏽</div>
+                                <div class="avatar-picker-option" role="button" tabindex="0">👩🏽‍🎓</div>
+                                <div class="avatar-picker-option" role="button" tabindex="0">🦸🏽‍♀️</div>
+                                <div class="avatar-picker-option" role="button" tabindex="0">🧚🏽‍♀️</div>
+                                <div class="avatar-picker-option" role="button" tabindex="0">👸🏽</div>
+                                <div class="avatar-picker-option" role="button" tabindex="0">🦊</div>
+                                <div class="avatar-picker-option" role="button" tabindex="0">🐱</div>
+                                <div class="avatar-picker-option" role="button" tabindex="0">🌸</div>
                             </div>
                         </div>
-                        <div class="hub-header-meta">
-                            <span class="hub-count-chip">١٠ مغامرات في المملكة ✨</span>
-                        </div>
+
+                        <br>
+                        <button type="button" class="primary-btn" onclick="app.saveNameAndStart()"
+                            style="margin-top: 20px; font-size: 1.35rem;">ادخلي الأكاديمية ←</button>
                     </div>
+                </section>
 
-                    <!-- Flagship Featured Gateway: Arabic Kingdom -->
-                    <div class="hub-featured-wrapper">
-                        <div class="arabic-kingdom-banner-card" onclick="app.loadArabicKingdom()" role="button" tabindex="0">
-                            <div class="ak-banner-glow"></div>
-                            <div class="ak-banner-main">
-                                <div class="ak-banner-info">
-                                    <span class="ak-banner-badge">🌟 باقة الـ ١٠ مغامرات الذهبية للغة العربية</span>
-                                    <div class="ak-banner-title-row">
-                                        <span class="ak-banner-icon">📚</span>
-                                        <h3 class="ak-banner-title">مملكة لغتي الجميلة والقواعد</h3>
-                                    </div>
-                                    <p class="ak-banner-desc">
-                                        تضم ١٠ مغامرات تفاعلية: الإملاء، الجمل، اللام الشمسية والقمرية، الفعل الماضي، الماضي والمضارع، المفرد والجمع، القراءة، الكلمات المتساقطة، ومختبر القواعد!
-                                    </p>
-                                </div>
-                                <div class="ak-banner-side">
-                                    <div class="ak-banner-pills">
-                                        <span class="ak-tag-pill">🔤 تحدي الإملاء</span>
-                                        <span class="ak-tag-pill">🧩 لعبة الجمل</span>
-                                        <span class="ak-tag-pill">☀️🌙 شمسية وقمرية</span>
-                                        <span class="ak-tag-pill">⏳ الفعل الماضي</span>
-                                        <span class="ak-tag-pill">⏳🌱 الماضي والمضارع</span>
-                                        <span class="ak-tag-pill">🪄 المفرد والجمع</span>
-                                        <span class="ak-tag-pill">🎤 قراءة الجمل</span>
-                                        <span class="ak-tag-pill">⭐ قراءة الكلمات</span>
-                                        <span class="ak-tag-pill">🌧️ الكلمات المتساقطة</span>
-                                        <span class="ak-tag-pill">🧪 مختبر القواعد</span>
-                                    </div>
-                                    <div class="ak-banner-cta">
-                                        <span>ادخلي المملكة واكتشفي الـ ١٠ مغامرات ←</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Arabic Activities Grid -->
-                    <div class="hub-cards-grid">
-                        <button type="button" class="game-card new-badge-card book-card-featured"
-                            onclick="app.startSentenceTheater()">
-                            <div class="new-badge">🎭 ٤ مستويات + اختبار شامل (٢٠)</div>
-                            <div class="game-icon dual-icon"><span>🎭</span><span>👑</span></div>
-                            <h3>مسرح المخرجة ميرنا (الجملة الفعلية وحروف الجر)</h3>
-                            <p>تدرّجي من الفعل والفاعل ← المفعول به ← حروف الجر والاسم المجرور بالكسرة ← الجملة الخماسية الكاملة، مع اختبار نظامي شامل من ٢٠ درجة وبطاقة تقييم وشهادة!</p>
-                        </button>
-                        <button type="button" class="game-card new-badge-card book-card-featured"
-                            onclick="app.startWordDetective()">
-                            <div class="new-badge">🕵️‍♀️ جديد • باللعب الذكي</div>
-                            <div class="game-icon dual-icon"><span>🕵️‍♀️</span><span>💎</span></div>
-                            <h3>وكالة ميرنا لفك الشيفرات وكنز الكلمات</h3>
-                            <p>افهمي مفاتيح أسئلة الامتحان (استخرج، علّل، تصاعدياً...)، وتسلّقي سلالم الكلمات الفصيحة، وحلّي ألغاز العدسة مع إضافة كلمات درس الأسبوع!</p>
-                        </button>
-                        <button type="button" class="game-card new-badge-card"
-                            style="background: linear-gradient(135deg, #fff8e9, #d6efe1); border: 2.5px solid #469477;"
-                            onclick="app.startSongGarden()">
-                            <div class="new-badge" style="background: #176957;">🎤 اسمعي ورددي من ذاكرتكِ</div>
-                            <div class="game-icon">🌼</div>
-                            <h3 style="color: #176957;">حديقة أنشودة الفيحاء</h3>
-                            <p style="color: #254b3b;">دوري ودوركِ يا ميرنا! اللحن الأصلي، جمل صغيرة وصور، وتسجيل بصوتكِ يمكنكِ إرساله لبابا.</p>
-                        </button>
-                        <!-- 1. AI Smart Spelling Map -->
-                        <button type="button" class="game-card dictation-card new-badge-card"
-                            style="background: linear-gradient(135deg, #1e1b4b, #312e81); border: 2.5px solid #a855f7;"
-                            onclick="app.startDictation()">
-                            <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(168,85,247,0.5), transparent);"></div>
-                            <div class="new-badge" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4);">ذكاء اصطناعي 🤖✨</div>
-                            <div class="game-icon dual-icon" style="font-size: 2.2rem;"><span>🤖</span><span>✍️</span></div>
-                            <h3 style="color: #c084fc;">خريطة الإملاء الذكي</h3>
-                            <p style="color: rgba(233,213,255,0.9);">تدرج ذكي من السهل للصعب مع نطق وتحليل المساعد د. روبو!</p>
-                        </button>
-
-                        <!-- 2. Spotlight Reader -->
-                        <button type="button" class="game-card spotlight-card new-badge-card"
-                            style="background: linear-gradient(135deg, #e8e0ff, #c7ceff); border-color: #6c5ce7;"
-                            onclick="app.startSpotlightReader()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background:linear-gradient(135deg,#fd79a8,#e84393);">مُحَسَّن! 💖</div>
-                            <div class="game-icon">📖</div>
-                            <h3 style="color: #5a3fc0;">قارئة الأضواء</h3>
-                            <p style="color: #5a3fc0;">اقرئي، رتبي، وتعلمي كلمات جديدة!</p>
-                        </button>
-
-                        <!-- 3. Word Hunt -->
-                        <button type="button" class="game-card hunt-card new-badge-card"
-                            style="background: linear-gradient(135deg, #e0c3fc, #8ec5fc); border-color: #6c5ce7;"
-                            onclick="app.startWordHunt()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge">جديد! ✨</div>
-                            <div class="game-icon">🔍</div>
-                            <h3 style="color: #5a3fc0;">صيد الكلمات</h3>
-                            <p style="color: #5a3fc0;">اصطادي الكلمات المخفية في الشبكة!</p>
-                        </button>
-
-                        <!-- 4. Listening & Reading Quiz -->
-                        <button type="button" class="game-card listening-card new-badge-card"
-                            style="background: linear-gradient(135deg, #dfe6ff, #c8d8ff); border-color: #6c5ce7;"
-                            onclick="app.startListeningQuiz()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background:linear-gradient(135deg,#6c5ce7,#a29bfe);">جديد! 🆕</div>
-                            <div class="game-icon">🎧</div>
-                            <h3 style="color: #4a3fa0;">مسابقة الاستماع والقراءة</h3>
-                            <p style="color: #4a3fa0;">استمعي واكتبي، اقرئي ورتبي!</p>
-                        </button>
-
-                        <!-- 5. Speed Reading -->
-                        <button type="button" class="game-card speed-card new-badge-card"
-                            style="background: linear-gradient(135deg, #1e1e3f, #2d2d5e); border-color: #a29bfe;"
-                            onclick="app.startSpeedReading()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background:linear-gradient(135deg,#fd79a8,#e84393);">جديد! 🆕</div>
-                            <div class="game-icon">⚡</div>
-                            <h3 style="color: #a29bfe;">القارئة السريعة</h3>
-                            <p style="color: rgba(162,155,254,0.85);">اقرئي الكلمات بسرعة البرق والتركيز!</p>
-                        </button>
-
-                        <!-- 6. Magic Board -->
-                        <button type="button" class="game-card board-card"
-                            style="background: linear-gradient(135deg, #f8f9fa, #e1e4e8); border-color: #9b59b6;"
-                            onclick="app.startMagicBoard()">
-                            <div class="card-glow"></div>
-                            <div class="game-icon">🖍️</div>
-                            <h3 style="color: #8e44ad;">السبورة السحرية</h3>
-                            <p style="color: #8e44ad;">ارسمي واكتبي بخط جميل ومبدع!</p>
-                        </button>
-
-                        <!-- 7. Interactive Arabic Lab (مختبر قواعد لغتي التفاعلي) -->
-                        <button type="button" class="game-card arabic-lab-card new-badge-card"
-                            style="background: linear-gradient(135deg, #090d16 0%, #151f38 50%, #0d2744 100%); border: 2.5px solid #38bdf8; position: relative;"
-                            onclick="app.startArabicLab()">
-                            <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(56,189,248,0.4), transparent);"></div>
-                            <div class="new-badge" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6);color:white;">⚡ تصوير بطيء وتفاعلي</div>
-                            <div class="game-icon dual-icon" style="font-size: 2.2rem;"><span>🧪</span><span>⚡</span></div>
-                            <h3 style="color: #38bdf8;">مختبر القواعد الذكي</h3>
-                            <p style="color: rgba(224,242,254,0.9);">همزة الوصل والقطع، المرادفات، العكوس، وأدوات النصب والجزم بالتصوير البطيء!</p>
-                        </button>
-                        <!-- 8. Past & Present Tense Journey -->
-                        <button type="button" class="game-card tt-home-card" onclick="app.startArabicTenses()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge">مغامرة جديدة ✨</div>
-                            <div class="game-icon"><span>⏳</span><span>🌱</span></div>
-                            <h3>رحلة الماضي والمضارع</h3>
-                            <p>٦ محطات: ابدئي بمساعدة، ثم احترفي تمييز الأفعال بلا كلمات وقت ولا تلميحات!</p>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- =========================================================
-                     BOX 2: 🧮 عوالم الرياضيات والأرقام (Math Realm)
-                     ========================================================= -->
-                <div class="hub-realm-box realm-math" id="hub-math" data-realm="math">
-                    <div class="hub-ambient-glow"></div>
-                    <div class="hub-header">
-                        <div class="hub-header-main">
-                            <div class="hub-icon-wrapper">🧮</div>
-                            <div class="hub-title-group">
-                                <div class="hub-title-row">
-                                    <h3 class="hub-title">عوالم الرياضيات والأرقام</h3>
-                                    <span class="hub-badge">⚡ الحساب والذكاء العددي</span>
-                                </div>
-                                <p class="hub-subtitle">جداول الضرب، القيمة المكانية، الحساب الذهني، وتطبيقات التسوق والوقت والكسور!</p>
-                            </div>
-                        </div>
-                        <div class="hub-header-meta">
-                            <span class="hub-count-chip">٩ ألعاب حسابية وهندسية 🔢📐</span>
-                        </div>
-                    </div>
-
-                    <div class="hub-cards-grid">
-                        <!-- Featured New: Mirna's Light & Paper Geometry Adventure (مغامرة النور والورق — الهندسة باللعب والصوت ٣٥/٣٥) -->
-                        <button type="button" class="game-card new-badge-card book-card-featured"
-                            onclick="app.startGeometryAtelier()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background: linear-gradient(135deg, #e05a3a, #d98218); color: #ffffff; font-weight: 900;">🔦 بالصوت واللعب • سبر ٣٥/٣٥</div>
-                            <div class="game-icon dual-icon" style="font-size: 2.2rem;"><span>🔦</span><span>🦋</span></div>
-                            <h3 style="color: #0f766e;">مُغامَرَةُ النّورِ وَالوَرَق</h3>
-                            <p style="color: #374151;">اِلْعَبي الهَنْدَسَةَ بِالصَّوْتِ وَاللَّمْسِ بِدونِ قِراءَةٍ صَعْبَة! شُعاعُ النّور، طَيُّ الأُورِيغامي بِإِصْبَعِك، مُجَسَّمات 3D، فَرفور المُخادِع، وَسَبْرُ البَطَلَة ٣٥/٣٥!</p>
-                        </button>
-
-                        <!-- New: Magic Geometry Kingdom (مملكة الهندسة السحرية: المستقيم، الشعاع، القطعة المستقيمة، والزاوية) -->
-                        <button type="button" class="game-card new-badge-card"
-                            style="background: linear-gradient(135deg, #1e1b4b 0%, #172554 50%, #0369a1 100%); border: 2.5px solid #38bdf8; position: relative; overflow: hidden; box-shadow: 0 0 24px rgba(56,189,248,0.3);"
-                            onclick="app.startGeometryLab()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background: linear-gradient(135deg, #38bdf8, #0284c7); color: #ffffff; font-weight: 900;">📐 درس المدرسة الجديد • الهندسة</div>
-                            <div class="game-icon dual-icon" style="font-size: 2.2rem;"><span>📐</span><span>📏</span></div>
-                            <h3 style="color: #7dd3fc;">مملكة الهندسة السحرية</h3>
-                            <p style="color: rgba(240,249,255,0.92);">فكرة واحدة في كل مهمة: نشاهد ونلعب ثم نجرّب وحدنا! خطوط وزوايا ومنحنيات، مع مراجعة لاحقة ومتابعة الفهم لولي الأمر.</p>
-                        </button>
-
-                        <!-- New: 3D Word Problems & Division Lab (مسائل الكتاب ص ٥٥ و ٥٦ ومختبر القسمة 3D) -->
-                        <button type="button" class="game-card new-badge-card"
-                            style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0c4a6e 100%); border: 2.5px solid #818cf8; position: relative; overflow: hidden; box-shadow: 0 0 24px rgba(129,140,248,0.25);"
-                            onclick="app.startWordProblems()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background: linear-gradient(135deg, #facc15, #f59e0b); color: #0f172a; font-weight: 900;">🦉 خريطة الفهم وتحدّي الامتحان</div>
-                            <div class="game-icon dual-icon" style="font-size: 2.2rem;"><span>➕</span><span>➖</span></div>
-                            <h3 style="color: #fef08a;">مختبر حل المسائل 3D</h3>
-                            <p style="color: rgba(240,249,255,0.92);">مسائل الجمع والطرح بالنماذج المتحركة! افهمي الكل والجزء والمقارنة، ثم جرّبي تحدّي الامتحان ومسائل الكتاب.</p>
-                        </button>
-                        <!-- 1. Mirna's Magical Multiplication Kingdom (1..10) -->
-                        <button type="button" class="game-card math-worlds-card new-badge-card book-card-featured"
-                            onclick="app.loadMathMap()">
-                            <div class="new-badge">✨ ١٠ عوالم + نجوم وموسيقى</div>
-                            <div class="game-icon dual-icon"><span>🦋</span><span>🌀</span></div>
-                            <h3>مملكة جداول الضرب السحرية (١ ← ١٠)</h3>
-                            <p>١٠ عوالم حيّة مع لحن موسيقي، مرسَم نجوم الضرب الذهبية، سحر الأصابع لجدول ٩، فقاعات اللعب، بطاقات الذاكرة، ولوحة الأرقام!</p>
-                        </button>
-
-                        <!-- 2. Place Value Kingdom -->
-                        <button type="button" class="game-card"
-                            style="background: linear-gradient(135deg, #faf5ff, #ede9fe); border: 2.5px solid #8b5cf6;"
-                            onclick="app.startPlaceValueGame()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">للصف الثالث! 🏰</div>
-                            <div class="game-icon">🏰</div>
-                            <h3 style="color: #4c1d95;">مملكة الخانات والقيمة المكانية</h3>
-                            <p style="color: #6d28d9;">آحاد، عشرات، مئات، وآحاد وعشرات ومئات الألوف بالألوان والمرح!</p>
-                        </button>
-
-                        <!-- 3. Vertical Math -->
-                        <button type="button" class="game-card"
-                            style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2.5px solid #2563eb;"
-                            onclick="app.startVerticalMath()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">تحدي الجمع ⭐</div>
-                            <div class="game-icon">➕</div>
-                            <h3 style="color: #1e3a8a;">الجمع والطرح الرأسي</h3>
-                            <p style="color: #2563eb;">حل المسائل خطوة بخطوة مع إعادة التجميع (SplashMath)!</p>
-                        </button>
-
-                        <!-- 4. Smart Clock & Time Studio -->
-                        <button type="button" class="game-card clock-card new-badge-card book-card-featured"
-                            onclick="app.startClockGame()">
-                            <div class="new-badge">🕰️ جديد • تفاعلي + تايمر</div>
-                            <div class="game-icon dual-icon"><span>🕰️</span><span>⏳</span></div>
-                            <h3>أكاديمية الساعة الذكية</h3>
-                            <p>حرّكي العقارب بيدكِ مع ألوان «و / إلّا»، ٦ مستويات لدبلوم الساعة، سباق التايمر، محطة القطار السريع، ومؤقّت ميرنا البصري الحقيقي!</p>
-                        </button>
-
-                        <!-- 5. Mirna's Shop -->
-                        <button type="button" class="game-card shop-card"
-                            style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #f59e0b;"
-                            onclick="app.startMirnasShop()">
-                            <div class="card-glow"></div>
-                            <div class="game-icon">🛒</div>
-                            <h3 style="color: #b45309;">دُكّان ميرنا</h3>
-                            <p style="color: #b45309;">هيا نبيع ونشتري ونتعلم حساب النقود والباقي بالمرح!</p>
-                        </button>
-
-                        <!-- 6. Fraction Kitchen -->
-                        <button type="button" class="game-card"
-                            style="background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 2px solid #ea580c;"
-                            onclick="app.startFractionKitchen()">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background:linear-gradient(135deg,#ea580c,#c2410c);">لذيذ وممتع! 🍕</div>
-                            <div class="game-icon">🍕</div>
-                            <h3 style="color: #9a3412;">طبّاخة الكسور</h3>
-                            <p style="color: #c2410c;">تعلمي الكسور والأجزاء بقطع البيتزا اللذيذة بصرياً!</p>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- =========================================================
-                     BOX 3: 🧠 واحة الأذكياء والتفكير المنطقي (Logic & Puzzles Realm)
-                     ========================================================= -->
-                <div class="hub-realm-box realm-logic" id="hub-logic" data-realm="logic">
-                    <div class="hub-ambient-glow"></div>
-                    <div class="hub-header">
-                        <div class="hub-header-main">
-                            <div class="hub-icon-wrapper">🧠</div>
-                            <div class="hub-title-group">
-                                <div class="hub-title-row">
-                                    <h3 class="hub-title">واحة الأذكياء والتفكير المنطقي</h3>
-                                    <span class="hub-badge">🔮 ركن العباقرة والألغاز</span>
-                                </div>
-                                <p class="hub-subtitle">ألعاب ذكاء وتخطيط استراتيجي وتفكير بصري وهندسي لميرنا الذكية!</p>
-                            </div>
-                        </div>
-                        <div class="hub-header-meta">
-                            <span class="hub-count-chip">٥ تحديات ذكاء 💡</span>
-                        </div>
-                    </div>
-
-                    <div class="hub-cards-grid">
-                        <!-- 1. Potion Lab -->
-                        <button type="button" class="game-card potion-lab-card" onclick="app.startPotionLab()">
-                            <div class="card-glow"></div>
-                            <div class="potion-card-badge">لغز الذكاء والتفكير 🧪✨</div>
-                            <div class="game-icon dual-icon"><span>🧪</span><span>✨</span></div>
-                            <h3 style="color: #ffffff;">مختبر الجرعات السحرية</h3>
-                            <p style="color: rgba(255,255,255,0.92);">افرزي الجرعات الملونة بذكائكِ في قوارير الكيمياء الساحرة بالتفكير والتخطيط!</p>
-                        </button>
-
-                        <!-- 2. Wonders Puzzle Studio -->
-                        <button type="button" class="game-card puzzle-studio-card"
-                            style="background: linear-gradient(135deg, #78350f 0%, #b45309 50%, #d97706 100%); border: 2.5px solid #f59e0b;"
-                            onclick="app.startPuzzleStudio()">
-                            <div class="card-glow"></div>
-                            <div class="lm-card-badge" style="background: rgba(15, 23, 42, 0.88); color: #fde68a;">تحدي البازل 20 - 120 قطعة 🧩✨</div>
-                            <div class="game-icon dual-icon"><span>🧩</span><span>🎨</span></div>
-                            <h3 style="color: #ffffff;">استوديو بازل العجائب</h3>
-                            <p style="color: rgba(255,255,255,0.92);">ركبي صور المعالم الحقيقية وروائع الطبيعة باختيار عدد القطع والمساعدات الذكية!</p>
-                        </button>
-
-                        <!-- 3. Magic Mosaic -->
-                        <button type="button" class="game-card mosaic-card"
-                            style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 2.5px solid #10b981;"
-                            onclick="app.startMagicMosaic()">
-                            <div class="card-glow"></div>
-                            <div class="game-icon">🧩</div>
-                            <h3 style="color: #065f46;">الفسيفساء السحرية</h3>
-                            <p style="color: #047857;">طابقي القطع والأنماط الهندسية لكشف الصورة الرائعة بذكائكِ!</p>
-                        </button>
-
-                        <!-- 4. Shape Builder -->
-                        <button type="button" class="game-card builder-card"
-                            style="background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 2.5px solid #8b5cf6;"
-                            onclick="app.startShapeBuilder()">
-                            <div class="card-glow"></div>
-                            <div class="game-icon">🤖</div>
-                            <h3 style="color: #5b21b6;">باني الأشكال السحري</h3>
-                            <p style="color: #6d28d9;">هندسي الأشكال وركّبي آلياً ذكياً ورائعاً خطوة بخطوة!</p>
-                        </button>
-
-                        <!-- 5. XO Arena -->
-                        <button type="button" class="game-card xo-arena-card"
-                            style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%); border: 2.5px solid #818cf8;"
-                            onclick="app.startXoArena()">
-                            <div class="card-glow"></div>
-                            <div class="lm-card-badge" style="background: rgba(15, 23, 42, 0.88); color: #a5b4fc;">ذكاء وتحدي بلا تعادل ❌⭕✨</div>
-                            <div class="game-icon dual-icon"><span>❌</span><span>⭕</span></div>
-                            <h3 style="color: #ffffff;">ساحة إكس-أو الذكية</h3>
-                            <p style="color: rgba(255,255,255,0.92);">تحدي الروبوت الذكي أو صديقتكِ في النمط الكلاسيكي أو النمط اللانهائي المبتكر!</p>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- =========================================================
-                     BOX 4: 🌿🐾 واحة العلوم واستكشاف الطبيعة (Science Realm)
-                     ========================================================= -->
-                <div class="hub-realm-box realm-science" id="hub-science" data-realm="science">
-                    <div class="hub-ambient-glow"></div>
-                    <div class="hub-header">
-                        <div class="hub-header-main">
-                            <div class="hub-icon-wrapper">🌿</div>
-                            <div class="hub-title-group">
-                                <div class="hub-title-row">
-                                    <h3 class="hub-title">واحة العلوم واستكشاف الطبيعة</h3>
-                                    <span class="hub-badge">🔬 كائنات حية وطبيعة</span>
-                                </div>
-                                <p class="hub-subtitle">منهاج مادة العلوم للصف الثالث الابتدائي — استكشاف الطبيعة وعجائب خلق الله في رعاية الكائنات!</p>
-                            </div>
-                        </div>
-                        <div class="hub-header-meta">
-                            <span class="hub-count-chip">منهاج الصف الثالث 🐾</span>
-                        </div>
-                    </div>
-
-                    <!-- Featured Exam Prep Card: Mirna's Science Exam Master -->
-                    <div class="science-showcase-card" onclick="app.startScienceExam()" role="button" tabindex="0" style="margin-bottom: 20px; background: linear-gradient(135deg, rgba(6, 78, 59, 0.95), rgba(12, 74, 96, 0.9)); border: 2px solid #34d399; box-shadow: 0 10px 30px rgba(5, 150, 105, 0.4);">
-                        <div class="science-showcase-info">
-                            <span class="science-showcase-badge" style="background: rgba(251, 191, 36, 0.2); color: #fde68a; border-color: rgba(251, 191, 36, 0.4);">⭐ مراجعة امتحان الغد المعتمد • الصف الثالث</span>
-                            <h3 class="science-showcase-title">
-                                <span>🔬 مختبر العلوم والمغناطيس العجيب (امتحان 20/20)</span>
-                            </h3>
-                            <p class="science-showcase-desc">
-                                معسكر ميرنا الشامل لدروس الدفتر: طرق علاج الحيوانات الخمسة (الدجاج، القرد، الكلب، النمر الجريح، الببغاء) + مصنع السلسلة الغذائية على اليابسة + مختبر أسرار المغناطيس وقوته وحقله + ورقة الامتحان الوزاري وشهادة التميز الملكية!
-                            </p>
-                            <div class="science-showcase-pills">
-                                <span class="science-pill">🩺 عيادة بيطرية تفاعلية</span>
-                                <span class="science-pill">🌾 بناء السلاسل الغذائية</span>
-                                <span class="science-pill">🧲 تجارب أقطاب المغناطيس</span>
-                                <span class="science-pill">📝 ورقة امتحان مطابقة للدفتر 20/20</span>
-                            </div>
-                        </div>
-                        <div class="science-showcase-action">
-                            <span class="science-cta-btn" style="background: linear-gradient(135deg, #d97706, #fbbf24); color: #1e1b4b;">
-                                <span>ابدئي مراجعة الامتحان الآن 🔬←</span>
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Science Showcase Card -->
-                    <div class="science-showcase-card" onclick="app.startAnimalCare()" role="button" tabindex="0">
-                        <div class="science-showcase-info">
-                            <span class="science-showcase-badge">🌿 مادة العلوم • الوحدة التعليمية الرسمية للصف الثالث</span>
-                            <h3 class="science-showcase-title">
-                                <span>🐾 كيف تعتني الحيوانات بصغارها؟</span>
-                            </h3>
-                            <p class="science-showcase-desc">
-                                رحلة استكشافية حية مع أمهات وصغار الكائنات الحية: كيف تُطعم الطيور فراخها، حماية الكنغر لصغيره في الجراب، تعليم الصغار الطيران والصيد، وبناء الأعشاش والجحور الدافئة!
-                            </p>
-                            <div class="science-showcase-pills">
-                                <span class="science-pill">🔊 أصوات حيوانات حقيقية</span>
-                                <span class="science-pill">⭐ ٥ محطات تفاعلية شيقة</span>
-                                <span class="science-pill">💡 بطاقات معلومات وحقائق</span>
-                                <span class="science-pill">🏆 شهادة عالمة الأحياء الصغيرة</span>
-                            </div>
-                        </div>
-                        <div class="science-showcase-action">
-                            <span class="science-cta-btn">
-                                <span>ابدئي استكشاف الواحة 🌿←</span>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- =========================================================
-                     BOX 5: 🥐🇫🇷 نادي اللغة الفرنسية لميرنا (French Realm)
-                     ========================================================= -->
-                <div class="hub-realm-box realm-french" id="hub-french" data-realm="french">
-                    <div class="hub-ambient-glow"></div>
-                    <div class="hub-header">
-                        <div class="hub-header-main">
-                            <div class="hub-icon-wrapper">🇫🇷</div>
-                            <div class="hub-title-group">
-                                <div class="hub-title-row">
-                                    <h3 class="hub-title">نادي اللغة الفرنسية مع ميرنا</h3>
-                                    <span class="hub-badge">🥖 Le Club de Français</span>
-                                </div>
-                                <p class="hub-subtitle">كتاب اللغة الفرنسية المدرسي (الوحدات 1، 2، 3) نطق بشري فوري وتمارين شيقة للأطفال!</p>
-                            </div>
-                        </div>
-                        <div class="hub-header-meta">
-                            <span class="hub-count-chip">الوحدات ١، ٢، ٣ 🥐</span>
-                        </div>
-                    </div>
-
-                    <!-- French Showcase Card -->
-                    <div class="hub-featured-wrapper">
-                        <div class="french-club-banner-card" onclick="app.startFrenchClub()" role="button" tabindex="0">
-                            <div class="fc-banner-glow"></div>
-                            <div class="fc-banner-main">
-                                <div class="fc-banner-info">
-                                    <span class="fc-banner-badge">🥖 كتاب المدرسة الرسمي • الوحدات 1، 2، 3 🇫🇷</span>
-                                    <div class="fc-banner-title-row">
-                                        <span class="fc-banner-icon">🥐🇫🇷</span>
-                                        <h3 class="fc-banner-title">نادي اللغة الفرنسية مع ميرنا (Le Club de Français)</h3>
-                                    </div>
-                                    <p class="fc-banner-desc">
-                                        تعلمي نطق وقواعد وكلمات كتابكِ المدرسي بطريقة تفاعلية ناطقة: أدوات الفصل، كيف تقدمين نفسك، قواعد التعريف، أنشودة الأسماء، وحفلة عيد الميلاد والشهور!
-                                    </p>
-                                </div>
-                                <div class="fc-banner-side">
-                                    <div class="fc-banner-pills">
-                                        <span class="fc-tag-pill">🎒 أدوات الفصل (Les objets)</span>
-                                        <span class="fc-tag-pill">👋 كيف أقدّم نفسي (Se présenter)</span>
-                                        <span class="fc-tag-pill">✨ أدوات التعريف (Le/La/L'/Les)</span>
-                                        <span class="fc-tag-pill">🎶 أنشودة الأسماء والوجه</span>
-                                        <span class="fc-tag-pill">🎂 حفلة عيد الميلاد (La fête)</span>
-                                        <span class="fc-tag-pill">📅 شهور السنة الـ 12</span>
-                                        <span class="fc-tag-pill" style="background: rgba(250, 204, 21, 0.25); border-color: #facc15; color: #fef08a; font-weight: 800;">🔢 الأرقام من 1 إلى 15 (عدّ وكتابة) ⭐</span>
-                                        <span class="fc-tag-pill">🔢 الأرقام 16 إلى 20</span>
-                                    </div>
-                                    <div class="fc-banner-cta">
-                                        <span>ادخلي نادي الفرنسية واستمعي للنطق ←</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- =========================================================
-                     BOX 5.5: 🇬🇧✨ استوديو أبطال الإنجليزية لميرنا (English Champions Studio)
-                     ========================================================= -->
-                <div class="hub-realm-box realm-english" id="hub-english" data-realm="english">
-                    <div class="hub-ambient-glow" style="background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.18), transparent 70%);"></div>
-                    <div class="hub-header">
-                        <div class="hub-header-main">
-                            <div class="hub-icon-wrapper" style="background: linear-gradient(135deg, #0284c7, #1e1b4b); box-shadow: 0 4px 15px rgba(2,132,199,0.35);">🇬🇧✨</div>
-                            <div class="hub-title-group">
-                                <div class="hub-title-row">
-                                    <h3 class="hub-title">أبطال الإنجليزية مع ميرنا</h3>
-                                    <span class="hub-badge" style="background: linear-gradient(135deg, #0284c7, #38bdf8); color:#fff;">🌟 English Champions Studio</span>
-                                </div>
-                                <p class="hub-subtitle">شرح ممتع وذكي مع سر عصا الساحر (Have/Has) ومحقق الأسئلة الذكي ومحاكي الامتحان الأصلي بنطق إنجليزي فوري!</p>
-                            </div>
-                        </div>
-                        <div class="hub-header-meta">
-                            <span class="hub-count-chip" style="background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3);">Grade 3 • Model B 🎒</span>
-                        </div>
-                    </div>
-
-                    <!-- English Studio Showcase Card -->
-                    <div class="hub-featured-wrapper">
-                        <div class="french-club-banner-card english-studio-banner-card" onclick="app.startEnglishStudio('mnahel')" role="button" tabindex="0" style="background: linear-gradient(135deg, rgba(30,27,75,0.95) 0%, rgba(15,23,42,0.98) 100%); border: 1.5px solid rgba(56,189,248,0.45); box-shadow: 0 16px 36px rgba(15,23,42,0.45);">
-                            <div class="fc-banner-glow" style="background: radial-gradient(circle, rgba(56,189,248,0.3) 0%, transparent 70%);"></div>
-                            <div class="fc-banner-main">
-                                <div class="fc-banner-info">
-                                    <span class="fc-banner-badge" style="background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff;">🏆 Tomorrow's Official Exam: Mnahel Al-Khairat (Grade 3) 💯</span>
-                                    <div class="fc-banner-title-row">
-                                        <span class="fc-banner-icon">🏫🎒</span>
-                                        <h3 class="fc-banner-title">English Exam Simulator for Mirna (100% Full Score)</h3>
-                                    </div>
-                                    <p class="fc-banner-desc">
-                                        Practice all 7 sections of the real exam: Joe's New School comprehension, choose the correct word, matching questions, vowel sounds (oo, ou, ea, oa), odd one out, body parts, and dictation with audio!
-                                    </p>
-                                </div>
-                                <div class="fc-banner-side">
-                                    <div class="fc-banner-pills">
-                                        <span class="fc-tag-pill" style="background: rgba(56,189,248,0.22); color: #bae6fd; border: 1px solid rgba(56,189,248,0.4);">📖 Joe's School & T/F (A)</span>
-                                        <span class="fc-tag-pill" style="background: rgba(16,185,129,0.22); color: #a7f3d0; border: 1px solid rgba(16,185,129,0.4);">🎯 Choose Correct Word (B)</span>
-                                        <span class="fc-tag-pill" style="background: rgba(245,158,11,0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.4);">🔗 Match Questions (C)</span>
-                                        <span class="fc-tag-pill" style="background: rgba(168,85,247,0.22); color: #e9d5ff; border: 1px solid rgba(168,85,247,0.4);">🔤 Vowels oo-ou-ea-oa (D)</span>
-                                        <span class="fc-tag-pill" style="background: rgba(236,72,153,0.22); color: #fbcfe8; border: 1px solid rgba(236,72,153,0.4);">🕵️‍♀️ Odd One Out (F)</span>
-                                        <span class="fc-tag-pill" style="background: rgba(14,165,233,0.22); color: #e0f2fe; border: 1px solid rgba(14,165,233,0.4);">👃 Body Parts & Dictation (G & E)</span>
-                                    </div>
-                                    <div class="fc-banner-cta" style="background: linear-gradient(135deg, #0284c7, #38bdf8); box-shadow: 0 4px 15px rgba(2,132,199,0.4);">
-                                        <span>🏆 Start Exam Practice (100% Score) →</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Quick Access Hub Cards for English Studio Sections -->
-                    <div class="hub-cards-grid" style="margin-top: 16px;">
-                        <button type="button" class="game-card new-badge-card" style="background: linear-gradient(135deg, rgba(30,27,75,0.92) 0%, rgba(30,41,59,0.96) 100%); border: 2px solid #818cf8; text-align: left; position: relative; overflow: hidden; cursor: pointer;" dir="ltr" lang="en" onclick="app.startEnglishStudio('pronouns')">
-                            <div class="new-badge" style="background: linear-gradient(135deg, #818cf8, #a855f7); color: #ffffff; font-weight: 900;">👑 1. Pronoun Master</div>
-                            <div class="game-icon" style="background: rgba(129,140,248,0.2); font-size: 2.2rem;">👑🔤</div>
-                            <h3 style="color: #c7d2fe; font-size: 1.25rem;">Pronoun Master (I, He, She, It, We, They)</h3>
-                            <p style="color: rgba(255,255,255,0.85); font-size: 0.9rem;">Differentiate all personal pronouns! Practice noun substitution: Children = they, The girl = she, Ali and I = we!</p>
-                        </button>
-
-                        <button type="button" class="game-card new-badge-card" style="background: linear-gradient(135deg, rgba(42,20,5,0.92) 0%, rgba(30,41,59,0.96) 100%); border: 2px solid #f59e0b; text-align: left; position: relative; overflow: hidden; cursor: pointer;" dir="ltr" lang="en" onclick="app.startEnglishStudio('scanner')">
-                            <div class="new-badge" style="background: linear-gradient(135deg, #f59e0b, #eab308); color: #1e1b4b; font-weight: 900;">⚡ 2. Subject Scanner</div>
-                            <div class="game-icon" style="background: rgba(245,158,11,0.2); font-size: 2.2rem;">⚡🔍</div>
-                            <h3 style="color: #fde047; font-size: 1.25rem;">Has Got vs Have Got (Subject Scanner)</h3>
-                            <p style="color: rgba(255,255,255,0.85); font-size: 0.9rem;">Scan ONLY the subject and ignore the rest! Convert subject to pronoun (Children = they) and master the 2 teams perfectly!</p>
-                        </button>
-
-                        <button type="button" class="game-card new-badge-card" style="background: linear-gradient(135deg, rgba(8,47,73,0.92) 0%, rgba(15,23,42,0.96) 100%); border: 2px solid #38bdf8; text-align: left; position: relative; overflow: hidden; cursor: pointer;" dir="ltr" lang="en" onclick="app.startEnglishStudio('is_are')">
-                            <div class="new-badge" style="background: linear-gradient(135deg, #0284c7, #38bdf8); color: #ffffff; font-weight: 900;">🪄 3. Is & Are Master</div>
-                            <div class="game-icon" style="background: rgba(56,189,248,0.2); font-size: 2.2rem;">🪄✨</div>
-                            <h3 style="color: #7dd3fc; font-size: 1.25rem;">When to Put 'Is', 'Are' & 'Am'</h3>
-                            <p style="color: rgba(255,255,255,0.85); font-size: 0.9rem;">Magic S-Stick rule for 'is', Plural Friends for 'are', and special rule for 'There is' vs 'There are'!</p>
-                        </button>
-
-                        <button type="button" class="game-card new-badge-card" style="background: linear-gradient(135deg, rgba(69,26,3,0.92) 0%, rgba(15,23,42,0.96) 100%); border: 2px solid #f59e0b; text-align: left; position: relative; overflow: hidden; cursor: pointer;" dir="ltr" lang="en" onclick="app.startEnglishStudio('paper_exam')">
-                            <div class="new-badge" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; font-weight: 900;">📄 4. Paper Exam & Certificate 🏆</div>
-                            <div class="game-icon" style="background: rgba(245,158,11,0.2); font-size: 2.2rem;">📄🥇</div>
-                            <h3 style="color: #fde047; font-size: 1.25rem;">Paper Exam & Golden Certificate</h3>
-                            <p style="color: rgba(255,255,255,0.85); font-size: 0.9rem;">Authentic 20-mark school paper exam sheet testing all skills. Score 100% to win Mirna's Royal Golden Certificate!</p>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- =========================================================
-                     BOX 6: 🕌🌙 الواحة الإيمانية والقرآن الكريم (Faith Realm)
-                     ========================================================= -->
-                <div class="hub-realm-box realm-faith" id="hub-faith" data-realm="faith">
-                    <div class="hub-ambient-glow"></div>
-                    <div class="hub-header">
-                        <div class="hub-header-main">
-                            <div class="hub-icon-wrapper">🕌</div>
-                            <div class="hub-title-group">
-                                <div class="hub-title-row">
-                                    <h3 class="hub-title">الواحة الإيمانية والقرآن الكريم</h3>
-                                    <span class="hub-badge">🕊️ هدي وسيرة وقرآن</span>
-                                </div>
-                                <p class="hub-subtitle">سيرة نبينا محمد ﷺ بصوت بشري، إملاء وحفظ القرآن الكريم، ومسابقات تربوية وقيم إسلامية!</p>
-                            </div>
-                        </div>
-                        <div class="hub-header-meta">
-                            <span class="hub-count-chip">٥ محطات إيمانية 🌙</span>
-                        </div>
-                    </div>
-
-                    <div class="hub-cards-grid">
-                        <!-- 1. Quran Journey (رِحْلَةُ السُّوَرِ القَصِيرَة - ١٩ سورة) -->
-                        <button type="button" class="game-card quran-journey-card new-badge-card"
-                            style="background: linear-gradient(135deg, #062319 0%, #0d3b2c 50%, #165b42 100%); border: 2.5px solid #f1c40f; position: relative; overflow: hidden; box-shadow: 0 0 22px rgba(241,196,15,0.28);"
-                            onclick="app.startQuranJourney()">
-                            <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(241,196,15,0.45), transparent);"></div>
-                            <div class="new-badge" style="background: linear-gradient(135deg, #f1c40f, #e67e22); color: #062319; font-weight: 900;">✨ ١٩ سورة • تلاوة العفاسي 📖</div>
-                            <div class="game-icon" style="background: rgba(241,196,15,0.18); font-size: 2.5rem;">📖</div>
-                            <h3 style="color: #f1c40f; font-size: 1.4rem; font-family: 'Amiri', serif;">رِحْلَةُ السُّوَرِ القَصِيرَة</h3>
-                            <p style="color: rgba(255,255,255,0.92); font-size: 0.95rem;">احفظي وتلَي ١٩ سورة قصيرة آيةً آية بصوت الشيخ مشاري العفاسي، مع الترديد والتسميع الذكي بالصوت وتحدي الحفظ!</p>
-                        </button>
-
-                        <!-- 2. Prophet Stories -->
-                        <button type="button" class="game-card prophet-story-card new-badge-card"
-                            style="background: linear-gradient(135deg, #062319 0%, #0d3829 50%, #16533c 100%); border: 2.5px solid #f1c40f; position: relative; overflow: hidden;"
-                            onclick="app.startProphetStory()">
-                            <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(241,196,15,0.45), transparent);"></div>
-                            <div class="new-badge" style="background: linear-gradient(135deg, #f1c40f, #e67e22); color: #062319; font-weight: 800;">✨ صوت بشري حقيقي! 🌙</div>
-                            <div class="game-icon" style="background: rgba(241,196,15,0.18); font-size: 2.5rem;">🌙</div>
-                            <h3 style="color: #f1c40f; font-size: 1.4rem; font-family: 'Amiri', serif;">قصص الأنبياء — محمد ﷺ</h3>
-                            <p style="color: rgba(255,255,255,0.92); font-size: 0.95rem;">١٠ محطات مباركة مع صور حقيقية وقراءة صوتية بشرية واختبار فهم ذكي لميرنا!</p>
-                        </button>
-
-                        <!-- 2. Quran Dictation (Surah Al-Sharh - NEW!) -->
-                        <button type="button" class="game-card quran-dict-card new-badge-card"
-                            style="background: linear-gradient(135deg, #0a2e22 0%, #134e38 50%, #0d2137 100%); border: 2.5px solid #2ecc71; box-shadow: 0 0 20px rgba(46,204,113,0.35);"
-                            onclick="app.startQuranDictation('alsharh')">
-                            <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(46,204,113,0.5), transparent);"></div>
-                            <div class="new-badge" style="background: linear-gradient(135deg, #27ae60, #2ecc71); color: #062319; font-weight: 900;">✨ سورة جديدة (٨ آيات)!</div>
-                            <div class="game-icon" style="background: rgba(46,204,113,0.2); font-size: 2.5rem;">🌟</div>
-                            <h3 style="color: #2ecc71; font-size: 1.4rem;">إملاء سورة الشرح</h3>
-                            <p style="color: rgba(255,255,255,0.92); font-size: 0.95rem;">تعلّمي سورة الشرح كاملة (١–٨) وتدرّبي على إملائها صوتياً وغيباً وبالورقة والقلم!</p>
-                        </button>
-
-                        <!-- 3. Quran Dictation (Surah Al-Alaq) -->
-                        <button type="button" class="game-card quran-dict-card new-badge-card"
-                            style="background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 50%, #0d3320 100%); border-color: #f1c40f;"
-                            onclick="app.startQuranDictation('alalaq')">
-                            <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(241,196,15,0.5), transparent);"></div>
-                            <div class="new-badge" style="background:linear-gradient(135deg,#e74c3c,#c0392b);">&#x26A0;&#xFE0F; اختبار الأحد!</div>
-                            <div class="game-icon" style="background: rgba(241,196,15,0.15); font-size: 2.5rem;">&#x263D;</div>
-                            <h3 style="color: #f1c40f; font-size: 1.4rem;">إملاء سورة العلق</h3>
-                            <p style="color: rgba(241,196,15,0.75);">تعلّمي الآيات ١–٥ وتدرّبي على إملائها قبل اختبار الأحد!</p>
-                        </button>
-
-                        <!-- 3. Islamic Quiz -->
-                        <button type="button" class="game-card"
-                            style="background: linear-gradient(135deg, #8e44ad, #9b59b6); border-color: #8e44ad;"
-                            onclick="app.startIslamicQuiz()">
-                            <div class="card-glow"></div>
-                            <div class="game-icon">🕌</div>
-                            <h3 style="color: white;">رحلة ميرنا الإيمانية</h3>
-                            <p style="color: rgba(255,255,255,0.92);">تعلمي دينكِ وأخلاقكِ بحب ومرح وأسئلة تفاعلية!</p>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- =========================================================
-                     BOX 8: 🌍🗺️ أطلس العالم العربي وجواز سفر ميرنا (Geography Realm)
-                     ========================================================= -->
-                <div class="hub-realm-box realm-geography" id="hub-geography" data-realm="geography">
-                    <div class="hub-ambient-glow"></div>
-                    <div class="hub-header">
-                        <div class="hub-header-main">
-                            <div class="hub-icon-wrapper">🌍</div>
-                            <div class="hub-title-group">
-                                <div class="hub-title-row">
-                                    <h3 class="hub-title">أطلس العالم العربي وجواز سفر ميرنا</h3>
-                                    <span class="hub-badge">🗺️ دول، عواصم، وأعلام</span>
-                                </div>
-                                <p class="hub-subtitle">رحلة ميرنا الاستكشافية في ١٨ دولة عربية: العواصم، الأعلام، أشهر المعالم، وتحديات تفاعلية مع أختام الجواز!</p>
-                            </div>
-                        </div>
-                        <div class="hub-header-meta">
-                            <span class="hub-count-chip">١٨ دولة عربية ✈️</span>
-                        </div>
-                    </div>
-
-                    <div class="hub-cards-grid">
-                        <!-- 1. Arab World Explorer Gateway Card -->
-                        <button type="button" class="game-card arab-world-card new-badge-card"
-                            style="background: linear-gradient(135deg, #042f49 0%, #0369a1 50%, #065f46 100%); border: 2.5px solid #38bdf8; position: relative; overflow: hidden; box-shadow: 0 0 24px rgba(56,189,248,0.25);"
-                            onclick="app.startArabWorld()">
-                            <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(56,189,248,0.4), transparent);"></div>
-                            <div class="new-badge" style="background: linear-gradient(135deg, #facc15, #eab308); color: #0f172a; font-weight: 900;">✨ جديد: جواز السفر والأطلس 🛂</div>
-                            <div class="game-icon dual-icon" style="font-size: 2.2rem;"><span>🌍</span><span>✈️</span></div>
-                            <h3 style="color: #fef08a; font-size: 1.35rem;">أطلس وجواز سفر العالم العربي</h3>
-                            <p style="color: rgba(240,249,255,0.92); font-size: 0.95rem;">استكشفي ١٨ دولة عربية، تعرّفي على عواصمها وأعلامها وأشهر معالمها واختمي جواز سفركِ!</p>
-                        </button>
-
-                        <!-- 2. Capitals Challenge Card -->
-                        <button type="button" class="game-card"
-                            style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0c4a6e 100%); border: 2px solid #facc15;"
-                            onclick="app.startArabWorld('capitals')">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background: #0284c7; color: white;">تحدي ذكي 🏛️</div>
-                            <div class="game-icon" style="font-size: 2.3rem;">🏛️</div>
-                            <h3 style="color: #facc15;">تحدي العواصم العربية</h3>
-                            <p style="color: rgba(255,255,255,0.9);">هل تعرفين عاصمة فلسطين ومصر والأردن والمغرب؟ اختبري معلوماتكِ واحصلي على النجوم!</p>
-                        </button>
-
-                        <!-- 3. Flags Catcher Card -->
-                        <button type="button" class="game-card"
-                            style="background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #0f172a 100%); border: 2px solid #34d399;"
-                            onclick="app.startArabWorld('flags')">
-                            <div class="card-glow"></div>
-                            <div class="new-badge" style="background: #059669; color: white;">أعلام راقية 🚩</div>
-                            <div class="game-icon" style="font-size: 2.3rem;">🚩</div>
-                            <h3 style="color: #6ee7b7;">صائدة الأعلام العربية</h3>
-                            <p style="color: rgba(255,255,255,0.9);">شاهدي الأعلام بدقة عالية وتعرفي على دلالات ألوانها ورموزها الوطنية!</p>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Bottom Reset Button -->
-                <div class="home-footer-reset">
-                    <button type="button" class="danger-btn" onclick="app.resetProgress()">🔄 إعادة ضبط المستويات</button>
-                </div>
-            </section>
+                <!-- Academy OS Dynamic Home & Faculty Workspaces -->
+                <section id="view-home" class="view active">
+                    <div id="academy-workspace"></div>
+                </section>
 
             <!-- Quran Journey View (رِحْلَةُ السُّوَرِ القَصِيرَة - حفظ وتلاوة) -->
             <section id="view-quran-journey" class="view hidden">
@@ -1111,110 +341,94 @@
                 <div class="arabic-kingdom-grid">
                     <!-- 1. AI Smart Spelling Map Challenge -->
                     <button type="button" class="ak-card ak-spelling" onclick="app.startDictation()">
-                        <div class="card-glow"></div>
-                        <div class="ak-badge" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4);color:white;">ذكاء اصطناعي 🤖✨</div>
+                        <div class="ak-badge">ذكاء اصطناعي 🤖</div>
                         <div class="game-icon dual-icon"><span>🔤</span><span>🤖</span></div>
                         <h3>خريطة الإملاء الذكي</h3>
-                        <p>تدرج ذكي من السهل إلى الصعب بالتحليل الصوتي وقواعد التنوين والتاءات والهمزات!</p>
+                        <p>تدرج ذكي من السهل إلى الصعب بالتحليل الصوتي وقواعد التنوين والتاءات والهمزات.</p>
                         <div class="ak-card-action">ادخلي الخريطة الذكية ←</div>
                     </button>
 
                     <!-- 2. Grammar Sentence Map (خريطة الجمل الذكية) -->
                     <button type="button" class="ak-card ak-grammar" onclick="app.loadCategoryMap('grammar')">
-                        <div class="card-glow"></div>
                         <div class="ak-badge">مهندسة الجمل 🧩</div>
                         <div class="game-icon">🧩</div>
                         <h3>خريطة الجمل الذكية</h3>
-                        <p>تدرج ذكي: جمل 4 كلمات ثم 5 كلمات ثم 6 كلمات عبر 3 مسارات و30 مستوى احترافياً!</p>
+                        <p>تدرج ذكي: جمل ٤ كلمات ثم ٥ كلمات ثم ٦ كلمات عبر ٣ مسارات و٣٠ مستوى احترافياً.</p>
                         <div class="ak-card-action">ادخلي خريطة الجمل ←</div>
                     </button>
 
                     <!-- 3. Arabic Rules: Sun & Moon Lam -->
-                    <button type="button" class="ak-card"
-                        style="background: linear-gradient(135deg, #fffbeb 0%, #eff6ff 100%); border: 2.5px solid #f59e0b;"
-                        onclick="app.startArabicRules()">
-                        <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(245,158,11,0.35), transparent);"></div>
-                        <div class="ak-badge" style="background:linear-gradient(135deg,#f59e0b,#3b82f6);color:white;">☀️🌙 قصر الشمس والقمر</div>
-                        <div class="game-icon" style="background: rgba(245,158,11,0.12); font-size: 2.5rem;">🌴</div>
-                        <h3 style="color: #b45309;">اللام الشمسية والقمرية</h3>
-                        <p style="color: #475569;">قصر الشمس، قصر القمر، صناديق الفرز السحرية (16 كلمة) وتحدي الـ 25 سؤالاً!</p>
-                        <div class="ak-card-action" style="color:#b45309;">ادخلي القصر ←</div>
+                    <button type="button" class="ak-card" onclick="app.startArabicRules()">
+                        <div class="ak-badge">☀️🌙 قصر الشمس والقمر</div>
+                        <div class="game-icon">🌴</div>
+                        <h3>اللام الشمسية والقمرية</h3>
+                        <p>قصر الشمس، قصر القمر، صناديق الفرز السحرية (١٦ كلمة) وتحدي الـ ٢٥ سؤالاً.</p>
+                        <div class="ak-card-action">ادخلي القصر ←</div>
                     </button>
 
                     <!-- 4. Dedicated Simple Past Master -->
-                    <button type="button" class="ak-card past-verb-hero-card"
-                        style="background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #fae8ff 100%); border: 2.5px solid #8b5cf6;"
-                        onclick="app.startPastVerb()">
-                        <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(139,92,246,0.35), transparent);"></div>
-                        <div class="ak-badge" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);color:white;">👑 قسم جديد للاحتراف!</div>
-                        <div class="game-icon" style="background: rgba(139,92,246,0.15); font-size: 2.5rem;">⏳</div>
-                        <h3 style="color: #4c1d95;">مغامرة الفعل الماضي</h3>
-                        <p style="color: #475569;">احترفي الفعل الماضي: آلة الزمن، ختم تاء التأنيث (+تْ)، مسرح الضمائر وتحدي الـ 20 سؤالاً!</p>
-                        <div class="ak-card-action" style="color:#6d28d9;">طريق الاحتراف ←</div>
+                    <button type="button" class="ak-card past-verb-hero-card" onclick="app.startPastVerb()">
+                        <div class="ak-badge">👑 للاحتراف</div>
+                        <div class="game-icon">⏳</div>
+                        <h3>مغامرة الفعل الماضي</h3>
+                        <p>آلة الزمن، ختم تاء التأنيث (+تْ)، مسرح الضمائر وتحدي الـ ٢٠ سؤالاً.</p>
+                        <div class="ak-card-action">طريق الاحتراف ←</div>
                     </button>
 
-                    <!-- 5. Past versus Present: separate journey from the past conjugation lesson -->
+                    <!-- 5. Past versus Present -->
                     <button type="button" class="ak-card tt-kingdom-card" onclick="app.startArabicTenses()">
-                        <div class="card-glow"></div>
-                        <div class="ak-badge">⏳🌱 مغامرة جديدة</div>
+                        <div class="ak-badge">⏳🌱 ٦ محطات</div>
                         <div class="game-icon"><span>⏳</span><span>🌱</span></div>
                         <h3>رحلة الماضي والمضارع</h3>
-                        <p>٦ محطات تتدرج من الأمثلة المصوّرة إلى تحدي ١٢/١٢ بلا «أَمْسِ» أو «الآنَ»؛ اكتشفي صيغة الفعل بنفسكِ!</p>
+                        <p>تدرّج من الأمثلة المصوّرة إلى تحدي ١٢/١٢ بلا «أَمْسِ» أو «الآنَ» لاكتشاف صيغة الفعل.</p>
                         <div class="ak-card-action">انطلقي في رحلة الزمن ←</div>
                     </button>
 
                     <!-- 6. Sentence Reading Challenge -->
                     <button type="button" class="ak-card ak-reading-sentence" onclick="app.loadCategoryMap('reading')">
-                        <div class="card-glow"></div>
                         <div class="ak-badge">إتقان النطق 🎤</div>
                         <div class="game-icon">🎤</div>
                         <h3>تحدي قراءة الجمل</h3>
-                        <p>اقرئي الجمل بصوتكِ الجميل وسجلي نقاطكِ ونجومكِ!</p>
+                        <p>اقرئي الجمل بصوتكِ الجميل وسجّلي نقاطكِ ونجومكِ.</p>
                         <div class="ak-card-action">اقرئي الجمل ←</div>
                     </button>
 
                     <!-- 7. Word Reading Challenge -->
                     <button type="button" class="ak-card ak-reading-word" onclick="app.loadCategoryMap('readingWord')">
-                        <div class="card-glow"></div>
                         <div class="ak-badge">قراءة الكلمات ⭐</div>
                         <div class="game-icon">⭐</div>
                         <h3>تحدي قراءة الكلمات</h3>
-                        <p>اقرئي كلمة واحدة بشكل صحيح وبالتشكيل السليم!</p>
+                        <p>اقرئي كلمة واحدة بشكل صحيح وبالتشكيل السليم.</p>
                         <div class="ak-card-action">اقرئي الكلمات ←</div>
                     </button>
 
                     <!-- 8. Falling Words Challenge -->
                     <button type="button" class="ak-card ak-falling-words" onclick="app.loadCategoryMap('fallingWords')">
-                        <div class="card-glow"></div>
                         <div class="ak-badge">السرعة والتركيز 🌧️</div>
                         <div class="game-icon">🌧️</div>
                         <h3>الكلمات المتساقطة</h3>
-                        <p>التقطي الكلمة الصحيحة بحركة ذكية قبل أن تسقط!</p>
+                        <p>التقطي الكلمة الصحيحة بحركة ذكية قبل أن تسقط.</p>
                         <div class="ak-card-action">التقطي الكلمات ←</div>
                     </button>
 
                     <!-- 9. Mirna's Magic Wand (Singular & Plural) -->
                     <button type="button" class="ak-card ak-plural-factory" onclick="app.startPluralFactory()">
-                        <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(217,70,239,0.35), transparent);"></div>
-                        <div class="ak-badge" style="background:linear-gradient(135deg,#d946ef,#8b5cf6);color:white;">🪄 جديد • للصف الثالث الابتدائي</div>
-                        <div class="game-icon" style="background: rgba(217,70,239,0.12); font-size: 2.5rem;">🪄</div>
-                        <h3 style="color: #86198f;">عصا ميرنا السحرية (المفرد والجمع)</h3>
-                        <p style="color: #475569;">تمييز الواحد والكثير ☝️✨، مضاعفة الكلمات بالعصا السحرية، ومطابقة التوائم في جمل ممتعة!</p>
-                        <div class="ak-card-action" style="color:#a21caf;">ابدئي المغامرة السحرية ←</div>
+                        <div class="ak-badge">🪄 الصف الثالث</div>
+                        <div class="game-icon">🪄</div>
+                        <h3>عصا ميرنا السحرية (المفرد والجمع)</h3>
+                        <p>تمييز الواحد والكثير، مضاعفة الكلمات بالعصا السحرية، ومطابقة التوائم في جمل ممتعة.</p>
+                        <div class="ak-card-action">ابدئي المغامرة ←</div>
                     </button>
 
-                    <!-- 10. Interactive Arabic Lab (مختبر القواعد التفاعلي والسينمائي) -->
-                    <button type="button" class="ak-card ak-arabic-lab-card"
-                        style="background: linear-gradient(135deg, #0b1120 0%, #162444 60%, #0e3b64 100%); border: 2.5px solid #38bdf8; grid-column: 1 / -1;"
-                        onclick="app.startArabicLab()">
-                        <div class="card-glow" style="background: linear-gradient(90deg, transparent, rgba(56,189,248,0.45), transparent);"></div>
-                        <div class="ak-badge" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6);color:white;">⚡ سينمائي • تصوير بطيء 0.25x</div>
-                        <div class="game-icon dual-icon" style="background: rgba(56,189,248,0.15); font-size: 2.3rem;"><span>🧪</span><span>⚡</span></div>
-                        <h3 style="color: #38bdf8;">مختبر قواعد لغتي التفاعلي (همزة، مرادفات، عكوس، وأدوات النصب والجزم)</h3>
-                        <p style="color: #e0f2fe;">
-                            أقوى تجربة بصرية وتفاعلية: اختبار الواو الصاروخي، اندماج المرادفات، مرآة العكوس ثلاثية الأبعاد، ومفاعل أدوات النصب والجزم لتحويل حركة الفعل بالتصوير البطيء!
+                    <!-- 10. Interactive Arabic Lab -->
+                    <button type="button" class="ak-card ak-arabic-lab-card" onclick="app.startArabicLab()">
+                        <div class="ak-badge">⚡ تصوير بطيء وتفاعلي</div>
+                        <div class="game-icon dual-icon"><span>🧪</span><span>⚡</span></div>
+                        <h3>مختبر قواعد لغتي التفاعلي (همزة، مرادفات، عكوس، وأدوات النصب والجزم)</h3>
+                        <p>
+                            اختبار الواو الصاروخي، اندماج المرادفات، مرآة العكوس ثلاثية الأبعاد، ومفاعل أدوات النصب والجزم لتحويل حركة الفعل بالتصوير البطيء.
                         </p>
-                        <div class="ak-card-action" style="color:#7dd3fc;">ادخلي المختبر التفاعلي واختبري القواعد ←</div>
+                        <div class="ak-card-action">ادخلي المختبر التفاعلي ←</div>
                     </button>
                 </div>
             </section>
@@ -1517,6 +731,26 @@
                 <div id="song-garden-container"></div>
             </section>
         </main>
+        </div><!-- /.aos-main-col -->
+
+        <!-- Mobile & Portrait Tablet Bottom Navigation Dock -->
+        <nav class="aos-bottom-dock" aria-label="التنقّل السريع">
+            <button type="button" class="aos-dock-btn active" data-aos-nav="today">
+                <span>🏠</span><span>يومي</span>
+            </button>
+            <button type="button" class="aos-dock-btn" data-aos-nav="faculties">
+                <span>🏛️</span><span>الكلّيات</span>
+            </button>
+            <button type="button" class="aos-dock-btn" data-aos-nav="roadmap">
+                <span>🗺️</span><span>المسار</span>
+            </button>
+            <button type="button" class="aos-dock-btn" data-aos-nav="vault">
+                <span>🏆</span><span>خزنتي</span>
+            </button>
+            <button type="button" class="aos-dock-btn" data-aos-nav="planner">
+                <span>👨‍👧</span><span>خطة بابا</span>
+            </button>
+        </nav>
 
         <!-- Feedback Modal -->
         <div id="feedback-modal" class="modal hidden">
@@ -1532,6 +766,7 @@
     <!-- Scripts -->
     <script src="js/data/sentencemapdata.js?v=20261013v1"></script>
     <script src="js/data/levels.js"></script>
+    <script src="js/data/academycatalog.js?v=20261215aos1"></script>
     <script src="js/learning.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/games/spellingbee.js"></script>
@@ -1586,8 +821,9 @@
     <script src="js/games/scienceexammaster.js?v=20261115exam1"></script>
     <script src="js/data/songgardendata.js?v=20261124a"></script>
     <script src="js/games/songgarden.js?v=20261124a"></script>
+    <script src="js/academyos.js?v=20261215aos1"></script>
 
-    <script src="js/app.js?v=20261215jar2"></script>
+    <script src="js/app.js?v=20261215aos1"></script>
 </body>
 
 </html>
