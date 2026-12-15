@@ -45,7 +45,7 @@ class CDP {
     async click(selector) {
         const ok = await this.eval(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.scrollIntoView({block:'center'}); el.click(); return true; })()`);
         if (!ok) throw new Error('Missing clickable selector: ' + selector);
-        await sleep(60);
+        await sleep(55);
     }
 }
 
@@ -57,12 +57,13 @@ function check(cond, msg) {
 
 const DUTCH_FORBIDDEN = /Klokdiploma|Hele uren|Halve uren|Kwartieren|Sprongen|Analoog|Digitaal|Tijdsduur|Stationsklok|Time Timer|\bNS\b|هولند|هولَند|الهولند|Woordtrap|Woordspin/i;
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mirna-svo-chrome-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mirna-svo2-chrome-'));
 let chrome, cdp;
 
 (async () => {
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-    const url = `http://127.0.0.1:${server.address().port}/index.html`;
+    const basePort = server.address().port;
+    const url = `http://127.0.0.1:${basePort}/index.html`;
     const chromeBin = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => p && fs.existsSync(p));
     if (!chromeBin) throw new Error('Chrome binary not found');
 
@@ -88,92 +89,139 @@ let chrome, cdp;
     const shot = async (name) => {
         if (process.env.CAPTURE_SHOTS !== '1') return;
         const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' });
-        fs.writeFileSync(`/tmp/st_${name}.png`, Buffer.from(data, 'base64'));
+        fs.writeFileSync(`/tmp/st2_${name}.png`, Buffer.from(data, 'base64'));
     };
 
-    // 1. Open Story-Director Theater Hub
+    // 1. Open Story-Director Theater Hub (5-Role Legend + 5 Ladder Cards)
     await cdp.eval('localStorage.clear(); app.startSentenceTheater();');
-    await sleep(300);
+    await sleep(500);
     check(await cdp.eval('document.querySelector("#view-sentence-theater").classList.contains("active")'), 'Sentence Theater activates');
-    check(await cdp.eval('document.querySelectorAll("#view-sentence-theater .st-station-card").length === 5'), 'Hub displays all 5 creative stations');
-    check(await cdp.eval('document.querySelectorAll("#view-sentence-theater .st-legend-pill").length === 3'), 'Hub shows 3 color-coded grammar role pills');
+    check(await cdp.eval('document.querySelectorAll("#view-sentence-theater .st-legend-pill").length === 5'), 'Hub displays all 5 color-coded grammar role pills');
+    check(await cdp.eval('document.querySelectorAll("#view-sentence-theater .st-station-card").length === 5'), 'Hub displays 4 progressive levels + Formal Exam card');
     await shot('hub_laptop');
 
-    // 2. Station 1: Live Discovery Theater (tap Verb/Subject/Object & advance scene)
-    await cdp.click('[data-st-action="go-mode"][data-st-val="stage"]');
-    await cdp.click('[data-st-action="stage-focus"][data-st-val="subj"]');
-    check(await cdp.eval('document.querySelector(".st-director-card.subj").textContent.includes("مَنْ")'), 'Focusing Subject shows the magic Who question');
-    await cdp.click('[data-st-action="stage-next"]');
-    check(await cdp.eval('document.querySelector(".st-marquee-sentence").textContent.includes("الفَلّاحُ")'), 'Scene 2 loads الفَلّاحُ scene cleanly');
-    await shot('stage_laptop');
+    // 2. Level 1: Verb + Subject Foundation (Scenes + Pick + 2-Word Build with gender check)
+    await cdp.click('[data-st-action="go-mode"][data-st-val="level1"]');
+    await cdp.click('[data-st-action="l1-focus"][data-st-val="subj"]');
+    check(await cdp.eval('document.querySelector(".st-director-card.subj").textContent.includes("القِطُّ")'), 'Level 1 Scene 1 highlights Subject القِطُّ');
+    await cdp.click('[data-st-action="l1-scene-next"]');
+    check(await cdp.eval('document.querySelector(".st-marquee-sentence").textContent.includes("الطِّفْلَةُ")'), 'Level 1 Scene 2 loads ضَحِكَتِ الطِّفْلَةُ');
+    await shot('level1_laptop');
 
-    // 3. Station 2: Stage Spotlights (Level A pick + Level B full 3-role stamping)
-    await cdp.click('[data-st-action="go-mode"][data-st-val="hub"]');
-    await cdp.click('[data-st-action="go-mode"][data-st-val="spotlight"]');
-    // Case 1 targets verb (idx 0)
-    await cdp.click('[data-st-action="sp-word"][data-st-idx="0"]');
-    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Spotlight Level A accepts exact verb tap');
-    // Jump ahead through pick cases to test Level B stamping (case index 7: فتحت ميرنا الكتاب الجديد)
-    for (let i = 0; i < 6; i++) {
-        await cdp.click('[data-st-action="sp-next"]');
-        const targetIdx = i === 0 ? 1 : i === 1 ? 2 : i === 2 ? 1 : i === 3 ? 2 : i === 4 ? 0 : -1;
-        if (targetIdx >= 0) await cdp.click(`[data-st-action="sp-word"][data-st-idx="${targetIdx}"]`);
+    await cdp.click('[data-st-action="l1-tab"][data-st-val="practice"]');
+    await cdp.click('[data-st-action="l1-pick"][data-st-idx="0"]'); // أشرقتِ
+    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Level 1 Pick Q1 accepts verb أَشْرَقَتِ');
+    // Advance to build2 (l1c5: جَلَسَتْ ميرنا)
+    for (let i = 0; i < 4; i++) {
+        await cdp.click('[data-st-action="l1-next"]');
+        const pickIdx = i === 0 ? 1 : i === 1 ? 1 : i === 2 ? 0 : -1;
+        if (pickIdx >= 0) await cdp.click(`[data-st-action="l1-pick"][data-st-idx="${pickIdx}"]`);
     }
-    // Now on Case 7 (sp7: زَرَعَ الطِّفْلُ الشَّجَرَةَ) — stamp all 3 roles!
-    await cdp.click('[data-st-action="sp-word"][data-st-idx="0"]'); // verb
-    await cdp.click('[data-st-action="sp-word"][data-st-idx="1"]'); // subj
-    await cdp.click('[data-st-action="sp-word"][data-st-idx="2"]'); // obj
-    check(await cdp.eval('document.querySelector(".st-banner.ok").textContent.includes("الأَرْكانَ الثَّلاثَةَ")'), 'Level B completes full 3-role sentence stamping');
-    await shot('spotlight_laptop');
+    // Intentionally trigger gender mismatch (جَلَسَ + ميرنا)
+    await cdp.click('[data-st-action="l1-bank"][data-st-idx="1"]'); // جَلَسَ
+    await cdp.click('[data-st-action="l1-bank"][data-st-idx="2"]'); // ميرنا
+    await cdp.click('[data-st-action="l1-check"]');
+    check(await cdp.eval('document.querySelector(".st-banner.warn").textContent.includes("تاءِ التَّأْنيثِ")'), 'Level 1 Builder catches masculine verb with feminine Mirna');
+    await cdp.click('[data-st-action="l1-slot"][data-st-val="verb"]');
+    await cdp.click('[data-st-action="l1-bank"][data-st-idx="0"]'); // جَلَسَتْ
+    await cdp.click('[data-st-action="l1-check"]');
+    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Level 1 Builder accepts exact جَلَسَتْ ميرنا');
 
-    // 4. Station 3: Scene Director Builder (catch gender mismatch, then build exact sentence + Free Story-Maker!)
+    // 3. Level 2: Object (Discovery + Spotlight + 3-Part Builder)
     await cdp.click('[data-st-action="go-mode"][data-st-val="hub"]');
-    await cdp.click('[data-st-action="go-mode"][data-st-val="builder"]');
-    // Mission 1: سَقَتْ ميرنا الوَرْدَةَ — first intentionally pair masculine سَقى with ميرنا!
-    await cdp.click('[data-st-action="b-pick"][data-st-idx="1"]'); // سَقى
+    await cdp.click('[data-st-action="go-mode"][data-st-val="level2"]');
+    await cdp.click('[data-st-action="stage-focus"][data-st-val="obj"]');
+    check(await cdp.eval('document.querySelector(".st-director-card.obj").textContent.includes("اللَّوْحَةَ")'), 'Level 2 Scene 1 highlights Object اللَّوْحَةَ');
+    await cdp.click('[data-st-action="l2-tab"][data-st-val="spotlight"]');
+    await cdp.click('[data-st-action="sp-word"][data-st-idx="0"]');
+    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Level 2 Spotlight accepts verb');
+    await cdp.click('[data-st-action="l2-tab"][data-st-val="builder"]');
+    await cdp.click('[data-st-action="b-pick"][data-st-idx="0"]'); // سَقَتْ
     await cdp.click('[data-st-action="b-pick"][data-st-idx="2"]'); // ميرنا
     await cdp.click('[data-st-action="b-pick"][data-st-idx="3"]'); // الوَرْدَةَ
     await cdp.click('[data-st-action="b-check"]');
-    check(await cdp.eval('document.querySelector(".st-banner.warn").textContent.includes("تاءِ التَّأْنيثِ")'), 'Builder coach catches masculine verb with feminine hero Mirna');
-    // Fix verb slot -> سَقَتْ
-    await cdp.click('[data-st-action="b-slot"][data-st-val="verb"]');
-    await cdp.click('[data-st-action="b-pick"][data-st-idx="0"]');
-    await cdp.click('[data-st-action="b-check"]');
-    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Builder accepts exact vocalized verbal sentence');
-    await shot('builder_laptop');
+    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Level 2 Builder accepts exact 3-part sentence');
 
-    // Switch to Free Story-Maker -> compose & save to Mirna's Storybook!
-    await cdp.click('[data-st-action="builder-tab"][data-st-val="free"]');
-    await cdp.click('[data-st-action="free-pick"][data-st-kind="subj"][data-st-val="boy"]');
-    check(await cdp.eval('document.querySelector(".st-marquee-sentence").textContent.includes("رَسَمَ")'), 'Free creator auto-conjugates verb to masculine رَسَمَ for الوَلَدُ');
-    await cdp.click('[data-st-action="free-pick"][data-st-kind="subj"][data-st-val="mirna"]');
-    await cdp.click('[data-st-action="free-pick"][data-st-kind="obj"][data-st-val="butterfly"]');
-    await cdp.click('[data-st-action="free-save"]');
-    check(await cdp.eval('JSON.parse(localStorage.getItem("mirna_sentence_theater_v1")).authoredStories.length === 1'), 'Free Story-Maker saves authored sentence into localStorage storybook');
-    await shot('free_creator_laptop');
-
-    // 5. Station 4: Harakat Crowns & Silly Comedy Fixer
+    // 4. Level 3: Prepositions Magnet Map (all 8) + Jar/Majroor Drills
     await cdp.click('[data-st-action="go-mode"][data-st-val="hub"]');
-    await cdp.click('[data-st-action="go-mode"][data-st-val="harakat"]');
-    await cdp.click('[data-st-action="h-pick"][data-st-val="damma"]');
-    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Harakat accepts Damma on Subject الفلاحُ');
-    await cdp.click('[data-st-action="h-next"]'); // h2: القصةَ (fatha)
-    await cdp.click('[data-st-action="h-pick"][data-st-val="fatha"]');
-    await cdp.click('[data-st-action="h-next"]'); // h3: silly comedy شرب الحليب القط!
-    await shot('harakat_comedy_laptop');
-    await cdp.click('[data-st-action="h-pick"][data-st-ok="1"]');
-    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Comedy Fixer accepts corrected القطُّ الحليبَ');
+    await cdp.click('[data-st-action="go-mode"][data-st-val="level3"]');
+    check(await cdp.eval('document.querySelectorAll(".st-prep-card").length === 8'), 'Level 3 Map displays all 8 Arabic prepositions');
+    await cdp.click('[data-st-action="l3-prep"][data-st-val="bi"]');
+    check(await cdp.eval('document.querySelector(".st-theater-box").textContent.includes("بِالقَلَمِ")'), 'Tapping attached prep بِـ displays بِالقَلَمِ example');
+    await shot('level3_map_laptop');
 
-    // 6. Station 5: Grand Premiere Pro Exam (complete all 10 -> printable golden certificate!)
-    await cdp.click('[data-st-action="go-mode"][data-st-val="hub"]');
-    await cdp.click('[data-st-action="go-mode"][data-st-val="finale"]');
-    for (let i = 0; i < 10; i++) {
-        await cdp.click('[data-st-action="f-pick"][data-st-ok="1"]');
-        await cdp.click('[data-st-action="f-next"]');
+    await cdp.click('[data-st-action="l3-tab"][data-st-val="drills"]');
+    await cdp.click('[data-st-action="l3-choose"][data-st-ok="1"]');
+    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Level 3 Choose-Prep Q1 accepts عَلى');
+    // Advance through p2..p5 to p6 (tag-jar: جَلَسَتْ ميرنا عَلى الكُرْسِيِّ)
+    for (let i = 0; i < 5; i++) {
+        await cdp.click('[data-st-action="l3-next"]');
+        if (i < 4) await cdp.click('[data-st-action="l3-choose"][data-st-ok="1"]');
     }
-    check(await cdp.eval('document.querySelector(".st-cert") !== null && document.querySelector(".st-cert").textContent.includes("١٠ مِنْ ١٠")'), 'Grand Finale renders 10/10 printable certificate');
-    check(await cdp.eval('JSON.parse(localStorage.getItem("mirna_sentence_theater_v1")).bestFinale === 10'), 'Best finale score persists in localStorage');
-    await shot('certificate_laptop');
+    await cdp.click('[data-st-action="l3-word"][data-st-idx="2"]'); // prep: عَلى
+    await cdp.click('[data-st-action="l3-word"][data-st-idx="3"]'); // mjr: الكُرْسِيِّ
+    check(await cdp.eval('document.querySelector(".st-banner.ok").textContent.includes("الاِسْمَ المَجْرورَ")'), 'Level 3 Tag-Jar completes prep + mjr stamping');
+    await shot('level3_drill_laptop');
+
+    // 5. Level 4: Full 5-Part Sentence Stamping + 3-Way Harakat (Damma/Fatha/Kasra) + 5-Part Free Story-Maker
+    await cdp.click('[data-st-action="go-mode"][data-st-val="hub"]');
+    await cdp.click('[data-st-action="go-mode"][data-st-val="level4"]');
+    for (let idx = 0; idx < 5; idx++) {
+        await cdp.click(`[data-st-action="l4-word"][data-st-idx="${idx}"]`);
+    }
+    check(await cdp.eval('document.querySelector(".st-banner.ok").textContent.includes("الأَرْكانَ الخَمْسَةَ")'), 'Level 4 completes full 5-part sentence stamping');
+    await shot('level4_5part_laptop');
+
+    await cdp.click('[data-st-action="l4-tab"][data-st-val="harakat"]');
+    await cdp.click('[data-st-action="h-pick"][data-st-val="damma"]');
+    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Level 4 Harakat accepts Damma on الفَلّاحُ');
+    await cdp.click('[data-st-action="h-next"]');
+    await cdp.click('[data-st-action="h-pick"][data-st-val="fatha"]');
+    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Level 4 Harakat accepts Fatha on القِصَّةَ');
+    await cdp.click('[data-st-action="h-next"]'); // h3: إِلى المَدْرَسَةِ -> Kasra!
+    await shot('level4_harakat_laptop');
+    await cdp.click('[data-st-action="h-pick"][data-st-val="kasra"]');
+    check(await cdp.eval('document.querySelector(".st-banner.ok") !== null'), 'Level 4 Harakat accepts Kasra on المَدْرَسَةِ');
+
+    await cdp.click('[data-st-action="l4-tab"][data-st-val="free"]');
+    await cdp.click('[data-st-action="free-pick"][data-st-kind="subj"][data-st-val="girl"]');
+    await cdp.click('[data-st-action="free-pick"][data-st-kind="jar"][data-st-val="garden"]');
+    check(await cdp.eval('document.querySelectorAll(".st-marquee-sentence .st-word-tile").length === 5'), 'Free Story-Maker renders all 5 parts when Jar phrase selected');
+    check(await cdp.eval('document.querySelector(".st-marquee-sentence").textContent.includes("رَسَمَتِ")'), 'Free Story-Maker accurately conjugates رَسَمَتِ for الطِّفْلَةُ');
+    await cdp.click('[data-st-action="free-save"]');
+    check(await cdp.eval('JSON.parse(localStorage.getItem("mirna_sentence_theater_v2")).authoredStories.length === 1'), 'Free 5-part story persists in localStorage v2');
+
+    // 6. Formal Comprehensive Exam (20 Questions) — test Diagnostic Report Card (17/20) + Perfect Certificate (20/20)!
+    await cdp.click('[data-st-action="go-mode"][data-st-val="hub"]');
+    await cdp.click('[data-st-action="go-mode"][data-st-val="exam"]');
+    await cdp.eval('(() => { const m = document.getElementById("feedback-modal"); if (m) m.classList.add("hidden"); window.scrollTo(0, 0); })()');
+    await sleep(80);
+    await shot('exam_question_laptop');
+    for (let i = 0; i < 20; i++) {
+        // Intentionally miss 3 questions in Domain 3 (indices 8, 9, 10) to test Diagnostic Weak-Domain Report Card
+        const sel = (i === 8 || i === 9 || i === 10) ? '[data-st-action="exam-pick"][data-st-ok="0"]' : '[data-st-action="exam-pick"][data-st-ok="1"]';
+        await cdp.click(sel);
+        await cdp.click('[data-st-action="exam-next"]');
+    }
+    check(await cdp.eval('document.querySelectorAll(".st-skill-card").length === 5'), 'Exam report displays all 5 graded skill domains');
+    check(await cdp.eval('document.querySelectorAll(".st-skill-card.weak").length === 1'), 'Diagnostic card flags weak domain 3 (Prepositions)');
+    check(await cdp.eval('document.querySelectorAll(".st-mistake-item").length === 3'), 'Mistake review lists the exact 3 missed questions with explanations');
+    await cdp.eval('(() => { const m = document.getElementById("feedback-modal"); if (m) m.classList.add("hidden"); window.scrollTo(0, 0); })()');
+    await sleep(80);
+    await shot('exam_report_partial_laptop');
+
+    // Now retake exam for full 20/20 perfection!
+    await cdp.click('[data-st-action="exam-restart"]');
+    for (let i = 0; i < 20; i++) {
+        await cdp.click('[data-st-action="exam-pick"][data-st-ok="1"]');
+        await cdp.click('[data-st-action="exam-next"]');
+    }
+    check(await cdp.eval('document.querySelector(".st-cert").textContent.includes("٢٠ مِنْ ٢٠")'), 'Formal Exam certificate renders 20/20 mastery');
+    check(await cdp.eval('document.querySelectorAll(".st-skill-card.ok").length === 5'), 'All 5 skill domains marked mastered on 20/20');
+    check(await cdp.eval('JSON.parse(localStorage.getItem("mirna_sentence_theater_v2")).bestExam === 20'), 'Best exam score (20) persists in localStorage v2');
+    await cdp.eval('(() => { const m = document.getElementById("feedback-modal"); if (m) m.classList.add("hidden"); window.scrollTo(0, 0); })()');
+    await sleep(80);
+    await shot('exam_cert_laptop');
 
     // Dismiss any global level-up modal
     await cdp.eval('(() => { const m = document.getElementById("feedback-modal"); if (m) m.classList.add("hidden"); })()');
@@ -191,7 +239,7 @@ let chrome, cdp;
     ];
     for (const [w, h, mobile] of viewports) {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
-        for (const m of ['hub', 'stage', 'spotlight', 'builder', 'harakat', 'finale']) {
+        for (const m of ['hub', 'level1', 'level2', 'level3', 'level4', 'exam']) {
             const back = await cdp.eval('document.querySelector(\'[data-st-action="go-mode"][data-st-val="hub"]\') !== null');
             if (back) await cdp.click('[data-st-action="go-mode"][data-st-val="hub"]');
             if (m !== 'hub') await cdp.click(`[data-st-action="go-mode"][data-st-val="${m}"]`);
@@ -201,18 +249,34 @@ let chrome, cdp;
             const txt = await cdp.eval('document.getElementById("view-sentence-theater").innerText');
             check(!DUTCH_FORBIDDEN.test(txt), `Zero Dutch words at ${w}x${h} on mode=${m}`);
 
-            if (w === 390 && m === 'hub') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('hub_phone'); }
-            if (w === 390 && m === 'builder') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('builder_phone'); }
-            if (w === 768 && m === 'stage') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(60); await shot('stage_tablet'); }
+            if (w === 390 && m === 'hub') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(50); await shot('hub_phone'); }
+            if (w === 390 && m === 'level3') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(50); await shot('level3_phone'); }
+            if (w === 768 && m === 'level4') { await cdp.eval('window.scrollTo(0, 0);'); await sleep(50); await shot('level4_tablet'); }
         }
     }
 
-    // 8. Clean exit back to Wonder Library Home
+    // Also verify 320px certificate/report card overflow check!
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 740, deviceScaleFactor: 1, mobile: true });
+    for (let i = 0; i < 20; i++) {
+        await cdp.click('[data-st-action="exam-pick"][data-st-ok="1"]');
+        await cdp.click('[data-st-action="exam-next"]');
+    }
+    const certOverflow = await cdp.eval('document.documentElement.scrollWidth - window.innerWidth');
+    check(certOverflow <= 2, `Zero horizontal overflow on 320px Exam Certificate & Report Card (overflow=${certOverflow}px)`);
+
+    // 8. Verify ?game=jar deep-link opens directly into Level 3, then clean exit to Home
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${basePort}/index.html?game=jar` });
+    for (let i = 0; i < 40; i++) {
+        if (await cdp.eval('document.querySelectorAll("#view-sentence-theater .st-prep-card").length === 8')) break;
+        await sleep(100);
+    }
+    check(await cdp.eval('document.querySelectorAll("#view-sentence-theater .st-prep-card").length === 8'), '?game=jar deep-link opens Level 3 Prepositions Map directly');
     await cdp.click('[data-st-action="go-mode"][data-st-val="hub"]');
     await cdp.click('[data-st-action="exit-app"]');
     check(await cdp.eval('document.querySelector("#view-home").classList.contains("active")'), 'Exit returns cleanly to Wonder Library home');
     check(cdp.errors.length === 0, 'Zero browser exceptions: ' + cdp.errors.join('\n'));
-    console.log(`Story-Director Sentence Theater browser checks passed (${assertions} assertions across 8 viewports).`);
+    console.log(`Sentence Theater 5-Level Ladder & Formal Exam browser checks passed (${assertions} assertions across 8 viewports).`);
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => {
     if (cdp) cdp.ws.close();
     if (chrome && chrome.exitCode === null) {

@@ -94,7 +94,7 @@ const app = {
         { key: 'geometryLab',    label: 'مملكة الهندسة والأشكال',   icon: '📐✨', action: () => app.startGeometryLab() },
         { key: 'geometryAtelier',label: 'مغامرة النور والورق (الهندسة بالصوت)', icon: '🔦🦋', action: () => app.startGeometryAtelier() },
         { key: 'wordDetective',  label: 'وكالة ميرنا لفك الشيفرات وكنز الكلمات', icon: '🕵️‍♀️💎', action: () => app.startWordDetective() },
-        { key: 'sentenceTheater',label: 'مسرح المخرجة ميرنا (الفعل والفاعل والمفعول به)', icon: '🎭👑', action: () => app.startSentenceTheater() },
+        { key: 'sentenceTheater',label: 'مسرح المخرجة ميرنا (الجملة الفعلية وحروف الجر)', icon: '🎭👑', action: () => app.startSentenceTheater() },
         { key: 'scienceExam',    label: 'مختبر العلوم والمغناطيس', icon: '🔬🧲', action: () => app.startScienceExam() },
         { key: 'songGarden',     label: 'حديقة أنشودة الفيحاء', icon: '🌼🎤', action: () => app.startSongGarden() },
     ],
@@ -173,8 +173,9 @@ const app = {
             app.startGeometryAtelier(urlParams.get('station') || urlParams.get('tab'));
         } else if (gameParam === 'wordDetective' || gameParam === 'word-detective' || gameParam === 'detective' || gameParam === 'codes') {
             app.startWordDetective(urlParams.get('mode') || urlParams.get('tab'));
-        } else if (gameParam === 'sentenceTheater' || gameParam === 'sentence-theater' || gameParam === 'svo' || gameParam === 'theater') {
-            app.startSentenceTheater(urlParams.get('mode') || urlParams.get('tab'));
+        } else if (gameParam === 'sentenceTheater' || gameParam === 'sentence-theater' || gameParam === 'svo' || gameParam === 'theater' || gameParam === 'jar' || gameParam === 'prepositions') {
+            const defaultMode = (gameParam === 'jar' || gameParam === 'prepositions') ? 'level3' : null;
+            app.startSentenceTheater(urlParams.get('mode') || urlParams.get('tab') || defaultMode);
         } else if (gameParam === 'clock' || gameParam === 'time') {
             app.startClockGame(urlParams.get('mode') || urlParams.get('tab'));
         } else if (gameParam === 'multiplication' || gameParam === 'tables' || gameParam === 'math') {
