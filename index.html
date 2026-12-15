@@ -66,6 +66,7 @@
     <link rel="stylesheet" href="css/homelibrary.css?v=20261209library1">
     <link rel="stylesheet" href="css/worddetective.css?v=20261210detective1">
     <link rel="stylesheet" href="css/multiplicationstudio.css?v=20261214calm2">
+    <link rel="stylesheet" href="css/sentencetheater.css?v=20261215svo1">
 </head>
 
 <body>
@@ -370,6 +371,13 @@
 
                     <!-- Arabic Activities Grid -->
                     <div class="hub-cards-grid">
+                        <button type="button" class="game-card new-badge-card book-card-featured"
+                            onclick="app.startSentenceTheater()">
+                            <div class="new-badge">🎭 جديد • ٥ محطات إبداعية</div>
+                            <div class="game-icon dual-icon"><span>🎭</span><span>👑</span></div>
+                            <h3>مسرح المخرجة ميرنا (الفعل والفاعل والمفعول به)</h3>
+                            <p>اكتشفي أبطال الجملة الفعلية على المسرح، ميّزي الفعل والفاعل والمفعول به بالأضواء والأختام، ألّفي قصصكِ بحركات الضمّة والفتحة، ونالي شهادة الاحتراف!</p>
+                        </button>
                         <button type="button" class="game-card new-badge-card book-card-featured"
                             onclick="app.startWordDetective()">
                             <div class="new-badge">🕵️‍♀️ جديد • باللعب الذكي</div>
@@ -1496,6 +1504,11 @@
                 <div id="word-detective-container"></div>
             </section>
 
+            <!-- Mirna's Story-Director Theater (مسرح المخرجة ميرنا: الفعل والفاعل والمفعول به) -->
+            <section id="view-sentence-theater" class="view hidden">
+                <div id="sentence-theater-container"></div>
+            </section>
+
             <!-- Mirna's Science Exam Master View (مختبر العلوم ومراجعة امتحان الغد) -->
             <section id="view-science-exam" class="view hidden">
                 <div id="science-exam-container"></div>
@@ -1569,11 +1582,12 @@
     <script src="js/games/geometrylab.js?v=20261112journey1"></script>
     <script src="js/games/geometryatelier.js?v=20261203atelier2"></script>
     <script src="js/games/worddetective.js?v=20261214mult1"></script>
+    <script src="js/games/sentencetheater.js?v=20261215svo1"></script>
     <script src="js/games/scienceexammaster.js?v=20261115exam1"></script>
     <script src="js/data/songgardendata.js?v=20261124a"></script>
     <script src="js/games/songgarden.js?v=20261124a"></script>
 
-    <script src="js/app.js?v=20261214elite1"></script>
+    <script src="js/app.js?v=20261215svo1"></script>
 </body>
 
 </html>
