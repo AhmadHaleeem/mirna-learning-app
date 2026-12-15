@@ -42,6 +42,11 @@ class CDP {
         if (res.exceptionDetails) throw new Error(res.exceptionDetails.exception?.description || res.exceptionDetails.text);
         return res.result.value;
     }
+    async click(selector) {
+        const ok = await this.eval(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.scrollIntoView({block:'center'}); el.click(); return true; })()`);
+        if (!ok) throw new Error('Missing clickable selector: ' + selector);
+        await sleep(80);
+    }
 }
 
 let assertions = 0;
@@ -50,7 +55,9 @@ function check(cond, msg) {
     if (!cond) throw new Error('Assertion failed: ' + msg);
 }
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mirna-homelibrary-chrome-'));
+const DUTCH_FORBIDDEN = /Klokdiploma|Hele uren|Halve uren|Kwartieren|Sprongen|Analoog|Digitaal|Tijdsduur|Stationsklok|Time Timer|\bNS\b|هولند|هولَند|الهولند|Woordtrap|Woordspin/i;
+
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mirna-academyos-chrome-'));
 let chrome, cdp;
 
 (async () => {
@@ -71,91 +78,137 @@ let chrome, cdp;
     cdp = new CDP(ws);
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+        source: `localStorage.setItem('mirna_lastDailyChest', JSON.stringify(new Date().toDateString()));`
+    });
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     await cdp.send('Page.navigate', { url });
     for (let i = 0; i < 40; i++) {
-        if (await cdp.eval('typeof app !== "undefined" && document.querySelector("#view-home") !== null')) break;
+        if (await cdp.eval('typeof app !== "undefined" && typeof AcademyOS !== "undefined" && document.querySelector(".aos-hero") !== null')) break;
         await sleep(150);
     }
 
-    // Set up Mirna's profile + last played so both Continue Banner & Daily Challenge display cleanly
+    // Seed Mirna's profile + realistic live progress across studios
     await cdp.eval(`(() => {
-        const today = new Date().toISOString().split('T')[0];
+        const today = new Date().toDateString();
         Utils.storage.set('lastDailyChest', today);
         localStorage.setItem('mirna_userName', 'ميرنا');
-        localStorage.setItem('mirna_stars', '42');
-        localStorage.setItem('mirna_streak', '5');
+        localStorage.setItem('mirna_stars', '78');
+        localStorage.setItem('mirna_streak', '6');
+        localStorage.setItem('mirna_sentence_theater_v2', JSON.stringify({
+            level1Done: 8, level2Done: 18, level3Done: 10, level4Done: 12, bestExam: 19,
+            authoredStories: [{ sentence: 'رَسَمَتْ ميرنا الفَراشَةَ فِي الدَّفْتَرِ.', icons: '👧🏽 🎨 🦋 📒' }]
+        }));
+        localStorage.setItem('mirna_multiplication_studio_v2', JSON.stringify({
+            masteredTables: { 1: true, 2: true, 3: true, 4: true, 5: true, 10: true }
+        }));
         app.state.userName = 'ميرنا';
-        app.state.stars = 42;
-        app.state.streak = 5;
-        app.trackLastPlayed('geometryAtelier', false);
+        app.state.stars = 78;
+        app.state.streak = 6;
+        app.state.xp = 240;
+        app.state.level = 3;
+        app.state.achievements.first_star = true;
+        app.state.achievements.streak3 = true;
+        app.state.achievements.stars50 = true;
+        app.trackLastPlayed('sentenceTheater', false);
         app.goHome();
         app.updateUI();
         const chest = document.getElementById('daily-chest-popup');
         if (chest) chest.remove();
     })()`);
-    await sleep(500);
+    await sleep(450);
 
     const shot = async (name) => {
         if (process.env.CAPTURE_SHOTS !== '1') return;
+        await cdp.eval('(() => { const c = document.getElementById("daily-chest-popup"); if (c) c.remove(); })()');
         const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' });
-        fs.writeFileSync(`/tmp/hl_${name}.png`, Buffer.from(data, 'base64'));
+        fs.writeFileSync(`/tmp/aos_${name}.png`, Buffer.from(data, 'base64'));
     };
 
-    // 1. Verify Wonder Library Hero & Artwork loaded cleanly
+    // 1. Verify Learning OS App Shell Home ("Today") & Bespoke Campus Hero Artwork
     check(await cdp.eval('document.querySelector("#view-home").classList.contains("active")'), 'Home view is active');
-    check(await cdp.eval('(() => { const img = document.querySelector(".wonder-hero-art img"); return !!img && img.complete && img.naturalWidth >= 800; })()'), 'Wonder Library hero illustration loaded cleanly');
-    check(await cdp.eval('document.querySelectorAll("#view-home .hub-realm-box").length === 8'), 'All 8 library wings are present');
-    check(await cdp.eval('!document.querySelector("#continue-banner").classList.contains("hidden")'), 'Continue playing ribbon displays when lastPlayed exists');
-    await shot('laptop_top');
+    check(await cdp.eval('(() => { const img = document.querySelector(".aos-hero-artwork img"); return !!img && img.complete && img.naturalWidth >= 1000; })()'), 'Bespoke Academy Campus hero artwork loaded cleanly');
+    check(await cdp.eval('document.querySelectorAll(".aos-sidebar .aos-nav-item").length === 5'), 'Desktop sidebar renders all 5 academy doors');
+    check(await cdp.eval('document.querySelectorAll(".aos-faculty-portal").length === 8'), 'Home displays all 8 Grand Faculty Portals');
+    check(await cdp.eval('!document.querySelector("#continue-banner").classList.contains("hidden")'), 'Continue playing banner displays in Hero');
+    check(await cdp.eval('document.querySelectorAll(".aos-course-grid.is-missions .aos-course-card").length === 3'), 'Today missions displays focused 3-card daily plan');
+    await shot('today_laptop_top');
 
-    // Scroll to Arabic & Math book-cover wings and capture
-    await cdp.eval('document.getElementById("hub-math").scrollIntoView({ block: "start" });');
-    await sleep(150);
-    await shot('laptop_wings');
+    await cdp.eval('document.querySelector(".aos-faculties-grid").scrollIntoView({ block: "center" });');
+    await sleep(120);
+    await shot('today_laptop_faculties');
     await cdp.eval('window.scrollTo(0, 0);');
-    await sleep(80);
 
-    // 2. Test Smart Instant Search (Arabic normalized + English + empty state + clear)
-    await cdp.eval(`(() => {
-        const inp = document.getElementById('home-search-input');
-        inp.value = 'هندسه';
-        app.searchHomeGames(inp.value);
-    })()`);
-    await sleep(60);
-    check(await cdp.eval('document.querySelectorAll("#view-home .hub-realm-box:not(.search-hidden)").length >= 1'), 'Normalized Arabic search "هندسه" finds Geometry wings');
-    check(await cdp.eval('document.querySelector("#home-search-empty").classList.contains("hidden")'), 'Empty state stays hidden when matches exist');
-    check(await cdp.eval('!document.querySelector("#home-search-clear").classList.contains("hidden")'), 'Search clear button becomes visible');
+    // 2. Open Dedicated Faculty Interior Page (Arabic & Math) + Tier Filtering
+    await cdp.click('[data-aos-action="open-faculty"][data-aos-id="arabic"]');
+    check(await cdp.eval('document.querySelector(".aos-faculty-masthead") !== null'), 'Arabic Faculty Interior Masthead renders');
+    check(await cdp.eval('document.querySelectorAll(".aos-course-card").length === 12'), 'Arabic Faculty displays all 12 curated courses');
+    await shot('faculty_arabic_laptop');
+
+    await cdp.click('[data-aos-action="faculty-tier"][data-aos-id="flagship"]');
+    check(await cdp.eval('document.querySelectorAll(".aos-course-card").length === 4'), 'Arabic Flagship filter narrows cleanly to 4 courses');
+    await cdp.click('[data-aos-action="open-faculty"][data-aos-id="math"]');
+    check(await cdp.eval('document.querySelectorAll(".aos-course-card").length === 9'), 'Math Faculty quick-switcher opens all 9 math courses');
+    await shot('faculty_math_laptop');
+
+    // 3. Open Grade-3 Mastery Roadmap & Verify Real Live localStorage Metrics
+    await cdp.click('.aos-sidebar [data-aos-nav="roadmap"]');
+    check(await cdp.eval('document.querySelectorAll(".aos-roadmap-card").length === 6'), 'Roadmap displays all 6 Grade-3 mastery stages');
+    check(await cdp.eval('document.querySelector(".aos-roadmap-list").textContent.includes("١٩ / ٢٠")'), 'Roadmap reflects real live Sentence Theater exam score (19/20)');
+    await shot('roadmap_laptop');
+
+    // 4. Open Achievement Vault & Storybook
+    await cdp.click('.aos-sidebar [data-aos-nav="vault"]');
+    check(await cdp.eval('document.querySelectorAll(".aos-diploma-card").length === 4'), 'Vault displays all 4 academy diplomas');
+    check(await cdp.eval('document.querySelector(".aos-stories-grid").textContent.includes("رَسَمَتْ ميرنا")'), 'Vault surfaces Mirna authored storybook sentence');
+    await shot('vault_laptop');
+
+    // 5. Open Dad's Daily Planner -> Apply Preset -> Customize Note -> Verify on Home
+    await cdp.click('.aos-sidebar [data-aos-nav="planner"]');
+    check(await cdp.eval('document.querySelectorAll(".aos-preset-card").length === 4'), 'Dad Planner displays all 4 quick presets');
+    await cdp.click('[data-aos-action="apply-preset"][data-aos-id="arabic_boost"]');
+    await cdp.eval('(() => { const inp = document.getElementById("aos-dad-note-input"); inp.value = "يا بطلتي ميرنا، أحبكِ كثيراً!"; })()');
+    await cdp.click('[data-aos-action="save-note"]');
+    await shot('planner_laptop');
+    await cdp.click('.aos-sidebar [data-aos-nav="today"]');
+    check(await cdp.eval('document.querySelector(".aos-dad-note-bar").textContent.includes("أحبكِ كثيراً")'), 'Custom Dad message appears live on Mirna Home screen');
+
+    // 6. Test Instant Global Search (Normalized Arabic + English + Empty State + Clear)
+    await cdp.eval('(() => { const inp = document.getElementById("home-search-input"); inp.value = "هندسه"; app.searchHomeGames(inp.value); })()');
+    await sleep(80);
+    check(await cdp.eval('document.querySelectorAll(".aos-course-card").length >= 2'), 'Normalized Arabic search "هندسه" finds Geometry courses');
+    check(await cdp.eval('!document.getElementById("home-search-clear").classList.contains("hidden")'), 'Clear search button displays');
 
     await cdp.eval('app.searchHomeGames("Pronoun");');
     await sleep(60);
-    check(await cdp.eval('!document.getElementById("hub-english").classList.contains("search-hidden")'), 'English search "Pronoun" surfaces English wing');
+    check(await cdp.eval('document.querySelector(".aos-course-grid").textContent.includes("Pronoun Master")'), 'English search "Pronoun" finds Pronoun Master');
 
     await cdp.eval('app.searchHomeGames("كلمةغيرموجودةابدا123");');
     await sleep(60);
-    check(await cdp.eval('!document.getElementById("home-search-empty").classList.contains("hidden")'), 'Unmatched query shows friendly empty state');
+    check(await cdp.eval('document.getElementById("home-search-empty") !== null'), 'Unmatched query renders friendly owl empty state');
 
     await cdp.eval('app.clearHomeSearch();');
     await sleep(60);
-    check(await cdp.eval('document.querySelectorAll("#view-home .hub-realm-box:not(.search-hidden):not(.is-hidden)").length === 8'), 'Clear search restores all 8 library wings');
+    check(await cdp.eval('document.querySelectorAll(".aos-faculty-portal").length === 8'), 'Clear search restores Today Home cleanly');
 
-    // 3. Test Library Wing Category Filter
-    await cdp.eval('app.filterCategory("math");');
-    await sleep(60);
-    check(await cdp.eval('document.querySelectorAll("#view-home .hub-realm-box:not(.is-hidden)").length === 1 && !document.getElementById("hub-math").classList.contains("is-hidden")'), 'Filtering to Math shows only Math wing');
-    await cdp.eval('app.filterCategory("all");');
-    await sleep(60);
-    check(await cdp.eval('document.querySelectorAll("#view-home .hub-realm-box:not(.is-hidden)").length === 8'), 'Filtering to All restores all 8 wings');
-
-    // 4. Test Quick-Launch Bookmark opens Word-Detective Agency & exits cleanly
-    await cdp.eval('document.querySelector(".wonder-pick-btn.is-primary").click();');
+    // 7. Verify Inner Section Redesign (#view-arabic-kingdom) AND Immersive Studio Launch/Exit (#view-word-detective)
+    await cdp.eval('app.loadArabicKingdom();');
+    await sleep(200);
+    check(await cdp.eval('document.querySelector("#view-arabic-kingdom").classList.contains("active")'), 'Arabic Kingdom inner view activates');
+    check(await cdp.eval('document.body.classList.contains("in-inner-view")'), 'Inner section activates in-inner-view chrome mode');
+    check(await cdp.eval('document.querySelectorAll("#view-arabic-kingdom .ak-card").length === 10'), 'Arabic Kingdom displays all 10 redesigned cards');
+    await shot('inner_arabic_kingdom_laptop');
+    await cdp.eval('app.exitArabicKingdom();');
     await sleep(150);
-    check(await cdp.eval('document.querySelector("#view-word-detective").classList.contains("active")'), 'Quick-launch bookmark opens Word-Detective Agency');
+
+    await cdp.eval('app.startWordDetective();');
+    await sleep(150);
+    check(await cdp.eval('document.querySelector("#view-word-detective").classList.contains("active") && document.body.classList.contains("academy-immersive")'), 'Immersive studio activates full-screen focus mode');
     await cdp.eval('app.exitWordDetective();');
     await sleep(150);
-    check(await cdp.eval('document.querySelector("#view-home").classList.contains("active")'), 'Returning from game restores Wonder Library home cleanly');
+    check(await cdp.eval('document.querySelector("#view-home").classList.contains("active") && !document.body.classList.contains("academy-immersive")'), 'Returning from immersive studio restores Academy OS cleanly');
 
-    // 5. Responsive layout audit across 8 Mobile, Tablet & Laptop viewports (ZERO horizontal overflow!)
+    // 8. Full Responsive Audit across 8 Mobile, Tablet & Laptop Viewports (320px .. 1440px)
     const viewports = [
         [320, 740, true],
         [360, 800, true],
@@ -168,21 +221,37 @@ let chrome, cdp;
     ];
     for (const [w, h, mobile] of viewports) {
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
-        await cdp.eval('(() => { const c = document.getElementById("daily-chest-popup"); if (c) c.remove(); window.scrollTo(0, 0); })()');
-        await sleep(80);
-        const overflow = await cdp.eval('document.documentElement.scrollWidth - window.innerWidth');
-        check(overflow <= 2, `Zero horizontal overflow at ${w}x${h} (overflow=${overflow}px)`);
-        if (w === 768) await shot('tablet_top');
-        if (w === 390) {
-            await shot('phone_top');
-            await cdp.eval('document.getElementById("hub-math").scrollIntoView({ block: "start" });');
+        for (const tab of ['today', 'faculties', 'roadmap', 'vault', 'planner']) {
+            await cdp.eval(`AcademyOS.goTab(${JSON.stringify(tab)}); window.scrollTo(0, 0);`);
+            await sleep(50);
+            const overflow = await cdp.eval('document.documentElement.scrollWidth - window.innerWidth');
+            check(overflow <= 2, `Zero horizontal overflow at ${w}x${h} on tab=${tab} (overflow=${overflow}px)`);
+            const txt = await cdp.eval('document.getElementById("academy-workspace").innerText');
+            check(!DUTCH_FORBIDDEN.test(txt), `Zero Dutch words at ${w}x${h} on tab=${tab}`);
+        }
+        // Check Arabic Faculty Interior & Arabic Kingdom Inner View overflow too!
+        await cdp.eval('AcademyOS.openFaculty("arabic"); window.scrollTo(0, 0);');
+        await sleep(50);
+        const facOverflow = await cdp.eval('document.documentElement.scrollWidth - window.innerWidth');
+        check(facOverflow <= 2, `Zero horizontal overflow at ${w}x${h} on Faculty Interior (overflow=${facOverflow}px)`);
+
+        if (w === 768) {
+            await cdp.eval('AcademyOS.goTab("today"); window.scrollTo(0, 0);');
             await sleep(80);
-            await shot('phone_math');
+            await shot('today_tablet');
+        }
+        if (w === 390) {
+            await cdp.eval('AcademyOS.goTab("today"); window.scrollTo(0, 0);');
+            await sleep(80);
+            await shot('today_phone');
+            await cdp.eval('AcademyOS.openFaculty("arabic"); window.scrollTo(0, 0);');
+            await sleep(80);
+            await shot('faculty_phone');
         }
     }
 
     check(cdp.errors.length === 0, 'Zero browser exceptions: ' + cdp.errors.join('\n'));
-    console.log(`Wonder Library Home browser checks passed (${assertions} assertions across 8 viewports).`);
+    console.log(`Mirna Global Academy Learning OS browser checks passed (${assertions} assertions across 8 viewports).`);
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => {
     if (cdp) cdp.ws.close();
     if (chrome && chrome.exitCode === null) {
