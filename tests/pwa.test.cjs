@@ -188,7 +188,8 @@ test('sw.js precache paths exist on disk, preserves songs/song-sw.js, caches off
     let waitP = null;
     sw.listeners.install({ waitUntil(p) { waitP = p; } });
     await waitP;
-    const shellBucket = sw.caches._buckets.get('mirna-academy-shell-20261216pwa1');
+    const versionMatch = swCode.match(/const VERSION = '([^']+)'/);
+    const shellBucket = sw.caches._buckets.get(`mirna-academy-shell-${versionMatch[1]}`);
     assert.ok(shellBucket && shellBucket.size >= 12, 'Install must precache core shell assets');
 
     // 2. Activate removes old mirna-academy-* caches ONLY, leaving mirna-song-fayhaa-v1 untouched!
