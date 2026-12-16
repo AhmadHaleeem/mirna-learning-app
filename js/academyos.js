@@ -254,9 +254,13 @@ const AcademyOS = (function () {
         if (!course || typeof app === 'undefined') return;
         markDailyTaskDone(course.id);
         const fn = app[course.launch.fn];
-        if (typeof fn === 'function') {
-            fn.apply(app, course.launch.args || []);
+        if (typeof fn !== 'function') return;
+        const invoke = () => fn.apply(app, course.launch.args || []);
+        if (app._modulesReady === false && typeof document !== 'undefined' && document.readyState !== 'complete') {
+            app._pendingLaunch = invoke;
+            return;
         }
+        invoke();
     }
 
     function markDailyTaskDone(courseId) {
@@ -435,7 +439,13 @@ const AcademyOS = (function () {
                 </div>
 
                 <div class="aos-hero-artwork">
-                    <img src="images/academy_hero_campus.jpg?v=20261215vibrant1" alt="حرم أكاديمية ميرنا العالمية المضيء بالسماء الزرقاء والكتب والكرة الأرضية والأوريغامي" loading="eager">
+                    <picture>
+                        <source srcset="images/academy_hero_campus.webp?v=20261216pwa1" type="image/webp">
+                        <img src="images/academy_hero_campus.jpg?v=20261215vibrant1"
+                            width="960" height="540"
+                            fetchpriority="high" decoding="sync" loading="eager"
+                            alt="حرم أكاديمية ميرنا العالمية المضيء بالسماء الزرقاء والكتب والكرة الأرضية والأوريغامي">
+                    </picture>
                 </div>
             </section>
 
@@ -790,6 +800,24 @@ const AcademyOS = (function () {
                     <div class="aos-planner-groups">${groupsHtml}</div>
                 </div>
 
+                <div class="aos-pwa-planner-card">
+                    <div class="aos-pwa-planner-info">
+                        <img src="icons/icon-192.png" alt="أيقونة تطبيق أكاديمية ميرنا" width="52" height="52" class="aos-pwa-planner-ico">
+                        <div>
+                            <strong>📲 تطبيق أكاديمية ميرنا (PWA سريع وبدون إنترنت)</strong>
+                            <p id="aos-pwa-planner-status">${escapeHtml(typeof AcademyPWA !== 'undefined' ? AcademyPWA.getPlannerStatusText() : 'فعّلي التثبيت كتطبيق على التابلت أو الجوال للفتح الفوري بضغطة واحدة.')}</p>
+                        </div>
+                    </div>
+                    <div class="aos-inline-actions">
+                        <button type="button" class="aos-primary-cta ${typeof AcademyPWA !== 'undefined' && AcademyPWA.getState().isStandalone ? 'hidden' : ''}" data-aos-action="pwa-install" data-pwa-install="planner">
+                            📲 تثبيت كتطبيق
+                        </button>
+                        <button type="button" id="aos-pwa-warm-btn" class="aos-text-btn" data-aos-action="pwa-warm">
+                            ${typeof AcademyPWA !== 'undefined' && AcademyPWA.getState().offlineReady ? '✅ الأكاديمية جاهزة بدون إنترنت (تحديث)' : '⚡ تجهيز كل المغامرات للعمل بدون إنترنت'}
+                        </button>
+                    </div>
+                </div>
+
                 <div class="aos-danger-zone">
                     <div>
                         <strong>إعادة ضبط جميع المستويات والنجوم</strong>
@@ -881,6 +909,14 @@ const AcademyOS = (function () {
         if (action === 'save-note') { saveDadNote(); return; }
         if (action === 'reset-today') { resetTodayCheckmarks(); return; }
         if (action === 'speak') { speakText(el.getAttribute('data-aos-text') || ''); return; }
+        if (action === 'pwa-install') {
+            if (typeof AcademyPWA !== 'undefined') AcademyPWA.promptInstall();
+            return;
+        }
+        if (action === 'pwa-warm') {
+            if (typeof AcademyPWA !== 'undefined') AcademyPWA.warmOfflineCache(false);
+            return;
+        }
         if (action === 'resume-last') {
             if (typeof app !== 'undefined' && app.state && app.state.lastPlayedGame) {
                 const cfg = app.GAME_CONFIGS.find(g => g.key === app.state.lastPlayedGame.key);

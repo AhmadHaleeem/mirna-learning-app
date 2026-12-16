@@ -5,7 +5,7 @@ const os = require('node:os');
 const { spawn } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json' };
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 const server = http.createServer((req, res) => {
@@ -78,20 +78,16 @@ let chrome, cdp;
     cdp = new CDP(ws);
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
-    await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
-        source: `localStorage.setItem('mirna_lastDailyChest', JSON.stringify(new Date().toDateString()));`
-    });
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     await cdp.send('Page.navigate', { url });
     for (let i = 0; i < 40; i++) {
-        if (await cdp.eval('typeof app !== "undefined" && typeof AcademyOS !== "undefined" && document.querySelector(".aos-hero") !== null')) break;
-        await sleep(150);
+        if (await cdp.eval('typeof app !== "undefined" && typeof AcademyOS !== "undefined" && typeof AcademyPWA !== "undefined" && document.querySelector(".aos-hero") !== null')) break;
+        await sleep(100);
     }
 
-    // Seed Mirna's profile + realistic live progress across studios
+    // Seed Mirna's profile + realistic live progress across studios (WITHOUT suppressing any daily chest!)
     await cdp.eval(`(() => {
-        const today = new Date().toDateString();
-        Utils.storage.set('lastDailyChest', today);
+        localStorage.removeItem('mirna_lastDailyChest');
         localStorage.setItem('mirna_userName', 'ميرنا');
         localStorage.setItem('mirna_stars', '78');
         localStorage.setItem('mirna_streak', '6');
@@ -113,26 +109,38 @@ let chrome, cdp;
         app.trackLastPlayed('sentenceTheater', false);
         app.goHome();
         app.updateUI();
-        const chest = document.getElementById('daily-chest-popup');
-        if (chest) chest.remove();
     })()`);
-    await sleep(450);
+    // Wait > 1.7s to prove the removed Daily Chest popup NEVER appears on a fresh visit!
+    await sleep(1750);
 
     const shot = async (name) => {
         if (process.env.CAPTURE_SHOTS !== '1') return;
-        await cdp.eval('(() => { const c = document.getElementById("daily-chest-popup"); if (c) c.remove(); })()');
         const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' });
         fs.writeFileSync(`/tmp/aos_${name}.png`, Buffer.from(data, 'base64'));
     };
 
-    // 1. Verify Learning OS App Shell Home ("Today") & Bespoke Campus Hero Artwork
+    // 1. Verify Learning OS App Shell Home ("Today"), Zero Daily Chest, Speed & Real PWA Registration
+    check(await cdp.eval('document.getElementById("daily-chest-popup") === null'), 'Daily Chest popup NEVER appears on fresh visit');
     check(await cdp.eval('document.querySelector("#view-home").classList.contains("active")'), 'Home view is active');
-    check(await cdp.eval('(() => { const img = document.querySelector(".aos-hero-artwork img"); return !!img && img.complete && img.naturalWidth >= 1000; })()'), 'Bespoke Academy Campus hero artwork loaded cleanly');
+    check(await cdp.eval('(() => { const img = document.querySelector(".aos-hero-artwork img"); return !!img && img.complete && img.naturalWidth >= 900; })()'), 'Optimized WebP Academy Campus hero artwork loaded cleanly');
+    check(await cdp.eval('document.querySelectorAll("link[rel=stylesheet][media=print]").length === 0'), 'All async module stylesheets transitioned cleanly to media=all');
+    check(await cdp.eval('(async () => { const regs = await navigator.serviceWorker.getRegistrations(); return regs.some(r => (r.active || r.installing || r.waiting)?.scriptURL.endsWith("/sw.js")); })()'), 'Root PWA Service Worker (sw.js) registered in browser');
     check(await cdp.eval('document.querySelectorAll(".aos-sidebar .aos-nav-item").length === 5'), 'Desktop sidebar renders all 5 academy doors');
     check(await cdp.eval('document.querySelectorAll(".aos-faculty-portal").length === 8'), 'Home displays all 8 Grand Faculty Portals');
     check(await cdp.eval('!document.querySelector("#continue-banner").classList.contains("hidden")'), 'Continue playing banner displays in Hero');
     check(await cdp.eval('document.querySelectorAll(".aos-course-grid.is-missions .aos-course-card").length === 3'), 'Today missions displays focused 3-card daily plan');
     await shot('today_laptop_top');
+
+    // Verify real Chrome CacheStorage populated by sw.js install precache
+    check(await cdp.eval('(async () => { const keys = await caches.keys(); return keys.some(k => k.startsWith("mirna-academy-shell-")); })()'), 'Service Worker populated real Chrome CacheStorage with Core App Shell');
+
+    // Verify PWA Install Guide modal opens & closes cleanly (visual fallback for iOS/Safari)
+    await cdp.eval('AcademyPWA.openInstallGuide();');
+    await sleep(100);
+    check(await cdp.eval('document.getElementById("aos-pwa-guide-modal") !== null'), 'PWA Install Guide modal opens cleanly');
+    await shot('pwa_install_modal_laptop');
+    await cdp.click('.aos-pwa-guide-done');
+    check(await cdp.eval('document.getElementById("aos-pwa-guide-modal") === null'), 'PWA Install Guide modal closes cleanly');
 
     await cdp.eval('document.querySelector(".aos-faculties-grid").scrollIntoView({ block: "center" });');
     await sleep(120);

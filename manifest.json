@@ -1,11 +1,72 @@
 {
-  "name": "تطبيق ميرنا التعليمي",
-  "short_name": "عالم ميرنا",
-  "description": "تطبيق ميرنا التعليمي التفاعلي للعربية والرياضيات والعلوم واللغات والقرآن الكريم",
+  "id": "./",
+  "name": "أكاديمية ميرنا العالمية",
+  "short_name": "أكاديمية ميرنا",
+  "description": "أكاديمية تعليمية تفاعلية متكاملة للصف الثالث: اللغة العربية، الرياضيات والهندسة، العلوم، الإنجليزية، الفرنسية، والقرآن الكريم",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f8f9ff",
-  "theme_color": "#6c5ce7"
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#f1f5fd",
+  "theme_color": "#163e91",
+  "categories": ["education", "kids"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "مسرح الجملة وحروف الجر",
+      "short_name": "مسرح الجملة",
+      "description": "التدرج من الفعل والفاعل حتى حروف الجر والاختبار الشامل",
+      "url": "./index.html?game=sentenceTheater",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "جداول الضرب السحرية",
+      "short_name": "جداول الضرب",
+      "description": "١٠ عوالم تفاعلية لإتقان جداول الضرب",
+      "url": "./index.html?game=math",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "أكاديمية الساعة الذكية",
+      "short_name": "الساعة الذكية",
+      "description": "تعلّم الساعة بالعقارب والرقمية بـ ٦ مستويات",
+      "url": "./index.html?game=clock",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "مغامرة الهندسة (النور والورق)",
+      "short_name": "الهندسة",
+      "description": "شعاع النور وطي الأوريغامي ومجسمات 3D",
+      "url": "./index.html?game=geometryAtelier",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
 }
