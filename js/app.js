@@ -241,8 +241,9 @@ const app = {
             app.startFrenchClub(tab);
         } else if (gameParam === 'xo' || gameParam === 'xoArena' || gameParam === 'xo-arena' || gameParam === 'tictactoe') {
             app.startXoArena();
-        } else if (gameParam === 'english' || gameParam === 'englishStudio' || gameParam === 'haveGot' || gameParam === 'en') {
-            app.startEnglishStudio();
+        } else if (gameParam === 'english' || gameParam === 'englishStudio' || gameParam === 'haveGot' || gameParam === 'en' || gameParam === 'pronouns' || gameParam === 'possessives') {
+            const engTab = urlParams.get('tab') || ((gameParam === 'pronouns' || gameParam === 'possessives') ? 'pronouns' : null);
+            app.startEnglishStudio(engTab);
         } else if (gameParam === 'arabicLab' || gameParam === 'arabic-lab' || gameParam === 'rulesLab' || gameParam === 'hamza' || gameParam === 'synonyms' || gameParam === 'antonyms' || gameParam === 'nasb' || gameParam === 'jazm') {
             const tabChoice = urlParams.get('tab') || (gameParam === 'hamza' ? 'hamza' : gameParam === 'synonyms' ? 'synonyms' : gameParam === 'antonyms' ? 'antonyms' : gameParam === 'nasb' ? 'nasb' : gameParam === 'jazm' ? 'jazm' : 'hamza');
             const indexChoice = urlParams.get('index') !== null ? parseInt(urlParams.get('index'), 10) : null;

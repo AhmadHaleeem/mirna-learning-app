@@ -1109,7 +1109,7 @@ const EnglishStudio = (() => {
                 <!-- Mode Selector Tabs (5 Main Sections + Practice Lab) -->
                 <div class="es-tabs-dock">
                     <button class="es-tab-btn ${state.activeTab === 'pronouns' ? 'active' : ''}" onclick="EnglishStudio.setTab('pronouns')">
-                        <span>👑 1. Pronoun Master</span>
+                        <span>👑 1. Pronouns &amp; Possessives (I / My)</span>
                     </button>
                     <button class="es-tab-btn ${state.activeTab === 'scanner' ? 'active' : ''}" onclick="EnglishStudio.setTab('scanner')">
                         <span>⚡ 2. Subject Scanner (Has/Have)</span>
@@ -1158,11 +1158,31 @@ const EnglishStudio = (() => {
                 ${renderPaperCertificateModal()}
             </div>
         `;
+
+        if (state.activeTab === 'pronouns' && typeof PronounAcademy !== 'undefined') {
+            const mountTarget = domContainer.querySelector('#pronoun-academy-mount');
+            if (mountTarget) {
+                PronounAcademy.mount(mountTarget, {
+                    onAwardStars: (n) => {
+                        state.stars += n;
+                        try { localStorage.setItem('mirna_english_stars', String(state.stars)); } catch (e) {}
+                        const starEl = document.getElementById('es-star-val');
+                        if (starEl) starEl.textContent = String(state.stars);
+                        if (typeof app !== 'undefined' && typeof app.addReward === 'function') {
+                            app.addReward(n, n * 5);
+                        }
+                    }
+                });
+            }
+        }
     }
 
     function renderActiveTab() {
         switch (state.activeTab) {
-            case 'pronouns': return renderPronounsTab();
+            case 'pronouns':
+                return typeof PronounAcademy !== 'undefined'
+                    ? '<div id="pronoun-academy-mount"></div>'
+                    : renderPronounsTab();
             case 'scanner': return renderScannerTab();
             case 'is_are': return renderIsAreTab();
             case 'paper_exam': return renderPaperExamTab();
@@ -3997,10 +4017,13 @@ const EnglishStudio = (() => {
 
     function cleanup() {
         clearAllPendingTimers();
+        if (typeof PronounAcademy !== 'undefined' && typeof PronounAcademy.cleanup === 'function') {
+            PronounAcademy.cleanup();
+        }
         if ('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
         }
-        if (container) container.innerHTML = '';
+        if (domContainer) domContainer.innerHTML = '';
     }
 
     return {

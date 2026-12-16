@@ -495,14 +495,14 @@ const AcademyCatalog = (function () {
         {
             id: 'english_pronouns',
             faculty: 'english',
-            tier: 'core',
+            tier: 'flagship',
             icon: '👑',
-            title: 'أبطال الضمائر (Pronoun Master)',
-            subtitle: 'أتقني ضمائر الفاعل (I, He, She, It, We, They) وتحويل الأسماء إلى ضمائر بسهولة.',
-            tag: 'Pronouns',
-            duration: '٨ د',
+            title: 'أبطال الضمائر والملكية (Pronoun Master: I/My, She/Her)',
+            subtitle: '٥ مستويات باللعب: إتقان I, you, we, they, he, she, it ثم مستوى أعلى لصفات الملكية (This is her book / your pen) + اختبار ١٦ درجة.',
+            tag: '٥ مستويات + اختبار',
+            duration: '١٢ د',
             launch: { fn: 'startEnglishStudio', args: ['pronouns'] },
-            keywords: 'english pronoun pronouns he she it they we ضمائر انجليزي'
+            keywords: 'english pronoun pronouns possessive my your his her its our their he she it they we this is her book your pen ضمائر ملكية انجليزي'
         },
         {
             id: 'english_scanner',
