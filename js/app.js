@@ -41,7 +41,10 @@ const app = {
     },
     isMuted: false,
     activeGameInstance: null,
-    _claimingDailyChest: false,
+    _shellBooted: false,
+    _deepLinkHandled: false,
+    _modulesReady: false,
+    _pendingLaunch: null,
     
     mathState: {
         stars: 0
@@ -99,7 +102,10 @@ const app = {
         { key: 'songGarden',     label: 'حديقة أنشودة الفيحاء', icon: '🌼🎤', action: () => app.startSongGarden() },
     ],
 
-    init: () => {
+    bootShell: () => {
+        if (app._shellBooted) return;
+        app._shellBooted = true;
+
         // Load state from local storage
         app.state.stars = Utils.storage.get('stars', 0);
         app.state.level = Utils.storage.get('level', 1);
@@ -145,8 +151,31 @@ const app = {
         }
 
         app.setupEventListeners();
-        app.spawnParticles();
-        app.checkDailyChest();
+
+        if (typeof AcademyPWA !== 'undefined' && typeof AcademyPWA.init === 'function') {
+            AcademyPWA.init();
+        }
+    },
+
+    handleDeepLink: () => {
+        if (app._deepLinkHandled) return;
+        app._deepLinkHandled = true;
+        app._modulesReady = true;
+
+        // Safety activation for any async stylesheets that finished before onload attached
+        if (typeof document !== 'undefined' && typeof document.querySelectorAll === 'function') {
+            document.querySelectorAll('link[rel="stylesheet"][media="print"]').forEach(link => {
+                if (link.sheet) link.media = 'all';
+            });
+        }
+
+        // Execute any early user click queued while deferred game modules finished parsing
+        if (typeof app._pendingLaunch === 'function') {
+            const fn = app._pendingLaunch;
+            app._pendingLaunch = null;
+            fn();
+            return;
+        }
 
         // Handle direct deep-linking via URL param or hash
         const urlParams = new URLSearchParams(window.location.search);
@@ -222,6 +251,11 @@ const app = {
             const tabChoice = urlParams.get('tab') || (gameParam === 'capitals' ? 'capitals' : gameParam === 'flags' ? 'flags' : 'atlas');
             app.startArabWorld(tabChoice);
         }
+    },
+
+    init: () => {
+        app.bootShell();
+        app.handleDeepLink();
     },
 
     updateStreak: () => {
@@ -338,21 +372,7 @@ const app = {
     },
 
     spawnParticles: () => {
-        const container = document.querySelector('.particles-container');
-        if (!container) return;
-        const EMOJIS = ['⭐','✨','💫','🌸','🦋','💎','🌟','🎈'];
-        container.innerHTML = '';
-        for (let i = 0; i < 18; i++) {
-            const p = document.createElement('div');
-            p.className = 'particle';
-            p.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
-            p.style.left = Math.random() * 100 + '%';
-            p.style.animationDuration = (8 + Math.random() * 14) + 's';
-            p.style.animationDelay = (Math.random() * 12) + 's';
-            p.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
-            p.style.opacity = 0.15 + Math.random() * 0.25;
-            container.appendChild(p);
-        }
+        // Intentionally disabled in Academy OS for cleaner focus and faster mobile rendering
     },
 
     updateContinueBanner: () => {
@@ -770,75 +790,6 @@ const app = {
         if (c) c.innerHTML = '';
         SpeedReading.init();
         app.activeGameInstance = SpeedReading;
-    },
-
-    // --- Daily Chest ---
-    checkDailyChest: () => {
-        const today = new Date().toDateString();
-        const lastChest = Utils.storage.get('lastDailyChest', null);
-        if (lastChest === today) return; // already claimed today
-
-        // Only show if user is already set up and currently on home view
-        if (!app.state.userName) return;
-        const homeView = document.getElementById('view-home');
-        if (!homeView || !homeView.classList.contains('active')) return;
-
-        // Show chest popup after 1.5s
-        setTimeout(() => {
-            const currentHome = document.getElementById('view-home');
-            if (!currentHome || !currentHome.classList.contains('active')) return;
-            const existing = document.getElementById('daily-chest-popup');
-            if (existing) return;
-
-            const popup = document.createElement('div');
-            popup.id = 'daily-chest-popup';
-            popup.className = 'daily-chest-popup';
-
-            const streakBonus = Math.min(app.state.streak * 2, 20); // max 20 bonus
-            const baseStars  = 3;
-            const totalStars = baseStars + streakBonus;
-
-            popup.innerHTML = `
-                <div class="dcp-overlay" onclick="app.claimDailyChest()"></div>
-                <div class="dcp-box">
-                    <div class="dcp-chest" id="dcp-chest-icon">🎁</div>
-                    <h3 class="dcp-title">صندوق اليوم!</h3>
-                    <p class="dcp-subtitle">مرحباً يا ميرنا! افتحي صندوق اليوم 🎀</p>
-                    <div class="dcp-reward">
-                        <span class="dcp-stars">⭐ +${totalStars}</span>
-                        <span class="dcp-streak">🔥 ${app.state.streak} يوم متتالي</span>
-                    </div>
-                    <button class="dcp-open-btn" onclick="app.claimDailyChest()">
-                        افتحي الصندوق 🎁
-                    </button>
-                </div>
-            `;
-            document.body.appendChild(popup);
-            setTimeout(() => popup.classList.add('visible'), 50);
-        }, 1500);
-    },
-
-    claimDailyChest: () => {
-        const today = new Date().toDateString();
-        if (app._claimingDailyChest || Utils.storage.get('lastDailyChest', null) === today) return;
-        app._claimingDailyChest = true;
-        Utils.storage.set('lastDailyChest', today);
-
-        const streakBonus = Math.min(app.state.streak * 2, 20);
-        const totalStars  = 3 + streakBonus;
-        app.addReward(totalStars, totalStars * 5);
-
-        const chest = document.getElementById('dcp-chest-icon');
-        if (chest) chest.textContent = '🎉';
-
-        Utils.triggerConfetti();
-        Utils.showToast(`🎁 حصلتِ على ${totalStars} نجمة من صندوق اليوم!`, 'success');
-
-        setTimeout(() => {
-            const popup = document.getElementById('daily-chest-popup');
-            if (popup) popup.remove();
-            app._claimingDailyChest = false;
-        }, 800);
     },
 
     challengeCompleted: (stars, xp) => {
@@ -1854,4 +1805,15 @@ if (typeof window !== 'undefined') {
     window.startScienceExam = (tab) => app.startScienceExam(tab);
 }
 
-document.addEventListener('DOMContentLoaded', app.init);
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+        app.bootShell();
+        if (document.readyState === 'complete') {
+            app.handleDeepLink();
+        } else {
+            document.addEventListener('DOMContentLoaded', app.handleDeepLink, { once: true });
+        }
+    } else {
+        document.addEventListener('DOMContentLoaded', app.init, { once: true });
+    }
+}

@@ -521,7 +521,7 @@ test('ReadingWord.handleTranscript rejects single-character false positives and 
     assert.equal(feedbacks[1].ok, true, 'Exact normalized word must pass');
 });
 
-test('app.addReward doubles Daily Challenge stars, unlocks level5/level10, and claimDailyChest blocks double-click', () => {
+test('app.addReward doubles Daily Challenge stars, unlocks level5/level10, and Daily Chest popup is completely removed', () => {
     const localStorage = makeMemoryStorage();
     const toasts = [];
     const views = {};
@@ -583,13 +583,8 @@ test('app.addReward doubles Daily Challenge stars, unlocks level5/level10, and c
     assert.equal(app.state.achievements.level5, true);
     assert.equal(app.state.achievements.level10, true);
 
-    // Double-click guard on claimDailyChest
-    localStorage.removeItem('mirna_lastDailyChest');
-    app._claimingDailyChest = false;
-    const starsBeforeChest = app.state.stars;
-    app.claimDailyChest();
-    const starsAfterFirst = app.state.stars;
-    app.claimDailyChest();
-    assert.ok(starsAfterFirst > starsBeforeChest, 'First chest claim awards stars');
-    assert.equal(app.state.stars, starsAfterFirst, 'Second immediate chest claim must be ignored');
+    // Daily Chest popup feature must be completely removed
+    assert.equal(app.checkDailyChest, undefined, 'Daily Chest checker must be removed');
+    assert.equal(app.claimDailyChest, undefined, 'Daily Chest claimer must be removed');
+    assert.ok(!appCode.includes('daily-chest-popup'), 'No daily-chest-popup markup may remain in js/app.js');
 });

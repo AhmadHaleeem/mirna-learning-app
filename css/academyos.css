@@ -2244,43 +2244,12 @@ body .aos-xp-hairline.progress-container {
 /* ── WELCOME SCREEN, DASHBOARD OVERLAY & MODALS REDESIGN ────────────────── */
 #view-welcome .welcome-card,
 .dashboard-panel,
-#feedback-modal .modal-content,
-.daily-chest-popup .dcp-box {
+#feedback-modal .modal-content {
     background: var(--aos-surface) !important;
     border: 2px solid #bfd3ee !important;
     border-radius: var(--aos-radius-xl) !important;
     color: var(--aos-ink) !important;
     box-shadow: 0 24px 60px rgba(14, 42, 102, 0.22) !important;
-}
-
-.daily-chest-popup .dcp-title {
-    font-family: 'Amiri', 'Cairo', serif !important;
-    background: none !important;
-    -webkit-text-fill-color: var(--aos-royal-deep) !important;
-    color: var(--aos-royal-deep) !important;
-}
-
-.daily-chest-popup .dcp-subtitle {
-    color: var(--aos-ink-soft) !important;
-    font-weight: 700 !important;
-}
-
-.daily-chest-popup .dcp-stars {
-    background: linear-gradient(135deg, #fffbeb, #fef3c7) !important;
-    border: 1.5px solid #fbbf24 !important;
-    color: #92400e !important;
-}
-
-.daily-chest-popup .dcp-streak {
-    background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important;
-    border: 1.5px solid #fda4af !important;
-    color: #be123c !important;
-}
-
-.daily-chest-popup .dcp-open-btn {
-    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
-    color: #ffffff !important;
-    box-shadow: 0 10px 24px rgba(29, 78, 216, 0.3) !important;
 }
 
 .dashboard-title {
@@ -2296,6 +2265,340 @@ body .aos-xp-hairline.progress-container {
 
 .db-stat-value { color: var(--aos-royal-deep) !important; }
 .db-xp-fill { background: linear-gradient(90deg, #1d4ed8, #06b6d4, #10b981) !important; }
+
+/* ==========================================================================
+   5B. PROGRESSIVE WEB APP (PWA) CONTROLS, STANDALONE POLISH & INSTALL GUIDE
+   ========================================================================== */
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.aos-standalone {
+    overscroll-behavior-y: none;
+}
+
+body.aos-standalone .aos-topbar.top-bar {
+    padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+}
+
+.aos-rail-install {
+    grid-column: 1 / -1;
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: 13px;
+    border: 1.5px solid rgba(52, 211, 153, 0.65);
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.34);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.aos-rail-install:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+.aos-rail-install.hidden,
+.aos-install-topbtn.hidden,
+.aos-offline-pill.hidden {
+    display: none !important;
+}
+
+.aos-install-topbtn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1.5px solid #10b981;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
+    transition: transform 0.15s ease;
+}
+
+.aos-install-topbtn:hover {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1079px) {
+    .aos-install-topbtn {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 480px) {
+    .aos-mobile-crest {
+        font-size: 1rem;
+        gap: 5px;
+    }
+    .aos-topbar-stats {
+        gap: 5px;
+    }
+    .aos-install-topbtn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        font-size: 0.92rem;
+    }
+    .aos-install-topbtn .aos-install-label {
+        display: none;
+    }
+}
+
+.aos-offline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fbbf24;
+    color: #92400e;
+    font-size: 0.78rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* Dad's Planner PWA & Offline Readiness Card */
+.aos-pwa-planner-card {
+    margin-top: 8px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: var(--aos-surface);
+    border: 1.5px solid #bfdbfe;
+    border-inline-start: 5px solid var(--aos-royal);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: var(--aos-shadow-xs);
+}
+
+.aos-pwa-planner-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex: 1;
+    min-width: 240px;
+}
+
+.aos-pwa-planner-ico {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(14, 42, 102, 0.2);
+}
+
+.aos-pwa-planner-info strong {
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 900;
+    color: var(--aos-royal-deep);
+    margin-bottom: 3px;
+}
+
+.aos-pwa-planner-info p {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--aos-ink-soft);
+    line-height: 1.5;
+}
+
+/* Floating PWA Update Bar */
+.aos-pwa-update-bar {
+    position: fixed;
+    inset-inline: 16px;
+    bottom: 82px;
+    max-width: 540px;
+    margin: 0 auto;
+    z-index: 120;
+    background: linear-gradient(135deg, #0e2a66 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    border-radius: 18px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 18px 42px rgba(14, 42, 102, 0.34);
+}
+
+@media (min-width: 1080px) {
+    .aos-pwa-update-bar {
+        bottom: 22px;
+    }
+}
+
+.aos-pwa-update-txt {
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+.aos-pwa-update-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.aos-pwa-update-btn {
+    min-height: 36px;
+    padding: 0 15px;
+    border-radius: 11px;
+    border: none;
+    background: #10b981;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.aos-pwa-dismiss-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* iOS / Manual PWA Install Guide Modal */
+.aos-pwa-guide-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.aos-pwa-guide-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 42, 102, 0.48);
+    backdrop-filter: blur(6px);
+}
+
+.aos-pwa-guide-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
+    border-radius: 26px;
+    padding: 24px 22px 22px;
+    box-shadow: 0 28px 64px rgba(14, 42, 102, 0.28);
+    color: var(--aos-ink);
+    text-align: right;
+}
+
+.aos-pwa-guide-x {
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--aos-border);
+    background: var(--aos-surface-soft);
+    color: var(--aos-royal-deep);
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.aos-pwa-guide-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-inline-end: 26px;
+}
+
+.aos-pwa-guide-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(14, 42, 102, 0.22);
+}
+
+.aos-pwa-guide-head h3 {
+    margin: 0 0 4px;
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: 1.38rem;
+    color: var(--aos-royal-deep);
+}
+
+.aos-pwa-guide-head p {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--aos-ink-soft);
+}
+
+.aos-pwa-steps {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.aos-pwa-steps li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: var(--aos-surface-soft);
+    border: 1px solid var(--aos-border);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--aos-ink);
+    line-height: 1.5;
+}
+
+.aos-pwa-steps li span {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.aos-pwa-guide-done {
+    width: 100%;
+}
 
 /* ==========================================================================
    6. MOBILE & PORTRAIT TABLET BOTTOM NAVIGATION DOCK (< 1080px)

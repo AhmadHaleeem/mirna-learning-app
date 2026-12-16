@@ -3,69 +3,82 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>أكاديمية ميرنا العالمية — الصف الثالث الاستكشافي</title>
     <meta name="description" content="أكاديمية ميرنا العالمية — منصة تعليمية متكاملة للغة العربية والرياضيات والهندسة والعلوم واللغات والقرآن باللعب الذكي">
     <meta name="theme-color" content="#163e91">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="أكاديمية ميرنا">
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 
-    <!-- Google Fonts: Cairo & Amiri -->
+    <!-- Preload critical hero artwork (WebP) for near-instant LCP -->
+    <link rel="preload" as="image" href="images/academy_hero_campus.webp?v=20261216pwa1" type="image/webp" fetchpriority="high">
+
+    <!-- Google Fonts: Cairo & Amiri (non-render-blocking + cached offline by sw.js) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap"></noscript>
 
-    <!-- Confetti JS -->
-    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Optional Confetti JS (async so slow/offline CDN can NEVER block local app boot) -->
+    <script async src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-    <!-- Styles -->
+    <!-- Critical Above-The-Fold Styles (only 2 files block First Paint!) -->
     <link rel="stylesheet" href="css/style.css?v=20261028dockicons1">
-    <link rel="stylesheet" href="css/math.css">
-    <link rel="stylesheet" href="css/islamic.css">
-    <link rel="stylesheet" href="css/clock.css?v=20261214mult1">
-    <link rel="stylesheet" href="css/mirnasshop.css">
-    <link rel="stylesheet" href="css/magicboard.css">
-    <link rel="stylesheet" href="css/magicmosaic.css">
-    <link rel="stylesheet" href="css/shapebuilder.css">
-    <link rel="stylesheet" href="css/fallingwords.css">
-    <link rel="stylesheet" href="css/spotlightreader.css">
-    <link rel="stylesheet" href="css/mathgames.css">
-    <link rel="stylesheet" href="css/wordhunt.css">
-    <link rel="stylesheet" href="css/spelling.css">
-    <link rel="stylesheet" href="css/reading.css">
-    <link rel="stylesheet" href="css/grammar.css?v=20261013v2">
-    <link rel="stylesheet" href="css/listeningquiz.css">
-    <link rel="stylesheet" href="css/speedreading.css">
-    <link rel="stylesheet" href="css/dictation.css">
-    <link rel="stylesheet" href="css/qurandictation.css">
-    <link rel="stylesheet" href="css/quranjourney.css?v=20261024mulk">
-    <link rel="stylesheet" href="css/pluralsgame.css">
-    <link rel="stylesheet" href="css/pluralfactory.css?v=1">
-    <link rel="stylesheet" href="css/prophetstory.css">
-    <link rel="stylesheet" href="css/verticalmath.css?v=20261005demo">
-    <link rel="stylesheet" href="css/placevaluemaster.css?v=20261025resp3">
-    <link rel="stylesheet" href="css/arabicrulesmaster.css">
-    <link rel="stylesheet" href="css/pastverbmaster.css">
-    <link rel="stylesheet" href="css/arabictensejourney.css?v=5">
-    <link rel="stylesheet" href="css/arabiclab.css?v=20261028jazm">
-    <link rel="stylesheet" href="css/arabickingdom.css?v=20261005c">
-    <link rel="stylesheet" href="css/animalcare.css?v=20261009">
-    <link rel="stylesheet" href="css/potionlab.css?v=20261011">
-    <link rel="stylesheet" href="css/puzzlestudio.css?v=20261013v9">
-    <link rel="stylesheet" href="css/frenchclub.css?v=20261025letters">
-    <link rel="stylesheet" href="css/aispellingmap.css?v=20261013v1">
-    <link rel="stylesheet" href="css/xoarena.css?v=20261013v1">
-    <link rel="stylesheet" href="css/englishstudio.css?v=20261110exam2">
-    <link rel="stylesheet" href="css/arabworldexplorer.css?v=20261028atlas1">
-    <link rel="stylesheet" href="css/wordproblemslab.css?v=20261106addsub2">
-    <link rel="stylesheet" href="css/geometrylab.css?v=20261112journey1">
-    <link rel="stylesheet" href="css/scienceexammaster.css?v=20261115exam1">
-    <link rel="stylesheet" href="css/songgarden.css?v=20261124a">
-    <link rel="stylesheet" href="css/geometryatelier.css?v=20261203atelier2">
-    <link rel="stylesheet" href="css/worddetective.css?v=20261210detective1">
-    <link rel="stylesheet" href="css/multiplicationstudio.css?v=20261214calm2">
-    <link rel="stylesheet" href="css/sentencetheater.css?v=20261215jar2">
-    <link rel="stylesheet" href="css/academyos.css?v=20261215vibrant1">
+
+    <!-- Non-Blocking Module Stylesheets (load asynchronously without delaying Home paint) -->
+    <link rel="stylesheet" href="css/math.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/islamic.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/clock.css?v=20261214mult1" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/mirnasshop.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/magicboard.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/magicmosaic.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/shapebuilder.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/fallingwords.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/spotlightreader.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/mathgames.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/wordhunt.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/spelling.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/reading.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/grammar.css?v=20261013v2" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/listeningquiz.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/speedreading.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/dictation.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/qurandictation.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/quranjourney.css?v=20261024mulk" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/pluralsgame.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/pluralfactory.css?v=1" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/prophetstory.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/verticalmath.css?v=20261005demo" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/placevaluemaster.css?v=20261025resp3" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/arabicrulesmaster.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/pastverbmaster.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/arabictensejourney.css?v=5" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/arabiclab.css?v=20261028jazm" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/arabickingdom.css?v=20261005c" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/animalcare.css?v=20261009" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/potionlab.css?v=20261011" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/puzzlestudio.css?v=20261013v9" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/frenchclub.css?v=20261025letters" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/aispellingmap.css?v=20261013v1" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/xoarena.css?v=20261013v1" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/englishstudio.css?v=20261110exam2" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/arabworldexplorer.css?v=20261028atlas1" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/wordproblemslab.css?v=20261106addsub2" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/geometrylab.css?v=20261112journey1" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/scienceexammaster.css?v=20261115exam1" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/songgarden.css?v=20261124a" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/geometryatelier.css?v=20261203atelier2" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/worddetective.css?v=20261210detective1" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/multiplicationstudio.css?v=20261214calm2" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/sentencetheater.css?v=20261215jar2" media="print" onload="this.media='all'">
+
+    <!-- Critical Academy OS Design System (kept last in cascade so its overrides always win) -->
+    <link rel="stylesheet" href="css/academyos.css?v=20261216pwa1">
 </head>
 
 <body>
@@ -162,6 +175,9 @@
             </nav>
 
             <div class="aos-rail-foot">
+                <button type="button" class="aos-rail-install" data-pwa-install="sidebar">
+                    <span>📲</span><span>تثبيت الأكاديمية كتطبيق</span>
+                </button>
                 <button type="button" class="aos-rail-util" onclick="document.getElementById('dashboard-btn').click()">
                     <span>📊</span><span>التقدّم</span>
                 </button>
@@ -200,6 +216,10 @@
                     <span id="greeting-text" class="sr-only">أهلاً يا ميرنا!</span>
                     <span id="level-display" class="sr-only">1</span>
                     <span id="avatar" class="sr-only">👧🏽</span>
+                    <span id="aos-offline-pill" class="aos-offline-pill hidden" role="status" title="يعمل من الذاكرة المحلية">📡 بدون إنترنت</span>
+                    <button type="button" class="aos-install-topbtn" data-pwa-install="topbar" aria-label="تثبيت الأكاديمية كتطبيق" title="تثبيت الأكاديمية كتطبيق">
+                        <span>📲</span><span class="aos-install-label">تثبيت</span>
+                    </button>
                     <div id="streak-badge" class="aos-stat-pill" title="أيام متتالية">
                         🔥 <span id="streak-display">0</span>
                     </div>
@@ -763,67 +783,71 @@
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="js/data/sentencemapdata.js?v=20261013v1"></script>
-    <script src="js/data/levels.js"></script>
-    <script src="js/data/academycatalog.js?v=20261215vibrant1"></script>
-    <script src="js/learning.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/games/spellingbee.js"></script>
-    <script src="js/games/grammarfun.js?v=20261013v2"></script>
-    <script src="js/games/readingcomp.js"></script>
-    <script src="js/games/readingword.js"></script>
-    <script src="js/games/fallingwords.js"></script>
-    <script src="js/math/mathworldsdata.js"></script>
-    <script src="js/math/premiummath.js"></script>
-    <script src="js/math/multiplicationstudio.js?v=20261214calm2"></script>
-    <script src="js/games/islamicquiz.js"></script>
-    <script src="js/games/clockgame.js?v=20261214mult1"></script>
-    <script src="js/games/mirnasshop.js"></script>
-    <script src="js/games/magicboard.js"></script>
-    <script src="js/games/magicmosaic.js"></script>
-    <script src="js/games/shapebuilder.js"></script>
-    <script src="js/games/spotlightreader.js"></script>
-    <script src="js/games/wordhunt.js"></script>
-    <script src="js/math/numbercannon.js"></script>
-    <script src="js/math/fractionkitchen.js"></script>
-    <script src="js/math/numberbuilder.js"></script>
-    <script src="js/games/listeningquiz.js"></script>
-    <script src="js/games/speedreading.js"></script>
-    <script src="js/games/dictation.js"></script>
-    <script src="js/data/quran.js?v=20261024mulk"></script>
-    <script src="js/games/quranjourney.js?v=20261024mulk"></script>
-    <script src="js/games/qurandictation.js"></script>
-    <script src="js/games/pluralsgame.js"></script>
-    <script src="js/games/prophetstory.js"></script>
-    <script src="js/math/verticalmath.js?v=20261005demo"></script>
-    <script src="js/math/placevaluemaster.js?v=20261025resp"></script>
-    <script src="js/games/arabicrulesmaster.js"></script>
-    <script src="js/games/pastverbmaster.js?v=20261005"></script>
-    <script src="js/games/arabictensejourney.js?v=3"></script>
-    <script src="js/games/pluralfactory.js?v=1"></script>
-    <script src="js/games/animalcare.js?v=20261009"></script>
-    <script src="js/games/potionlab.js?v=20261011"></script>
-    <script src="js/games/puzzlestudio.js?v=20261013v9"></script>
-    <script src="js/games/frenchclub.js?v=20261025letters"></script>
-    <script src="js/games/aispellingmap.js?v=20261013v1"></script>
-    <script src="js/games/xoarena.js?v=20261013v1"></script>
-    <script src="js/games/englishstudio.js?v=20261110exam2"></script>
-    <script src="js/games/arabiclab.js?v=20261028jazm"></script>
-    <script src="js/games/arabworldexplorer.js?v=20261028atlas1"></script>
-    <script src="js/math/wordproblemscoach.js?v=20261106addsub2"></script>
-    <script src="js/math/wordproblemslab.js?v=20261106addsub2"></script>
-    <script src="js/games/geometryjourney.js?v=20261112journey1"></script>
-    <script src="js/games/geometrylab.js?v=20261112journey1"></script>
-    <script src="js/games/geometryatelier.js?v=20261203atelier2"></script>
-    <script src="js/games/worddetective.js?v=20261214mult1"></script>
-    <script src="js/games/sentencetheater.js?v=20261215jar2"></script>
-    <script src="js/games/scienceexammaster.js?v=20261115exam1"></script>
-    <script src="js/data/songgardendata.js?v=20261124a"></script>
-    <script src="js/games/songgarden.js?v=20261124a"></script>
-    <script src="js/academyos.js?v=20261215vibrant1"></script>
+    <!-- Core Academy Shell Scripts (Boot Home OS immediately ~215 KB before game modules parse) -->
+    <script defer src="js/data/academycatalog.js?v=20261215vibrant1"></script>
+    <script defer src="js/learning.js"></script>
+    <script defer src="js/utils.js"></script>
+    <script defer src="js/academyos.js?v=20261216pwa1"></script>
+    <script defer src="js/pwa.js?v=20261216pwa1"></script>
+    <script defer src="js/app.js?v=20261216pwa1"></script>
 
-    <script src="js/app.js?v=20261215aos1"></script>
+    <!-- Flagship Studios (Deferred — load smoothly without blocking First Paint) -->
+    <script defer src="js/games/sentencetheater.js?v=20261215jar2"></script>
+    <script defer src="js/games/worddetective.js?v=20261214mult1"></script>
+    <script defer src="js/math/multiplicationstudio.js?v=20261214calm2"></script>
+    <script defer src="js/games/clockgame.js?v=20261214mult1"></script>
+    <script defer src="js/games/geometryatelier.js?v=20261203atelier2"></script>
+    <script defer src="js/data/songgardendata.js?v=20261124a"></script>
+    <script defer src="js/games/songgarden.js?v=20261124a"></script>
+    <script defer src="js/games/scienceexammaster.js?v=20261115exam1"></script>
+
+    <!-- Curriculum Modules (Deferred, preserving data-before-game dependencies) -->
+    <script defer src="js/data/sentencemapdata.js?v=20261013v1"></script>
+    <script defer src="js/data/levels.js"></script>
+    <script defer src="js/games/spellingbee.js"></script>
+    <script defer src="js/games/grammarfun.js?v=20261013v2"></script>
+    <script defer src="js/games/readingcomp.js"></script>
+    <script defer src="js/games/readingword.js"></script>
+    <script defer src="js/games/fallingwords.js"></script>
+    <script defer src="js/math/mathworldsdata.js"></script>
+    <script defer src="js/math/premiummath.js"></script>
+    <script defer src="js/games/islamicquiz.js"></script>
+    <script defer src="js/games/mirnasshop.js"></script>
+    <script defer src="js/games/magicboard.js"></script>
+    <script defer src="js/games/magicmosaic.js"></script>
+    <script defer src="js/games/shapebuilder.js"></script>
+    <script defer src="js/games/spotlightreader.js"></script>
+    <script defer src="js/games/wordhunt.js"></script>
+    <script defer src="js/math/numbercannon.js"></script>
+    <script defer src="js/math/fractionkitchen.js"></script>
+    <script defer src="js/math/numberbuilder.js"></script>
+    <script defer src="js/games/listeningquiz.js"></script>
+    <script defer src="js/games/speedreading.js"></script>
+    <script defer src="js/games/dictation.js"></script>
+    <script defer src="js/data/quran.js?v=20261024mulk"></script>
+    <script defer src="js/games/quranjourney.js?v=20261024mulk"></script>
+    <script defer src="js/games/qurandictation.js"></script>
+    <script defer src="js/games/pluralsgame.js"></script>
+    <script defer src="js/games/prophetstory.js"></script>
+    <script defer src="js/math/verticalmath.js?v=20261005demo"></script>
+    <script defer src="js/math/placevaluemaster.js?v=20261025resp"></script>
+    <script defer src="js/games/arabicrulesmaster.js"></script>
+    <script defer src="js/games/pastverbmaster.js?v=20261005"></script>
+    <script defer src="js/games/arabictensejourney.js?v=3"></script>
+    <script defer src="js/games/pluralfactory.js?v=1"></script>
+    <script defer src="js/games/animalcare.js?v=20261009"></script>
+    <script defer src="js/games/potionlab.js?v=20261011"></script>
+    <script defer src="js/games/puzzlestudio.js?v=20261013v9"></script>
+    <script defer src="js/games/frenchclub.js?v=20261025letters"></script>
+    <script defer src="js/games/aispellingmap.js?v=20261013v1"></script>
+    <script defer src="js/games/xoarena.js?v=20261013v1"></script>
+    <script defer src="js/games/englishstudio.js?v=20261110exam2"></script>
+    <script defer src="js/games/arabiclab.js?v=20261028jazm"></script>
+    <script defer src="js/games/arabworldexplorer.js?v=20261028atlas1"></script>
+    <script defer src="js/math/wordproblemscoach.js?v=20261106addsub2"></script>
+    <script defer src="js/math/wordproblemslab.js?v=20261106addsub2"></script>
+    <script defer src="js/games/geometryjourney.js?v=20261112journey1"></script>
+    <script defer src="js/games/geometrylab.js?v=20261112journey1"></script>
 </body>
 
 </html>
