@@ -417,7 +417,19 @@ const AcademyCatalog = (function () {
             keywords: 'علوم حيوانات صغار طبيعة طيور كنغر اعشاش'
         },
 
-        // ── 4. LOGIC & PUZZLES FACULTY (6) ──
+        // ── 4. LOGIC & PUZZLES FACULTY (7) ──
+        {
+            id: 'snakesLadders',
+            faculty: 'logic',
+            tier: 'flagship',
+            icon: '🪜',
+            title: 'السلم والثعبان أونلاين (العب مع بابا!)',
+            subtitle: 'ارميا النرد ثلاثي الأبعاد أونلاين معاً بكود غرفة أو رابط واتساب، مع صورة شخصية خاصة، تشجيع فوري، ودرع الثعبان السحري!',
+            tag: 'أونلاين + نرد 3D',
+            duration: '١٢ د',
+            launch: { fn: 'startSnakesLadders', args: [] },
+            keywords: 'سلم ثعبان سلم وثعبان نرد اونلاين بابا ميرنا العاب جماعية snakes ladders online dice multiplayer'
+        },
         {
             id: 'tunnelBreaker',
             faculty: 'logic',
