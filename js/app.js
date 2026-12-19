@@ -101,6 +101,7 @@ const app = {
         { key: 'scienceExam',    label: 'مختبر العلوم والمغناطيس', icon: '🔬🧲', action: () => app.startScienceExam() },
         { key: 'songGarden',     label: 'حديقة أنشودة الفيحاء', icon: '🌼🎤', action: () => app.startSongGarden() },
         { key: 'tunnelBreaker',  label: 'مغامرة نفق المكعبات المضيء', icon: '🕳️💎', action: () => app.startTunnelBreaker() },
+        { key: 'snakesLadders',  label: 'السلم والثعبان أونلاين', icon: '🪜🎲', action: () => app.startSnakesLadders() },
     ],
 
     bootShell: () => {
@@ -238,6 +239,8 @@ const app = {
         } else if (gameParam === 'tunnelBreaker' || gameParam === 'tunnel-breaker' || gameParam === 'breakout' || gameParam === 'bricks' || gameParam === 'tunnel') {
             const lvlParam = urlParams.get('level') ? Math.max(0, parseInt(urlParams.get('level'), 10) - 1) : 0;
             app.startTunnelBreaker(lvlParam);
+        } else if (gameParam === 'snakes' || gameParam === 'snakesLadders' || gameParam === 'snakes-ladders' || gameParam === 'ladders') {
+            app.startSnakesLadders(urlParams.get('room') || '');
         } else if (gameParam === 'puzzle' || gameParam === 'puzzleStudio' || gameParam === 'jigsaw' || gameParam === 'laserMaze') {
             app.startPuzzleStudio();
         } else if (gameParam === 'french' || gameParam === 'frenchClub' || gameParam === 'fr' || gameParam === 'frenchNumbers' || gameParam === 'frenchLetters' || gameParam === 'alphabet') {
@@ -1824,6 +1827,36 @@ const app = {
 
     exitTunnelBreaker: () => {
         const mod = (typeof TunnelBreaker !== 'undefined') ? TunnelBreaker : (typeof window !== 'undefined' ? window.TunnelBreaker : null);
+        if (mod && typeof mod.cleanup === 'function') {
+            mod.cleanup();
+        }
+        app.activeGameInstance = null;
+        app.goHome();
+    },
+
+    // --- Mirna's Snakes & Ladders Online Studio (السلم والثعبان أونلاين) ---
+    startSnakesLadders: (initialRoomCode = '') => {
+        app._cleanupActiveGame();
+        app.trackLastPlayed('snakesLadders', false);
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'none';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'none';
+
+        app.switchView('view-snakes-ladders');
+        const container = document.getElementById('snakes-ladders-container');
+        const mod = (typeof SnakesLadders !== 'undefined') ? SnakesLadders : (typeof window !== 'undefined' ? window.SnakesLadders : null);
+        if (mod && typeof mod.init === 'function') {
+            mod.init(container, initialRoomCode);
+            app.activeGameInstance = mod;
+        } else {
+            console.error('SnakesLadders module not found!');
+        }
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    },
+
+    exitSnakesLadders: () => {
+        const mod = (typeof SnakesLadders !== 'undefined') ? SnakesLadders : (typeof window !== 'undefined' ? window.SnakesLadders : null);
         if (mod && typeof mod.cleanup === 'function') {
             mod.cleanup();
         }

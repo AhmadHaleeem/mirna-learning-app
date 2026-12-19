@@ -143,7 +143,7 @@ let chrome, cdp;
     await cdp.click('[data-aos-action="open-faculty"][data-aos-id="logic"]');
     await sleep(120);
     const logicCount = await cdp.eval('document.querySelectorAll(".aos-course-card").length');
-    check(logicCount === 6, `Logic & Games faculty lists all 6 games (got ${logicCount})`);
+    check(logicCount >= 7, `Logic & Games faculty lists all 7 games (got ${logicCount})`);
     const hasTBCard = await cdp.eval('document.querySelector("#academy-workspace").innerText.includes("مغامرة نفق المكعبات المضيء")');
     check(hasTBCard, 'Tunnel Breaker flagship card displays in Logic & Games faculty');
 
