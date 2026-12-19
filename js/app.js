@@ -100,6 +100,7 @@ const app = {
         { key: 'sentenceTheater',label: 'مسرح المخرجة ميرنا (الجملة الفعلية وحروف الجر)', icon: '🎭👑', action: () => app.startSentenceTheater() },
         { key: 'scienceExam',    label: 'مختبر العلوم والمغناطيس', icon: '🔬🧲', action: () => app.startScienceExam() },
         { key: 'songGarden',     label: 'حديقة أنشودة الفيحاء', icon: '🌼🎤', action: () => app.startSongGarden() },
+        { key: 'tunnelBreaker',  label: 'مغامرة نفق المكعبات المضيء', icon: '🕳️💎', action: () => app.startTunnelBreaker() },
     ],
 
     bootShell: () => {
@@ -234,6 +235,9 @@ const app = {
             app.startAnimalCare();
         } else if (gameParam === 'potionLab' || gameParam === 'potion' || gameParam === 'logic') {
             app.startPotionLab();
+        } else if (gameParam === 'tunnelBreaker' || gameParam === 'tunnel-breaker' || gameParam === 'breakout' || gameParam === 'bricks' || gameParam === 'tunnel') {
+            const lvlParam = urlParams.get('level') ? Math.max(0, parseInt(urlParams.get('level'), 10) - 1) : 0;
+            app.startTunnelBreaker(lvlParam);
         } else if (gameParam === 'puzzle' || gameParam === 'puzzleStudio' || gameParam === 'jigsaw' || gameParam === 'laserMaze') {
             app.startPuzzleStudio();
         } else if (gameParam === 'french' || gameParam === 'frenchClub' || gameParam === 'fr' || gameParam === 'frenchNumbers' || gameParam === 'frenchLetters' || gameParam === 'alphabet') {
@@ -1792,6 +1796,36 @@ const app = {
         const master = (typeof ScienceExamMaster !== 'undefined') ? ScienceExamMaster : (typeof window !== 'undefined' ? window.ScienceExamMaster : null);
         if (master && typeof master.cleanup === 'function') {
             master.cleanup();
+        }
+        app.activeGameInstance = null;
+        app.goHome();
+    },
+
+    // --- Mirna's Tunnel Breaker Arcade (مغامرة نفق المكعبات المضيء) ---
+    startTunnelBreaker: (initialLevel = 0) => {
+        app._cleanupActiveGame();
+        app.trackLastPlayed('tunnelBreaker', false);
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'none';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'none';
+
+        app.switchView('view-tunnel-breaker');
+        const container = document.getElementById('tunnel-breaker-container');
+        const mod = (typeof TunnelBreaker !== 'undefined') ? TunnelBreaker : (typeof window !== 'undefined' ? window.TunnelBreaker : null);
+        if (mod && typeof mod.init === 'function') {
+            mod.init(container, initialLevel);
+            app.activeGameInstance = mod;
+        } else {
+            console.error('TunnelBreaker module not found!');
+        }
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    },
+
+    exitTunnelBreaker: () => {
+        const mod = (typeof TunnelBreaker !== 'undefined') ? TunnelBreaker : (typeof window !== 'undefined' ? window.TunnelBreaker : null);
+        if (mod && typeof mod.cleanup === 'function') {
+            mod.cleanup();
         }
         app.activeGameInstance = null;
         app.goHome();

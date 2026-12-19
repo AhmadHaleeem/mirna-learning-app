@@ -77,9 +77,10 @@
     <link rel="stylesheet" href="css/worddetective.css?v=20261210detective1" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/multiplicationstudio.css?v=20261214calm2" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/sentencetheater.css?v=20261215jar2" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/tunnelbreaker.css?v=20261219tb1" media="print" onload="this.media='all'">
 
     <!-- Critical Academy OS Design System (kept last in cascade so its overrides always win) -->
-    <link rel="stylesheet" href="css/academyos.css?v=20261216pwa1">
+    <link rel="stylesheet" href="css/academyos.css?v=20261219tb1">
 </head>
 
 <body>
@@ -206,7 +207,7 @@
                 <div class="aos-search-wrap">
                     <span class="aos-search-ico" aria-hidden="true">🔍</span>
                     <input type="search" id="home-search-input" class="aos-search-input"
-                        placeholder="ابحثي في ٤٤ مغامرة: جملة، حروف جر، ضرب، هندسة، ساعة..."
+                        placeholder="ابحثي في ٤٥ مغامرة: نفق المكعبات، جملة، حروف جر، ضرب، هندسة..."
                         aria-label="البحث الشامل في أكاديمية ميرنا"
                         oninput="app.searchHomeGames(this.value)">
                     <button type="button" id="home-search-clear" class="aos-search-clear hidden"
@@ -751,6 +752,11 @@
             <section id="view-song-garden" class="view hidden">
                 <div id="song-garden-container"></div>
             </section>
+
+            <!-- Mirna's Tunnel Breaker Arcade (مغامرة نفق المكعبات المضيء) -->
+            <section id="view-tunnel-breaker" class="view hidden">
+                <div id="tunnel-breaker-container"></div>
+            </section>
         </main>
         </div><!-- /.aos-main-col -->
 
@@ -785,14 +791,15 @@
     </div>
 
     <!-- Core Academy Shell Scripts (Boot Home OS immediately ~215 KB before game modules parse) -->
-    <script defer src="js/data/academycatalog.js?v=20261215vibrant1"></script>
+    <script defer src="js/data/academycatalog.js?v=20261219tb1"></script>
     <script defer src="js/learning.js"></script>
     <script defer src="js/utils.js"></script>
-    <script defer src="js/academyos.js?v=20261216pwa1"></script>
+    <script defer src="js/academyos.js?v=20261219tb1"></script>
     <script defer src="js/pwa.js?v=20261216pwa1"></script>
-    <script defer src="js/app.js?v=20261216pwa1"></script>
+    <script defer src="js/app.js?v=20261219tb1"></script>
 
     <!-- Flagship Studios (Deferred — load smoothly without blocking First Paint) -->
+    <script defer src="js/games/tunnelbreaker.js?v=20261219tb1"></script>
     <script defer src="js/games/sentencetheater.js?v=20261215jar2"></script>
     <script defer src="js/games/worddetective.js?v=20261214mult1"></script>
     <script defer src="js/math/multiplicationstudio.js?v=20261214calm2"></script>
