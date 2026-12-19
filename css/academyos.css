@@ -75,7 +75,7 @@ body.academy-immersive .app-container.aos-shell {
 }
 
 body.academy-immersive .aos-sidebar,
-body.academy-immersive .aos-topbar,
+body.academy-immersive .aos-topbar.top-bar,
 body.academy-immersive .aos-xp-hairline,
 body.academy-immersive .aos-bottom-dock {
     display: none !important;

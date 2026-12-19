@@ -417,7 +417,19 @@ const AcademyCatalog = (function () {
             keywords: 'علوم حيوانات صغار طبيعة طيور كنغر اعشاش'
         },
 
-        // ── 4. LOGIC & PUZZLES FACULTY (5) ──
+        // ── 4. LOGIC & PUZZLES FACULTY (6) ──
+        {
+            id: 'tunnelBreaker',
+            faculty: 'logic',
+            tier: 'flagship',
+            icon: '🕳️',
+            title: 'مغامرة نفق المكعبات المضيء (Breakout)',
+            subtitle: 'صوّبي الكرة عبر الأنفاق الفولاذية المتعرّجة في ٨ لوحات فنية لتفجير شلالات الجواهر بمضاعفة الكرات والقوى السحرية!',
+            tag: '٨ أنفاق + قوى خارقة',
+            duration: '١٠ د',
+            launch: { fn: 'startTunnelBreaker', args: [] },
+            keywords: 'نفق مكعبات كرة مضرب متاهة العاب تسلية ذكاء breakout bricks arcade tunnel'
+        },
         {
             id: 'potionLab',
             faculty: 'logic',

@@ -13,7 +13,8 @@ const AcademyOS = (function () {
         'view-math-map',
         'view-clock-game',
         'view-geometry-atelier',
-        'view-song-garden'
+        'view-song-garden',
+        'view-tunnel-breaker'
     ]);
 
     const VIEW_TITLES = {
@@ -42,6 +43,7 @@ const AcademyOS = (function () {
         'view-fraction-kitchen': 'طبّاخة الكسور',
         'view-number-cannon': 'رامية الأرقام',
         'view-number-builder': 'بنّاءة الأرقام',
+        'view-tunnel-breaker': 'مغامرة نفق المكعبات المضيء',
         'view-potion-lab': 'مختبر الجرعات السحرية',
         'view-puzzle-studio': 'استوديو بازل العجائب',
         'view-magic-mosaic': 'الفسيفساء السحرية',
