@@ -6,7 +6,7 @@
    ========================================================================== */
 'use strict';
 
-const VERSION = '20261219sl1';
+const VERSION = '20261220wt1';
 const SHELL_CACHE = `mirna-academy-shell-${VERSION}`;
 const RUNTIME_CACHE = `mirna-academy-runtime-${VERSION}`;
 const FONT_CACHE = 'mirna-academy-fonts-v1';
@@ -22,7 +22,7 @@ const CORE_SHELL_PATHS = [
     'manifest.json',
     'css/style.css?v=20261028dockicons1',
     'css/academyos.css?v=20261219tb1',
-    'js/data/academycatalog.js?v=20261219sl1',
+    'js/data/academycatalog.js?v=20261220wt1',
     'js/learning.js',
     'js/utils.js',
     'js/academyos.js?v=20261219sl1',

@@ -231,6 +231,23 @@ async function connectTab(wsDebuggerUrl) {
     await sleep(220);
     const dadHasEmote = await cdpDad.eval('document.getElementById("sl-emotes-layer").innerText.includes("أحبك يا بابا")');
     check(dadHasEmote, 'Mirna live heart emote bubble floats onto Dad screen in real time!');
+
+    // 4b. REAL-TIME WALKIE-TALKIE VOICE INTERCOM: Mirna sends a valid audio clip -> Dad receives & renders replay bubble live!
+    check(await cdpDad.eval('document.getElementById("sl-ptt-btn") !== null'), 'Walkie-Talkie Push-to-Talk button renders once peers connect');
+    const tinyWavBase64 = 'UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+    const sentVoice = await cdpMirna.eval(`SnakesLadders.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(tinyWavBase64)}, durationSec: 3.4, fromName: 'ميرنا' })`);
+    check(sentVoice === true, 'Mirna sends ephemeral voice clip over room transport');
+    await sleep(260);
+    const dadVoiceState = await cdpDad.eval('SnakesLadders.getState()');
+    check(dadVoiceState.voiceClipsCount >= 1, `Dad received Mirna voice clip live (clips=${dadVoiceState.voiceClipsCount})`);
+    check(await cdpDad.eval('document.getElementById("sl-voice-card").innerText.includes("ميرنا")'), 'Dad Walkie-Talkie panel displays Mirna incoming voice clip card with replay button');
+
+    // Toggle auto-play cleanly and back on
+    await cdpDad.click('[data-sl-action="voice-autoplay"]');
+    check(await cdpDad.eval('SnakesLadders.getState().voiceAutoPlay === false'), 'Voice auto-play toggles off cleanly');
+    await cdpDad.click('[data-sl-action="voice-autoplay"]');
+    check(await cdpDad.eval('SnakesLadders.getState().voiceAutoPlay === true'), 'Voice auto-play toggles back on cleanly');
+
     await shot(cdpDad, 'online_laptop');
 
     // 5. If it is now Mirna's turn, Mirna rolls in Tab 2 -> Dad sees Mirna's exact dice & position!
