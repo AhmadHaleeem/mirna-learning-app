@@ -390,6 +390,57 @@ const SnakesLadders = (function () {
         };
     }
 
+    /* ── Walkie-Talkie Voice Pure Helpers (Cross-Platform iOS Safari <-> Android/Chrome) ── */
+    const MAX_VOICE_SECONDS = 12;
+    const MAX_VOICE_BASE64_LEN = 120000; // ~90 KB binary max (safe under public MQTT WSS limits)
+    const ALLOWED_VOICE_MIME_RE = /^audio\/(mp4|webm|ogg|mpeg|wav)(;\s*codecs=[a-zA-Z0-9.,_-]+)?$/i;
+    const BASE64_STRICT_RE = /^[A-Za-z0-9+/]+=*$/;
+
+    /**
+     * Picks the most universally playable recording MIME type across iOS Safari,
+     * Android Chrome, and Desktop browsers (prefers AAC MP4 when supported!).
+     */
+    function pickBestAudioMimeType(mediaRecorderCtor) {
+        const MR = mediaRecorderCtor || (typeof MediaRecorder !== 'undefined' ? MediaRecorder : null);
+        if (!MR || typeof MR.isTypeSupported !== 'function') return '';
+        const candidates = [
+            'audio/mp4;codecs=mp4a.40.2',
+            'audio/mp4',
+            'audio/webm;codecs=opus',
+            'audio/ogg;codecs=opus',
+            'audio/webm'
+        ];
+        for (const mime of candidates) {
+            try {
+                if (MR.isTypeSupported(mime)) return mime;
+            } catch (e) {}
+        }
+        return '';
+    }
+
+    /**
+     * Strictly validates & sanitizes an incoming or outgoing ephemeral voice clip payload.
+     */
+    function validateVoicePayload(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const mime = String(raw.mime || '').trim();
+        if (!ALLOWED_VOICE_MIME_RE.test(mime)) return null;
+        const data = String(raw.data || '').replace(/\s+/g, '');
+        if (!data || data.length > MAX_VOICE_BASE64_LEN || !BASE64_STRICT_RE.test(data)) return null;
+        const durationSec = Math.max(0.2, Math.min(15, Number(raw.durationSec) || 1));
+        const fromName = String(raw.fromName || 'لاعب').trim().slice(0, 18) || 'لاعب';
+        const fromSlot = raw.fromSlot === 1 ? 1 : 0;
+        const clipId = String(raw.clipId || ('vc_' + Date.now())).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || ('vc_' + Date.now());
+        return { clipId, mime, data, durationSec: Math.round(durationSec * 10) / 10, fromName, fromSlot };
+    }
+
+    function formatVoiceTimer(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const mm = Math.floor(s / 60);
+        const ss = s % 60;
+        return toArabicDigits(`${mm}:${ss < 10 ? '0' + ss : ss}`);
+    }
+
     /* ======================================================================
        SECTION C: Hybrid Real-Time Transport (WSS MQTT + BroadcastChannel)
        ====================================================================== */
@@ -686,8 +737,341 @@ const SnakesLadders = (function () {
         winner: null,
         floatingEmotes: [],
         logEvents: [],
-        copyFeedback: ''
+        copyFeedback: '',
+        voice: {
+            recording: false,
+            recSeconds: 0,
+            peerRecording: false,
+            peerRecordingName: '',
+            autoPlay: true,
+            playingId: null,
+            needsTapId: null,
+            errorMsg: '',
+            clips: []
+        }
     };
+
+    /* ── Walkie-Talkie Voice Runtime Engine (Ephemeral WSS Clips — Zero Storage!) ── */
+    let activeRecStream = null;
+    let activeRecorder = null;
+    let recChunks = [];
+    let recStartMs = 0;
+    let recTickInterval = null;
+    let recAnalyser = null;
+    let recAudioCtx = null;
+    let recShouldSend = true;
+    let activeAudioEl = null;
+    let peerRecClearTimer = null;
+    let voiceUnlocked = false;
+
+    function unlockVoiceAudio() {
+        if (voiceUnlocked || typeof Audio === 'undefined') return;
+        voiceUnlocked = true;
+        try {
+            getAudioCtx();
+        } catch (e) {}
+    }
+
+    function stopActivePlayback() {
+        if (activeAudioEl) {
+            try { activeAudioEl.pause(); activeAudioEl.src = ''; } catch (e) {}
+            activeAudioEl = null;
+        }
+        if (state.voice.playingId) {
+            state.voice.playingId = null;
+            renderVoicePanel();
+        }
+    }
+
+    function releaseMicHardware() {
+        if (recTickInterval) { clearInterval(recTickInterval); recTickInterval = null; }
+        if (activeRecStream) {
+            try { activeRecStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+            activeRecStream = null;
+        }
+        if (recAudioCtx) {
+            try { recAudioCtx.close(); } catch (e) {}
+            recAudioCtx = null;
+            recAnalyser = null;
+        }
+    }
+
+    function stopVoiceEngine(clearClips = false) {
+        recShouldSend = false;
+        if (activeRecorder && activeRecorder.state !== 'inactive') {
+            try { activeRecorder.stop(); } catch (e) {}
+        }
+        activeRecorder = null;
+        recChunks = [];
+        releaseMicHardware();
+        stopActivePlayback();
+        if (peerRecClearTimer) { clearTimeout(peerRecClearTimer); peerRecClearTimer = null; }
+        state.voice.recording = false;
+        state.voice.recSeconds = 0;
+        state.voice.peerRecording = false;
+        state.voice.peerRecordingName = '';
+        state.voice.errorMsg = '';
+        state.voice.needsTapId = null;
+        if (clearClips) state.voice.clips = [];
+    }
+
+    function broadcastVoiceTyping(active) {
+        if (state.mode !== 'online' || !transport || !state.peerConnected) return;
+        const myName = state.players[state.mySlot] ? state.players[state.mySlot].name : state.profile.playerName;
+        transport.send({ type: 'VOICE_TYPING', room: state.roomCode, active: Boolean(active), fromName: myName }, false);
+    }
+
+    function updateVoiceMeterVisuals() {
+        if (!state.voice.recording || !containerEl) return;
+        const elapsedSec = Math.min(MAX_VOICE_SECONDS, (Date.now() - recStartMs) / 1000);
+        state.voice.recSeconds = elapsedSec;
+        const timerEl = containerEl.querySelector('#sl-rec-timer');
+        if (timerEl) {
+            timerEl.textContent = `${formatVoiceTimer(elapsedSec)} / ${formatVoiceTimer(MAX_VOICE_SECONDS)}`;
+        }
+        const bars = containerEl.querySelectorAll('#sl-voice-bars span');
+        if (bars.length > 0) {
+            let level = 0.25;
+            if (recAnalyser) {
+                const buf = new Uint8Array(recAnalyser.fftSize);
+                recAnalyser.getByteTimeDomainData(buf);
+                let sum = 0;
+                for (let i = 0; i < buf.length; i++) {
+                    const v = (buf[i] - 128) / 128;
+                    sum += v * v;
+                }
+                level = Math.min(1, Math.sqrt(sum / buf.length) * 4.2);
+            }
+            bars.forEach((bar, i) => {
+                const wave = 0.55 + 0.45 * Math.sin(Date.now() * 0.015 + i * 1.3);
+                const h = Math.round(5 + (level * 14 + 3) * wave);
+                bar.style.height = Math.min(20, Math.max(4, h)) + 'px';
+            });
+        }
+        if (elapsedSec >= MAX_VOICE_SECONDS) {
+            stopVoiceRecording(true);
+        }
+    }
+
+    async function startVoiceRecording() {
+        if (state.mode !== 'online' || !state.peerConnected) return;
+        if (state.voice.recording) {
+            stopVoiceRecording(true);
+            return;
+        }
+        state.voice.errorMsg = '';
+        stopActivePlayback();
+
+        if (typeof navigator === 'undefined' || !navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function' || typeof MediaRecorder === 'undefined') {
+            state.voice.errorMsg = '🎤 هذا المتصفح لا يدعم التسجيل الصوتي — يمكنكِ استخدام أزرار التشجيع السريعة!';
+            renderVoicePanel();
+            return;
+        }
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            });
+            if (!mounted || state.screen !== 'playing' || state.mode !== 'online') {
+                stream.getTracks().forEach(t => t.stop());
+                return;
+            }
+            activeRecStream = stream;
+            const preferredMime = pickBestAudioMimeType();
+            const opts = { audioBitsPerSecond: 20000 };
+            if (preferredMime) opts.mimeType = preferredMime;
+
+            let recorder;
+            try {
+                recorder = new MediaRecorder(stream, opts);
+            } catch (e1) {
+                recorder = preferredMime ? new MediaRecorder(stream, { mimeType: preferredMime }) : new MediaRecorder(stream);
+            }
+
+            activeRecorder = recorder;
+            recChunks = [];
+            recShouldSend = true;
+            recStartMs = Date.now();
+            state.voice.recording = true;
+            state.voice.recSeconds = 0;
+
+            // Optional live waveform analyser
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) {
+                    recAudioCtx = new AC();
+                    const src = recAudioCtx.createMediaStreamSource(stream);
+                    recAnalyser = recAudioCtx.createAnalyser();
+                    recAnalyser.fftSize = 256;
+                    src.connect(recAnalyser);
+                }
+            } catch (e) { recAnalyser = null; }
+
+            recorder.ondataavailable = (ev) => {
+                if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+            };
+
+            recorder.onstop = () => {
+                const sendNow = recShouldSend;
+                const durationSec = Math.max(0.3, (Date.now() - recStartMs) / 1000);
+                const actualMime = (recorder.mimeType || preferredMime || 'audio/mp4').split(';')[0].trim() || 'audio/mp4';
+                const blob = new Blob(recChunks, { type: actualMime });
+                recChunks = [];
+                activeRecorder = null;
+                releaseMicHardware();
+                state.voice.recording = false;
+                state.voice.recSeconds = 0;
+                broadcastVoiceTyping(false);
+
+                if (!sendNow || blob.size < 180) {
+                    renderVoicePanel();
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const res = String(reader.result || '');
+                    const commaIdx = res.indexOf(',');
+                    if (commaIdx < 0) {
+                        state.voice.errorMsg = '⚠️ تعذر تجهيز الرسالة الصوتية، جربي مرة أخرى.';
+                        renderVoicePanel();
+                        return;
+                    }
+                    const base64 = res.slice(commaIdx + 1);
+                    if (base64.length > MAX_VOICE_BASE64_LEN) {
+                        state.voice.errorMsg = '⚠️ المقطع طويل قليلاً، جرّبي رسالة أقصر (حتى ١٠ ثوانٍ).';
+                        renderVoicePanel();
+                        return;
+                    }
+                    sendVoiceClipData({
+                        mime: actualMime,
+                        data: base64,
+                        durationSec
+                    });
+                };
+                reader.readAsDataURL(blob);
+            };
+
+            recorder.start(250);
+            broadcastVoiceTyping(true);
+            renderVoicePanel();
+            recTickInterval = setInterval(updateVoiceMeterVisuals, 90);
+        } catch (err) {
+            releaseMicHardware();
+            state.voice.recording = false;
+            state.voice.errorMsg = '🎤 الرجاء السماح بالمايكروفون من المتصفح لتتمكّني من التحدث مع الطرف الآخر!';
+            renderVoicePanel();
+        }
+    }
+
+    function stopVoiceRecording(shouldSend = true) {
+        recShouldSend = Boolean(shouldSend);
+        if (activeRecorder && activeRecorder.state !== 'inactive') {
+            try { activeRecorder.stop(); } catch (e) {
+                releaseMicHardware();
+                state.voice.recording = false;
+                broadcastVoiceTyping(false);
+                renderVoicePanel();
+            }
+        } else {
+            releaseMicHardware();
+            state.voice.recording = false;
+            broadcastVoiceTyping(false);
+            renderVoicePanel();
+        }
+    }
+
+    function sendVoiceClipData(raw) {
+        if (state.mode !== 'online' || !transport) return false;
+        const myName = (state.players[state.mySlot] && state.players[state.mySlot].name) || state.profile.playerName;
+        const clean = validateVoicePayload({
+            clipId: 'vc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            mime: raw && raw.mime,
+            data: raw && raw.data,
+            durationSec: raw && raw.durationSec,
+            fromName: (raw && raw.fromName) || myName,
+            fromSlot: state.mySlot
+        });
+        if (!clean) return false;
+
+        // Always ephemeral (retain = false): NEVER cached on MQTT broker!
+        transport.send({
+            type: 'VOICE_CLIP',
+            room: state.roomCode,
+            ...clean
+        }, false);
+
+        pushVoiceClipToSession({ ...clean, isMine: true });
+        addLogEvent(`🎙️ أرسلتَ رسالة صوتية (${toArabicDigits(Math.max(1, Math.round(clean.durationSec)))}ث)`);
+        renderVoicePanel();
+        return true;
+    }
+
+    function pushVoiceClipToSession(clip) {
+        const entry = {
+            ...clip,
+            dataUrl: `data:${clip.mime};base64,${clip.data}`
+        };
+        state.voice.clips.unshift(entry);
+        if (state.voice.clips.length > 3) state.voice.clips.pop();
+        return entry;
+    }
+
+    function handleIncomingVoiceClip(msg) {
+        const clean = validateVoicePayload(msg);
+        if (!clean) return;
+        state.voice.peerRecording = false;
+        state.voice.peerRecordingName = '';
+        if (peerRecClearTimer) { clearTimeout(peerRecClearTimer); peerRecClearTimer = null; }
+
+        const entry = pushVoiceClipToSession({ ...clean, isMine: false });
+        spawnFloatingEmote('🎙️', `رسالة صوتية (${toArabicDigits(Math.max(1, Math.round(entry.durationSec)))}ث) 🔊`, entry.fromName);
+        addLogEvent(`🎙️ وصلت رسالة صوتية من ${entry.fromName}!`);
+        renderVoicePanel();
+
+        if (state.voice.autoPlay && !isMuted() && !state.voice.recording) {
+            playVoiceClip(entry.clipId, true);
+        }
+    }
+
+    function playVoiceClip(clipId, isAuto = false) {
+        const clip = state.voice.clips.find(c => c.clipId === clipId);
+        if (!clip || typeof Audio === 'undefined') return;
+        stopActivePlayback();
+        state.voice.needsTapId = null;
+
+        try {
+            const audio = new Audio(clip.dataUrl);
+            activeAudioEl = audio;
+            state.voice.playingId = clip.clipId;
+            renderVoicePanel();
+
+            audio.onended = () => {
+                if (activeAudioEl === audio) activeAudioEl = null;
+                if (state.voice.playingId === clip.clipId) state.voice.playingId = null;
+                renderVoicePanel();
+            };
+            audio.onerror = () => {
+                if (activeAudioEl === audio) activeAudioEl = null;
+                if (state.voice.playingId === clip.clipId) state.voice.playingId = null;
+                renderVoicePanel();
+            };
+
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => {
+                    if (activeAudioEl === audio) activeAudioEl = null;
+                    state.voice.playingId = null;
+                    if (isAuto) state.voice.needsTapId = clip.clipId;
+                    renderVoicePanel();
+                });
+            }
+        } catch (e) {
+            state.voice.playingId = null;
+            if (isAuto) state.voice.needsTapId = clip.clipId;
+            renderVoicePanel();
+        }
+    }
 
     function loadProfile() {
         try {
@@ -773,6 +1157,7 @@ const SnakesLadders = (function () {
 
     /* ── Match Setup & Online Room Sync ── */
     function closeTransport() {
+        stopVoiceEngine(true);
         if (transport) {
             transport.close();
             transport = null;
@@ -1011,6 +1396,21 @@ const SnakesLadders = (function () {
             }
         } else if (msg.type === 'EMOTE') {
             spawnFloatingEmote(msg.icon || '❤️', msg.text || '', msg.fromName || '');
+        } else if (msg.type === 'VOICE_TYPING') {
+            state.voice.peerRecording = Boolean(msg.active);
+            state.voice.peerRecordingName = String(msg.fromName || '').slice(0, 18);
+            if (peerRecClearTimer) { clearTimeout(peerRecClearTimer); peerRecClearTimer = null; }
+            if (state.voice.peerRecording) {
+                peerRecClearTimer = setTimeout(() => {
+                    state.voice.peerRecording = false;
+                    state.voice.peerRecordingName = '';
+                    renderVoicePanel();
+                }, (MAX_VOICE_SECONDS + 3) * 1000);
+            }
+            renderVoicePanel();
+        } else if (msg.type === 'VOICE_CLIP') {
+            state.peerConnected = true;
+            handleIncomingVoiceClip(msg);
         } else if (msg.type === 'REMATCH') {
             resetBoardPositions();
             addLogEvent('🔁 بدأت جولة جديدة معاً!');
@@ -1849,7 +2249,7 @@ const SnakesLadders = (function () {
                     </div>
                 </div>
 
-                <!-- Interactive Dice, Players, Invite & Reactions Sidebar -->
+                <!-- Interactive Dice, Walkie-Talkie, Players, Invite & Reactions Sidebar -->
                 <aside class="sl-sidebar-col">
                     <div id="sl-conn-card"></div>
                     <div id="sl-players-card" class="sl-card"></div>
@@ -1857,6 +2257,7 @@ const SnakesLadders = (function () {
                         ${renderDiceCubeHtml()}
                         <div id="sl-dice-controls"></div>
                     </div>
+                    <div id="sl-voice-card"></div>
                     <div class="sl-card sl-emotes-card">
                         <div class="sl-card-title-sm">💌 أرسل تشجيعاً فورياً</div>
                         <div class="sl-emote-bar">
@@ -1909,6 +2310,72 @@ const SnakesLadders = (function () {
             <button type="button" id="sl-roll-btn" class="sl-roll-btn ${canRoll ? 'is-ready' : ''}" data-sl-action="roll" ${canRoll ? '' : 'disabled'}>
                 ${state.diceRolling ? '🎲 جاري الرمي...' : (canRoll ? `🎲 ارمِ النرد يا ${escapeHtml(activePlayer.name)}!` : statusText)}
             </button>
+        `;
+    }
+
+    function renderVoicePanel() {
+        const host = containerEl && containerEl.querySelector('#sl-voice-card');
+        if (!host) return;
+        if (state.mode !== 'online') {
+            host.innerHTML = '';
+            return;
+        }
+        const v = state.voice;
+        const peerName = state.players[state.mySlot === 0 ? 1 : 0]?.name || 'الطرف الآخر';
+
+        const clipsHtml = v.clips.length > 0 ? `
+            <div class="sl-voice-clips">
+                ${v.clips.map(c => {
+                    const isPlaying = v.playingId === c.clipId;
+                    const needsTap = v.needsTapId === c.clipId;
+                    const durStr = toArabicDigits(Math.max(1, Math.round(c.durationSec))) + 'ث';
+                    const btnLabel = isPlaying ? '⏹️ إيقاف' : (needsTap ? '🔊 اسمع الآن' : '▶️ سماع');
+                    return `
+                        <div class="sl-voice-clip ${c.isMine ? 'is-mine' : ''} ${isPlaying ? 'is-playing' : ''} ${needsTap ? 'is-needs-tap' : ''}">
+                            <div class="sl-vc-meta">
+                                <strong>${c.isMine ? '📤 صوتك' : `🎙️ ${escapeHtml(c.fromName)}`}</strong>
+                                <small>${isPlaying ? '🔊 جاري التشغيل...' : (needsTap ? 'اضغط للاستماع لصوتها!' : `رسالة صوتية (${durStr})`)}</small>
+                            </div>
+                            <button type="button" class="sl-vc-play" data-sl-play-clip="${escapeHtml(c.clipId)}">${btnLabel}</button>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        ` : '';
+
+        host.innerHTML = `
+            <div class="sl-card sl-voice-card">
+                <div class="sl-voice-head">
+                    <div class="sl-card-title-sm">🎙️ اللاسلكي الصوتي الفوري</div>
+                    <button type="button" class="sl-voice-mute-btn ${v.autoPlay ? '' : 'is-muted'}" data-sl-action="voice-autoplay" aria-pressed="${v.autoPlay}">
+                        ${v.autoPlay ? '🔊 تشغيل تلقائي' : '🔇 التشغيل التلقائي متوقف'}
+                    </button>
+                </div>
+                ${v.peerRecording ? `
+                    <div class="sl-voice-peer-badge">🎙️ ${escapeHtml(v.peerRecordingName || peerName)} يتحدث الآن...</div>
+                ` : ''}
+                ${!state.peerConnected ? `
+                    <div class="sl-voice-wait-note">🔒 يفتح اللاسلكي الصوتي تلقائياً فور انضمام الطرف الثاني للغرفة!</div>
+                ` : `
+                    <div class="sl-voice-controls">
+                        <button type="button" id="sl-ptt-btn" class="sl-ptt-btn ${v.recording ? 'is-recording' : ''}" data-sl-action="voice-toggle">
+                            ${v.recording ? '📨 إرسال الصوت الآن!' : `🎙️ اضغط وتحدّث مع ${escapeHtml(peerName)}`}
+                        </button>
+                        ${v.recording ? `<button type="button" class="sl-ptt-cancel" data-sl-action="voice-cancel" aria-label="إلغاء التسجيل">✕</button>` : ''}
+                    </div>
+                    ${v.recording ? `
+                        <div class="sl-rec-meter">
+                            <span class="sl-rec-dot" aria-hidden="true"></span>
+                            <div id="sl-voice-bars" class="sl-voice-bars" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <span id="sl-rec-timer" class="sl-rec-timer">${formatVoiceTimer(v.recSeconds)} / ${formatVoiceTimer(MAX_VOICE_SECONDS)}</span>
+                        </div>
+                    ` : ''}
+                    ${v.errorMsg ? `<div class="sl-voice-err">${escapeHtml(v.errorMsg)}</div>` : ''}
+                    ${clipsHtml}
+                `}
+            </div>
         `;
     }
 
@@ -1968,8 +2435,9 @@ const SnakesLadders = (function () {
             `;
         }
 
-        // 3. Dice Controls
+        // 3. Dice Controls & Walkie-Talkie Voice Panel
         renderDiceAndControls();
+        renderVoicePanel();
 
         // 4. Activity Log
         const logHost = containerEl.querySelector('#sl-log-card');
@@ -2078,6 +2546,8 @@ const SnakesLadders = (function () {
 
     /* ── DOM Event Delegation ── */
     function handleClick(ev) {
+        unlockVoiceAudio();
+
         const avBtn = ev.target.closest('[data-sl-avatar]');
         if (avBtn) {
             state.profile.avatar = avBtn.dataset.slAvatar;
@@ -2116,6 +2586,14 @@ const SnakesLadders = (function () {
             return;
         }
 
+        const playBtn = ev.target.closest('[data-sl-play-clip]');
+        if (playBtn) {
+            const cid = playBtn.dataset.slPlayClip;
+            if (state.voice.playingId === cid) stopActivePlayback();
+            else playVoiceClip(cid, false);
+            return;
+        }
+
         const shieldAns = ev.target.closest('[data-sl-shield-ans]');
         if (shieldAns && !shieldAns.disabled) {
             submitShieldAnswer(parseInt(shieldAns.dataset.slShieldAns, 10));
@@ -2147,6 +2625,15 @@ const SnakesLadders = (function () {
             startLocalOrBotMatch('bot');
         } else if (act === 'roll') {
             triggerDiceRoll();
+        } else if (act === 'voice-toggle') {
+            if (state.voice.recording) stopVoiceRecording(true);
+            else startVoiceRecording();
+        } else if (act === 'voice-cancel') {
+            stopVoiceRecording(false);
+        } else if (act === 'voice-autoplay') {
+            state.voice.autoPlay = !state.voice.autoPlay;
+            if (!state.voice.autoPlay) stopActivePlayback();
+            renderVoicePanel();
         } else if (act === 'rematch') {
             requestRematch();
         } else if (act === 'back-lobby') {
@@ -2255,16 +2742,23 @@ const SnakesLadders = (function () {
             shieldMode: state.profile.shieldMode,
             themeId: state.profile.themeId,
             players: state.players.map(p => ({ name: p.name, avatar: p.avatar, pos: p.pos, rolls: p.rolls, hasPhoto: Boolean(p.photo) })),
-            floatingEmotesCount: state.floatingEmotes.length
+            floatingEmotesCount: state.floatingEmotes.length,
+            voiceRecording: state.voice.recording,
+            peerVoiceRecording: state.voice.peerRecording,
+            voiceAutoPlay: state.voice.autoPlay,
+            voiceClipsCount: state.voice.clips.length
         };
     }
 
     const api = {
         LADDERS, SNAKES, LADDER_MAP, SNAKE_MAP, AVATARS, QUICK_EMOTES, BOARD_THEMES, SHIELD_QUESTIONS, MQTT_BROKERS,
+        MAX_VOICE_SECONDS, MAX_VOICE_BASE64_LEN,
         encodeRemainingLength, decodeRemainingLength,
         buildConnectPacket, buildSubscribePacket, buildPublishPacket, buildPingReqPacket, parseMqttPackets,
         normalizeRoomCode, generateRoomCode, squareToCoords, computeMoveOutcome, cleanStoredProfile,
-        init, cleanup, openOnlineRoom, startLocalOrBotMatch, triggerDiceRoll, sendEmote, requestRematch, getState
+        pickBestAudioMimeType, validateVoicePayload, formatVoiceTimer,
+        init, cleanup, openOnlineRoom, startLocalOrBotMatch, triggerDiceRoll, sendEmote, requestRematch,
+        sendVoiceClipData, playVoiceClip, getState
     };
 
     if (typeof window !== 'undefined') window.SnakesLadders = api;

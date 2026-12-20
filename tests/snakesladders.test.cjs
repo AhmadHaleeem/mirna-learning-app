@@ -185,3 +185,63 @@ test('Room code normalization, profile sanitization, and zero Dutch text checks 
     for (const th of SL.BOARD_THEMES) assert.ok(!DUTCH_FORBIDDEN.test(th.name));
     for (const sq of SL.SHIELD_QUESTIONS) assert.ok(!DUTCH_FORBIDDEN.test(sq.q));
 });
+
+test('Walkie-Talkie codec picker prioritizes cross-platform audio/mp4 (iOS Safari + Android Chrome) and validates ephemeral voice payloads strictly', () => {
+    // Prefer audio/mp4 when supported alongside webm
+    const bothSupported = { isTypeSupported: m => m === 'audio/mp4' || m === 'audio/webm;codecs=opus' };
+    assert.equal(SL.pickBestAudioMimeType(bothSupported), 'audio/mp4');
+
+    const aacExplicit = { isTypeSupported: m => m === 'audio/mp4;codecs=mp4a.40.2' || m === 'audio/webm;codecs=opus' };
+    assert.equal(SL.pickBestAudioMimeType(aacExplicit), 'audio/mp4;codecs=mp4a.40.2');
+
+    // Fallback cleanly to webm opus when mp4 isn't supported
+    const webmOnly = { isTypeSupported: m => m === 'audio/webm;codecs=opus' };
+    assert.equal(SL.pickBestAudioMimeType(webmOnly), 'audio/webm;codecs=opus');
+
+    // Graceful empty fallback if MediaRecorder unavailable
+    assert.equal(SL.pickBestAudioMimeType({}), '');
+
+    // Strict payload validator accepts clean audio clips
+    const valid = SL.validateVoicePayload({
+        clipId: 'vc_12345',
+        mime: 'audio/mp4',
+        data: 'AAAAIGZ0eXBpc29t',
+        durationSec: 4.35,
+        fromName: 'ميرنا البطلة',
+        fromSlot: 1
+    });
+    assert.ok(valid);
+    assert.equal(valid.mime, 'audio/mp4');
+    assert.equal(valid.durationSec, 4.4);
+    assert.equal(valid.fromName, 'ميرنا البطلة');
+    assert.equal(valid.fromSlot, 1);
+
+    // Rejects malicious MIME types, invalid base64, empty payloads, and oversized clips
+    assert.equal(SL.validateVoicePayload({ mime: 'text/html', data: 'AAAA', durationSec: 2 }), null);
+    assert.equal(SL.validateVoicePayload({ mime: 'audio/mp4', data: 'not valid base64!!!', durationSec: 2 }), null);
+    assert.equal(SL.validateVoicePayload({ mime: 'audio/mp4', data: '', durationSec: 2 }), null);
+    assert.equal(SL.validateVoicePayload({ mime: 'audio/mp4', data: 'A'.repeat(SL.MAX_VOICE_BASE64_LEN + 4), durationSec: 2 }), null);
+
+    // Arabic timer formatting
+    assert.equal(SL.formatVoiceTimer(0), '٠:٠٠');
+    assert.equal(SL.formatVoiceTimer(7), '٠:٠٧');
+    assert.equal(SL.formatVoiceTimer(12), '٠:١٢');
+
+    // Realistic ~20 KB voice clip MQTT 3.1.1 PUBLISH binary round-trip (non-retained!)
+    const voicePayload = JSON.stringify({
+        type: 'VOICE_CLIP',
+        room: '4829',
+        clipId: 'vc_large',
+        mime: 'audio/mp4',
+        data: 'UklGRiQAAABXQVZF'.repeat(1200), // ~19.2 KB base64
+        durationSec: 6.2,
+        fromName: 'ميرنا'
+    });
+    const pkt = SL.buildPublishPacket('mirna-academy/snakes-v1/room/4829', voicePayload, false);
+    assert.equal(pkt[0], 0x30, 'Voice clips must be non-retained QoS 0 (0x30)');
+    const parsed = SL.parseMqttPackets(pkt);
+    assert.equal(parsed.packets.length, 1);
+    assert.equal(parsed.packets[0].retain, false);
+    assert.equal(JSON.parse(parsed.packets[0].payload).clipId, 'vc_large');
+});
+

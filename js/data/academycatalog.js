@@ -424,11 +424,11 @@ const AcademyCatalog = (function () {
             tier: 'flagship',
             icon: '🪜',
             title: 'السلم والثعبان أونلاين (العب مع بابا!)',
-            subtitle: 'ارميا النرد ثلاثي الأبعاد أونلاين معاً بكود غرفة أو رابط واتساب، مع صورة شخصية خاصة، تشجيع فوري، ودرع الثعبان السحري!',
-            tag: 'أونلاين + نرد 3D',
+            subtitle: 'ارميا النرد ثلاثي الأبعاد أونلاين وتحدّثا باللاسلكي الصوتي الفوري 🎙️ مع صورة شخصية خاصة، تشجيع فوري، ودرع الثعبان السحري!',
+            tag: 'أونلاين + صوت 🎙️',
             duration: '١٢ د',
             launch: { fn: 'startSnakesLadders', args: [] },
-            keywords: 'سلم ثعبان سلم وثعبان نرد اونلاين بابا ميرنا العاب جماعية snakes ladders online dice multiplayer'
+            keywords: 'سلم ثعبان سلم وثعبان نرد اونلاين بابا ميرنا العاب جماعية صوت لاسلكي مكالمة ووكي توكي snakes ladders online dice voice walkie'
         },
         {
             id: 'tunnelBreaker',
