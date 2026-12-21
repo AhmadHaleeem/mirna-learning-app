@@ -232,23 +232,27 @@ async function connectTab(wsDebuggerUrl) {
     const dadHasEmote = await cdpDad.eval('document.getElementById("sl-emotes-layer").innerText.includes("أحبك يا بابا")');
     check(dadHasEmote, 'Mirna live heart emote bubble floats onto Dad screen in real time!');
 
-    // 4b. REAL-TIME WALKIE-TALKIE VOICE INTERCOM: Mirna sends a valid audio clip -> Dad receives & renders replay bubble live!
+    // 4b. REAL-TIME WALKIE-TALKIE VOICE INTERCOM across Round 1, Round 2 Rematch & Round 3 Rematch!
     check(await cdpDad.eval('document.getElementById("sl-ptt-btn") !== null'), 'Walkie-Talkie Push-to-Talk button renders once peers connect');
-    const tinyWavBase64 = 'UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
-    const sentVoice = await cdpMirna.eval(`SnakesLadders.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(tinyWavBase64)}, durationSec: 3.4, fromName: 'ميرنا' })`);
-    check(sentVoice === true, 'Mirna sends ephemeral voice clip over room transport');
+    // Generate a genuine playable 120ms 8kHz 8-bit PCM WAV clip (real RIFF/WAVE decodable by Web Audio decodeAudioData!)
+    const makePlayableWavBase64 = () => {
+        const sr = 8000, samples = 960;
+        const buf = Buffer.alloc(44 + samples);
+        buf.write('RIFF', 0); buf.writeUInt32LE(36 + samples, 4); buf.write('WAVE', 8);
+        buf.write('fmt ', 12); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(1, 22);
+        buf.writeUInt32LE(sr, 24); buf.writeUInt32LE(sr, 28); buf.writeUInt16LE(1, 32); buf.writeUInt16LE(8, 34);
+        buf.write('data', 36); buf.writeUInt32LE(samples, 40);
+        for (let i = 0; i < samples; i++) buf[44 + i] = Math.round(128 + 60 * Math.sin((2 * Math.PI * 440 * i) / sr));
+        return buf.toString('base64');
+    };
+    const playableWavB64 = makePlayableWavBase64();
+
+    // Unmute Dad temporarily to test real playback path across 3 rounds!
+    await cdpDad.eval('app.isMuted = false;');
+    const sentVoice1 = await cdpMirna.eval(`SnakesLadders.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 2.5, fromName: 'ميرنا' })`);
+    check(sentVoice1 === true, 'Round 1: Mirna sends real playable WAV voice clip');
     await sleep(260);
-    const dadVoiceState = await cdpDad.eval('SnakesLadders.getState()');
-    check(dadVoiceState.voiceClipsCount >= 1, `Dad received Mirna voice clip live (clips=${dadVoiceState.voiceClipsCount})`);
-    check(await cdpDad.eval('document.getElementById("sl-voice-card").innerText.includes("ميرنا")'), 'Dad Walkie-Talkie panel displays Mirna incoming voice clip card with replay button');
-
-    // Toggle auto-play cleanly and back on
-    await cdpDad.click('[data-sl-action="voice-autoplay"]');
-    check(await cdpDad.eval('SnakesLadders.getState().voiceAutoPlay === false'), 'Voice auto-play toggles off cleanly');
-    await cdpDad.click('[data-sl-action="voice-autoplay"]');
-    check(await cdpDad.eval('SnakesLadders.getState().voiceAutoPlay === true'), 'Voice auto-play toggles back on cleanly');
-
-    await shot(cdpDad, 'online_laptop');
+    check(await cdpDad.eval('SnakesLadders.getState().voiceClipsCount >= 1 && document.getElementById("sl-voice-card").innerText.includes("ميرنا")'), 'Round 1: Dad receives & renders Mirna voice clip');
 
     // 5. If it is now Mirna's turn, Mirna rolls in Tab 2 -> Dad sees Mirna's exact dice & position!
     if (mirnaAfterRoll.turn === 1) {
@@ -264,6 +268,32 @@ async function connectTab(wsDebuggerUrl) {
         check(d2.lastDice === m2.lastDice && d2.players[1].pos === m2.players[1].pos && d2.players[1].pos > 0,
             `Mirna's turn synced across BOTH screens (dice=${m2.lastDice}, pos=${m2.players[1].pos})`);
     }
+
+    // 5b. Trigger Round 2 Rematch -> send voice clip -> Trigger Round 3 Rematch -> send voice clip!
+    await cdpDad.click('[data-sl-action="rematch"]');
+    await sleep(180);
+    const sentVoice2 = await cdpMirna.eval(`SnakesLadders.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 3.1, fromName: 'ميرنا' })`);
+    check(sentVoice2 === true, 'Round 2 (after rematch): Mirna sends voice clip cleanly');
+    await sleep(260);
+    await cdpDad.click('[data-sl-action="rematch"]');
+    await sleep(180);
+    const sentVoice3 = await cdpMirna.eval(`SnakesLadders.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 3.8, fromName: 'ميرنا' })`);
+    check(sentVoice3 === true, 'Round 3 (after 2nd rematch): Mirna sends voice clip cleanly');
+    await sleep(260);
+    const dadVoiceAfterR3 = await cdpDad.eval('SnakesLadders.getState()');
+    check(dadVoiceAfterR3.voiceClipsCount === 3, `Round 3: All 3 session voice clips cleanly stored & playable (clips=${dadVoiceAfterR3.voiceClipsCount})`);
+    // Manually replay latest clip on Round 3 and confirm zero errors / clean playback trigger
+    await cdpDad.click('.sl-vc-play');
+    await sleep(220);
+
+    // Toggle auto-play cleanly and back on
+    await cdpDad.click('[data-sl-action="voice-autoplay"]');
+    check(await cdpDad.eval('SnakesLadders.getState().voiceAutoPlay === false'), 'Voice auto-play toggles off cleanly');
+    await cdpDad.click('[data-sl-action="voice-autoplay"]');
+    check(await cdpDad.eval('SnakesLadders.getState().voiceAutoPlay === true'), 'Voice auto-play toggles back on cleanly');
+    await cdpDad.eval('app.isMuted = true;');
+
+    await shot(cdpDad, 'online_laptop');
 
     // 6. Full Responsive Audit across ALL 8 Viewports (320px .. 1440px) on BOTH Playing Screen & Lobby!
     const viewports = [

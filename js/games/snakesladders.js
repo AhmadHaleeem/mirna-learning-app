@@ -441,6 +441,21 @@ const SnakesLadders = (function () {
         return toArabicDigits(`${mm}:${ss < 10 ? '0' + ss : ss}`);
     }
 
+    function base64ToUint8Array(b64) {
+        const clean = String(b64 || '').replace(/\s+/g, '');
+        if (!clean) return new Uint8Array(0);
+        if (typeof atob === 'function') {
+            const bin = atob(clean);
+            const out = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+            return out;
+        }
+        if (typeof Buffer !== 'undefined') {
+            return new Uint8Array(Buffer.from(clean, 'base64'));
+        }
+        return new Uint8Array(0);
+    }
+
     /* ======================================================================
        SECTION C: Hybrid Real-Time Transport (WSS MQTT + BroadcastChannel)
        ====================================================================== */
@@ -751,31 +766,74 @@ const SnakesLadders = (function () {
         }
     };
 
-    /* ── Walkie-Talkie Voice Runtime Engine (Ephemeral WSS Clips — Zero Storage!) ── */
+    /* ── Walkie-Talkie Voice Runtime Engine (Bulletproof Multi-Round Dual Audio Engine) ── */
     let activeRecStream = null;
     let activeRecorder = null;
     let recChunks = [];
     let recStartMs = 0;
     let recTickInterval = null;
+    let recSourceNode = null;
     let recAnalyser = null;
-    let recAudioCtx = null;
     let recShouldSend = true;
-    let activeAudioEl = null;
+    let activeBufferSource = null;
+    let persistentVoiceAudio = null;
+    let activePlayToken = 0;
     let peerRecClearTimer = null;
-    let voiceUnlocked = false;
 
+    function getPersistentVoiceAudio() {
+        if (typeof Audio === 'undefined') return null;
+        if (!persistentVoiceAudio) {
+            persistentVoiceAudio = new Audio();
+            persistentVoiceAudio.setAttribute('playsinline', '');
+            persistentVoiceAudio.preload = 'auto';
+        }
+        return persistentVoiceAudio;
+    }
+
+    /**
+     * Re-unlocks and resumes audio cleanly on EVERY user interaction (roll, rematch,
+     * emote, mic tap, play tap) so mobile OS audio suspension between Round 1/2/3 never
+     * silences incoming voice clips!
+     */
     function unlockVoiceAudio() {
-        if (voiceUnlocked || typeof Audio === 'undefined') return;
-        voiceUnlocked = true;
         try {
-            getAudioCtx();
+            const ctx = getAudioCtx();
+            if (ctx && ctx.state === 'suspended') {
+                ctx.resume().catch(() => {});
+            }
+        } catch (e) {}
+        try {
+            const el = getPersistentVoiceAudio();
+            // Prime element silently only when idle & empty
+            if (el && !state.voice.playingId && !el.src) {
+                el.muted = true;
+                el.play().catch(() => {}).finally(() => {
+                    try { el.pause(); el.muted = false; } catch (e) {}
+                });
+            }
         } catch (e) {}
     }
 
+    function revokeClipBlobUrl(clip) {
+        if (clip && clip.blobUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+            try { URL.revokeObjectURL(clip.blobUrl); } catch (e) {}
+            clip.blobUrl = '';
+        }
+    }
+
     function stopActivePlayback() {
-        if (activeAudioEl) {
-            try { activeAudioEl.pause(); activeAudioEl.src = ''; } catch (e) {}
-            activeAudioEl = null;
+        activePlayToken++;
+        if (activeBufferSource) {
+            try { activeBufferSource.onended = null; activeBufferSource.stop(); activeBufferSource.disconnect(); } catch (e) {}
+            activeBufferSource = null;
+        }
+        if (persistentVoiceAudio) {
+            try {
+                persistentVoiceAudio.onended = null;
+                persistentVoiceAudio.onerror = null;
+                persistentVoiceAudio.pause();
+                persistentVoiceAudio.currentTime = 0;
+            } catch (e) {}
         }
         if (state.voice.playingId) {
             state.voice.playingId = null;
@@ -785,14 +843,17 @@ const SnakesLadders = (function () {
 
     function releaseMicHardware() {
         if (recTickInterval) { clearInterval(recTickInterval); recTickInterval = null; }
+        if (recSourceNode) {
+            try { recSourceNode.disconnect(); } catch (e) {}
+            recSourceNode = null;
+        }
+        if (recAnalyser) {
+            try { recAnalyser.disconnect(); } catch (e) {}
+            recAnalyser = null;
+        }
         if (activeRecStream) {
             try { activeRecStream.getTracks().forEach(t => t.stop()); } catch (e) {}
             activeRecStream = null;
-        }
-        if (recAudioCtx) {
-            try { recAudioCtx.close(); } catch (e) {}
-            recAudioCtx = null;
-            recAnalyser = null;
         }
     }
 
@@ -812,7 +873,10 @@ const SnakesLadders = (function () {
         state.voice.peerRecordingName = '';
         state.voice.errorMsg = '';
         state.voice.needsTapId = null;
-        if (clearClips) state.voice.clips = [];
+        if (clearClips) {
+            state.voice.clips.forEach(revokeClipBlobUrl);
+            state.voice.clips = [];
+        }
     }
 
     function broadcastVoiceTyping(active) {
@@ -878,7 +942,7 @@ const SnakesLadders = (function () {
             }
             activeRecStream = stream;
             const preferredMime = pickBestAudioMimeType();
-            const opts = { audioBitsPerSecond: 20000 };
+            const opts = { audioBitsPerSecond: 24000 };
             if (preferredMime) opts.mimeType = preferredMime;
 
             let recorder;
@@ -895,17 +959,16 @@ const SnakesLadders = (function () {
             state.voice.recording = true;
             state.voice.recSeconds = 0;
 
-            // Optional live waveform analyser
+            // Reuse the SINGLE shared AudioContext (never create/close per recording — avoids hardware limit crash on Round 2/3!)
             try {
-                const AC = window.AudioContext || window.webkitAudioContext;
-                if (AC) {
-                    recAudioCtx = new AC();
-                    const src = recAudioCtx.createMediaStreamSource(stream);
-                    recAnalyser = recAudioCtx.createAnalyser();
+                const sharedCtx = getAudioCtx();
+                if (sharedCtx) {
+                    recSourceNode = sharedCtx.createMediaStreamSource(stream);
+                    recAnalyser = sharedCtx.createAnalyser();
                     recAnalyser.fftSize = 256;
-                    src.connect(recAnalyser);
+                    recSourceNode.connect(recAnalyser);
                 }
-            } catch (e) { recAnalyser = null; }
+            } catch (e) { recSourceNode = null; recAnalyser = null; }
 
             recorder.ondataavailable = (ev) => {
                 if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
@@ -913,8 +976,10 @@ const SnakesLadders = (function () {
 
             recorder.onstop = () => {
                 const sendNow = recShouldSend;
-                const durationSec = Math.max(0.3, (Date.now() - recStartMs) / 1000);
-                const actualMime = (recorder.mimeType || preferredMime || 'audio/mp4').split(';')[0].trim() || 'audio/mp4';
+                const elapsedMs = Date.now() - recStartMs;
+                const durationSec = Math.max(0.4, elapsedMs / 1000);
+                const rawMime = (recorder.mimeType || preferredMime || 'audio/mp4').trim();
+                const actualMime = rawMime.split(';')[0].trim() || 'audio/mp4';
                 const blob = new Blob(recChunks, { type: actualMime });
                 recChunks = [];
                 activeRecorder = null;
@@ -923,7 +988,18 @@ const SnakesLadders = (function () {
                 state.voice.recSeconds = 0;
                 broadcastVoiceTyping(false);
 
-                if (!sendNow || blob.size < 180) {
+                // Resume shared AudioContext immediately after mic release (fixes mobile iOS/Android playback routing!)
+                try {
+                    const ctx = getAudioCtx();
+                    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+                } catch (e) {}
+
+                if (!sendNow) {
+                    renderVoicePanel();
+                    return;
+                }
+                if (elapsedMs < 420 || blob.size < 240) {
+                    state.voice.errorMsg = '🎤 اضغطي وتحدّثي لثانية على الأقل ثم اضغطي إرسال!';
                     renderVoicePanel();
                     return;
                 }
@@ -952,7 +1028,8 @@ const SnakesLadders = (function () {
                 reader.readAsDataURL(blob);
             };
 
-            recorder.start(250);
+            // Record WITHOUT timeslice so browsers emit ONE clean, unfragmented container header!
+            recorder.start();
             broadcastVoiceTyping(true);
             renderVoicePanel();
             recTickInterval = setInterval(updateVoiceMeterVisuals, 90);
@@ -1008,12 +1085,23 @@ const SnakesLadders = (function () {
     }
 
     function pushVoiceClipToSession(clip) {
+        const bytes = base64ToUint8Array(clip.data);
+        let blobUrl = '';
+        if (bytes.length > 0 && typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+            try {
+                blobUrl = URL.createObjectURL(new Blob([bytes], { type: clip.mime }));
+            } catch (e) { blobUrl = ''; }
+        }
         const entry = {
             ...clip,
+            bytes,
+            blobUrl,
             dataUrl: `data:${clip.mime};base64,${clip.data}`
         };
         state.voice.clips.unshift(entry);
-        if (state.voice.clips.length > 3) state.voice.clips.pop();
+        while (state.voice.clips.length > 3) {
+            revokeClipBlobUrl(state.voice.clips.pop());
+        }
         return entry;
     }
 
@@ -1034,43 +1122,113 @@ const SnakesLadders = (function () {
         }
     }
 
-    function playVoiceClip(clipId, isAuto = false) {
-        const clip = state.voice.clips.find(c => c.clipId === clipId);
-        if (!clip || typeof Audio === 'undefined') return;
-        stopActivePlayback();
-        state.voice.needsTapId = null;
-
-        try {
-            const audio = new Audio(clip.dataUrl);
-            activeAudioEl = audio;
-            state.voice.playingId = clip.clipId;
+    function playClipWithPersistentHtmlAudio(clip, token, isAuto) {
+        const audio = getPersistentVoiceAudio();
+        if (!audio) {
+            state.voice.playingId = null;
+            if (isAuto) state.voice.needsTapId = clip.clipId;
             renderVoicePanel();
+            return;
+        }
+        try {
+            audio.onended = null;
+            audio.onerror = null;
+            audio.pause();
+            audio.muted = false;
+            audio.volume = 1.0;
+            audio.src = clip.blobUrl || clip.dataUrl;
+            audio.load();
 
             audio.onended = () => {
-                if (activeAudioEl === audio) activeAudioEl = null;
-                if (state.voice.playingId === clip.clipId) state.voice.playingId = null;
+                if (token !== activePlayToken) return;
+                state.voice.playingId = null;
                 renderVoicePanel();
             };
             audio.onerror = () => {
-                if (activeAudioEl === audio) activeAudioEl = null;
-                if (state.voice.playingId === clip.clipId) state.voice.playingId = null;
+                if (token !== activePlayToken) return;
+                state.voice.playingId = null;
+                state.voice.needsTapId = clip.clipId;
                 renderVoicePanel();
             };
 
             const p = audio.play();
             if (p && typeof p.catch === 'function') {
                 p.catch(() => {
-                    if (activeAudioEl === audio) activeAudioEl = null;
+                    if (token !== activePlayToken) return;
                     state.voice.playingId = null;
                     if (isAuto) state.voice.needsTapId = clip.clipId;
                     renderVoicePanel();
                 });
             }
         } catch (e) {
+            if (token !== activePlayToken) return;
             state.voice.playingId = null;
             if (isAuto) state.voice.needsTapId = clip.clipId;
             renderVoicePanel();
         }
+    }
+
+    function playVoiceClip(clipId, isAuto = false) {
+        const clip = state.voice.clips.find(c => c.clipId === clipId);
+        if (!clip) return;
+        stopActivePlayback();
+        const token = activePlayToken;
+        state.voice.needsTapId = null;
+        state.voice.playingId = clip.clipId;
+        renderVoicePanel();
+
+        // Primary Engine: Shared Web Audio API decodeAudioData + soft clarity boost (immune to multi-round <audio> bugs!)
+        const ctx = getAudioCtx();
+        if (ctx && clip.bytes && clip.bytes.length > 0 && typeof ctx.decodeAudioData === 'function') {
+            const tryDecode = () => {
+                if (token !== activePlayToken) return;
+                const copyBuf = clip.bytes.buffer.slice(clip.bytes.byteOffset, clip.bytes.byteOffset + clip.bytes.byteLength);
+                ctx.decodeAudioData(copyBuf).then((decoded) => {
+                    if (token !== activePlayToken) return;
+                    if (ctx.state !== 'running') {
+                        playClipWithPersistentHtmlAudio(clip, token, isAuto);
+                        return;
+                    }
+                    const src = ctx.createBufferSource();
+                    src.buffer = decoded;
+                    const gain = ctx.createGain();
+                    gain.gain.value = 1.55; // Warm clarity boost for kids speaking to tablets/phones
+                    if (typeof ctx.createDynamicsCompressor === 'function') {
+                        const comp = ctx.createDynamicsCompressor();
+                        src.connect(gain);
+                        gain.connect(comp);
+                        comp.connect(ctx.destination);
+                    } else {
+                        src.connect(gain);
+                        gain.connect(ctx.destination);
+                    }
+                    activeBufferSource = src;
+                    src.onended = () => {
+                        if (activeBufferSource === src) activeBufferSource = null;
+                        if (token !== activePlayToken) return;
+                        state.voice.playingId = null;
+                        renderVoicePanel();
+                    };
+                    src.start(0);
+                }).catch(() => {
+                    if (token !== activePlayToken) return;
+                    playClipWithPersistentHtmlAudio(clip, token, isAuto);
+                });
+            };
+
+            if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+                ctx.resume().then(tryDecode).catch(() => {
+                    if (token !== activePlayToken) return;
+                    playClipWithPersistentHtmlAudio(clip, token, isAuto);
+                });
+            } else {
+                tryDecode();
+            }
+            return;
+        }
+
+        // Fallback Engine: Persistent unlocked <audio playsinline> with Blob ObjectURL
+        playClipWithPersistentHtmlAudio(clip, token, isAuto);
     }
 
     function loadProfile() {
@@ -1170,6 +1328,15 @@ const SnakesLadders = (function () {
         if (state.animToken && state.animToken.timerId) {
             clearTimeout(state.animToken.timerId);
         }
+        if (rollAnimTimer) { clearTimeout(rollAnimTimer); rollAnimTimer = null; }
+        if (botTimer) { clearTimeout(botTimer); botTimer = null; }
+        stopActivePlayback();
+        state.voice.needsTapId = null;
+        state.voice.peerRecording = false;
+        state.voice.peerRecordingName = '';
+        state.voice.errorMsg = '';
+        unlockVoiceAudio();
+
         state.players[0].pos = 0; state.players[0].rolls = 0; state.players[0].ladders = 0; state.players[0].snakes = 0;
         state.players[1].pos = 0; state.players[1].rolls = 0; state.players[1].ladders = 0; state.players[1].snakes = 0;
         state.turn = 0;
@@ -2756,7 +2923,7 @@ const SnakesLadders = (function () {
         encodeRemainingLength, decodeRemainingLength,
         buildConnectPacket, buildSubscribePacket, buildPublishPacket, buildPingReqPacket, parseMqttPackets,
         normalizeRoomCode, generateRoomCode, squareToCoords, computeMoveOutcome, cleanStoredProfile,
-        pickBestAudioMimeType, validateVoicePayload, formatVoiceTimer,
+        pickBestAudioMimeType, validateVoicePayload, formatVoiceTimer, base64ToUint8Array,
         init, cleanup, openOnlineRoom, startLocalOrBotMatch, triggerDiceRoll, sendEmote, requestRematch,
         sendVoiceClipData, playVoiceClip, getState
     };
