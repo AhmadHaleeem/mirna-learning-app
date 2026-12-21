@@ -243,5 +243,11 @@ test('Walkie-Talkie codec picker prioritizes cross-platform audio/mp4 (iOS Safar
     assert.equal(parsed.packets.length, 1);
     assert.equal(parsed.packets[0].retain, false);
     assert.equal(JSON.parse(parsed.packets[0].payload).clipId, 'vc_large');
+
+    // Lossless Base64 -> Uint8Array binary decode check (RIFF...WAVE header)
+    const wavBytes = SL.base64ToUint8Array('UklGRigAAABXQVZF');
+    assert.equal(wavBytes.length, 12);
+    assert.equal(String.fromCharCode(...wavBytes.slice(0, 4)), 'RIFF');
+    assert.equal(String.fromCharCode(...wavBytes.slice(8, 12)), 'WAVE');
 });
 

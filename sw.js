@@ -6,7 +6,7 @@
    ========================================================================== */
 'use strict';
 
-const VERSION = '20261220wt1';
+const VERSION = '20261221wt2';
 const SHELL_CACHE = `mirna-academy-shell-${VERSION}`;
 const RUNTIME_CACHE = `mirna-academy-runtime-${VERSION}`;
 const FONT_CACHE = 'mirna-academy-fonts-v1';
