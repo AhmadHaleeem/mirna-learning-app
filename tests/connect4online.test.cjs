@@ -182,3 +182,29 @@ test('Connect4Online Walkie-Talkie validation, binary Base64 decoding, and profi
     const uiBlob = JSON.stringify([Connect4Online.BOT_LEVELS, Connect4Online.BOARD_THEMES, Connect4Online.QUICK_EMOTES]);
     assert.ok(!DUTCH_FORBIDDEN.test(uiBlob), 'Zero Dutch words in Connect 4 UI constants');
 });
+
+test('Connect4Online Smart 2-player room roster auto-matches deterministically and enforces 2-player cap', () => {
+    assert.equal(Connect4Online.MAX_PLAYERS, 2);
+    assert.ok(Connect4Online.AVATARS.includes('👩🏽'), 'Mom avatar available for 1v1 matches too');
+
+    const ts = 1700000000000;
+    const dad = { clientId: 'c4_111', joinedAt: ts, name: 'بابا', avatar: '👨🏽' };
+    const mirna = { clientId: 'c4_222', joinedAt: ts, name: 'ميرنا', avatar: '👧🏽' };
+    const third = { clientId: 'c4_333', joinedAt: ts + 40, name: 'ثالث', avatar: '👩🏽' };
+
+    const fromDad = Connect4Online.mergeRoomRoster([dad], mirna);
+    const fromMirna = Connect4Online.mergeRoomRoster([mirna], dad);
+    assert.equal(fromDad.accepted, true);
+    assert.deepEqual(fromDad.roster.map(p => p.clientId), ['c4_111', 'c4_222']);
+    assert.deepEqual(fromDad.roster.map(p => p.clientId), fromMirna.roster.map(p => p.clientId));
+
+    // 3rd player is politely rejected as full
+    const extra = Connect4Online.mergeRoomRoster(fromDad.roster, third);
+    assert.equal(extra.accepted, false);
+    assert.equal(extra.full, true);
+
+    // lastRoomCode normalized cleanly in cleanStoredProfile
+    const prof = Connect4Online.cleanStoredProfile({ lastRoomCode: ' ٢٠٢٦ ' });
+    assert.equal(prof.lastRoomCode, '2026');
+});
+

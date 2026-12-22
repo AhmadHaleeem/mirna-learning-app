@@ -53,14 +53,25 @@ const SnakesLadders = (function () {
     const LADDER_MAP = Object.fromEntries(LADDERS.map(l => [l.from, l.to]));
     const SNAKE_MAP = Object.fromEntries(SNAKES.map(s => [s.from, s.to]));
 
-    const AVATARS = ['👧🏽', '👸🏽', '🦋', '🦄', '🦸🏽‍♀️', '🐱', '👨🏽', '🦁', '👑', '🚀', '🦉', '🦊'];
+    const MAX_PLAYERS = 4;
+
+    const PLAYER_PALETTES = [
+        { color: '#2563eb', ring: '#93c5fd', defaultName: 'بابا',  defaultAvatar: '👨🏽' },
+        { color: '#e11d48', ring: '#fda4af', defaultName: 'ميرنا', defaultAvatar: '👧🏽' },
+        { color: '#059669', ring: '#6ee7b7', defaultName: 'ماما',  defaultAvatar: '👩🏽' },
+        { color: '#7c3aed', ring: '#c4b5fd', defaultName: 'ضيف',   defaultAvatar: '🦁' }
+    ];
+
+    const AVATARS = ['👧🏽', '👩🏽', '👨🏽', '👸🏽', '🦋', '🦄', '🦸🏽‍♀️', '🐱', '🦁', '👑', '🚀', '🦊'];
 
     const QUICK_EMOTES = [
-        { id: 'love_girl', icon: '❤️', text: 'أحبكِ يا بطلتي!' },
+        { id: 'love_all',  icon: '❤️', text: 'أحبكم جميعاً!' },
         { id: 'love_dad',  icon: '💖', text: 'أحبك يا بابا!' },
-        { id: 'clap',      icon: '👏', text: 'أحسنتِ يا رائعة!' },
-        { id: 'ladder',    icon: '🪜', text: 'ياااي سلّم ذهبي!' },
+        { id: 'love_mom',  icon: '💐', text: 'أحبكِ يا ماما!' },
+        { id: 'love_girl', icon: '🌟', text: 'أحسنتِ يا بطلتنا!' },
+        { id: 'ladder',    icon: '🪜', text: 'يا سلام.. سلّم ذهبي!' },
         { id: 'snake',     icon: '😂', text: 'أوه لا.. ثعبان ظريف!' },
+        { id: 'goodluck',  icon: '🎉', text: 'حظاً سعيداً للجميع!' },
         { id: 'yourturn',  icon: '🎲', text: 'دورك الآن!' }
     ];
 
@@ -369,6 +380,7 @@ const SnakesLadders = (function () {
             sharePhotoInRoom: false,
             themeId: 'royal',
             shieldMode: false,
+            lastRoomCode: '',
             wins: 0,
             gamesPlayed: 0
         };
@@ -378,6 +390,7 @@ const SnakesLadders = (function () {
         const photoDataUrl = (typeof raw.photoDataUrl === 'string' && raw.photoDataUrl.startsWith('data:image/') && raw.photoDataUrl.length < 35000)
             ? raw.photoDataUrl : '';
         const themeId = BOARD_THEMES.some(t => t.id === raw.themeId) ? raw.themeId : 'royal';
+        const lastRoomCode = normalizeRoomCode(raw.lastRoomCode || '');
         return {
             playerName,
             avatar,
@@ -385,9 +398,69 @@ const SnakesLadders = (function () {
             sharePhotoInRoom: Boolean(raw.sharePhotoInRoom),
             themeId,
             shieldMode: Boolean(raw.shieldMode),
+            lastRoomCode,
             wins: Math.max(0, parseInt(raw.wins, 10) || 0),
             gamesPlayed: Math.max(0, parseInt(raw.gamesPlayed, 10) || 0)
         };
+    }
+
+    /**
+     * Pure deterministic roster merger for Smart Auto-Match Rooms (2..4 players).
+     * Any two or more devices entering the exact same room code sort peers identically
+     * by (joinedAt asc, clientId asc) so slot 0 is elected Host with zero split-brain!
+     */
+    function mergeRoomRoster(existingRoster, newcomer, maxPlayers = MAX_PLAYERS) {
+        const list = Array.isArray(existingRoster) ? existingRoster.map(p => ({ ...p })) : [];
+        if (!newcomer || !newcomer.clientId) return { roster: list, accepted: false, full: false, isNew: false };
+        const cleanId = String(newcomer.clientId).slice(0, 48);
+        const cleanJoinedAt = Number.isFinite(Number(newcomer.joinedAt)) ? Number(newcomer.joinedAt) : Date.now();
+        const cleanName = String(newcomer.name || '').trim().slice(0, 18) || 'لاعب';
+        const cleanAvatar = AVATARS.includes(newcomer.avatar) ? newcomer.avatar : AVATARS[0];
+        const cleanPhoto = (typeof newcomer.photo === 'string' && newcomer.photo.startsWith('data:image/') && newcomer.photo.length < 35000)
+            ? newcomer.photo : '';
+
+        const existingIdx = list.findIndex(p => p.clientId === cleanId);
+        if (existingIdx >= 0) {
+            list[existingIdx] = {
+                ...list[existingIdx],
+                name: cleanName,
+                avatar: cleanAvatar,
+                photo: cleanPhoto || list[existingIdx].photo || '',
+                joinedAt: Math.min(list[existingIdx].joinedAt, cleanJoinedAt)
+            };
+            list.sort((a, b) => (a.joinedAt - b.joinedAt) || String(a.clientId).localeCompare(String(b.clientId)));
+            return { roster: list, accepted: true, full: false, isNew: false };
+        }
+        if (list.length >= maxPlayers) {
+            return { roster: list, accepted: false, full: true, isNew: false };
+        }
+        list.push({
+            clientId: cleanId,
+            joinedAt: cleanJoinedAt,
+            name: cleanName,
+            avatar: cleanAvatar,
+            photo: cleanPhoto
+        });
+        list.sort((a, b) => (a.joinedAt - b.joinedAt) || String(a.clientId).localeCompare(String(b.clientId)));
+        return { roster: list, accepted: true, full: false, isNew: true };
+    }
+
+    /**
+     * Computes clean visual offsets & token radius when 1, 2, 3, or 4 players share a square.
+     */
+    function getMultiTokenOffset(idxInGroup, groupCount) {
+        if (groupCount <= 1) return { dx: 0, dy: 0, radius: 19 };
+        if (groupCount === 2) {
+            return idxInGroup === 0 ? { dx: -12, dy: -3, radius: 17 } : { dx: 12, dy: 5, radius: 17 };
+        }
+        if (groupCount === 3) {
+            const tri = [{ dx: 0, dy: -11 }, { dx: -13, dy: 9 }, { dx: 13, dy: 9 }];
+            const p = tri[idxInGroup % 3];
+            return { dx: p.dx, dy: p.dy, radius: 15.5 };
+        }
+        const quad = [{ dx: -12, dy: -10 }, { dx: 12, dy: -10 }, { dx: -12, dy: 10 }, { dx: 12, dy: 10 }];
+        const p = quad[idxInGroup % 4];
+        return { dx: p.dx, dy: p.dy, radius: 14.5 };
     }
 
     /* ── Walkie-Talkie Voice Pure Helpers (Cross-Platform iOS Safari <-> Android/Chrome) ── */
@@ -429,7 +502,8 @@ const SnakesLadders = (function () {
         if (!data || data.length > MAX_VOICE_BASE64_LEN || !BASE64_STRICT_RE.test(data)) return null;
         const durationSec = Math.max(0.2, Math.min(15, Number(raw.durationSec) || 1));
         const fromName = String(raw.fromName || 'لاعب').trim().slice(0, 18) || 'لاعب';
-        const fromSlot = raw.fromSlot === 1 ? 1 : 0;
+        const parsedSlot = parseInt(raw.fromSlot, 10);
+        const fromSlot = (Number.isInteger(parsedSlot) && parsedSlot >= 0 && parsedSlot < MAX_PLAYERS) ? parsedSlot : 0;
         const clipId = String(raw.clipId || ('vc_' + Date.now())).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || ('vc_' + Date.now());
         return { clipId, mime, data, durationSec: Math.round(durationSec * 10) / 10, fromName, fromSlot };
     }
@@ -720,26 +794,29 @@ const SnakesLadders = (function () {
     let transport = null;
     let botTimer = null;
     let rollAnimTimer = null;
+    let helloTimer = null;
     let photoImageCache = new Map();
 
     const state = {
         profile: cleanStoredProfile(null),
         screen: 'lobby',        // 'lobby' | 'playing'
         mode: 'online',         // 'online' | 'local' | 'bot'
-        onlineTab: 'create',    // 'create' | 'join'
         roomCode: '',
         joinInput: '',
         myClientId: 'sl_' + Math.random().toString(36).slice(2, 10),
-        mySlot: 0,              // 0 (Host / Player 1) or 1 (Guest / Player 2)
+        roomJoinedAt: 0,
+        mySlot: 0,              // 0..3 (slot 0 is deterministic Host)
         connStatus: 'idle',     // 'idle' | 'connecting' | 'online' | 'reconnecting'
         brokerName: '',
         peerConnected: false,
         players: [
-            { name: 'بابا', avatar: '👨🏽', photo: '', pos: 0, color: '#2563eb', ring: '#93c5fd', rolls: 0, ladders: 0, snakes: 0 },
-            { name: 'ميرنا', avatar: '👧🏽', photo: '', pos: 0, color: '#e11d48', ring: '#fda4af', rolls: 0, ladders: 0, snakes: 0 }
+            { clientId: '', joinedAt: 0, name: 'بابا', avatar: '👨🏽', photo: '', pos: 0, color: '#2563eb', ring: '#93c5fd', rolls: 0, ladders: 0, snakes: 0 },
+            { clientId: '', joinedAt: 0, name: 'ميرنا', avatar: '👧🏽', photo: '', pos: 0, color: '#e11d48', ring: '#fda4af', rolls: 0, ladders: 0, snakes: 0 }
         ],
-        localP2Name: 'بابا',
-        localP2Avatar: '👨🏽',
+        localPlayerCount: 3,    // 2, 3, or 4 players on same device!
+        localExtraNames: ['بابا', 'ماما', 'ضيف'],
+        localExtraAvatars: ['👨🏽', '👩🏽', '🦁'],
+        starterSlot: 0,
         turn: 0,
         turnSeq: 0,
         bonusStreak: 0,
@@ -1313,10 +1390,34 @@ const SnakesLadders = (function () {
         }, 2800);
     }
 
-    /* ── Match Setup & Online Room Sync ── */
-    function closeTransport() {
+    /* ── Match Setup & Smart 2–4 Player Online Room Sync ── */
+    function makePlayerEntry(slotIdx, info = {}) {
+        const pal = PLAYER_PALETTES[slotIdx % PLAYER_PALETTES.length];
+        return {
+            clientId: info.clientId || '',
+            joinedAt: Number.isFinite(Number(info.joinedAt)) ? Number(info.joinedAt) : 0,
+            name: String(info.name || pal.defaultName).trim().slice(0, 18) || pal.defaultName,
+            avatar: AVATARS.includes(info.avatar) ? info.avatar : (info.avatar === '🤖' ? '🤖' : pal.defaultAvatar),
+            photo: info.photo || '',
+            pos: Math.max(0, Math.min(100, parseInt(info.pos, 10) || 0)),
+            color: pal.color,
+            ring: pal.ring,
+            rolls: Math.max(0, parseInt(info.rolls, 10) || 0),
+            ladders: Math.max(0, parseInt(info.ladders, 10) || 0),
+            snakes: Math.max(0, parseInt(info.snakes, 10) || 0)
+        };
+    }
+
+    function closeTransport(notifyLeave = false) {
+        if (helloTimer) { clearInterval(helloTimer); helloTimer = null; }
         stopVoiceEngine(true);
         if (transport) {
+            if (notifyLeave && state.mode === 'online' && state.roomCode) {
+                try {
+                    const myName = state.players[state.mySlot]?.name || state.profile.playerName;
+                    transport.send({ type: 'LEAVE', room: state.roomCode, clientId: state.myClientId, name: myName });
+                } catch (e) {}
+            }
             transport.close();
             transport = null;
         }
@@ -1324,7 +1425,7 @@ const SnakesLadders = (function () {
         if (rollAnimTimer) { clearTimeout(rollAnimTimer); rollAnimTimer = null; }
     }
 
-    function resetBoardPositions() {
+    function resetBoardPositions(starterSlot = 0) {
         if (state.animToken && state.animToken.timerId) {
             clearTimeout(state.animToken.timerId);
         }
@@ -1337,9 +1438,12 @@ const SnakesLadders = (function () {
         state.voice.errorMsg = '';
         unlockVoiceAudio();
 
-        state.players[0].pos = 0; state.players[0].rolls = 0; state.players[0].ladders = 0; state.players[0].snakes = 0;
-        state.players[1].pos = 0; state.players[1].rolls = 0; state.players[1].ladders = 0; state.players[1].snakes = 0;
-        state.turn = 0;
+        for (const p of state.players) {
+            p.pos = 0; p.rolls = 0; p.ladders = 0; p.snakes = 0;
+        }
+        const safeStarter = (state.players.length > 0) ? (Math.max(0, parseInt(starterSlot, 10) || 0) % state.players.length) : 0;
+        state.starterSlot = safeStarter;
+        state.turn = safeStarter;
         state.turnSeq = 0;
         state.bonusStreak = 0;
         state.lastDice = 1;
@@ -1353,89 +1457,127 @@ const SnakesLadders = (function () {
     }
 
     function startLocalOrBotMatch(mode) {
-        closeTransport();
+        closeTransport(true);
         state.mode = mode;
         state.mySlot = 0;
         state.peerConnected = true;
         state.roomCode = '';
 
         const p1Photo = state.profile.photoDataUrl || '';
-        state.players[0] = {
-            name: state.profile.playerName || 'ميرنا',
-            avatar: state.profile.avatar || '👧🏽',
-            photo: p1Photo,
-            pos: 0, color: '#e11d48', ring: '#fda4af', rolls: 0, ladders: 0, snakes: 0
-        };
-        state.players[1] = mode === 'bot'
-            ? { name: 'الروبوت الذكي', avatar: '🤖', photo: '', pos: 0, color: '#2563eb', ring: '#93c5fd', rolls: 0, ladders: 0, snakes: 0 }
-            : { name: state.localP2Name || 'بابا', avatar: state.localP2Avatar || '👨🏽', photo: '', pos: 0, color: '#2563eb', ring: '#93c5fd', rolls: 0, ladders: 0, snakes: 0 };
+        const list = [
+            makePlayerEntry(0, {
+                name: state.profile.playerName || 'ميرنا',
+                avatar: state.profile.avatar || '👧🏽',
+                photo: p1Photo
+            })
+        ];
 
-        resetBoardPositions();
+        if (mode === 'bot') {
+            list.push(makePlayerEntry(1, { name: 'الروبوت الذكي', avatar: '🤖', photo: '' }));
+        } else {
+            const count = Math.max(2, Math.min(MAX_PLAYERS, parseInt(state.localPlayerCount, 10) || 2));
+            for (let i = 1; i < count; i++) {
+                const extraIdx = i - 1;
+                const defPal = PLAYER_PALETTES[i % PLAYER_PALETTES.length];
+                list.push(makePlayerEntry(i, {
+                    name: state.localExtraNames[extraIdx] || defPal.defaultName,
+                    avatar: state.localExtraAvatars[extraIdx] || defPal.defaultAvatar,
+                    photo: ''
+                }));
+            }
+        }
+
+        state.players = list;
+        resetBoardPositions(0);
         state.screen = 'playing';
-        addLogEvent(`🎲 بدأت المباراة! دور ${state.players[0].name}`);
+        addLogEvent(`🎲 بدأت المباراة (${toArabicDigits(state.players.length)} لاعبين)! دور ${state.players[0].name}`);
         renderFull();
     }
 
-    function openOnlineRoom(isHost, codeInput) {
-        closeTransport();
-        const code = isHost ? (normalizeRoomCode(codeInput) || generateRoomCode()) : normalizeRoomCode(codeInput);
+    function getMyBroadcastProfile() {
+        return {
+            clientId: state.myClientId,
+            joinedAt: state.roomJoinedAt,
+            name: state.profile.playerName || 'ميرنا',
+            avatar: state.profile.avatar || '👧🏽',
+            photo: state.profile.sharePhotoInRoom ? (state.profile.photoDataUrl || '') : ''
+        };
+    }
+
+    function sendHelloPacket(isAck = false) {
+        if (!transport || state.mode !== 'online') return;
+        transport.send({
+            type: isAck ? 'HELLO_ACK' : 'HELLO',
+            room: state.roomCode,
+            peer: getMyBroadcastProfile(),
+            shieldMode: state.profile.shieldMode
+        });
+    }
+
+    /**
+     * Unified Smart Online Room entry supporting BOTH methods seamlessly:
+     * 1) Shared Room Code: openOnlineRoom('2026') or openOnlineRoom(false, '2026')
+     *    — Any 2–4 family members entering the exact same code auto-connect instantly!
+     * 2) Instant Random Room + WhatsApp Invite: openOnlineRoom(true) or openOnlineRoom('')
+     */
+    function openOnlineRoom(codeOrIsHost, maybeCode) {
+        closeTransport(true);
+        let code = '';
+        let explicitRandom = false;
+        if (typeof codeOrIsHost === 'boolean') {
+            if (codeOrIsHost) {
+                code = normalizeRoomCode(maybeCode) || generateRoomCode();
+                explicitRandom = !normalizeRoomCode(maybeCode);
+            } else {
+                code = normalizeRoomCode(maybeCode);
+            }
+        } else if (codeOrIsHost === undefined || codeOrIsHost === null || String(codeOrIsHost).trim() === '') {
+            code = generateRoomCode();
+            explicitRandom = true;
+        } else {
+            code = normalizeRoomCode(codeOrIsHost);
+        }
+
         if (!code || code.length < 3) {
-            state.copyFeedback = 'أدخلي كود الغرفة أولاً (٤ أرقام)';
+            state.copyFeedback = 'أدخلوا رقم الغرفة أولاً (٣ إلى ٦ أرقام، مثلاً 2026)';
             renderFull();
             return;
         }
 
         state.mode = 'online';
         state.roomCode = code;
-        state.mySlot = isHost ? 0 : 1;
+        state.joinInput = code;
+        state.profile.lastRoomCode = code;
+        saveProfile();
+        state.roomJoinedAt = Date.now();
+        state.mySlot = 0;
         state.peerConnected = false;
         state.connStatus = 'connecting';
+        state.copyFeedback = '';
 
-        const mySharedPhoto = state.profile.sharePhotoInRoom ? (state.profile.photoDataUrl || '') : '';
         const myLocalPhoto = state.profile.photoDataUrl || '';
-
-        if (isHost) {
-            state.players[0] = {
-                name: state.profile.playerName || 'بابا',
-                avatar: state.profile.avatar || '👨🏽',
-                photo: myLocalPhoto,
-                pos: 0, color: '#2563eb', ring: '#93c5fd', rolls: 0, ladders: 0, snakes: 0
-            };
-            state.players[1] = {
-                name: 'بانتظار اللاعب الثاني...',
-                avatar: '👧🏽',
-                photo: '',
-                pos: 0, color: '#e11d48', ring: '#fda4af', rolls: 0, ladders: 0, snakes: 0
-            };
-        } else {
-            state.players[0] = {
-                name: 'صاحب الغرفة',
-                avatar: '👨🏽',
-                photo: '',
-                pos: 0, color: '#2563eb', ring: '#93c5fd', rolls: 0, ladders: 0, snakes: 0
-            };
-            state.players[1] = {
+        state.players = [
+            makePlayerEntry(0, {
+                clientId: state.myClientId,
+                joinedAt: state.roomJoinedAt,
                 name: state.profile.playerName || 'ميرنا',
                 avatar: state.profile.avatar || '👧🏽',
-                photo: myLocalPhoto,
-                pos: 0, color: '#e11d48', ring: '#fda4af', rolls: 0, ladders: 0, snakes: 0
-            };
-        }
+                photo: myLocalPhoto
+            })
+        ];
 
-        resetBoardPositions();
+        resetBoardPositions(0);
         state.screen = 'playing';
-        addLogEvent(isHost ? `🌐 تم إنشاء الغرفة ${toArabicDigits(code)} — شارك الرابط مع ميرنا!` : `🌐 جاري الانضمام للغرفة ${toArabicDigits(code)}...`);
+        addLogEvent(explicitRandom
+            ? `🌐 تم إنشاء الغرفة ${toArabicDigits(code)} — شارك الرابط أو الرقم مع العائلة (حتى ٤ لاعبين)!`
+            : `🌐 دخلتَ الغرفة ${toArabicDigits(code)} — بانتظار دخول باقي العائلة بنفس الرقم...`);
 
         transport = createRoomTransport(code, state.myClientId, {
             onStatus(status, brokerName) {
                 state.connStatus = status;
                 state.brokerName = brokerName;
                 if (status === 'online') {
-                    if (isHost) {
-                        broadcastHostPresence();
-                    } else {
-                        sendJoinRequest(mySharedPhoto);
-                    }
+                    sendHelloPacket(false);
                 }
                 renderMatchSidebarStatus();
             },
@@ -1444,24 +1586,37 @@ const SnakesLadders = (function () {
             }
         });
 
-        // Also send over BroadcastChannel immediately for zero-latency local multi-tab joins!
-        setTimeout(() => {
-            if (!transport) return;
-            if (isHost) broadcastHostPresence();
-            else sendJoinRequest(mySharedPhoto);
-        }, 180);
+        // Fast local/BroadcastChannel + resilient cross-network HELLO discovery pulse
+        setTimeout(() => { if (transport) sendHelloPacket(false); }, 150);
+        helloTimer = setInterval(() => {
+            if (!transport || state.mode !== 'online') {
+                if (helloTimer) { clearInterval(helloTimer); helloTimer = null; }
+                return;
+            }
+            if (!state.peerConnected) {
+                sendHelloPacket(false);
+            }
+        }, 1600);
 
         renderFull();
     }
 
     function buildSyncSnapshot() {
-        const p0Photo = (state.mySlot === 0 && state.profile.sharePhotoInRoom) ? state.players[0].photo : (state.mySlot === 1 ? state.players[0].photo : '');
-        const p1Photo = (state.mySlot === 1 && state.profile.sharePhotoInRoom) ? state.players[1].photo : (state.mySlot === 0 ? state.players[1].photo : '');
         return {
-            players: [
-                { name: state.players[0].name, avatar: state.players[0].avatar, photo: p0Photo, pos: state.players[0].pos, rolls: state.players[0].rolls, ladders: state.players[0].ladders, snakes: state.players[0].snakes },
-                { name: state.players[1].name, avatar: state.players[1].avatar, photo: p1Photo, pos: state.players[1].pos, rolls: state.players[1].rolls, ladders: state.players[1].ladders, snakes: state.players[1].snakes }
-            ],
+            players: state.players.map((p, idx) => ({
+                clientId: p.clientId,
+                joinedAt: p.joinedAt,
+                name: p.name,
+                avatar: p.avatar,
+                photo: (idx === state.mySlot)
+                    ? (state.profile.sharePhotoInRoom ? p.photo : '')
+                    : (p.photo || ''),
+                pos: p.pos,
+                rolls: p.rolls,
+                ladders: p.ladders,
+                snakes: p.snakes
+            })),
+            starterSlot: state.starterSlot,
             turn: state.turn,
             turnSeq: state.turnSeq,
             bonusStreak: state.bonusStreak,
@@ -1471,90 +1626,175 @@ const SnakesLadders = (function () {
         };
     }
 
-    function broadcastHostPresence() {
-        if (!transport || state.mySlot !== 0) return;
-        transport.send({
-            type: 'HOST_READY',
-            room: state.roomCode,
-            host: {
-                name: state.players[0].name,
-                avatar: state.players[0].avatar,
-                photo: state.profile.sharePhotoInRoom ? state.players[0].photo : ''
-            },
-            shieldMode: state.profile.shieldMode
-        }, true);
-    }
-
-    function sendJoinRequest(sharedPhoto) {
-        if (!transport || state.mySlot !== 1) return;
-        transport.send({
-            type: 'JOIN_REQ',
-            room: state.roomCode,
-            guest: {
-                name: state.players[1].name,
-                avatar: state.players[1].avatar,
-                photo: sharedPhoto
-            }
+    function applyMergedRoster(roster) {
+        const byId = new Map(state.players.map(p => [p.clientId, p]));
+        const myLocalPhoto = state.profile.photoDataUrl || '';
+        state.players = roster.map((r, idx) => {
+            const prev = byId.get(r.clientId);
+            const isMe = r.clientId === state.myClientId;
+            return makePlayerEntry(idx, {
+                clientId: r.clientId,
+                joinedAt: r.joinedAt,
+                name: r.name,
+                avatar: r.avatar,
+                photo: isMe ? myLocalPhoto : (r.photo || (prev ? prev.photo : '')),
+                pos: prev ? prev.pos : 0,
+                rolls: prev ? prev.rolls : 0,
+                ladders: prev ? prev.ladders : 0,
+                snakes: prev ? prev.snakes : 0
+            });
         });
+        const myIdx = state.players.findIndex(p => p.clientId === state.myClientId);
+        state.mySlot = myIdx >= 0 ? myIdx : 0;
+        state.peerConnected = state.players.length >= 2;
+        if (state.turn >= state.players.length) state.turn = 0;
     }
 
     function applyRemoteSnapshot(snap) {
-        if (!snap || !Array.isArray(snap.players) || snap.players.length < 2) return;
-        for (let i = 0; i < 2; i++) {
-            state.players[i].name = snap.players[i].name || state.players[i].name;
-            state.players[i].avatar = snap.players[i].avatar || state.players[i].avatar;
-            // Preserve my own local photo even if I kept it private!
-            if (i !== state.mySlot) {
-                state.players[i].photo = snap.players[i].photo || '';
+        if (!snap || !Array.isArray(snap.players) || snap.players.length < 2) return false;
+        const myIdx = snap.players.findIndex(p => p.clientId === state.myClientId);
+        if (myIdx < 0) {
+            // Snapshot doesn't include us yet -> request admission if room still has space!
+            if (snap.players.length < MAX_PLAYERS) {
+                sendHelloPacket(false);
+            } else {
+                handleRoomFullNotice(MAX_PLAYERS);
             }
-            state.players[i].pos = snap.players[i].pos;
-            state.players[i].rolls = snap.players[i].rolls || 0;
-            state.players[i].ladders = snap.players[i].ladders || 0;
-            state.players[i].snakes = snap.players[i].snakes || 0;
+            return false;
         }
-        state.turn = snap.turn;
-        state.turnSeq = snap.turnSeq;
+        const myLocalPhoto = state.profile.photoDataUrl || '';
+        const prevCount = state.players.length;
+        state.players = snap.players.slice(0, MAX_PLAYERS).map((sp, idx) => makePlayerEntry(idx, {
+            clientId: sp.clientId,
+            joinedAt: sp.joinedAt,
+            name: sp.name,
+            avatar: sp.avatar,
+            photo: idx === myIdx ? myLocalPhoto : (sp.photo || ''),
+            pos: sp.pos,
+            rolls: sp.rolls,
+            ladders: sp.ladders,
+            snakes: sp.snakes
+        }));
+        state.mySlot = myIdx;
+        state.peerConnected = state.players.length >= 2;
+        state.starterSlot = Math.max(0, parseInt(snap.starterSlot, 10) || 0) % state.players.length;
+        state.turn = Math.max(0, parseInt(snap.turn, 10) || 0) % state.players.length;
+        state.turnSeq = Math.max(0, parseInt(snap.turnSeq, 10) || 0);
         state.bonusStreak = snap.bonusStreak || 0;
         state.lastDice = snap.lastDice || 1;
         state.profile.shieldMode = Boolean(snap.shieldMode);
-        state.winner = snap.winner;
+        state.winner = snap.winner !== undefined ? snap.winner : null;
+        if (state.players.length > prevCount && prevCount >= 2) {
+            const newest = state.players[state.players.length - 1];
+            spawnFloatingEmote('🎉', `انضم ${newest.name} إلى الغرفة (${toArabicDigits(state.players.length)} لاعبين)!`, newest.name);
+        }
+        return true;
+    }
+
+    function handleRoomFullNotice(maxP) {
+        closeTransport(false);
+        state.screen = 'lobby';
+        state.copyFeedback = `⚠️ هذه الغرفة مكتملة حالياً (${toArabicDigits(maxP)}/${toArabicDigits(maxP)} لاعبين) — جرّبوا رقم غرفة آخر!`;
+        renderFull();
     }
 
     function handleRemoteMessage(msg) {
         if (!msg || msg.room !== state.roomCode) return;
 
-        if (msg.type === 'HOST_READY' && state.mySlot === 1 && !state.peerConnected) {
-            if (msg.host) {
-                state.players[0].name = msg.host.name || state.players[0].name;
-                state.players[0].avatar = msg.host.avatar || state.players[0].avatar;
-                state.players[0].photo = msg.host.photo || '';
-            }
-            state.profile.shieldMode = Boolean(msg.shieldMode);
-            sendJoinRequest(state.profile.sharePhotoInRoom ? state.profile.photoDataUrl : '');
-            renderMatchSidebarStatus();
-        } else if (msg.type === 'JOIN_REQ' && state.mySlot === 0) {
-            if (msg.guest) {
-                state.players[1].name = msg.guest.name || 'ميرنا';
-                state.players[1].avatar = msg.guest.avatar || '👧🏽';
-                state.players[1].photo = msg.guest.photo || '';
-            }
-            const wasConnected = state.peerConnected;
-            state.peerConnected = true;
-            transport.send({ type: 'SYNC_STATE', room: state.roomCode, snapshot: buildSyncSnapshot() });
-            if (!wasConnected) {
-                spawnFloatingEmote('🎉', `انضمت ${state.players[1].name} إلى الغرفة!`, state.players[1].name);
-                addLogEvent(`🎉 ${state.players[1].name} جاهزة للعب معك الآن!`);
-            }
-            renderMatchSidebarStatus();
-        } else if (msg.type === 'SYNC_STATE') {
-            state.peerConnected = true;
-            if (!state.animating && msg.snapshot && msg.snapshot.turnSeq >= state.turnSeq) {
-                applyRemoteSnapshot(msg.snapshot);
-                addLogEvent(`🟢 تم الاتصال! دور ${state.players[state.turn].name}`);
+        if (msg.type === 'HELLO' || msg.type === 'HELLO_ACK') {
+            const peer = msg.peer;
+            if (!peer || !peer.clientId || peer.clientId === state.myClientId) return;
+
+            if (state.turnSeq > 0) {
+                // Match already started: only authoritative Host (slot 0) admits late family members cleanly!
+                if (state.mySlot !== 0) return;
+                const existingIdx = state.players.findIndex(p => p.clientId === peer.clientId);
+                if (existingIdx >= 0) {
+                    state.players[existingIdx].name = String(peer.name || state.players[existingIdx].name).slice(0, 18);
+                    if (AVATARS.includes(peer.avatar)) state.players[existingIdx].avatar = peer.avatar;
+                    if (peer.photo) state.players[existingIdx].photo = peer.photo;
+                    transport.send({ type: 'SYNC_STATE', room: state.roomCode, snapshot: buildSyncSnapshot() });
+                    renderMatchSidebarStatus();
+                    return;
+                }
+                if (state.players.length >= MAX_PLAYERS) {
+                    transport.send({ type: 'ROOM_FULL', room: state.roomCode, targetClientId: peer.clientId, maxPlayers: MAX_PLAYERS });
+                    return;
+                }
+                const newSlot = state.players.length;
+                const added = makePlayerEntry(newSlot, {
+                    clientId: peer.clientId,
+                    joinedAt: peer.joinedAt || Date.now(),
+                    name: peer.name,
+                    avatar: peer.avatar,
+                    photo: peer.photo || '',
+                    pos: 0
+                });
+                state.players.push(added);
+                state.peerConnected = true;
+                spawnFloatingEmote('🎉', `انضم ${added.name} إلى العائلة (${toArabicDigits(state.players.length)} لاعبين)!`, added.name);
+                addLogEvent(`🎉 ${added.name} انضم للغرفة الآن (${toArabicDigits(state.players.length)} لاعبين)!`);
+                transport.send({ type: 'SYNC_STATE', room: state.roomCode, snapshot: buildSyncSnapshot() });
                 renderMatchSidebarStatus();
+                drawBoard(Date.now());
+                return;
+            }
+
+            // Pre-move lobby handshake: deterministic roster merge across all devices!
+            const currentRoster = state.players.map(p => ({
+                clientId: p.clientId,
+                joinedAt: p.joinedAt,
+                name: p.name,
+                avatar: p.avatar,
+                photo: p.photo
+            }));
+            const merged = mergeRoomRoster(currentRoster, peer, MAX_PLAYERS);
+            if (merged.full) {
+                if (state.mySlot === 0) {
+                    transport.send({ type: 'ROOM_FULL', room: state.roomCode, targetClientId: peer.clientId, maxPlayers: MAX_PLAYERS });
+                }
+                return;
+            }
+            const prevCount = state.players.length;
+            applyMergedRoster(merged.roster);
+
+            if (merged.isNew) {
+                spawnFloatingEmote('🎉', `انضم ${peer.name || 'لاعب'} إلى الغرفة (${toArabicDigits(state.players.length)} لاعبين)!`, peer.name || '');
+                addLogEvent(`🎉 ${peer.name || 'لاعب'} جاهز للعب الآن (${toArabicDigits(state.players.length)} لاعبين)!`);
+            }
+            if (msg.type === 'HELLO') {
+                sendHelloPacket(true);
+            }
+            if (state.mySlot === 0 && (merged.isNew || state.players.length !== prevCount || msg.type === 'HELLO')) {
+                if (typeof msg.shieldMode === 'boolean' && state.players.length === 2 && state.turnSeq === 0 && !state.profile.shieldMode) {
+                    state.profile.shieldMode = state.profile.shieldMode || msg.shieldMode;
+                }
+                transport.send({ type: 'SYNC_STATE', room: state.roomCode, snapshot: buildSyncSnapshot() });
+            }
+            renderMatchSidebarStatus();
+            drawBoard(Date.now());
+        } else if (msg.type === 'SYNC_STATE') {
+            if (!state.animating && msg.snapshot && (msg.snapshot.turnSeq >= state.turnSeq || (msg.snapshot.players && msg.snapshot.players.length > state.players.length))) {
+                const applied = applyRemoteSnapshot(msg.snapshot);
+                if (applied) {
+                    if (state.turnSeq === 0) {
+                        addLogEvent(`🟢 متصلون (${toArabicDigits(state.players.length)} لاعبين)! دور ${state.players[state.turn].name}`);
+                    }
+                    renderMatchSidebarStatus();
+                    drawBoard(Date.now());
+                }
+            }
+        } else if (msg.type === 'ROOM_FULL') {
+            if (msg.targetClientId === state.myClientId) {
+                handleRoomFullNotice(msg.maxPlayers || MAX_PLAYERS);
+            }
+        } else if (msg.type === 'LEAVE') {
+            if (msg.name) {
+                addLogEvent(`👋 غادر ${msg.name} الغرفة.`);
             }
         } else if (msg.type === 'ROLL') {
             if (msg.seq <= state.turnSeq) return;
+            if (!state.players[msg.slot]) return;
             state.peerConnected = true;
             executeRollSequence(msg.slot, msg.dice, msg.seq, msg.questionIdx, true);
         } else if (msg.type === 'SHIELD_DECISION') {
@@ -1579,10 +1819,12 @@ const SnakesLadders = (function () {
             state.peerConnected = true;
             handleIncomingVoiceClip(msg);
         } else if (msg.type === 'REMATCH') {
-            resetBoardPositions();
-            addLogEvent('🔁 بدأت جولة جديدة معاً!');
+            const nextStarter = Math.max(0, parseInt(msg.starterSlot, 10) || 0) % Math.max(1, state.players.length);
+            resetBoardPositions(nextStarter);
+            addLogEvent(`🔁 جولة جديدة! يبدأ ${state.players[nextStarter]?.name || ''}`);
             spawnFloatingEmote('🎲', 'جولة جديدة حماسية!', '');
             renderMatchSidebarStatus();
+            drawBoard(Date.now());
         }
     }
 
@@ -1831,7 +2073,7 @@ const SnakesLadders = (function () {
             state.bonusStreak = outcome.nextBonusStreak;
             addLogEvent(`⭐ طلع ٦! رمية إضافية لـ ${state.players[slot].name}!`);
         } else {
-            state.turn = slot === 0 ? 1 : 0;
+            state.turn = (slot + 1) % Math.max(1, state.players.length);
             state.bonusStreak = 0;
         }
 
@@ -1875,7 +2117,8 @@ const SnakesLadders = (function () {
     function sendEmote(emoteId) {
         const em = QUICK_EMOTES.find(e => e.id === emoteId);
         if (!em) return;
-        const senderName = state.mode === 'online' ? state.players[state.mySlot].name : state.players[state.turn].name;
+        const activePlayer = state.mode === 'online' ? state.players[state.mySlot] : state.players[state.turn];
+        const senderName = activePlayer ? activePlayer.name : state.profile.playerName;
         spawnFloatingEmote(em.icon, em.text, senderName);
         if (state.mode === 'online' && transport) {
             transport.send({ type: 'EMOTE', room: state.roomCode, icon: em.icon, text: em.text, fromName: senderName });
@@ -1883,12 +2126,22 @@ const SnakesLadders = (function () {
     }
 
     function requestRematch() {
-        resetBoardPositions();
-        addLogEvent('🔁 بدأت جولة جديدة حماسية!');
+        const nextStarter = (state.starterSlot + 1) % Math.max(1, state.players.length);
+        resetBoardPositions(nextStarter);
+        addLogEvent(`🔁 جولة جديدة حماسية! يبدأ ${state.players[nextStarter]?.name || ''}`);
         if (state.mode === 'online' && transport) {
-            transport.send({ type: 'REMATCH', room: state.roomCode });
+            transport.send({ type: 'REMATCH', room: state.roomCode, starterSlot: nextStarter });
         }
         renderMatchSidebarStatus();
+        drawBoard(Date.now());
+        if (state.mode === 'bot' && state.turn === 1) {
+            botTimer = setTimeout(() => {
+                if (mounted && state.screen === 'playing' && state.mode === 'bot' && state.turn === 1 && !state.animating && !state.diceRolling) {
+                    const botDice = 1 + Math.floor(Math.random() * 6);
+                    executeRollSequence(1, botDice, state.turnSeq + 1, Math.floor(Math.random() * SHIELD_QUESTIONS.length), false);
+                }
+            }, 750);
+        }
     }
 
     /* ======================================================================
@@ -2163,32 +2416,45 @@ const SnakesLadders = (function () {
             const hopLift = a.kind === 'hop' ? Math.sin(t * Math.PI) * 16 : 0;
             return {
                 x: p0.x + (p1.x - p0.x) * t,
-                y: p0.y + (p1.y - p0.y) * t - hopLift
+                y: p0.y + (p1.y - p0.y) * t - hopLift,
+                radius: 19
             };
         }
 
         const p = state.players[slot];
-        let base;
-        if (p.pos <= 0) {
-            const s1 = squareToCoords(1);
-            base = { x: s1.x + (slot === 0 ? -12 : 12), y: s1.y + 12 };
-        } else {
-            base = squareToCoords(p.pos);
-            // Offset cleanly if both players stand on the same square
-            if (state.players[0].pos === state.players[1].pos && !state.animToken) {
-                base = { x: base.x + (slot === 0 ? -13 : 13), y: base.y + (slot === 0 ? -4 : 6) };
-            }
+        if (!p) return { x: 0, y: 0, radius: 19 };
+        // Find all static players currently standing on the same position (including pos === 0 start pad)
+        const samePosSlots = [];
+        for (let i = 0; i < state.players.length; i++) {
+            if (a && a.slot === i) continue;
+            if (state.players[i].pos === p.pos) samePosSlots.push(i);
         }
-        return base;
+        const idxInGroup = Math.max(0, samePosSlots.indexOf(slot));
+        const off = getMultiTokenOffset(idxInGroup, samePosSlots.length);
+
+        const base = p.pos <= 0 ? squareToCoords(1) : squareToCoords(p.pos);
+        const startPadShiftY = p.pos <= 0 ? 8 : 0;
+        return {
+            x: base.x + off.dx,
+            y: base.y + off.dy + startPadShiftY,
+            radius: off.radius
+        };
     }
 
     function drawPlayerTokens(ctx, nowMs) {
-        const order = state.turn === 0 ? [1, 0] : [0, 1]; // Active turn player drawn on top
+        // Draw inactive players first, active turn player LAST so they stay crisp on top!
+        const order = [];
+        for (let i = 0; i < state.players.length; i++) {
+            if (i !== state.turn) order.push(i);
+        }
+        if (state.turn >= 0 && state.turn < state.players.length) order.push(state.turn);
+
         for (const slot of order) {
             const p = state.players[slot];
+            if (!p) continue;
             const pt = getTokenPosition(slot);
             const isActive = (state.turn === slot && state.winner === null);
-            const r = 19;
+            const r = pt.radius || 19;
 
             ctx.save();
             // Breathing glowing halo on active player's token
@@ -2206,7 +2472,7 @@ const SnakesLadders = (function () {
             // Ground shadow
             ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
             ctx.beginPath();
-            ctx.ellipse(pt.x, pt.y + r - 2, r * 0.85, 6, 0, 0, Math.PI * 2);
+            ctx.ellipse(pt.x, pt.y + r - 2, r * 0.85, 5.5, 0, 0, Math.PI * 2);
             ctx.fill();
 
             // Medallion ring
@@ -2217,7 +2483,7 @@ const SnakesLadders = (function () {
 
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
-            ctx.arc(pt.x, pt.y, r - 3.2, 0, Math.PI * 2);
+            ctx.arc(pt.x, pt.y, r - 3, 0, Math.PI * 2);
             ctx.fill();
 
             // Render Real Cropped Circular Photo if available, otherwise Crisp Emoji Avatar!
@@ -2225,12 +2491,13 @@ const SnakesLadders = (function () {
             if (photoImg) {
                 ctx.save();
                 ctx.beginPath();
-                ctx.arc(pt.x, pt.y, r - 3.5, 0, Math.PI * 2);
+                ctx.arc(pt.x, pt.y, r - 3.3, 0, Math.PI * 2);
                 ctx.clip();
-                ctx.drawImage(photoImg, pt.x - (r - 3.5), pt.y - (r - 3.5), (r - 3.5) * 2, (r - 3.5) * 2);
+                ctx.drawImage(photoImg, pt.x - (r - 3.3), pt.y - (r - 3.3), (r - 3.3) * 2, (r - 3.3) * 2);
                 ctx.restore();
             } else {
-                ctx.font = '21px sans-serif';
+                const emojiPx = Math.round(r * 1.08);
+                ctx.font = `${emojiPx}px sans-serif`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(p.avatar, pt.x, pt.y + 1);
@@ -2300,23 +2567,36 @@ const SnakesLadders = (function () {
             ? `<img src="${state.profile.photoDataUrl}" alt="صورتكِ الشخصية" class="sl-photo-thumb">`
             : `<span class="sl-photo-emoji">${state.profile.avatar}</span>`;
 
+        const localExtrasCount = Math.max(1, Math.min(MAX_PLAYERS - 1, (parseInt(state.localPlayerCount, 10) || 2) - 1));
+        const localNameInputsHtml = Array.from({ length: localExtrasCount }, (_, idx) => {
+            const slotNum = idx + 2;
+            const pal = PLAYER_PALETTES[(idx + 1) % PLAYER_PALETTES.length];
+            const val = state.localExtraNames[idx] !== undefined ? state.localExtraNames[idx] : pal.defaultName;
+            return `
+                <div class="sl-local-field">
+                    <label class="sl-label" for="sl-local-p-${idx}">اسم اللاعب ${toArabicDigits(slotNum)} (${pal.defaultAvatar})</label>
+                    <input id="sl-local-p-${idx}" type="text" maxlength="18" class="sl-input" data-sl-local-name="${idx}" value="${escapeHtml(val)}" placeholder="${escapeHtml(pal.defaultName)}">
+                </div>
+            `;
+        }).join('');
+
         return `
             <div class="sl-lobby">
                 <div class="sl-hero-card">
-                    <div class="sl-hero-badge">🎲 لعب فوري أونلاين بين بابا وميرنا</div>
-                    <h2>مغامرة السلم والثعبان الملكية 🪜🐍</h2>
-                    <p>ارميا النرد أونلاين معاً وشاهدا النتيجة وحركة الأحجار والسلالم في نفس اللحظة — بصورة شخصية خاصة أو شخصيات مرحة!</p>
+                    <div class="sl-hero-badge">🎲 لعب عائلي أونلاين حتى ٤ لاعبين (بابا + ميرنا + ماما!) + لاسلكي صوتي 🎙️</div>
+                    <h2>مغامرة السلم والثعبان العائلية 🪜🐍</h2>
+                    <p>ادخلوا معاً بكتابة <strong>نفس رقم الغرفة</strong> أو عبر <strong>رابط دعوة واتساب</strong> — وارموا النرد ثلاثي الأبعاد وتحدّثوا جميعاً باللاسلكي الصوتي في نفس الوقت!</p>
                 </div>
 
                 <div class="sl-lobby-grid">
                     <!-- Column 1: Player Identity & Private Local Photo Picker -->
                     <section class="sl-card">
-                        <h3 class="sl-card-title">✨ بطاقة اللاعب (اسمكِ وصورتكِ)</h3>
+                        <h3 class="sl-card-title">✨ بطاقة اللاعب (الاسم والصورة)</h3>
                         <div class="sl-identity-row">
                             <div class="sl-photo-ring">${photoPreviewHtml}</div>
                             <div class="sl-identity-fields">
                                 <label class="sl-label" for="sl-name-input">الاسم على اللوحة</label>
-                                <input id="sl-name-input" type="text" maxlength="18" class="sl-input" value="${escapeHtml(state.profile.playerName)}" placeholder="مثلاً: ميرنا أو بابا">
+                                <input id="sl-name-input" type="text" maxlength="18" class="sl-input" value="${escapeHtml(state.profile.playerName)}" placeholder="مثلاً: ميرنا أو بابا أو ماما">
                             </div>
                         </div>
 
@@ -2331,7 +2611,7 @@ const SnakesLadders = (function () {
                         ${hasPhoto ? `
                             <label class="sl-checkbox-row">
                                 <input type="checkbox" id="sl-share-photo-toggle" ${state.profile.sharePhotoInRoom ? 'checked' : ''}>
-                                <span>عرض صورتي الدائرية المصغّرة للطرف الثاني داخل غرفتنا الخاصة فقط</span>
+                                <span>عرض صورتي الدائرية المصغّرة لعائلتي داخل غرفتنا الخاصة فقط</span>
                             </label>
                         ` : ''}
 
@@ -2347,44 +2627,47 @@ const SnakesLadders = (function () {
                         </label>
                     </section>
 
-                    <!-- Column 2: Play Mode & Online Room Hub -->
+                    <!-- Column 2: Play Mode & Dual-Entry Online Family Room Hub -->
                     <section class="sl-card sl-modes-card">
-                        <h3 class="sl-card-title">🌍 كيف تودّان اللعب الآن؟</h3>
+                        <h3 class="sl-card-title">🌍 كيف تودّون اللعب الآن؟</h3>
 
                         <div class="sl-mode-tabs">
-                            <button type="button" class="sl-mode-tab ${state.mode === 'online' ? 'is-active' : ''}" data-sl-mode="online">🌍 أونلاين معاً</button>
-                            <button type="button" class="sl-mode-tab ${state.mode === 'local' ? 'is-active' : ''}" data-sl-mode="local">👨‍👧 نفس الجهاز</button>
+                            <button type="button" class="sl-mode-tab ${state.mode === 'online' ? 'is-active' : ''}" data-sl-mode="online">🌍 أونلاين (٢–٤)</button>
+                            <button type="button" class="sl-mode-tab ${state.mode === 'local' ? 'is-active' : ''}" data-sl-mode="local">👨‍👩‍👧 نفس الجهاز</button>
                             <button type="button" class="sl-mode-tab ${state.mode === 'bot' ? 'is-active' : ''}" data-sl-mode="bot">🤖 ضد الروبوت</button>
                         </div>
 
                         ${state.mode === 'online' ? `
                             <div class="sl-online-box">
-                                <div class="sl-online-subtabs">
-                                    <button type="button" class="sl-subtab ${state.onlineTab === 'create' ? 'is-active' : ''}" data-sl-online-tab="create">✨ إنشاء غرفة جديدة</button>
-                                    <button type="button" class="sl-subtab ${state.onlineTab === 'join' ? 'is-active' : ''}" data-sl-online-tab="join">🔑 دخول بكود غرفة</button>
+                                <div class="sl-dual-method">
+                                    <div class="sl-method-title">🔑 الطريقة ١: دخول مباشر بنفس رقم الغرفة</div>
+                                    <p class="sl-pane-desc">اكتبوا <strong>نفس الرقم</strong> على كل الأجهزة (بابا، ميرنا، ماما...) وسيتفعّل الاتصال تلقائياً فوراً!</p>
+                                    <input id="sl-room-input" type="text" inputmode="numeric" maxlength="8" class="sl-code-input"
+                                        value="${escapeHtml(state.joinInput)}" placeholder="مثلاً: 2026" dir="ltr">
+                                    ${state.copyFeedback ? `<div class="sl-inline-warn">${escapeHtml(state.copyFeedback)}</div>` : ''}
+                                    <button type="button" class="sl-primary-btn" data-sl-action="join-room">🚀 دخول الغرفة بهذا الرقم الآن</button>
                                 </div>
 
-                                ${state.onlineTab === 'create' ? `
-                                    <div class="sl-online-pane">
-                                        <p class="sl-pane-desc">أنشئ غرفة خاصة بكود من ٤ أرقام ورابط واتساب فوري؛ بمجرد أن تفتح ميرنا الرابط تبدآن رمي النرد سوياً مباشرة!</p>
-                                        <button type="button" class="sl-primary-btn" data-sl-action="create-room">🎲 إنشاء غرفة أونلاين الآن</button>
-                                    </div>
-                                ` : `
-                                    <div class="sl-online-pane">
-                                        <p class="sl-pane-desc">أدخلي الأرقام الأربعة التي أرسلها لكِ بابا لتدخلي معه نفس الطاولة فوراً:</p>
-                                        <input id="sl-room-input" type="text" inputmode="numeric" maxlength="8" class="sl-code-input"
-                                            value="${escapeHtml(state.joinInput)}" placeholder="مثلاً: 4829" dir="ltr">
-                                        ${state.copyFeedback ? `<div class="sl-inline-warn">${escapeHtml(state.copyFeedback)}</div>` : ''}
-                                        <button type="button" class="sl-primary-btn" data-sl-action="join-room">🚀 انضمام للغرفة الآن</button>
-                                    </div>
-                                `}
+                                <div class="sl-or-divider"><span>أو</span></div>
+
+                                <div class="sl-dual-method">
+                                    <div class="sl-method-title">📲 الطريقة ٢: غرفة جديدة + رابط دعوة واتساب</div>
+                                    <button type="button" class="sl-invite-create-btn" data-sl-action="create-room">✨ إنشاء غرفة برقم عشوائي + دعوة واتساب</button>
+                                </div>
                             </div>
                         ` : state.mode === 'local' ? `
                             <div class="sl-online-box">
-                                <label class="sl-label" for="sl-p2-input">اسم اللاعب الثاني على نفس الجهاز</label>
-                                <input id="sl-p2-input" type="text" maxlength="18" class="sl-input" value="${escapeHtml(state.localP2Name)}" placeholder="بابا">
-                                <p class="sl-pane-desc" style="margin-top:10px;">يتناوب اللاعبان رمي النرد ثلاثي الأبعاد على نفس الجوال أو التابلت بدون الحاجة لإنترنت!</p>
-                                <button type="button" class="sl-primary-btn" data-sl-action="start-local">👨‍👧 ابدأ اللعب معاً الآن</button>
+                                <h4 class="sl-sub-title">👥 عدد اللاعبين على نفس الجهاز</h4>
+                                <div class="sl-chip-row" style="margin-bottom:10px;">
+                                    ${[2, 3, 4].map(n => `
+                                        <button type="button" class="sl-chip-btn ${state.localPlayerCount === n ? 'is-active' : ''}" data-sl-local-count="${n}">
+                                            <span>${toArabicDigits(n)} لاعبين</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <div class="sl-local-grid">${localNameInputsHtml}</div>
+                                <p class="sl-pane-desc" style="margin-top:10px;">تناوبوا رمي النرد ثلاثي الأبعاد معاً على نفس التابلت أو الجوال بدون الحاجة لإنترنت!</p>
+                                <button type="button" class="sl-primary-btn" data-sl-action="start-local">🎲 ابدأ اللعب العائلي الآن</button>
                             </div>
                         ` : `
                             <div class="sl-online-box">
@@ -2394,9 +2677,9 @@ const SnakesLadders = (function () {
                         `}
 
                         <div class="sl-mini-rules">
-                            <div><span>🪜</span><strong>٨ سلالم ذهبية</strong><small>تصعدكِ للأعلى بسرعة</small></div>
+                            <div><span>👨‍👩‍👧</span><strong>حتى ٤ لاعبين</strong><small>بابا وميرنا وماما معاً!</small></div>
                             <div><span>🎲</span><strong>رقم ٦ = هدية!</strong><small>رمية إضافية فورية</small></div>
-                            <div><span>👑</span><strong>المربع ١٠٠</strong><small>أول من يصل يفوز!</small></div>
+                            <div><span>🎙️</span><strong>لاسلكي عائلي</strong><small>الكل يسمع بعضه فوراً</small></div>
                         </div>
                     </section>
                 </div>
@@ -2426,7 +2709,7 @@ const SnakesLadders = (function () {
                     </div>
                     <div id="sl-voice-card"></div>
                     <div class="sl-card sl-emotes-card">
-                        <div class="sl-card-title-sm">💌 أرسل تشجيعاً فورياً</div>
+                        <div class="sl-card-title-sm">💌 رسائل العائلة السريعة</div>
                         <div class="sl-emote-bar">
                             ${QUICK_EMOTES.map(em => `
                                 <button type="button" class="sl-emote-btn" data-sl-emote="${em.id}" title="${escapeHtml(em.text)}">
@@ -2456,18 +2739,18 @@ const SnakesLadders = (function () {
         const host = containerEl && containerEl.querySelector('#sl-dice-controls');
         if (!host) return;
         const canRoll = canCurrentPlayerRoll();
-        const activePlayer = state.players[state.turn];
+        const activePlayer = state.players[state.turn] || state.players[0];
         const waitingPeer = state.mode === 'online' && !state.peerConnected;
 
         let statusText = '';
-        if (state.winner !== null) {
+        if (state.winner !== null && state.players[state.winner]) {
             statusText = `🏆 فاز ${state.players[state.winner].name}!`;
         } else if (waitingPeer) {
-            statusText = '⏳ بانتظار انضمام اللاعب الثاني...';
+            statusText = '⏳ بانتظار دخول لاعب ثانٍ بنفس الرقم...';
         } else if (state.diceRolling) {
             statusText = `🎲 ${activePlayer.name} يرمي النرد...`;
         } else if (state.mode === 'online' && state.turn !== state.mySlot) {
-            statusText = `⏳ دور ${activePlayer.name} الآن — انتظر رميته!`;
+            statusText = `⏳ دور ${activePlayer.name} الآن — انتظر الرمية!`;
         } else {
             statusText = `✨ دور ${activePlayer.name} الآن!`;
         }
@@ -2488,7 +2771,10 @@ const SnakesLadders = (function () {
             return;
         }
         const v = state.voice;
-        const peerName = state.players[state.mySlot === 0 ? 1 : 0]?.name || 'الطرف الآخر';
+        const otherPlayers = state.players.filter((_, i) => i !== state.mySlot);
+        const talkTarget = otherPlayers.length >= 2
+            ? `العائلة (${toArabicDigits(state.players.length)} لاعبين)`
+            : (otherPlayers[0]?.name || 'العائلة');
 
         const clipsHtml = v.clips.length > 0 ? `
             <div class="sl-voice-clips">
@@ -2501,7 +2787,7 @@ const SnakesLadders = (function () {
                         <div class="sl-voice-clip ${c.isMine ? 'is-mine' : ''} ${isPlaying ? 'is-playing' : ''} ${needsTap ? 'is-needs-tap' : ''}">
                             <div class="sl-vc-meta">
                                 <strong>${c.isMine ? '📤 صوتك' : `🎙️ ${escapeHtml(c.fromName)}`}</strong>
-                                <small>${isPlaying ? '🔊 جاري التشغيل...' : (needsTap ? 'اضغط للاستماع لصوتها!' : `رسالة صوتية (${durStr})`)}</small>
+                                <small>${isPlaying ? '🔊 جاري التشغيل...' : (needsTap ? 'اضغط للاستماع!' : `رسالة صوتية (${durStr})`)}</small>
                             </div>
                             <button type="button" class="sl-vc-play" data-sl-play-clip="${escapeHtml(c.clipId)}">${btnLabel}</button>
                         </div>
@@ -2513,20 +2799,20 @@ const SnakesLadders = (function () {
         host.innerHTML = `
             <div class="sl-card sl-voice-card">
                 <div class="sl-voice-head">
-                    <div class="sl-card-title-sm">🎙️ اللاسلكي الصوتي الفوري</div>
+                    <div class="sl-card-title-sm">🎙️ اللاسلكي الصوتي العائلي</div>
                     <button type="button" class="sl-voice-mute-btn ${v.autoPlay ? '' : 'is-muted'}" data-sl-action="voice-autoplay" aria-pressed="${v.autoPlay}">
-                        ${v.autoPlay ? '🔊 تشغيل تلقائي' : '🔇 التشغيل التلقائي متوقف'}
+                        ${v.autoPlay ? '🔊 تشغيل تلقائي' : '🔇 متوقف'}
                     </button>
                 </div>
                 ${v.peerRecording ? `
-                    <div class="sl-voice-peer-badge">🎙️ ${escapeHtml(v.peerRecordingName || peerName)} يتحدث الآن...</div>
+                    <div class="sl-voice-peer-badge">🎙️ رسالة صوتية جارية من ${escapeHtml(v.peerRecordingName || 'اللاعب')}...</div>
                 ` : ''}
                 ${!state.peerConnected ? `
-                    <div class="sl-voice-wait-note">🔒 يفتح اللاسلكي الصوتي تلقائياً فور انضمام الطرف الثاني للغرفة!</div>
+                    <div class="sl-voice-wait-note">🔒 يفتح اللاسلكي الصوتي تلقائياً فور انضمام لاعب ثانٍ للغرفة!</div>
                 ` : `
                     <div class="sl-voice-controls">
                         <button type="button" id="sl-ptt-btn" class="sl-ptt-btn ${v.recording ? 'is-recording' : ''}" data-sl-action="voice-toggle">
-                            ${v.recording ? '📨 إرسال الصوت الآن!' : `🎙️ اضغط وتحدّث مع ${escapeHtml(peerName)}`}
+                            ${v.recording ? '📨 إرسال الصوت للجميع!' : `🎙️ اضغط وتحدّث مع ${escapeHtml(talkTarget)}`}
                         </button>
                         ${v.recording ? `<button type="button" class="sl-ptt-cancel" data-sl-action="voice-cancel" aria-label="إلغاء التسجيل">✕</button>` : ''}
                     </div>
@@ -2549,22 +2835,30 @@ const SnakesLadders = (function () {
     function renderMatchSidebarStatus() {
         if (!containerEl || state.screen !== 'playing') return;
 
-        // 1. Online Room Invite & Connection Card
+        // 0. Sync topbar family player count live
+        const brandSub = containerEl.querySelector('#sl-brand-sub');
+        if (brandSub && state.mode === 'online') {
+            brandSub.textContent = `غرفة عائلية #${state.roomCode} (${toArabicDigits(state.players.length)}/${toArabicDigits(MAX_PLAYERS)} لاعبين)`;
+        }
+
+        // 1. Online Room Invite & Connection Card (supports 2–4 family players!)
         const connHost = containerEl.querySelector('#sl-conn-card');
         if (connHost) {
             if (state.mode === 'online') {
                 const inviteUrl = getInviteUrl();
-                const waText = encodeURIComponent(`🎲 هيا نلعب السلم والثعبان معاً في أكاديمية ميرنا!\n🔑 كود الغرفة: ${state.roomCode}\n${inviteUrl}`);
+                const waText = encodeURIComponent(`🎲 هيا نلعب السلم والثعبان العائلية معاً في أكاديمية ميرنا!\n🔑 رقم الغرفة: ${state.roomCode}\n${inviteUrl}`);
+                const pCount = state.players.length;
+                const canAddMore = pCount < MAX_PLAYERS;
                 const statusBadge = state.peerConnected
-                    ? `<span class="sl-conn-pill is-ok">🟢 متصلان معاً الآن!</span>`
+                    ? `<span class="sl-conn-pill is-ok">🟢 متصلون (${toArabicDigits(pCount)}/${toArabicDigits(MAX_PLAYERS)})</span>`
                     : state.connStatus === 'online'
-                        ? `<span class="sl-conn-pill is-wait">🟡 الغرفة جاهزة — بانتظار انضمام اللاعب الثاني</span>`
+                        ? `<span class="sl-conn-pill is-wait">🟡 اكتبوا الرقم ${toArabicDigits(state.roomCode)} على باقي الأجهزة</span>`
                         : `<span class="sl-conn-pill is-wait">🔄 جاري فتح الاتصال الفوري...</span>`;
                 connHost.innerHTML = `
                     <div class="sl-card sl-room-card ${state.peerConnected ? 'is-compact' : ''}">
                         <div class="sl-room-top">
                             <div>
-                                <span class="sl-room-lbl">${state.peerConnected ? 'الغرفة' : 'كود الغرفة الخاصة'}</span>
+                                <span class="sl-room-lbl">${state.peerConnected ? 'الغرفة' : 'رقم الغرفة المشترك'}</span>
                                 <strong class="sl-room-code" dir="ltr">${escapeHtml(state.roomCode)}</strong>
                             </div>
                             ${statusBadge}
@@ -2574,7 +2868,12 @@ const SnakesLadders = (function () {
                                 <a class="sl-wa-btn" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">📲 دعوة عبر واتساب</a>
                                 <button type="button" class="sl-copy-btn" data-sl-action="copy-invite">${state.copyFeedback || '📋 نسخ الرابط'}</button>
                             </div>
-                        ` : ''}
+                        ` : (canAddMore ? `
+                            <div class="sl-mini-invite-row">
+                                <a class="sl-mini-wa" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">📲 دعوة ماما / لاعب إضافي</a>
+                                <button type="button" class="sl-mini-copy" data-sl-action="copy-invite">${state.copyFeedback || '📋 نسخ'}</button>
+                            </div>
+                        ` : '')}
                     </div>
                 `;
             } else {
@@ -2582,11 +2881,20 @@ const SnakesLadders = (function () {
             }
         }
 
-        // 2. Two Players Scoreboard Cards
+        // 2. Family Players Scoreboard Cards (2, 3, or 4 players cleanly!)
         const pHost = containerEl.querySelector('#sl-players-card');
         if (pHost) {
+            const waitingSlotHtml = (state.mode === 'online' && state.players.length < 2) ? `
+                <div class="sl-player-pill is-waiting">
+                    <div class="sl-p-avatar"><span>⏳</span></div>
+                    <div class="sl-p-meta">
+                        <strong>بانتظار باقي العائلة...</strong>
+                        <span>يمكن دخول حتى ٤ لاعبين</span>
+                    </div>
+                </div>
+            ` : '';
             pHost.innerHTML = `
-                <div class="sl-players-row">
+                <div class="sl-players-row ${state.players.length >= 3 ? 'is-family' : ''}">
                     ${state.players.map((p, idx) => `
                         <div class="sl-player-pill ${state.turn === idx && state.winner === null ? 'is-turn' : ''}" style="--p-color:${p.color}">
                             <div class="sl-p-avatar">
@@ -2598,6 +2906,7 @@ const SnakesLadders = (function () {
                             </div>
                         </div>
                     `).join('')}
+                    ${waitingSlotHtml}
                 </div>
             `;
         }
@@ -2620,7 +2929,7 @@ const SnakesLadders = (function () {
         // 5. Overlay (Magic Snake Shield Quiz OR Victory Trophy!)
         const overlay = containerEl.querySelector('#sl-match-overlay');
         if (overlay) {
-            if (state.winner !== null) {
+            if (state.winner !== null && state.players[state.winner]) {
                 const winP = state.players[state.winner];
                 overlay.classList.remove('hidden');
                 overlay.innerHTML = `
@@ -2630,7 +2939,7 @@ const SnakesLadders = (function () {
                             ${winP.photo ? `<img src="${winP.photo}" alt="${escapeHtml(winP.name)}">` : `<span>${winP.avatar}</span>`}
                         </div>
                         <h3>مبروك الفوز يا ${escapeHtml(winP.name)}! 🎉</h3>
-                        <p>وصلتَ إلى القمة (المربع ١٠٠ 👑) بعد ${toArabicDigits(winP.rolls)} رميات وتسلّق ${toArabicDigits(winP.ladders)} سلالم!</p>
+                        <p>وصل إلى القمة (المربع ١٠٠ 👑) بعد ${toArabicDigits(winP.rolls)} رميات وتسلّق ${toArabicDigits(winP.ladders)} سلالم!</p>
                         <div class="sl-modal-actions">
                             <button type="button" class="sl-primary-btn" data-sl-action="rematch">🔁 جولة جديدة معاً!</button>
                             <button type="button" class="sl-secondary-btn" data-sl-action="back-lobby">⚙️ العودة لقاعة الغرف</button>
@@ -2639,7 +2948,7 @@ const SnakesLadders = (function () {
                 `;
             } else if (state.pendingShield) {
                 const { slot, from, to, question } = state.pendingShield;
-                const activeP = state.players[slot];
+                const activeP = state.players[slot] || state.players[0];
                 const canAnswer = state.mode !== 'online' || slot === state.mySlot;
                 overlay.classList.remove('hidden');
                 overlay.innerHTML = `
@@ -2672,16 +2981,16 @@ const SnakesLadders = (function () {
                             <span>🏠</span><span>الأكاديمية</span>
                         </button>
                         <div class="sl-brand">
-                            <h1>🪜 السلم والثعبان أونلاين</h1>
-                            <p>${state.screen === 'playing' && state.mode === 'online'
-                                ? `غرفة خاصة #${escapeHtml(state.roomCode)}`
-                                : 'العب مع بابا أونلاين بالوقت الحقيقي أو على نفس الجهاز!'}</p>
+                            <h1>🪜 السلم والثعبان العائلية</h1>
+                            <p id="sl-brand-sub">${state.screen === 'playing' && state.mode === 'online'
+                                ? `غرفة عائلية #${escapeHtml(state.roomCode)} (${toArabicDigits(state.players.length)}/${toArabicDigits(MAX_PLAYERS)} لاعبين)`
+                                : 'العبوا معاً أونلاين حتى ٤ لاعبين + لاسلكي صوتي عائلي 🎙️'}</p>
                         </div>
                     </div>
                     <div class="sl-topbar-actions">
                         ${state.screen === 'playing' ? `
                             <button type="button" class="sl-pill-btn" data-sl-action="rematch">🔁 جولة جديدة</button>
-                            <button type="button" class="sl-pill-btn" data-sl-action="back-lobby">⚙️ الغرف والإعدادات</button>
+                            <button type="button" class="sl-pill-btn" data-sl-action="back-lobby">⚙️ الغرف</button>
                         ` : ''}
                     </div>
                 </header>
@@ -2739,10 +3048,9 @@ const SnakesLadders = (function () {
             return;
         }
 
-        const subTab = ev.target.closest('[data-sl-online-tab]');
-        if (subTab) {
-            state.onlineTab = subTab.dataset.slOnlineTab;
-            state.copyFeedback = '';
+        const countBtn = ev.target.closest('[data-sl-local-count]');
+        if (countBtn) {
+            state.localPlayerCount = Math.max(2, Math.min(MAX_PLAYERS, parseInt(countBtn.dataset.slLocalCount, 10) || 2));
             renderFull();
             return;
         }
@@ -2804,7 +3112,7 @@ const SnakesLadders = (function () {
         } else if (act === 'rematch') {
             requestRematch();
         } else if (act === 'back-lobby') {
-            closeTransport();
+            closeTransport(true);
             state.screen = 'lobby';
             state.copyFeedback = '';
             renderFull();
@@ -2813,7 +3121,7 @@ const SnakesLadders = (function () {
             if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
                 navigator.clipboard.writeText(link).catch(() => {});
             }
-            state.copyFeedback = '✅ تم نسخ الرابط!';
+            state.copyFeedback = '✅ تم النسخ!';
             renderMatchSidebarStatus();
             setTimeout(() => {
                 state.copyFeedback = '';
@@ -2826,8 +3134,11 @@ const SnakesLadders = (function () {
         if (ev.target.id === 'sl-name-input') {
             state.profile.playerName = ev.target.value.slice(0, 18);
             saveProfile();
-        } else if (ev.target.id === 'sl-p2-input') {
-            state.localP2Name = ev.target.value.slice(0, 18);
+        } else if (ev.target.dataset && ev.target.dataset.slLocalName !== undefined) {
+            const idx = parseInt(ev.target.dataset.slLocalName, 10);
+            if (idx >= 0 && idx < MAX_PLAYERS - 1) {
+                state.localExtraNames[idx] = ev.target.value.slice(0, 18);
+            }
         } else if (ev.target.id === 'sl-room-input') {
             state.joinInput = normalizeRoomCode(ev.target.value);
         } else if (ev.target.id === 'sl-shield-toggle') {
@@ -2845,6 +3156,14 @@ const SnakesLadders = (function () {
         }
     }
 
+    function handleKeyDown(ev) {
+        if (ev.key === 'Enter' && ev.target && ev.target.id === 'sl-room-input') {
+            ev.preventDefault();
+            state.joinInput = normalizeRoomCode(ev.target.value);
+            openOnlineRoom(false, state.joinInput);
+        }
+    }
+
     /* ── Public Lifecycle API ── */
     function init(container, initialRoomCode = '') {
         cleanup();
@@ -2857,17 +3176,12 @@ const SnakesLadders = (function () {
         state.screen = 'lobby';
         state.mode = 'online';
         state.copyFeedback = '';
-        if (cleanRoom && cleanRoom.length >= 3) {
-            state.onlineTab = 'join';
-            state.joinInput = cleanRoom;
-        } else {
-            state.onlineTab = 'create';
-            state.joinInput = '';
-        }
+        state.joinInput = (cleanRoom && cleanRoom.length >= 3) ? cleanRoom : (state.profile.lastRoomCode || '');
 
         containerEl.addEventListener('click', handleClick);
         containerEl.addEventListener('input', handleInputOrChange);
         containerEl.addEventListener('change', handleInputOrChange);
+        containerEl.addEventListener('keydown', handleKeyDown);
 
         renderFull();
         lastTs = 0;
@@ -2878,7 +3192,7 @@ const SnakesLadders = (function () {
 
     function cleanup() {
         mounted = false;
-        closeTransport();
+        closeTransport(true);
         if (rafId !== null && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
             window.cancelAnimationFrame(rafId);
         }
@@ -2887,6 +3201,7 @@ const SnakesLadders = (function () {
             containerEl.removeEventListener('click', handleClick);
             containerEl.removeEventListener('input', handleInputOrChange);
             containerEl.removeEventListener('change', handleInputOrChange);
+            containerEl.removeEventListener('keydown', handleKeyDown);
         }
         canvasEl = null;
         ctx2d = null;
@@ -2900,6 +3215,7 @@ const SnakesLadders = (function () {
             mySlot: state.mySlot,
             peerConnected: state.peerConnected,
             connStatus: state.connStatus,
+            starterSlot: state.starterSlot,
             turn: state.turn,
             turnSeq: state.turnSeq,
             lastDice: state.lastDice,
@@ -2908,7 +3224,8 @@ const SnakesLadders = (function () {
             winner: state.winner,
             shieldMode: state.profile.shieldMode,
             themeId: state.profile.themeId,
-            players: state.players.map(p => ({ name: p.name, avatar: p.avatar, pos: p.pos, rolls: p.rolls, hasPhoto: Boolean(p.photo) })),
+            playersCount: state.players.length,
+            players: state.players.map(p => ({ name: p.name, avatar: p.avatar, pos: p.pos, rolls: p.rolls, color: p.color, hasPhoto: Boolean(p.photo) })),
             floatingEmotesCount: state.floatingEmotes.length,
             voiceRecording: state.voice.recording,
             peerVoiceRecording: state.voice.peerRecording,
@@ -2918,11 +3235,13 @@ const SnakesLadders = (function () {
     }
 
     const api = {
+        MAX_PLAYERS, PLAYER_PALETTES,
         LADDERS, SNAKES, LADDER_MAP, SNAKE_MAP, AVATARS, QUICK_EMOTES, BOARD_THEMES, SHIELD_QUESTIONS, MQTT_BROKERS,
         MAX_VOICE_SECONDS, MAX_VOICE_BASE64_LEN,
         encodeRemainingLength, decodeRemainingLength,
         buildConnectPacket, buildSubscribePacket, buildPublishPacket, buildPingReqPacket, parseMqttPackets,
         normalizeRoomCode, generateRoomCode, squareToCoords, computeMoveOutcome, cleanStoredProfile,
+        mergeRoomRoster, getMultiTokenOffset,
         pickBestAudioMimeType, validateVoicePayload, formatVoiceTimer, base64ToUint8Array,
         init, cleanup, openOnlineRoom, startLocalOrBotMatch, triggerDiceRoll, sendEmote, requestRematch,
         sendVoiceClipData, playVoiceClip, getState

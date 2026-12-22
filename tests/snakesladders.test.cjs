@@ -249,5 +249,52 @@ test('Walkie-Talkie codec picker prioritizes cross-platform audio/mp4 (iOS Safar
     assert.equal(wavBytes.length, 12);
     assert.equal(String.fromCharCode(...wavBytes.slice(0, 4)), 'RIFF');
     assert.equal(String.fromCharCode(...wavBytes.slice(8, 12)), 'WAVE');
+
+    // Mom (slot 2) and Guest (slot 3) voice payloads preserve exact slot index
+    const momVoice = SL.validateVoicePayload({ mime: 'audio/mp4', data: 'AAAAIGZ0eXBpc29t', durationSec: 3, fromName: 'ماما', fromSlot: 2 });
+    assert.equal(momVoice.fromSlot, 2);
+    const p4Voice = SL.validateVoicePayload({ mime: 'audio/mp4', data: 'AAAAIGZ0eXBpc29t', durationSec: 3, fromName: 'ضيف', fromSlot: 3 });
+    assert.equal(p4Voice.fromSlot, 3);
 });
+
+test('Smart 2-4 player room roster merges deterministically, caps at 4, and computes clean multi-token offsets', () => {
+    assert.equal(SL.MAX_PLAYERS, 4);
+    assert.equal(SL.PLAYER_PALETTES.length, 4);
+    assert.ok(SL.AVATARS.includes('👩🏽'), 'Mom avatar included');
+    assert.ok(SL.QUICK_EMOTES.some(e => e.id === 'love_mom' && e.text.includes('ماما')), 'Family quick messages include Mom');
+    assert.ok(SL.QUICK_EMOTES.some(e => e.id === 'love_all'), 'Family quick messages include Love-All');
+
+    const ts = 1700000000000;
+    const dad = { clientId: 'sl_aaa', joinedAt: ts, name: 'بابا', avatar: '👨🏽' };
+    const mirna = { clientId: 'sl_bbb', joinedAt: ts, name: 'ميرنا', avatar: '👧🏽' };
+    const mom = { clientId: 'sl_ccc', joinedAt: ts + 50, name: 'ماما', avatar: '👩🏽' };
+    const guest = { clientId: 'sl_ddd', joinedAt: ts + 90, name: 'جدو', avatar: '👑' };
+    const extra5 = { clientId: 'sl_eee', joinedAt: ts + 120, name: 'خامس', avatar: '🦁' };
+
+    let rA = SL.mergeRoomRoster([dad], mirna).roster;
+    rA = SL.mergeRoomRoster(rA, mom).roster;
+    let rB = SL.mergeRoomRoster([mirna], dad).roster;
+    rB = SL.mergeRoomRoster(rB, mom).roster;
+    assert.deepEqual(rA.map(p => p.clientId), ['sl_aaa', 'sl_bbb', 'sl_ccc']);
+    assert.deepEqual(rA.map(p => p.clientId), rB.map(p => p.clientId));
+
+    const res4 = SL.mergeRoomRoster(rA, guest);
+    assert.equal(res4.accepted, true);
+    assert.equal(res4.roster.length, 4);
+    const res5 = SL.mergeRoomRoster(res4.roster, extra5);
+    assert.equal(res5.accepted, false);
+    assert.equal(res5.full, true);
+    assert.equal(res5.roster.length, 4);
+
+    for (const count of [1, 2, 3, 4]) {
+        const pts = new Set();
+        for (let i = 0; i < count; i++) {
+            const off = SL.getMultiTokenOffset(i, count);
+            pts.add(`${off.dx},${off.dy}`);
+            assert.ok(off.radius >= 14 && off.radius <= 19);
+        }
+        assert.equal(pts.size, count, `All ${count} tokens on same square have distinct positions`);
+    }
+});
+
 

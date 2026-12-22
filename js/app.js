@@ -1841,6 +1841,8 @@ const app = {
     startSnakesLadders: (initialRoomCode = '') => {
         app._cleanupActiveGame();
         app.trackLastPlayed('snakesLadders', false);
+        const slCss = document.querySelector('link[href*="snakesladders.css"]');
+        if (slCss && slCss.media !== 'all') slCss.media = 'all';
         const globalTopBar = document.querySelector('.top-bar');
         if (globalTopBar) globalTopBar.style.display = 'none';
         const globalProgress = document.querySelector('.progress-container');

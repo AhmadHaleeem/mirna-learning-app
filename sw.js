@@ -6,7 +6,7 @@
    ========================================================================== */
 'use strict';
 
-const VERSION = '20261222c41';
+const VERSION = '20261222fam1';
 const SHELL_CACHE = `mirna-academy-shell-${VERSION}`;
 const RUNTIME_CACHE = `mirna-academy-runtime-${VERSION}`;
 const FONT_CACHE = 'mirna-academy-fonts-v1';
@@ -22,12 +22,12 @@ const CORE_SHELL_PATHS = [
     'manifest.json',
     'css/style.css?v=20261028dockicons1',
     'css/academyos.css?v=20261219tb1',
-    'js/data/academycatalog.js?v=20261222c41',
+    'js/data/academycatalog.js?v=20261222fam1',
     'js/learning.js',
     'js/utils.js',
     'js/academyos.js?v=20261222c41',
     'js/pwa.js?v=20261216pwa1',
-    'js/app.js?v=20261222c41',
+    'js/app.js?v=20261222fam1',
     'images/academy_hero_campus.webp?v=20261216pwa1',
     'images/academy_hero_campus.jpg?v=20261215vibrant1',
     'icons/icon-192.png',
