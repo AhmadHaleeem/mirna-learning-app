@@ -102,6 +102,7 @@ const app = {
         { key: 'songGarden',     label: 'حديقة أنشودة الفيحاء', icon: '🌼🎤', action: () => app.startSongGarden() },
         { key: 'tunnelBreaker',  label: 'مغامرة نفق المكعبات المضيء', icon: '🕳️💎', action: () => app.startTunnelBreaker() },
         { key: 'snakesLadders',  label: 'السلم والثعبان أونلاين', icon: '🪜🎲', action: () => app.startSnakesLadders() },
+        { key: 'connect4Online', label: 'أربع كرات في صف أونلاين', icon: '🔴🟡', action: () => app.startConnect4Online() },
     ],
 
     bootShell: () => {
@@ -241,6 +242,8 @@ const app = {
             app.startTunnelBreaker(lvlParam);
         } else if (gameParam === 'snakes' || gameParam === 'snakesLadders' || gameParam === 'snakes-ladders' || gameParam === 'ladders') {
             app.startSnakesLadders(urlParams.get('room') || '');
+        } else if (gameParam === 'connect4' || gameParam === 'connect4Online' || gameParam === 'connect-4' || gameParam === 'four' || gameParam === 'c4') {
+            app.startConnect4Online(urlParams.get('room') || '');
         } else if (gameParam === 'puzzle' || gameParam === 'puzzleStudio' || gameParam === 'jigsaw' || gameParam === 'laserMaze') {
             app.startPuzzleStudio();
         } else if (gameParam === 'french' || gameParam === 'frenchClub' || gameParam === 'fr' || gameParam === 'frenchNumbers' || gameParam === 'frenchLetters' || gameParam === 'alphabet') {
@@ -1857,6 +1860,38 @@ const app = {
 
     exitSnakesLadders: () => {
         const mod = (typeof SnakesLadders !== 'undefined') ? SnakesLadders : (typeof window !== 'undefined' ? window.SnakesLadders : null);
+        if (mod && typeof mod.cleanup === 'function') {
+            mod.cleanup();
+        }
+        app.activeGameInstance = null;
+        app.goHome();
+    },
+
+    // --- Mirna's Connect 4 Online Studio (أربع كرات في صف أونلاين) ---
+    startConnect4Online: (initialRoomCode = '') => {
+        app._cleanupActiveGame();
+        app.trackLastPlayed('connect4Online', false);
+        const c4Css = document.querySelector('link[href*="connect4online.css"]');
+        if (c4Css && c4Css.media !== 'all') c4Css.media = 'all';
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'none';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'none';
+
+        app.switchView('view-connect4-online');
+        const container = document.getElementById('connect4-online-container');
+        const mod = (typeof Connect4Online !== 'undefined') ? Connect4Online : (typeof window !== 'undefined' ? window.Connect4Online : null);
+        if (mod && typeof mod.init === 'function') {
+            mod.init(container, initialRoomCode);
+            app.activeGameInstance = mod;
+        } else {
+            console.error('Connect4Online module not found!');
+        }
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    },
+
+    exitConnect4Online: () => {
+        const mod = (typeof Connect4Online !== 'undefined') ? Connect4Online : (typeof window !== 'undefined' ? window.Connect4Online : null);
         if (mod && typeof mod.cleanup === 'function') {
             mod.cleanup();
         }
