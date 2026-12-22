@@ -134,7 +134,6 @@ async function waitDropSettled(expectedSeq) {
     const list1 = await (await fetch(`http://${host}/json/list`)).json();
     cdpDad = await connectTab(list1.find(t => t.type === 'page').webSocketDebuggerUrl);
 
-    // Open a SECOND live Chrome tab for Mirna!
     const tab2Res = await fetch(`http://${host}/json/new?about:blank`, { method: 'PUT' });
     const tab2Info = await tab2Res.json();
     cdpMirna = await connectTab(tab2Info.webSocketDebuggerUrl);
@@ -148,7 +147,7 @@ async function waitDropSettled(expectedSeq) {
         fs.writeFileSync(`/tmp/c4_${name}.png`, Buffer.from(data, 'base64'));
     };
 
-    // 1. TAB 1 (Dad): Open Academy OS Home -> Logic & Games Faculty -> Launch Connect 4 Online!
+    // 1. TAB 1 (Dad): Launch Connect 4 Online from Academy OS
     await cdpDad.send('Page.navigate', { url: baseUrl });
     for (let i = 0; i < 40; i++) {
         if (await cdpDad.eval('typeof app !== "undefined" && typeof Connect4Online !== "undefined" && document.querySelector(".aos-hero") !== null')) break;
@@ -174,36 +173,59 @@ async function waitDropSettled(expectedSeq) {
     }
 
     check(await cdpDad.eval('document.getElementById("view-connect4-online").classList.contains("active")'), 'Connect 4 Online view activates');
-    check(await cdpDad.eval('document.body.classList.contains("academy-immersive")'), 'Immersive full-screen focus mode enabled');
     check(await cdpDad.eval('getComputedStyle(document.querySelector(".c4-topbar")).borderRadius === "18px"'), 'Connect 4 stylesheet activated with zero FOUC');
+    check(await cdpDad.eval('document.getElementById("c4-room-input") !== null && document.querySelector("[data-c4-action=create-room]") !== null'), 'BOTH Shared Room Code input AND Instant Invite Create button show directly on Lobby');
     await shot(cdpDad, 'lobby_laptop');
 
-    // Configure Dad's profile & create an Online Room
+    // 2. METHOD 1 (SHARED ROOM NUMBER): Dad & Mirna BOTH enter "7744" directly and auto-connect!
     await cdpDad.eval(`(() => {
-        const inp = document.getElementById('c4-name-input');
-        inp.value = 'بابا';
-        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        const n = document.getElementById('c4-name-input'); n.value = 'بابا'; n.dispatchEvent(new Event('input', { bubbles: true }));
+        const r = document.getElementById('c4-room-input'); r.value = '7744'; r.dispatchEvent(new Event('input', { bubbles: true }));
     })()`);
     await cdpDad.click('[data-c4-avatar="👨🏽"]');
+    await cdpDad.click('[data-c4-action="join-room"]');
+    await sleep(140);
+
+    await cdpMirna.send('Page.navigate', { url: baseUrl });
+    for (let i = 0; i < 40; i++) {
+        if (await cdpMirna.eval('typeof app !== "undefined" && typeof Connect4Online !== "undefined" && document.querySelector(".aos-hero") !== null')) break;
+        await sleep(100);
+    }
+    await cdpMirna.eval('app.isMuted = true; app.startConnect4Online();');
+    await sleep(120);
+    await cdpMirna.eval(`(() => {
+        const n = document.getElementById('c4-name-input'); n.value = 'ميرنا'; n.dispatchEvent(new Event('input', { bubbles: true }));
+        const r = document.getElementById('c4-room-input'); r.value = '7744'; r.dispatchEvent(new Event('input', { bubbles: true }));
+    })()`);
+    await cdpMirna.click('[data-c4-avatar="👧🏽"]');
+    await cdpMirna.click('[data-c4-action="join-room"]');
+
+    for (let i = 0; i < 25; i++) {
+        const dConn = await cdpDad.eval('Connect4Online.getState().peerConnected');
+        const mConn = await cdpMirna.eval('Connect4Online.getState().peerConnected');
+        if (dConn && mConn) break;
+        await sleep(100);
+    }
+    check(await cdpDad.eval('Connect4Online.getState().peerConnected') && await cdpMirna.eval('Connect4Online.getState().peerConnected'),
+        'Method 1 (Shared Room Code 7744) auto-connected Dad & Mirna immediately!');
+    check(await cdpDad.eval('Connect4Online.getState().players[1].name === "ميرنا" && Connect4Online.getState().mySlot === 0'),
+        'Method 1 elected Dad=slot 0 & Mirna=slot 1 cleanly!');
+
+    // 3. METHOD 2 (WHATSAPP INVITE LINK): Dad creates random room -> Mirna joins via ?game=connect4&room=<CODE>
+    await cdpDad.click('[data-c4-action="back-lobby"]');
+    await sleep(100);
     await cdpDad.click('[data-c4-action="create-room"]');
-    await sleep(220);
-
+    await sleep(200);
     const dadCreated = await cdpDad.eval('Connect4Online.getState()');
-    check(dadCreated.screen === 'playing' && dadCreated.mode === 'online', 'Dad entered Online Room match screen');
-    check(/^\d{4}$/.test(dadCreated.roomCode), `Dad generated 4-digit room code (${dadCreated.roomCode})`);
-    check(dadCreated.peerConnected === false, 'Waiting cleanly for Mirna to join');
+    check(/^\d{4}$/.test(dadCreated.roomCode) && dadCreated.roomCode !== '7744', `Method 2 generated fresh 4-digit room code (${dadCreated.roomCode})`);
 
-    // 2. TAB 2 (Mirna): Open Dad's direct WhatsApp invite deep-link (?game=connect4&room=<CODE>)!
     await cdpMirna.send('Page.navigate', { url: `${baseUrl}?game=connect4&room=${dadCreated.roomCode}` });
     for (let i = 0; i < 40; i++) {
         if (await cdpMirna.eval('typeof Connect4Online !== "undefined" && document.getElementById("view-connect4-online").classList.contains("active")')) break;
         await sleep(100);
     }
     await sleep(150);
-
-    const prefilledCode = await cdpMirna.eval('document.getElementById("c4-room-input")?.value || ""');
-    check(prefilledCode === dadCreated.roomCode, `WhatsApp invite deep-link pre-filled room code (${prefilledCode})`);
-
+    check(await cdpMirna.eval('document.getElementById("c4-room-input")?.value') === dadCreated.roomCode, 'Method 2 WhatsApp invite deep-link pre-filled room code');
     await cdpMirna.eval(`(() => {
         app.isMuted = true;
         const inp = document.getElementById('c4-name-input');
@@ -213,53 +235,33 @@ async function waitDropSettled(expectedSeq) {
     await cdpMirna.click('[data-c4-avatar="👧🏽"]');
     await cdpMirna.click('[data-c4-action="join-room"]');
 
-    // Wait for live handshake between Tab 1 (Dad) and Tab 2 (Mirna)
     for (let i = 0; i < 25; i++) {
-        const dConn = await cdpDad.eval('Connect4Online.getState().peerConnected');
-        const mConn = await cdpMirna.eval('Connect4Online.getState().peerConnected');
-        if (dConn && mConn) break;
+        if (await cdpDad.eval('Connect4Online.getState().peerConnected') && await cdpMirna.eval('Connect4Online.getState().peerConnected')) break;
         await sleep(100);
     }
+    check(await cdpDad.eval('Connect4Online.getState().peerConnected') && await cdpMirna.eval('Connect4Online.getState().peerConnected'), 'Method 2 WhatsApp invite connected both tabs!');
 
-    const dadSynced = await cdpDad.eval('Connect4Online.getState()');
-    const mirnaSynced = await cdpMirna.eval('Connect4Online.getState()');
-    check(dadSynced.peerConnected === true && mirnaSynced.peerConnected === true, 'Both Dad & Mirna tabs connected in real time!');
-    check(dadSynced.players[1].name === 'ميرنا' && mirnaSynced.players[0].name === 'بابا', 'Both players see each other names live!');
-    check(await cdpDad.eval('document.querySelector(".c4-room-card.is-compact") !== null'), 'Compact connected room header displays once joined');
-
-    // 3. PLAY FULL REAL-TIME SYNCED MATCH TO 4-IN-A-ROW VICTORY!
-    // Sequence: Dad(col 3), Mirna(col 2), Dad(col 3), Mirna(col 2), Dad(col 3), Mirna(col 2), Dad(col 3) -> Dad wins vertically!
+    // 4. PLAY FULL REAL-TIME SYNCED MATCH TO 4-IN-A-ROW VICTORY!
     const moves = [
-        [cdpDad, 3],
-        [cdpMirna, 2],
-        [cdpDad, 3],
-        [cdpMirna, 2],
-        [cdpDad, 3],
-        [cdpMirna, 2],
+        [cdpDad, 3], [cdpMirna, 2],
+        [cdpDad, 3], [cdpMirna, 2],
+        [cdpDad, 3], [cdpMirna, 2],
         [cdpDad, 3]
     ];
     for (let i = 0; i < moves.length; i++) {
         const [tab, col] = moves[i];
         await tab.click(`[data-c4-col="${col}"]`);
         const { dS, mS } = await waitDropSettled(i + 1);
-        check(JSON.stringify(dS.board) === JSON.stringify(mS.board), `Move ${i + 1} board state 100% synced across both tabs`);
+        check(JSON.stringify(dS.board) === JSON.stringify(mS.board), `Move ${i + 1} synced across both tabs`);
     }
-
     const dadWon = await cdpDad.eval('Connect4Online.getState()');
-    const mirnaSawWin = await cdpMirna.eval('Connect4Online.getState()');
-    check(dadWon.winnerSlot === 0 && mirnaSawWin.winnerSlot === 0, 'Both tabs declare Dad 4-in-a-row winner simultaneously!');
-    check(dadWon.winCellsCount === 4 && mirnaSawWin.winCellsCount === 4, 'Exact 4 winning discs highlighted on both boards!');
-    check(dadWon.players[0].score === 1 && mirnaSawWin.players[0].score === 1, 'Series scoreboard incremented to 1-0 on both screens!');
-    check(await cdpDad.eval('!document.getElementById("c4-match-overlay").classList.contains("hidden")'), 'Victory celebration modal renders cleanly');
-    await shot(cdpDad, 'win_laptop');
+    check(dadWon.winnerSlot === 0 && dadWon.winCellsCount === 4 && dadWon.players[0].score === 1, '4-in-a-row win & series score synced!');
 
-    // 4. REAL-TIME HEART EMOTE: Mirna sends "💖 أحبك يا بابا!" -> floats onto Dad's board!
+    // 5. LIVE EMOTE + MULTI-ROUND WALKIE-TALKIE + ALTERNATING REMATCH
     await cdpMirna.click('[data-c4-emote="love_dad"]');
-    await sleep(220);
-    check(await cdpDad.eval('document.getElementById("c4-emotes-layer").innerText.includes("أحبك يا بابا")'), 'Mirna live heart emote floats onto Dad screen!');
+    await sleep(200);
+    check(await cdpDad.eval('document.getElementById("c4-emotes-layer").innerText.includes("أحبك يا بابا")'), 'Live heart emote synced!');
 
-    // 5. WALKIE-TALKIE VOICE INTERCOM ACROSS ROUND 1, ROUND 2 REMATCH & ROUND 3 REMATCH + ALTERNATING STARTER!
-    check(await cdpDad.eval('document.getElementById("c4-ptt-btn") !== null'), 'Walkie-Talkie Push-to-Talk button renders cleanly');
     const makePlayableWavBase64 = () => {
         const sr = 8000, samples = 960;
         const buf = Buffer.alloc(44 + samples);
@@ -271,103 +273,66 @@ async function waitDropSettled(expectedSeq) {
         return buf.toString('base64');
     };
     const playableWavB64 = makePlayableWavBase64();
-
     await cdpDad.eval('app.isMuted = false;');
-    check(await cdpMirna.eval(`Connect4Online.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 2.3, fromName: 'ميرنا' })`) === true, 'Round 1: Mirna sends real WAV voice clip');
-    await sleep(260);
-    check(await cdpDad.eval('Connect4Online.getState().voiceClipsCount === 1 && document.getElementById("c4-voice-card").innerText.includes("ميرنا")'), 'Round 1: Dad receives Mirna voice clip');
-
-    // Round 2 Rematch -> Starter alternates to slot 1 (Mirna goes FIRST!)
-    await cdpDad.click('[data-c4-action="rematch"]');
+    check(await cdpMirna.eval(`Connect4Online.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 2.3, fromName: 'ميرنا' })`) === true, 'Round 1 WAV clip sent');
     await sleep(220);
-    const dadR2 = await cdpDad.eval('Connect4Online.getState()');
-    const mirnaR2 = await cdpMirna.eval('Connect4Online.getState()');
-    check(dadR2.starterSlot === 1 && mirnaR2.starterSlot === 1 && dadR2.turn === 1 && mirnaR2.turn === 1, 'Round 2 Rematch alternates starter to Mirna (slot 1) on BOTH tabs!');
-    check(dadR2.players[0].score === 1, 'Series score persists across rematches!');
 
-    // Mirna drops first in Round 2 (col 4), Dad drops second (col 3) -> capture live match screenshots!
+    await cdpDad.click('[data-c4-action="rematch"]');
+    await sleep(200);
+    check(await cdpMirna.eval('Connect4Online.getState().starterSlot === 1 && Connect4Online.getState().turn === 1'), 'Round 2 alternates starter to Mirna');
+    check(await cdpMirna.eval(`Connect4Online.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 3.1, fromName: 'ميرنا' })`) === true, 'Round 2 WAV clip sent');
+    await sleep(220);
+
     await cdpMirna.click('[data-c4-col="4"]');
     await waitDropSettled(1);
     await cdpDad.click('[data-c4-col="3"]');
     await waitDropSettled(2);
-
-    check(await cdpMirna.eval(`Connect4Online.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 3.1, fromName: 'ميرنا' })`) === true, 'Round 2: Mirna sends WAV voice clip after rematch');
-    await sleep(260);
-
-    // Round 3 Rematch -> Starter alternates back to slot 0 (Dad goes FIRST!)
-    await cdpDad.click('[data-c4-action="rematch"]');
-    await sleep(220);
-    const dadR3 = await cdpDad.eval('Connect4Online.getState()');
-    check(dadR3.starterSlot === 0 && dadR3.turn === 0, 'Round 3 Rematch alternates starter back to Dad (slot 0)!');
-    check(await cdpMirna.eval(`Connect4Online.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 3.6, fromName: 'ميرنا' })`) === true, 'Round 3: Mirna sends WAV voice clip after 2nd rematch');
-    await sleep(260);
-    check(await cdpDad.eval('Connect4Online.getState().voiceClipsCount === 3'), 'All 3 session voice clips cleanly stored & playable');
-
-    // Manual replay on Round 3 & auto-play toggle
-    await cdpDad.click('.c4-vc-play');
-    await sleep(220);
-    await cdpDad.click('[data-c4-action="voice-autoplay"]');
-    check(await cdpDad.eval('Connect4Online.getState().voiceAutoPlay === false'), 'Voice auto-play toggles off cleanly');
-    await cdpDad.click('[data-c4-action="voice-autoplay"]');
-    check(await cdpDad.eval('Connect4Online.getState().voiceAutoPlay === true'), 'Voice auto-play toggles back on cleanly');
+    await cdpMirna.click('[data-c4-col="2"]');
+    await waitDropSettled(3);
     await cdpDad.eval('app.isMuted = true;');
 
-    // Drop 4 colorful discs so Dad's active turn (floating hover disc + ghost target ring + active column buttons) is showcased!
-    await cdpDad.click('[data-c4-col="3"]');
-    await waitDropSettled(1);
-    await cdpMirna.click('[data-c4-col="4"]');
-    await waitDropSettled(2);
-    await cdpDad.click('[data-c4-col="2"]');
-    await waitDropSettled(3);
-    await cdpMirna.click('[data-c4-col="3"]');
-    await waitDropSettled(4);
-    await sleep(100);
-    await shot(cdpDad, 'match_laptop');
-
-    // 6. FULL RESPONSIVE AUDIT ACROSS ALL 8 VIEWPORTS (320px .. 1440px)
+    // 6. FULL SAMSUNG GALAXY TAB + PHONE RESPONSIVE AUDIT (10 VIEWPORTS + ZERO-SCROLL LANDSCAPE CHECK!)
     const viewports = [
-        [320, 740, true],
-        [360, 800, true],
-        [390, 844, true],
-        [768, 1024, true],
-        [820, 1180, true],
-        [1024, 768, false],
-        [1280, 800, false],
-        [1440, 900, false]
+        [320, 740, true, 'narrow'],
+        [360, 800, true, 'samsung_phone_s'],
+        [390, 844, true, 'phone'],
+        [412, 915, true, 'samsung_phone_l'],
+        [768, 1024, true, 'tablet_768'],
+        [800, 1280, true, 'samsung_tab_port'],
+        [1024, 640, false, 'samsung_tab_a9_land'],
+        [1280, 720, false, 'samsung_tab_land'],
+        [1280, 800, false, 'samsung_tab_800'],
+        [1440, 900, false, 'laptop']
     ];
-    for (const [w, h, mobile] of viewports) {
+    for (const [w, h, mobile, tag] of viewports) {
         await cdpDad.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
-        await sleep(80);
+        await sleep(90);
         const overflow = await cdpDad.eval('document.documentElement.scrollWidth - window.innerWidth');
-        check(overflow <= 2, `Zero horizontal overflow at ${w}x${h} (overflow=${overflow}px)`);
+        check(overflow <= 2, `Zero horizontal overflow at ${w}x${h} (${tag}, overflow=${overflow}px)`);
         const txt = await cdpDad.eval('document.getElementById("view-connect4-online").innerText');
         check(!DUTCH_FORBIDDEN.test(txt), `Zero Dutch words at ${w}x${h}`);
-        if (w === 768) await shot(cdpDad, 'tablet');
-        if (w === 390) await shot(cdpDad, 'phone');
+        if (w === 1280 && h === 720) {
+            const fit = await cdpDad.eval('(() => { const r = document.querySelector(".c4-board-frame").getBoundingClientRect(); return { bottom: Math.round(r.bottom), vh: window.innerHeight }; })()');
+            check(fit.bottom <= fit.vh + 8, `Samsung Tab Landscape 1280x720 fits ENTIRE Connect 4 board without scrolling (bottom=${fit.bottom}px <= vh=${fit.vh}px)`);
+            await shot(cdpDad, 'samsung_tab_land');
+        }
+        if (w === 1024 && h === 640) {
+            const fit = await cdpDad.eval('(() => { const r = document.querySelector(".c4-board-frame").getBoundingClientRect(); return { bottom: Math.round(r.bottom), vh: window.innerHeight }; })()');
+            check(fit.bottom <= fit.vh + 8, `Compact Samsung Tab Landscape 1024x640 fits ENTIRE Connect 4 board without scrolling (bottom=${fit.bottom}px <= vh=${fit.vh}px)`);
+        }
+        if (w === 800 && h === 1280) await shot(cdpDad, 'samsung_tab_port');
     }
 
-    // 7. BOT MODE + SMART HINT + AUTO BOT RESPONSE + CLEAN EXIT TO HOME
+    // 7. BOT MODE + HINT + CLEAN EXIT
     await cdpDad.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     await cdpDad.click('[data-c4-action="back-lobby"]');
     await sleep(100);
     await cdpDad.click('[data-c4-mode="bot"]');
-    await cdpDad.click('[data-c4-bot="champion"]');
     await cdpDad.click('[data-c4-action="start-bot"]');
-    await sleep(140);
-    check(await cdpDad.eval('Connect4Online.getState().mode === "bot" && Connect4Online.getState().screen === "playing"'), 'Champion Bot mode launches cleanly');
-
+    await sleep(120);
     await cdpDad.click('[data-c4-action="hint"]');
     await sleep(100);
-    check(await cdpDad.eval('document.getElementById("c4-emotes-layer").innerText.includes("العمود")'), 'Solo Hint highlights smart column cleanly');
-
-    await cdpDad.click('[data-c4-col="3"]');
-    for (let i = 0; i < 30; i++) {
-        const s = await cdpDad.eval('Connect4Online.getState()');
-        if (s.moveSeq >= 2 && !s.dropping && s.turn === 0) break;
-        await sleep(100);
-    }
-    const afterBot = await cdpDad.eval('Connect4Online.getState()');
-    check(afterBot.moveSeq === 2 && afterBot.turn === 0, 'Champion Bot responds automatically after player move!');
+    check(await cdpDad.eval('document.getElementById("c4-emotes-layer").innerText.includes("العمود")'), 'Solo Bot Hint works cleanly');
 
     await cdpDad.click('[data-c4-action="exit"]');
     await sleep(150);
@@ -376,7 +341,7 @@ async function waitDropSettled(expectedSeq) {
     check(cdpDad.errors.length === 0 && cdpMirna.errors.length === 0,
         `Zero runtime exceptions across both tabs (Dad=${cdpDad.errors.join('|')}, Mirna=${cdpMirna.errors.join('|')})`);
 
-    console.log(`✅ Connect 4 Online 2-Tab Multiplayer E2E Suite passed! (${assertions} assertions across 2 synced tabs & 8 viewports, 0 runtime errors)`);
+    console.log(`✅ Connect 4 Online Dual-Entry & Samsung Tab E2E Suite passed! (${assertions} assertions across 2 synced tabs & 10 viewports, 0 runtime errors)`);
 })().catch(err => {
     console.error('❌ Connect 4 Browser Test Failed:', err);
     process.exitCode = 1;

@@ -35,7 +35,8 @@ const Connect4Online = (function () {
         { name: 'Mosquitto',     url: 'wss://test.mosquitto.org:8081/mqtt' }
     ];
 
-    const AVATARS = ['👧🏽', '👸🏽', '🦋', '🦄', '🦸🏽‍♀️', '🐱', '👨🏽', '🦁', '👑', '🚀', '🦉', '🦊'];
+    const MAX_PLAYERS = 2;
+    const AVATARS = ['👧🏽', '👩🏽', '👨🏽', '👸🏽', '🦋', '🦄', '🦸🏽‍♀️', '🐱', '🦁', '👑', '🚀', '🦊'];
 
     const QUICK_EMOTES = [
         { id: 'love_girl', icon: '❤️', text: 'أحبكِ يا بطلتي!' },
@@ -461,6 +462,7 @@ const Connect4Online = (function () {
             sharePhotoInRoom: false,
             themeId: 'sapphire',
             botLevel: 'smart',
+            lastRoomCode: '',
             wins: 0,
             gamesPlayed: 0
         };
@@ -471,6 +473,7 @@ const Connect4Online = (function () {
             ? raw.photoDataUrl : '';
         const themeId = BOARD_THEMES.some(t => t.id === raw.themeId) ? raw.themeId : 'sapphire';
         const botLevel = BOT_LEVELS.some(b => b.id === raw.botLevel) ? raw.botLevel : 'smart';
+        const lastRoomCode = normalizeRoomCode(raw.lastRoomCode || '');
         return {
             playerName,
             avatar,
@@ -478,9 +481,50 @@ const Connect4Online = (function () {
             sharePhotoInRoom: Boolean(raw.sharePhotoInRoom),
             themeId,
             botLevel,
+            lastRoomCode,
             wins: Math.max(0, parseInt(raw.wins, 10) || 0),
             gamesPlayed: Math.max(0, parseInt(raw.gamesPlayed, 10) || 0)
         };
+    }
+
+    /**
+     * Pure deterministic roster merger for 2-player Smart Auto-Match Rooms.
+     * Both players entering the exact same room code sort identically by (joinedAt, clientId).
+     */
+    function mergeRoomRoster(existingRoster, newcomer, maxPlayers = MAX_PLAYERS) {
+        const list = Array.isArray(existingRoster) ? existingRoster.map(p => ({ ...p })) : [];
+        if (!newcomer || !newcomer.clientId) return { roster: list, accepted: false, full: false, isNew: false };
+        const cleanId = String(newcomer.clientId).slice(0, 48);
+        const cleanJoinedAt = Number.isFinite(Number(newcomer.joinedAt)) ? Number(newcomer.joinedAt) : Date.now();
+        const cleanName = String(newcomer.name || '').trim().slice(0, 18) || 'لاعب';
+        const cleanAvatar = AVATARS.includes(newcomer.avatar) ? newcomer.avatar : AVATARS[0];
+        const cleanPhoto = (typeof newcomer.photo === 'string' && newcomer.photo.startsWith('data:image/') && newcomer.photo.length < 35000)
+            ? newcomer.photo : '';
+
+        const existingIdx = list.findIndex(p => p.clientId === cleanId);
+        if (existingIdx >= 0) {
+            list[existingIdx] = {
+                ...list[existingIdx],
+                name: cleanName,
+                avatar: cleanAvatar,
+                photo: cleanPhoto || list[existingIdx].photo || '',
+                joinedAt: Math.min(list[existingIdx].joinedAt, cleanJoinedAt)
+            };
+            list.sort((a, b) => (a.joinedAt - b.joinedAt) || String(a.clientId).localeCompare(String(b.clientId)));
+            return { roster: list, accepted: true, full: false, isNew: false };
+        }
+        if (list.length >= maxPlayers) {
+            return { roster: list, accepted: false, full: true, isNew: false };
+        }
+        list.push({
+            clientId: cleanId,
+            joinedAt: cleanJoinedAt,
+            name: cleanName,
+            avatar: cleanAvatar,
+            photo: cleanPhoto
+        });
+        list.sort((a, b) => (a.joinedAt - b.joinedAt) || String(a.clientId).localeCompare(String(b.clientId)));
+        return { roster: list, accepted: true, full: false, isNew: true };
     }
 
     /* ── Walkie-Talkie Voice Helpers (Cross-Platform iOS Safari <-> Android Chrome) ── */
@@ -742,6 +786,7 @@ const Connect4Online = (function () {
     let mounted = false;
     let transport = null;
     let botTimer = null;
+    let helloTimer = null;
     let photoImageCache = new Map();
 
     // Walkie-Talkie runtime handles (singleton AudioContext + persistent <audio>)
@@ -762,17 +807,17 @@ const Connect4Online = (function () {
         profile: cleanStoredProfile(null),
         screen: 'lobby',        // 'lobby' | 'playing'
         mode: 'online',         // 'online' | 'local' | 'bot'
-        onlineTab: 'create',    // 'create' | 'join'
         roomCode: '',
         joinInput: '',
         myClientId: 'c4_' + Math.random().toString(36).slice(2, 10),
+        roomJoinedAt: 0,
         mySlot: 0,              // 0 = Player 1 (disc 1), 1 = Player 2 (disc 2)
         connStatus: 'idle',
         brokerName: '',
         peerConnected: false,
         players: [
-            { name: 'بابا', avatar: '👨🏽', photo: '', score: 0 },
-            { name: 'ميرنا', avatar: '👧🏽', photo: '', score: 0 }
+            { clientId: '', joinedAt: 0, name: 'بابا', avatar: '👨🏽', photo: '', score: 0 },
+            { clientId: '', joinedAt: 0, name: 'ميرنا', avatar: '👧🏽', photo: '', score: 0 }
         ],
         localP2Name: 'بابا',
         localP2Avatar: '👨🏽',
@@ -1244,10 +1289,20 @@ const Connect4Online = (function () {
         }, 2800);
     }
 
-    /* ── Room & Match Control ── */
-    function closeTransport() {
+    /* ── Room & Match Control (Smart Dual-Entry 2-Player Auto-Match) ── */
+    function closeTransport(notifyLeave = false) {
+        if (helloTimer) { clearInterval(helloTimer); helloTimer = null; }
         stopVoiceEngine(true);
-        if (transport) { transport.close(); transport = null; }
+        if (transport) {
+            if (notifyLeave && state.mode === 'online' && state.roomCode) {
+                try {
+                    const myName = state.players[state.mySlot]?.name || state.profile.playerName;
+                    transport.send({ type: 'LEAVE', room: state.roomCode, clientId: state.myClientId, name: myName });
+                } catch (e) {}
+            }
+            transport.close();
+            transport = null;
+        }
         if (botTimer) { clearTimeout(botTimer); botTimer = null; }
         if (state.dropping && state.dropping.timerId) clearTimeout(state.dropping.timerId);
         state.dropping = null;
@@ -1276,16 +1331,18 @@ const Connect4Online = (function () {
     }
 
     function startLocalOrBotMatch(mode) {
-        closeTransport();
+        closeTransport(true);
         state.mode = mode;
         state.mySlot = 0;
         state.peerConnected = true;
         state.roomCode = '';
 
-        state.players[0] = { name: state.profile.playerName || 'ميرنا', avatar: state.profile.avatar || '👧🏽', photo: state.profile.photoDataUrl || '', score: 0 };
-        state.players[1] = mode === 'bot'
-            ? { name: 'الروبوت الذكي', avatar: '🤖', photo: '', score: 0 }
-            : { name: state.localP2Name || 'بابا', avatar: state.localP2Avatar || '👨🏽', photo: '', score: 0 };
+        state.players = [
+            { clientId: '', joinedAt: 0, name: state.profile.playerName || 'ميرنا', avatar: state.profile.avatar || '👧🏽', photo: state.profile.photoDataUrl || '', score: 0 },
+            mode === 'bot'
+                ? { clientId: '', joinedAt: 0, name: 'الروبوت الذكي', avatar: '🤖', photo: '', score: 0 }
+                : { clientId: '', joinedAt: 0, name: state.localP2Name || 'بابا', avatar: state.localP2Avatar || '👨🏽', photo: '', score: 0 }
+        ];
 
         resetRoundBoard(0);
         state.screen = 'playing';
@@ -1293,66 +1350,112 @@ const Connect4Online = (function () {
         renderFull();
     }
 
-    function openOnlineRoom(isHost, codeInput) {
-        closeTransport();
-        const code = isHost ? (normalizeRoomCode(codeInput) || generateRoomCode()) : normalizeRoomCode(codeInput);
+    function getMyBroadcastProfile() {
+        return {
+            clientId: state.myClientId,
+            joinedAt: state.roomJoinedAt,
+            name: state.profile.playerName || 'ميرنا',
+            avatar: state.profile.avatar || '👧🏽',
+            photo: state.profile.sharePhotoInRoom ? (state.profile.photoDataUrl || '') : ''
+        };
+    }
+
+    function sendHelloPacket(isAck = false) {
+        if (!transport || state.mode !== 'online') return;
+        transport.send({
+            type: isAck ? 'HELLO_ACK' : 'HELLO',
+            room: state.roomCode,
+            peer: getMyBroadcastProfile()
+        });
+    }
+
+    /**
+     * Unified Smart Online Room entry supporting BOTH methods seamlessly:
+     * 1) Shared Room Code: openOnlineRoom('2026') or openOnlineRoom(false, '2026')
+     *    — Both players type the exact same code and auto-connect immediately!
+     * 2) Instant Random Room + WhatsApp Invite: openOnlineRoom(true) or openOnlineRoom('')
+     */
+    function openOnlineRoom(codeOrIsHost, maybeCode) {
+        closeTransport(true);
+        let code = '';
+        let explicitRandom = false;
+        if (typeof codeOrIsHost === 'boolean') {
+            if (codeOrIsHost) {
+                code = normalizeRoomCode(maybeCode) || generateRoomCode();
+                explicitRandom = !normalizeRoomCode(maybeCode);
+            } else {
+                code = normalizeRoomCode(maybeCode);
+            }
+        } else if (codeOrIsHost === undefined || codeOrIsHost === null || String(codeOrIsHost).trim() === '') {
+            code = generateRoomCode();
+            explicitRandom = true;
+        } else {
+            code = normalizeRoomCode(codeOrIsHost);
+        }
+
         if (!code || code.length < 3) {
-            state.copyFeedback = 'أدخلي كود الغرفة أولاً (٤ أرقام)';
+            state.copyFeedback = 'أدخلا رقم الغرفة أولاً (٣ إلى ٦ أرقام، مثلاً 2026)';
             renderFull();
             return;
         }
 
         state.mode = 'online';
         state.roomCode = code;
-        state.mySlot = isHost ? 0 : 1;
+        state.joinInput = code;
+        state.profile.lastRoomCode = code;
+        saveProfile();
+        state.roomJoinedAt = Date.now();
+        state.mySlot = 0;
         state.peerConnected = false;
         state.connStatus = 'connecting';
+        state.copyFeedback = '';
 
-        const mySharedPhoto = state.profile.sharePhotoInRoom ? (state.profile.photoDataUrl || '') : '';
         const myLocalPhoto = state.profile.photoDataUrl || '';
-
-        if (isHost) {
-            state.players[0] = { name: state.profile.playerName || 'بابا', avatar: state.profile.avatar || '👨🏽', photo: myLocalPhoto, score: 0 };
-            state.players[1] = { name: 'بانتظار اللاعب الثاني...', avatar: '👧🏽', photo: '', score: 0 };
-        } else {
-            state.players[0] = { name: 'صاحب الغرفة', avatar: '👨🏽', photo: '', score: 0 };
-            state.players[1] = { name: state.profile.playerName || 'ميرنا', avatar: state.profile.avatar || '👧🏽', photo: myLocalPhoto, score: 0 };
-        }
+        state.players = [
+            { clientId: state.myClientId, joinedAt: state.roomJoinedAt, name: state.profile.playerName || 'بابا', avatar: state.profile.avatar || '👨🏽', photo: myLocalPhoto, score: 0 },
+            { clientId: '', joinedAt: 0, name: 'بانتظار اللاعب الثاني...', avatar: '👧🏽', photo: '', score: 0 }
+        ];
 
         resetRoundBoard(0);
         state.screen = 'playing';
-        addLogEvent(isHost ? `🌐 تم إنشاء الغرفة ${toArabicDigits(code)} — شارك الرابط مع ميرنا!` : `🌐 جاري الانضمام للغرفة ${toArabicDigits(code)}...`);
+        addLogEvent(explicitRandom
+            ? `🌐 تم إنشاء الغرفة ${toArabicDigits(code)} — شارك الرابط أو الرقم مع الطرف الثاني!`
+            : `🌐 دخلتَ الغرفة ${toArabicDigits(code)} — بانتظار دخول الطرف الثاني بنفس الرقم...`);
 
         transport = createRoomTransport(code, state.myClientId, {
             onStatus(status, brokerName) {
                 state.connStatus = status;
                 state.brokerName = brokerName;
-                if (status === 'online') {
-                    if (isHost) broadcastHostPresence();
-                    else sendJoinRequest(mySharedPhoto);
-                }
+                if (status === 'online') sendHelloPacket(false);
                 renderMatchSidebarStatus();
             },
             onMessage(msg) { handleRemoteMessage(msg); }
         });
 
-        setTimeout(() => {
-            if (!transport) return;
-            if (isHost) broadcastHostPresence();
-            else sendJoinRequest(mySharedPhoto);
-        }, 180);
+        setTimeout(() => { if (transport) sendHelloPacket(false); }, 150);
+        helloTimer = setInterval(() => {
+            if (!transport || state.mode !== 'online') {
+                if (helloTimer) { clearInterval(helloTimer); helloTimer = null; }
+                return;
+            }
+            if (!state.peerConnected) sendHelloPacket(false);
+        }, 1600);
 
         renderFull();
     }
 
     function buildSyncSnapshot() {
-        const p0Photo = (state.mySlot === 0 && state.profile.sharePhotoInRoom) ? state.players[0].photo : (state.mySlot === 1 ? state.players[0].photo : '');
-        const p1Photo = (state.mySlot === 1 && state.profile.sharePhotoInRoom) ? state.players[1].photo : (state.mySlot === 0 ? state.players[1].photo : '');
         return {
-            players: [
-                { name: state.players[0].name, avatar: state.players[0].avatar, photo: p0Photo, score: state.players[0].score },
-                { name: state.players[1].name, avatar: state.players[1].avatar, photo: p1Photo, score: state.players[1].score }
-            ],
+            players: state.players.map((p, idx) => ({
+                clientId: p.clientId,
+                joinedAt: p.joinedAt,
+                name: p.name,
+                avatar: p.avatar,
+                photo: (idx === state.mySlot)
+                    ? (state.profile.sharePhotoInRoom ? p.photo : '')
+                    : (p.photo || ''),
+                score: p.score
+            })),
             board: state.board,
             starterSlot: state.starterSlot,
             turn: state.turn,
@@ -1363,36 +1466,60 @@ const Connect4Online = (function () {
         };
     }
 
-    function broadcastHostPresence() {
-        if (!transport || state.mySlot !== 0) return;
-        transport.send({
-            type: 'HOST_READY',
-            room: state.roomCode,
-            host: {
-                name: state.players[0].name,
-                avatar: state.players[0].avatar,
-                photo: state.profile.sharePhotoInRoom ? state.players[0].photo : ''
-            }
-        }, true);
+    function applyMergedRoster(roster) {
+        const byId = new Map(state.players.filter(p => p.clientId).map(p => [p.clientId, p]));
+        const myLocalPhoto = state.profile.photoDataUrl || '';
+        const list = roster.map((r) => {
+            const prev = byId.get(r.clientId);
+            const isMe = r.clientId === state.myClientId;
+            return {
+                clientId: r.clientId,
+                joinedAt: r.joinedAt,
+                name: r.name,
+                avatar: r.avatar,
+                photo: isMe ? myLocalPhoto : (r.photo || (prev ? prev.photo : '')),
+                score: prev ? prev.score : 0
+            };
+        });
+        while (list.length < 2) {
+            list.push({ clientId: '', joinedAt: 0, name: 'بانتظار اللاعب الثاني...', avatar: '👧🏽', photo: '', score: 0 });
+        }
+        state.players = list.slice(0, 2);
+        const myIdx = state.players.findIndex(p => p.clientId === state.myClientId);
+        state.mySlot = myIdx >= 0 ? myIdx : 0;
+        state.peerConnected = Boolean(state.players[0].clientId && state.players[1].clientId);
     }
 
-    function sendJoinRequest(sharedPhoto) {
-        if (!transport || state.mySlot !== 1) return;
-        transport.send({
-            type: 'JOIN_REQ',
-            room: state.roomCode,
-            guest: { name: state.players[1].name, avatar: state.players[1].avatar, photo: sharedPhoto }
-        });
+    function handleRoomFullNotice() {
+        closeTransport(false);
+        state.screen = 'lobby';
+        state.copyFeedback = '⚠️ هذه الغرفة مكتملة حالياً (لاعبان بالفعل) — جرّبا رقم غرفة آخر!';
+        renderFull();
     }
 
     function applyRemoteSnapshot(snap) {
-        if (!snap || !Array.isArray(snap.players) || snap.players.length < 2) return;
+        if (!snap || !Array.isArray(snap.players) || snap.players.length < 2) return false;
+        const activeIds = snap.players.map(p => p.clientId).filter(Boolean);
+        if (activeIds.length >= 2 && !activeIds.includes(state.myClientId)) {
+            handleRoomFullNotice();
+            return false;
+        }
+        const myIdx = snap.players.findIndex(p => p.clientId === state.myClientId);
+        if (myIdx < 0) {
+            sendHelloPacket(false);
+            return false;
+        }
+        const myLocalPhoto = state.profile.photoDataUrl || '';
+        state.mySlot = myIdx;
         for (let i = 0; i < 2; i++) {
+            state.players[i].clientId = snap.players[i].clientId || state.players[i].clientId;
+            state.players[i].joinedAt = snap.players[i].joinedAt || state.players[i].joinedAt;
             state.players[i].name = snap.players[i].name || state.players[i].name;
             state.players[i].avatar = snap.players[i].avatar || state.players[i].avatar;
-            if (i !== state.mySlot) state.players[i].photo = snap.players[i].photo || '';
+            state.players[i].photo = (i === myIdx) ? myLocalPhoto : (snap.players[i].photo || '');
             state.players[i].score = Math.max(0, parseInt(snap.players[i].score, 10) || 0);
         }
+        state.peerConnected = Boolean(state.players[0].clientId && state.players[1].clientId);
         if (Array.isArray(snap.board) && snap.board.length === ROWS) state.board = cloneBoard(snap.board);
         state.starterSlot = snap.starterSlot === 1 ? 1 : 0;
         state.turn = snap.turn === 1 ? 1 : 0;
@@ -1401,40 +1528,56 @@ const Connect4Online = (function () {
         state.winnerSlot = snap.winnerSlot !== undefined ? snap.winnerSlot : null;
         state.winCells = Array.isArray(snap.winCells) ? snap.winCells : [];
         drawBoard(Date.now());
+        return true;
     }
 
     function handleRemoteMessage(msg) {
         if (!msg || msg.room !== state.roomCode) return;
 
-        if (msg.type === 'HOST_READY' && state.mySlot === 1 && !state.peerConnected) {
-            if (msg.host) {
-                state.players[0].name = msg.host.name || state.players[0].name;
-                state.players[0].avatar = msg.host.avatar || state.players[0].avatar;
-                state.players[0].photo = msg.host.photo || '';
-            }
-            sendJoinRequest(state.profile.sharePhotoInRoom ? state.profile.photoDataUrl : '');
-            renderMatchSidebarStatus();
-        } else if (msg.type === 'JOIN_REQ' && state.mySlot === 0) {
-            if (msg.guest) {
-                state.players[1].name = msg.guest.name || 'ميرنا';
-                state.players[1].avatar = msg.guest.avatar || '👧🏽';
-                state.players[1].photo = msg.guest.photo || '';
+        if (msg.type === 'HELLO' || msg.type === 'HELLO_ACK') {
+            const peer = msg.peer;
+            if (!peer || !peer.clientId || peer.clientId === state.myClientId) return;
+
+            const currentRoster = state.players
+                .filter(p => Boolean(p.clientId))
+                .map(p => ({ clientId: p.clientId, joinedAt: p.joinedAt, name: p.name, avatar: p.avatar, photo: p.photo }));
+            const merged = mergeRoomRoster(currentRoster, peer, MAX_PLAYERS);
+            if (merged.full) {
+                if (state.mySlot === 0) {
+                    transport.send({ type: 'ROOM_FULL', room: state.roomCode, targetClientId: peer.clientId });
+                }
+                return;
             }
             const wasConnected = state.peerConnected;
-            state.peerConnected = true;
-            transport.send({ type: 'SYNC_STATE', room: state.roomCode, snapshot: buildSyncSnapshot() });
-            if (!wasConnected) {
-                spawnFloatingEmote('🎉', `انضمت ${state.players[1].name} إلى الغرفة!`, state.players[1].name);
-                addLogEvent(`🎉 ${state.players[1].name} جاهزة للتحدّي الآن!`);
+            applyMergedRoster(merged.roster);
+
+            if (!wasConnected && state.peerConnected) {
+                const other = state.players[state.mySlot === 0 ? 1 : 0];
+                spawnFloatingEmote('🎉', `انضم ${other.name} إلى الغرفة!`, other.name);
+                addLogEvent(`🎉 ${other.name} جاهز للتحدّي الآن!`);
+            }
+            if (msg.type === 'HELLO') sendHelloPacket(true);
+            if (state.mySlot === 0 && state.peerConnected && (merged.isNew || !wasConnected || msg.type === 'HELLO')) {
+                transport.send({ type: 'SYNC_STATE', room: state.roomCode, snapshot: buildSyncSnapshot() });
             }
             renderMatchSidebarStatus();
+            drawBoard(Date.now());
         } else if (msg.type === 'SYNC_STATE') {
-            state.peerConnected = true;
             if (!state.dropping && msg.snapshot && msg.snapshot.moveSeq >= state.moveSeq) {
-                applyRemoteSnapshot(msg.snapshot);
-                addLogEvent(`🟢 متصلان! دور ${state.players[state.turn].name}`);
-                renderMatchSidebarStatus();
+                const applied = applyRemoteSnapshot(msg.snapshot);
+                if (applied) {
+                    if (state.moveSeq === 0) {
+                        addLogEvent(`🟢 متصلان! دور ${state.players[state.turn].name}`);
+                    }
+                    renderMatchSidebarStatus();
+                }
             }
+        } else if (msg.type === 'ROOM_FULL') {
+            if (msg.targetClientId === state.myClientId) {
+                handleRoomFullNotice();
+            }
+        } else if (msg.type === 'LEAVE') {
+            if (msg.name) addLogEvent(`👋 غادر ${msg.name} الغرفة.`);
         } else if (msg.type === 'DROP') {
             if (msg.seq <= state.moveSeq) return;
             state.peerConnected = true;
@@ -1951,19 +2094,20 @@ const Connect4Online = (function () {
 
                         ${state.mode === 'online' ? `
                             <div class="c4-online-box">
-                                <div class="c4-online-subtabs">
-                                    <button type="button" class="c4-subtab ${state.onlineTab === 'create' ? 'is-active' : ''}" data-c4-online-tab="create">✨ إنشاء غرفة جديدة</button>
-                                    <button type="button" class="c4-subtab ${state.onlineTab === 'join' ? 'is-active' : ''}" data-c4-online-tab="join">🔑 دخول بكود غرفة</button>
-                                </div>
-                                ${state.onlineTab === 'create' ? `
-                                    <p class="c4-pane-desc">أنشئ غرفة خاصة بكود من ٤ أرقام ورابط واتساب فوري؛ وتحدّثا معاً باللاسلكي الصوتي 🎙️ أثناء التحدّي!</p>
-                                    <button type="button" class="c4-primary-btn" data-c4-action="create-room">🔴🟡 إنشاء غرفة أونلاين الآن</button>
-                                ` : `
-                                    <p class="c4-pane-desc">أدخلي الأرقام الأربعة التي أرسلها بابا لتبدآن اللعب فوراً:</p>
-                                    <input id="c4-room-input" type="text" inputmode="numeric" maxlength="8" class="c4-code-input" value="${escapeHtml(state.joinInput)}" placeholder="مثلاً: 4829" dir="ltr">
+                                <div class="c4-dual-method">
+                                    <div class="c4-method-title">🔑 الطريقة ١: دخول مباشر بنفس رقم الغرفة</div>
+                                    <p class="c4-pane-desc">اكتبا <strong>نفس الرقم</strong> على جهازيْكما (مثلاً 2026) وسيتفعّل الاتصال بينكما تلقائياً فوراً!</p>
+                                    <input id="c4-room-input" type="text" inputmode="numeric" maxlength="8" class="c4-code-input" value="${escapeHtml(state.joinInput)}" placeholder="مثلاً: 2026" dir="ltr">
                                     ${state.copyFeedback ? `<div class="c4-inline-warn">${escapeHtml(state.copyFeedback)}</div>` : ''}
-                                    <button type="button" class="c4-primary-btn" data-c4-action="join-room">🚀 انضمام للغرفة الآن</button>
-                                `}
+                                    <button type="button" class="c4-primary-btn" data-c4-action="join-room">🚀 دخول الغرفة بهذا الرقم الآن</button>
+                                </div>
+
+                                <div class="c4-or-divider"><span>أو</span></div>
+
+                                <div class="c4-dual-method">
+                                    <div class="c4-method-title">📲 الطريقة ٢: غرفة جديدة + رابط دعوة واتساب</div>
+                                    <button type="button" class="c4-invite-create-btn" data-c4-action="create-room">✨ إنشاء غرفة برقم عشوائي + دعوة واتساب</button>
+                                </div>
                             </div>
                         ` : state.mode === 'local' ? `
                             <div class="c4-online-box">
@@ -2080,7 +2224,7 @@ const Connect4Online = (function () {
                         ${v.autoPlay ? '🔊 تشغيل تلقائي' : '🔇 متوقف'}
                     </button>
                 </div>
-                ${v.peerRecording ? `<div class="c4-voice-peer-badge">🎙️ ${escapeHtml(v.peerRecordingName || peerName)} يتحدث الآن...</div>` : ''}
+                ${v.peerRecording ? `<div class="c4-voice-peer-badge">🎙️ رسالة صوتية جارية من ${escapeHtml(v.peerRecordingName || peerName)}...</div>` : ''}
                 ${!state.peerConnected ? `
                     <div class="c4-voice-wait-note">🔒 يفتح اللاسلكي الصوتي تلقائياً فور انضمام الطرف الثاني!</div>
                 ` : `
@@ -2119,7 +2263,7 @@ const Connect4Online = (function () {
             let text = '';
             if (state.winnerSlot === 'draw') text = '🤝 تعادل رائع بين البطلين!';
             else if (state.winnerSlot !== null) text = `🏆 فاز ${state.players[state.winnerSlot].name} بـ ٤ كرات متتالية!`;
-            else if (waitingPeer) text = '⏳ بانتظار انضمام اللاعب الثاني عبر كود الغرفة...';
+            else if (waitingPeer) text = `⏳ بانتظار دخول الطرف الثاني بنفس الرقم (${toArabicDigits(state.roomCode)})...`;
             else if (state.mode === 'online' && state.turn !== state.mySlot) text = `⏳ دور ${activeP.name} الآن — انتظر الكرة القادمة!`;
             else text = `✨ دور ${activeP.name} — اضغط على أي عمود لإسقاط كرتك!`;
 
@@ -2143,17 +2287,17 @@ const Connect4Online = (function () {
         if (connHost) {
             if (state.mode === 'online') {
                 const inviteUrl = getInviteUrl();
-                const waText = encodeURIComponent(`🔴🟡 هيا نلعب أربع كرات في صف (Connect 4) معاً في أكاديمية ميرنا!\n🔑 كود الغرفة: ${state.roomCode}\n${inviteUrl}`);
+                const waText = encodeURIComponent(`🔴🟡 هيا نلعب أربع كرات في صف (Connect 4) معاً في أكاديمية ميرنا!\n🔑 رقم الغرفة: ${state.roomCode}\n${inviteUrl}`);
                 const badge = state.peerConnected
                     ? `<span class="c4-conn-pill is-ok">🟢 متصلان معاً الآن!</span>`
                     : state.connStatus === 'online'
-                        ? `<span class="c4-conn-pill is-wait">🟡 بانتظار انضمام اللاعب الثاني</span>`
+                        ? `<span class="c4-conn-pill is-wait">🟡 اكتبوا الرقم ${toArabicDigits(state.roomCode)} على الجهاز الثاني</span>`
                         : `<span class="c4-conn-pill is-wait">🔄 جاري فتح الاتصال...</span>`;
                 connHost.innerHTML = `
                     <div class="c4-card c4-room-card ${state.peerConnected ? 'is-compact' : ''}">
                         <div class="c4-room-top">
                             <div>
-                                <span class="c4-room-lbl">${state.peerConnected ? 'الغرفة' : 'كود الغرفة الخاصة'}</span>
+                                <span class="c4-room-lbl">${state.peerConnected ? 'الغرفة' : 'رقم الغرفة المشترك'}</span>
                                 <strong class="c4-room-code" dir="ltr">${escapeHtml(state.roomCode)}</strong>
                             </div>
                             ${badge}
@@ -2330,9 +2474,6 @@ const Connect4Online = (function () {
         const modeBtn = ev.target.closest('[data-c4-mode]');
         if (modeBtn) { state.mode = modeBtn.dataset.c4Mode; state.copyFeedback = ''; renderFull(); return; }
 
-        const subTab = ev.target.closest('[data-c4-online-tab]');
-        if (subTab) { state.onlineTab = subTab.dataset.c4OnlineTab; state.copyFeedback = ''; renderFull(); return; }
-
         const colBtn = ev.target.closest('[data-c4-col]');
         if (colBtn && !colBtn.disabled) {
             triggerColumnDrop(parseInt(colBtn.dataset.c4Col, 10));
@@ -2386,7 +2527,7 @@ const Connect4Online = (function () {
         } else if (act === 'rematch') {
             requestRematch();
         } else if (act === 'back-lobby') {
-            closeTransport();
+            closeTransport(true);
             state.screen = 'lobby';
             state.copyFeedback = '';
             renderFull();
@@ -2422,7 +2563,14 @@ const Connect4Online = (function () {
     }
 
     function handleKeyDown(ev) {
-        if (!mounted || state.screen !== 'playing' || !canCurrentPlayerMove()) return;
+        if (!mounted) return;
+        if (ev.key === 'Enter' && ev.target && ev.target.id === 'c4-room-input') {
+            ev.preventDefault();
+            state.joinInput = normalizeRoomCode(ev.target.value);
+            openOnlineRoom(false, state.joinInput);
+            return;
+        }
+        if (state.screen !== 'playing' || !canCurrentPlayerMove()) return;
         if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA')) return;
         if (ev.key >= '1' && ev.key <= '7') {
             ev.preventDefault();
@@ -2451,13 +2599,7 @@ const Connect4Online = (function () {
         state.screen = 'lobby';
         state.mode = 'online';
         state.copyFeedback = '';
-        if (cleanRoom && cleanRoom.length >= 3) {
-            state.onlineTab = 'join';
-            state.joinInput = cleanRoom;
-        } else {
-            state.onlineTab = 'create';
-            state.joinInput = '';
-        }
+        state.joinInput = (cleanRoom && cleanRoom.length >= 3) ? cleanRoom : (state.profile.lastRoomCode || '');
 
         containerEl.addEventListener('click', handleClick);
         containerEl.addEventListener('input', handleInputOrChange);
@@ -2472,7 +2614,7 @@ const Connect4Online = (function () {
 
     function cleanup() {
         mounted = false;
-        closeTransport();
+        closeTransport(true);
         if (rafId !== null && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
             window.cancelAnimationFrame(rafId);
         }
@@ -2514,12 +2656,12 @@ const Connect4Online = (function () {
     }
 
     const api = {
-        ROWS, COLS, AVATARS, QUICK_EMOTES, BOT_LEVELS, BOARD_THEMES, MQTT_BROKERS,
+        MAX_PLAYERS, ROWS, COLS, AVATARS, QUICK_EMOTES, BOT_LEVELS, BOARD_THEMES, MQTT_BROKERS,
         MAX_VOICE_SECONDS, MAX_VOICE_BASE64_LEN,
         createBoard, cloneBoard, getLowestEmptyRow, getValidColumns, isBoardFull, checkWinner, applyDrop, chooseBotMove,
         encodeRemainingLength, decodeRemainingLength,
         buildConnectPacket, buildSubscribePacket, buildPublishPacket, buildPingReqPacket, parseMqttPackets,
-        normalizeRoomCode, generateRoomCode, cleanStoredProfile,
+        normalizeRoomCode, generateRoomCode, cleanStoredProfile, mergeRoomRoster,
         pickBestAudioMimeType, validateVoicePayload, formatVoiceTimer, base64ToUint8Array,
         init, cleanup, openOnlineRoom, startLocalOrBotMatch, triggerColumnDrop, sendEmote, requestRematch,
         sendVoiceClipData, playVoiceClip, getState

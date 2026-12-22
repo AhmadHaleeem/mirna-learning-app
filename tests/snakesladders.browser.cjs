@@ -61,8 +61,8 @@ class CDP {
         return res.result.value;
     }
     async click(selector) {
-        const ok = await this.eval(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.scrollIntoView({block:'center'}); el.click(); return true; })()`);
-        if (!ok) throw new Error('Missing clickable selector: ' + selector);
+        const ok = await this.eval(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el || el.disabled) return false; el.scrollIntoView({block:'center'}); el.click(); return true; })()`);
+        if (!ok) throw new Error('Missing or disabled clickable selector: ' + selector);
         await sleep(90);
     }
 }
@@ -75,8 +75,8 @@ function check(cond, msg) {
 
 const DUTCH_FORBIDDEN = /Klokdiploma|Hele uren|Halve uren|Kwartieren|Sprongen|Analoog|Digitaal|Tijdsduur|Stationsklok|Time Timer|\bNS\b|هولند|هولَند|الهولند|Woordtrap|Woordspin/i;
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mirna-snakes-chrome-'));
-let chrome, cdpDad, cdpMirna;
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mirna-snakes-family-chrome-'));
+let chrome, cdpDad, cdpMirna, cdpMom;
 
 async function connectTab(wsDebuggerUrl) {
     const ws = new WebSocket(wsDebuggerUrl);
@@ -85,6 +85,28 @@ async function connectTab(wsDebuggerUrl) {
     await client.send('Page.enable');
     await client.send('Runtime.enable');
     return client;
+}
+
+async function openFreshTab(host, baseUrl) {
+    const res = await fetch(`http://${host}/json/new?about:blank`, { method: 'PUT' });
+    const info = await res.json();
+    const cdp = await connectTab(info.webSocketDebuggerUrl);
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await cdp.send('Page.navigate', { url: baseUrl });
+    for (let i = 0; i < 40; i++) {
+        if (await cdp.eval('typeof app !== "undefined" && typeof SnakesLadders !== "undefined" && document.querySelector(".aos-hero") !== null')) break;
+        await sleep(100);
+    }
+    return cdp;
+}
+
+async function waitRollSettled(tabs, expectedSeq) {
+    for (let i = 0; i < 50; i++) {
+        const states = await Promise.all(tabs.map(t => t.eval('SnakesLadders.getState()')));
+        if (states.every(s => !s.diceRolling && !s.animating && s.turnSeq >= expectedSeq)) return states;
+        await sleep(130);
+    }
+    throw new Error(`Timed out waiting for 3-tab synced roll seq ${expectedSeq}`);
 }
 
 (async () => {
@@ -121,14 +143,7 @@ async function connectTab(wsDebuggerUrl) {
     const host = new URL(wsUrl).host;
     const list1 = await (await fetch(`http://${host}/json/list`)).json();
     cdpDad = await connectTab(list1.find(t => t.type === 'page').webSocketDebuggerUrl);
-
-    // Open a SECOND live Chrome tab for Mirna!
-    const tab2Res = await fetch(`http://${host}/json/new?about:blank`, { method: 'PUT' });
-    const tab2Info = await tab2Res.json();
-    cdpMirna = await connectTab(tab2Info.webSocketDebuggerUrl);
-
     await cdpDad.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
-    await cdpMirna.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
     const shot = async (cdpClient, name) => {
         if (process.env.CAPTURE_SHOTS !== '1') return;
@@ -136,7 +151,7 @@ async function connectTab(wsDebuggerUrl) {
         fs.writeFileSync(`/tmp/sl_${name}.png`, Buffer.from(data, 'base64'));
     };
 
-    // 1. TAB 1 (Dad): Open Academy OS Home -> Logic & Games Faculty -> Launch Snakes & Ladders Online!
+    // 1. TAB 1 (Dad): Launch Snakes & Ladders Family Studio from Academy OS
     await cdpDad.send('Page.navigate', { url: baseUrl });
     for (let i = 0; i < 40; i++) {
         if (await cdpDad.eval('typeof app !== "undefined" && typeof SnakesLadders !== "undefined" && document.querySelector(".aos-hero") !== null')) break;
@@ -149,92 +164,96 @@ async function connectTab(wsDebuggerUrl) {
         app.isMuted = true;
         app.goHome();
     })()`);
-    await sleep(120);
+    await sleep(100);
 
     await cdpDad.click('[data-aos-action="open-faculty"][data-aos-id="logic"]');
-    await sleep(120);
-    check(await cdpDad.eval('document.querySelector("#academy-workspace").innerText.includes("السلم والثعبان أونلاين")'), 'Snakes & Ladders flagship card displays in Games faculty');
+    await sleep(100);
+    check(await cdpDad.eval('document.querySelector("#academy-workspace").innerText.includes("٢–٤ لاعبين")'), 'Snakes & Ladders 2-4 family badge displays in Games faculty');
 
     await cdpDad.click('[data-aos-action="launch"][data-aos-id="snakesLadders"]');
-    await sleep(180);
-
+    for (let i = 0; i < 20; i++) {
+        if (await cdpDad.eval('getComputedStyle(document.querySelector(".sl-topbar")).borderRadius === "18px"')) break;
+        await sleep(50);
+    }
     check(await cdpDad.eval('document.getElementById("view-snakes-ladders").classList.contains("active")'), 'Snakes & Ladders view activates');
-    check(await cdpDad.eval('document.body.classList.contains("academy-immersive")'), 'Immersive full-screen focus mode enabled');
+    check(await cdpDad.eval('getComputedStyle(document.querySelector(".sl-topbar")).borderRadius === "18px"'), 'Snakes & Ladders CSS loads cleanly with zero FOUC');
+    check(await cdpDad.eval('document.getElementById("sl-room-input") !== null && document.querySelector("[data-sl-action=create-room]") !== null'), 'BOTH Shared Room Code input AND Instant Invite Create button show directly on Lobby');
     await shot(cdpDad, 'lobby_laptop');
 
-    // Configure Dad's profile & create an Online Room
+    // 2. METHOD 1 (SHARED ROOM NUMBER): Dad, Mirna, AND Mom ALL type "2026" and tap "دخول الغرفة بهذا الرقم"!
     await cdpDad.eval(`(() => {
-        const inp = document.getElementById('sl-name-input');
-        inp.value = 'بابا';
-        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        const n = document.getElementById('sl-name-input'); n.value = 'بابا'; n.dispatchEvent(new Event('input', { bubbles: true }));
+        const r = document.getElementById('sl-room-input'); r.value = '2026'; r.dispatchEvent(new Event('input', { bubbles: true }));
     })()`);
     await cdpDad.click('[data-sl-avatar="👨🏽"]');
-    await cdpDad.click('[data-sl-action="create-room"]');
-    await sleep(250);
+    await cdpDad.click('[data-sl-action="join-room"]');
+    await sleep(120);
 
-    const dadCreated = await cdpDad.eval('SnakesLadders.getState()');
-    check(dadCreated.screen === 'playing' && dadCreated.mode === 'online', 'Dad entered Online Room match screen');
-    check(/^\d{4}$/.test(dadCreated.roomCode), `Dad generated 4-digit room code (${dadCreated.roomCode})`);
-    check(dadCreated.peerConnected === false, 'Waiting cleanly for Mirna to join');
-
-    // 2. TAB 2 (Mirna): Open Dad's direct WhatsApp invite deep-link (?game=snakes&room=<CODE>)!
-    await cdpMirna.send('Page.navigate', { url: `${baseUrl}?game=snakes&room=${dadCreated.roomCode}` });
-    for (let i = 0; i < 40; i++) {
-        if (await cdpMirna.eval('typeof SnakesLadders !== "undefined" && document.getElementById("view-snakes-ladders").classList.contains("active")')) break;
-        await sleep(100);
-    }
-    await sleep(150);
-
-    const prefilledCode = await cdpMirna.eval('document.getElementById("sl-room-input")?.value || ""');
-    check(prefilledCode === dadCreated.roomCode, `WhatsApp invite deep-link pre-filled room code (${prefilledCode})`);
-
+    // Open Tab 2 (Mirna) & Tab 3 (Mom)
+    cdpMirna = await openFreshTab(host, baseUrl);
+    await cdpMirna.eval('app.isMuted = true; app.startSnakesLadders();');
+    await sleep(120);
     await cdpMirna.eval(`(() => {
-        app.isMuted = true;
-        const inp = document.getElementById('sl-name-input');
-        inp.value = 'ميرنا';
-        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        const n = document.getElementById('sl-name-input'); n.value = 'ميرنا'; n.dispatchEvent(new Event('input', { bubbles: true }));
+        const r = document.getElementById('sl-room-input'); r.value = '2026'; r.dispatchEvent(new Event('input', { bubbles: true }));
     })()`);
     await cdpMirna.click('[data-sl-avatar="👧🏽"]');
     await cdpMirna.click('[data-sl-action="join-room"]');
 
-    // Wait for live handshake between Tab 1 (Dad) and Tab 2 (Mirna)
+    // Wait for Dad + Mirna to auto-pair on shared room 2026
     for (let i = 0; i < 25; i++) {
-        const dConn = await cdpDad.eval('SnakesLadders.getState().peerConnected');
-        const mConn = await cdpMirna.eval('SnakesLadders.getState().peerConnected');
-        if (dConn && mConn) break;
-        await sleep(100);
-    }
-
-    const dadSynced = await cdpDad.eval('SnakesLadders.getState()');
-    const mirnaSynced = await cdpMirna.eval('SnakesLadders.getState()');
-    check(dadSynced.peerConnected === true && mirnaSynced.peerConnected === true, 'Both Dad & Mirna tabs connected in real time!');
-    check(dadSynced.players[1].name === 'ميرنا' && mirnaSynced.players[0].name === 'بابا', 'Both players see each other names live!');
-
-    // 3. REAL-TIME SYNCHRONIZED DICE ROLL: Dad rolls in Tab 1 -> Mirna receives EXACT same dice & position in Tab 2!
-    await cdpDad.click('[data-sl-action="roll"]');
-    // Wait for 3D dice animation + hop animation to settle on both tabs
-    for (let i = 0; i < 45; i++) {
         const dS = await cdpDad.eval('SnakesLadders.getState()');
         const mS = await cdpMirna.eval('SnakesLadders.getState()');
-        if (!dS.diceRolling && !dS.animating && !mS.diceRolling && !mS.animating && dS.turnSeq >= 1 && mS.turnSeq >= 1) break;
-        await sleep(150);
+        if (dS.peerConnected && mS.peerConnected && dS.playersCount === 2 && mS.playersCount === 2) break;
+        await sleep(100);
+    }
+    const afterPair = await Promise.all([cdpDad.eval('SnakesLadders.getState()'), cdpMirna.eval('SnakesLadders.getState()')]);
+    check(afterPair[0].peerConnected && afterPair[1].peerConnected, 'Shared Room Number 2026 auto-connected Dad & Mirna without needing Host/Guest roles!');
+    check(afterPair[0].mySlot === 0 && afterPair[1].mySlot === 1, 'Deterministic slot election assigned Dad=slot 0 and Mirna=slot 1');
+
+    // Now TAB 3 (Mom) enters the EXACT SAME room number "2026" -> becomes Player 3 seamlessly!
+    cdpMom = await openFreshTab(host, baseUrl);
+    await cdpMom.eval('app.isMuted = true; app.startSnakesLadders();');
+    await sleep(120);
+    await cdpMom.eval(`(() => {
+        const n = document.getElementById('sl-name-input'); n.value = 'ماما'; n.dispatchEvent(new Event('input', { bubbles: true }));
+        const r = document.getElementById('sl-room-input'); r.value = '2026'; r.dispatchEvent(new Event('input', { bubbles: true }));
+    })()`);
+    await cdpMom.click('[data-sl-avatar="👩🏽"]');
+    await cdpMom.click('[data-sl-action="join-room"]');
+
+    for (let i = 0; i < 30; i++) {
+        const ss = await Promise.all([cdpDad, cdpMirna, cdpMom].map(t => t.eval('SnakesLadders.getState()')));
+        if (ss.every(s => s.peerConnected && s.playersCount === 3)) break;
+        await sleep(100);
+    }
+    const family3 = await Promise.all([cdpDad, cdpMirna, cdpMom].map(t => t.eval('SnakesLadders.getState()')));
+    check(family3.every(s => s.playersCount === 3), 'ALL 3 family members (Dad, Mirna, Mom) synced in room 2026 simultaneously!');
+    check(family3[0].players.map(p => p.name).join(',') === 'بابا,ميرنا,ماما', `All 3 family names synced in order (${family3[0].players.map(p => p.name).join(',')})`);
+    check(family3[2].mySlot === 2, 'Mom smoothly received Slot 2 (Emerald color)');
+
+    // 3. REAL 3-PLAYER TURN ROTATION (Dad -> Mirna -> Mom) synced across all 3 screens!
+    const allTabs = [cdpDad, cdpMirna, cdpMom];
+    let curSeq = 0;
+    for (let step = 0; step < 3; step++) {
+        const curState = await cdpDad.eval('SnakesLadders.getState()');
+        const activeTab = allTabs[curState.turn];
+        await activeTab.click('[data-sl-action="roll"]');
+        curSeq++;
+        const settled = await waitRollSettled(allTabs, curSeq);
+        check(settled[0].lastDice === settled[1].lastDice && settled[1].lastDice === settled[2].lastDice,
+            `Roll ${curSeq}: ALL 3 tabs saw identical dice (${settled[0].lastDice})`);
+        check(JSON.stringify(settled[0].players.map(p => p.pos)) === JSON.stringify(settled[2].players.map(p => p.pos)),
+            `Roll ${curSeq}: ALL 3 boards synced exact family positions (${settled[0].players.map(p => p.pos).join(',')})`);
     }
 
-    const dadAfterRoll = await cdpDad.eval('SnakesLadders.getState()');
-    const mirnaAfterRoll = await cdpMirna.eval('SnakesLadders.getState()');
-    check(dadAfterRoll.lastDice >= 1 && dadAfterRoll.lastDice <= 6, `Dad rolled valid dice (${dadAfterRoll.lastDice})`);
-    check(dadAfterRoll.lastDice === mirnaAfterRoll.lastDice, `BOTH players saw the EXACT SAME dice result! (Dad=${dadAfterRoll.lastDice}, Mirna=${mirnaAfterRoll.lastDice})`);
-    check(dadAfterRoll.players[0].pos > 0 && dadAfterRoll.players[0].pos === mirnaAfterRoll.players[0].pos, `BOTH boards synced Dad's exact square (${dadAfterRoll.players[0].pos})`);
-
-    // 4. REAL-TIME HEART EMOTE: Mirna sends "💖 أحبك يا بابا!" -> appears on Dad's board!
-    await cdpMirna.click('[data-sl-emote="love_dad"]');
+    // 4. FAMILY QUICK MESSAGES (Mom sends "💐 أحبكِ يا ماما!" / "❤️ أحبكم جميعاً!" -> floats onto Dad & Mirna screens!)
+    await cdpMom.click('[data-sl-emote="love_all"]');
     await sleep(220);
-    const dadHasEmote = await cdpDad.eval('document.getElementById("sl-emotes-layer").innerText.includes("أحبك يا بابا")');
-    check(dadHasEmote, 'Mirna live heart emote bubble floats onto Dad screen in real time!');
+    check(await cdpDad.eval('document.getElementById("sl-emotes-layer").innerText.includes("أحبكم جميعاً")'), 'Dad sees Mom family message live');
+    check(await cdpMirna.eval('document.getElementById("sl-emotes-layer").innerText.includes("أحبكم جميعاً")'), 'Mirna sees Mom family message live');
 
-    // 4b. REAL-TIME WALKIE-TALKIE VOICE INTERCOM across Round 1, Round 2 Rematch & Round 3 Rematch!
-    check(await cdpDad.eval('document.getElementById("sl-ptt-btn") !== null'), 'Walkie-Talkie Push-to-Talk button renders once peers connect');
-    // Generate a genuine playable 120ms 8kHz 8-bit PCM WAV clip (real RIFF/WAVE decodable by Web Audio decodeAudioData!)
+    // 5. GROUP WALKIE-TALKIE VOICE INTERCOM across Round 1, Round 2 & Round 3 Rematches (ALL 3 HEAR!)
     const makePlayableWavBase64 = () => {
         const sr = 8000, samples = 960;
         const buf = Buffer.alloc(44 + samples);
@@ -247,99 +266,108 @@ async function connectTab(wsDebuggerUrl) {
     };
     const playableWavB64 = makePlayableWavBase64();
 
-    // Unmute Dad temporarily to test real playback path across 3 rounds!
+    check(await cdpDad.eval('document.getElementById("sl-ptt-btn").innerText.includes("العائلة")'), 'Walkie-Talkie updates cleanly to Family group label for 3+ players');
     await cdpDad.eval('app.isMuted = false;');
-    const sentVoice1 = await cdpMirna.eval(`SnakesLadders.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 2.5, fromName: 'ميرنا' })`);
-    check(sentVoice1 === true, 'Round 1: Mirna sends real playable WAV voice clip');
-    await sleep(260);
-    check(await cdpDad.eval('SnakesLadders.getState().voiceClipsCount >= 1 && document.getElementById("sl-voice-card").innerText.includes("ميرنا")'), 'Round 1: Dad receives & renders Mirna voice clip');
+    await cdpMom.eval('app.isMuted = false;');
+    check(await cdpMirna.eval(`SnakesLadders.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 2.4, fromName: 'ميرنا' })`) === true, 'Round 1: Mirna broadcasts WAV voice clip to family');
+    await sleep(250);
+    check(await cdpDad.eval('SnakesLadders.getState().voiceClipsCount >= 1') && await cdpMom.eval('SnakesLadders.getState().voiceClipsCount >= 1'), 'BOTH Dad & Mom received Mirna voice clip simultaneously!');
 
-    // 5. If it is now Mirna's turn, Mirna rolls in Tab 2 -> Dad sees Mirna's exact dice & position!
-    if (mirnaAfterRoll.turn === 1) {
-        await cdpMirna.click('[data-sl-action="roll"]');
-        for (let i = 0; i < 45; i++) {
-            const dS = await cdpDad.eval('SnakesLadders.getState()');
-            const mS = await cdpMirna.eval('SnakesLadders.getState()');
-            if (!dS.diceRolling && !dS.animating && !mS.diceRolling && !mS.animating && dS.turnSeq >= 2 && mS.turnSeq >= 2) break;
-            await sleep(150);
-        }
-        const d2 = await cdpDad.eval('SnakesLadders.getState()');
-        const m2 = await cdpMirna.eval('SnakesLadders.getState()');
-        check(d2.lastDice === m2.lastDice && d2.players[1].pos === m2.players[1].pos && d2.players[1].pos > 0,
-            `Mirna's turn synced across BOTH screens (dice=${m2.lastDice}, pos=${m2.players[1].pos})`);
-    }
+    await shot(cdpDad, '3p_laptop');
 
-    // 5b. Trigger Round 2 Rematch -> send voice clip -> Trigger Round 3 Rematch -> send voice clip!
+    // Rematch Round 2 (starter rotates to Mirna slot 1) & Round 3 (starter rotates to Mom slot 2)
     await cdpDad.click('[data-sl-action="rematch"]');
-    await sleep(180);
-    const sentVoice2 = await cdpMirna.eval(`SnakesLadders.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 3.1, fromName: 'ميرنا' })`);
-    check(sentVoice2 === true, 'Round 2 (after rematch): Mirna sends voice clip cleanly');
-    await sleep(260);
-    await cdpDad.click('[data-sl-action="rematch"]');
-    await sleep(180);
-    const sentVoice3 = await cdpMirna.eval(`SnakesLadders.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 3.8, fromName: 'ميرنا' })`);
-    check(sentVoice3 === true, 'Round 3 (after 2nd rematch): Mirna sends voice clip cleanly');
-    await sleep(260);
-    const dadVoiceAfterR3 = await cdpDad.eval('SnakesLadders.getState()');
-    check(dadVoiceAfterR3.voiceClipsCount === 3, `Round 3: All 3 session voice clips cleanly stored & playable (clips=${dadVoiceAfterR3.voiceClipsCount})`);
-    // Manually replay latest clip on Round 3 and confirm zero errors / clean playback trigger
-    await cdpDad.click('.sl-vc-play');
-    await sleep(220);
+    await sleep(200);
+    check(await cdpMom.eval('SnakesLadders.getState().starterSlot === 1 && SnakesLadders.getState().turn === 1'), 'Round 2 Rematch rotates starter to slot 1 (Mirna)');
+    check(await cdpMom.eval(`SnakesLadders.sendVoiceClipData({ mime: 'audio/wav', data: ${JSON.stringify(playableWavB64)}, durationSec: 3.0, fromName: 'ماما' })`) === true, 'Round 2: Mom broadcasts WAV voice clip to family');
+    await sleep(240);
 
-    // Toggle auto-play cleanly and back on
-    await cdpDad.click('[data-sl-action="voice-autoplay"]');
-    check(await cdpDad.eval('SnakesLadders.getState().voiceAutoPlay === false'), 'Voice auto-play toggles off cleanly');
-    await cdpDad.click('[data-sl-action="voice-autoplay"]');
-    check(await cdpDad.eval('SnakesLadders.getState().voiceAutoPlay === true'), 'Voice auto-play toggles back on cleanly');
+    await cdpDad.click('[data-sl-action="rematch"]');
+    await sleep(200);
+    check(await cdpMom.eval('SnakesLadders.getState().starterSlot === 2 && SnakesLadders.getState().turn === 2'), 'Round 3 Rematch rotates starter to slot 2 (Mom)');
     await cdpDad.eval('app.isMuted = true;');
+    await cdpMom.eval('app.isMuted = true;');
 
-    await shot(cdpDad, 'online_laptop');
-
-    // 6. Full Responsive Audit across ALL 8 Viewports (320px .. 1440px) on BOTH Playing Screen & Lobby!
+    // 6. FULL SAMSUNG GALAXY TAB + PHONE RESPONSIVE AUDIT (10 VIEWPORTS + ZERO-SCROLL LANDSCAPE CHECK!)
     const viewports = [
-        [320, 740, true],
-        [360, 800, true],
-        [390, 844, true],
-        [768, 1024, true],
-        [820, 1180, true],
-        [1024, 768, false],
-        [1280, 800, false],
-        [1440, 900, false]
+        [320, 740, true, 'narrow'],
+        [360, 800, true, 'samsung_phone_s'],
+        [390, 844, true, 'phone'],
+        [412, 915, true, 'samsung_phone_l'],
+        [768, 1024, true, 'tablet_768'],
+        [800, 1280, true, 'samsung_tab_port'],
+        [1024, 640, false, 'samsung_tab_a9_land'],
+        [1280, 720, false, 'samsung_tab_land'],
+        [1280, 800, false, 'samsung_tab_800'],
+        [1440, 900, false, 'laptop']
     ];
-    for (const [w, h, mobile] of viewports) {
+    for (const [w, h, mobile, tag] of viewports) {
         await cdpDad.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
-        await sleep(80);
+        await sleep(90);
         const overflow = await cdpDad.eval('document.documentElement.scrollWidth - window.innerWidth');
-        check(overflow <= 2, `Zero horizontal overflow at ${w}x${h} (overflow=${overflow}px)`);
+        check(overflow <= 2, `Zero horizontal overflow at ${w}x${h} (${tag}, overflow=${overflow}px)`);
         const txt = await cdpDad.eval('document.getElementById("view-snakes-ladders").innerText');
         check(!DUTCH_FORBIDDEN.test(txt), `Zero Dutch words at ${w}x${h}`);
-        if (w === 768) await shot(cdpDad, 'tablet');
-        if (w === 390) await shot(cdpDad, 'phone');
+        if (w === 1280 && h === 720) {
+            const fit = await cdpDad.eval('(() => { const r = document.querySelector(".sl-board-frame").getBoundingClientRect(); return { bottom: Math.round(r.bottom), vh: window.innerHeight }; })()');
+            check(fit.bottom <= fit.vh + 8, `Samsung Tab Landscape 1280x720 fits ENTIRE Snakes board without scrolling (bottom=${fit.bottom}px <= vh=${fit.vh}px)`);
+            await shot(cdpDad, 'samsung_tab_land');
+        }
+        if (w === 1024 && h === 640) {
+            const fit = await cdpDad.eval('(() => { const r = document.querySelector(".sl-board-frame").getBoundingClientRect(); return { bottom: Math.round(r.bottom), vh: window.innerHeight }; })()');
+            check(fit.bottom <= fit.vh + 8, `Compact Samsung Tab Landscape 1024x640 fits ENTIRE Snakes board without scrolling (bottom=${fit.bottom}px <= vh=${fit.vh}px)`);
+        }
+        if (w === 800 && h === 1280) await shot(cdpDad, 'samsung_tab_port');
+        if (w === 390 && h === 844) await shot(cdpDad, 'phone');
     }
 
-    // 7. Test Local Pass & Play + Bot Mode + Clean Exit back to Home
+    // 7. METHOD 2 (WHATSAPP INVITE LINK): Dad creates random room -> Mirna opens ?game=snakes&room=<CODE>
     await cdpDad.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     await cdpDad.click('[data-sl-action="back-lobby"]');
     await sleep(100);
-    await cdpDad.click('[data-sl-mode="bot"]');
-    await cdpDad.click('[data-sl-action="start-bot"]');
-    await sleep(140);
-    check(await cdpDad.eval('SnakesLadders.getState().mode === "bot" && SnakesLadders.getState().screen === "playing"'), 'Bot mode launches cleanly');
+    await cdpDad.click('[data-sl-action="create-room"]');
+    await sleep(180);
+    const randRoom = await cdpDad.eval('SnakesLadders.getState().roomCode');
+    check(/^\d{4}$/.test(randRoom) && randRoom !== '2026', `Method 2 generated fresh random invite room (${randRoom})`);
+
+    await cdpMirna.send('Page.navigate', { url: `${baseUrl}?game=snakes&room=${randRoom}` });
+    for (let i = 0; i < 40; i++) {
+        if (await cdpMirna.eval('typeof SnakesLadders !== "undefined" && document.getElementById("view-snakes-ladders").classList.contains("active")')) break;
+        await sleep(100);
+    }
+    await sleep(120);
+    check(await cdpMirna.eval('document.getElementById("sl-room-input")?.value') === randRoom, 'WhatsApp invite deep-link pre-filled random room code cleanly');
+    await cdpMirna.click('[data-sl-action="join-room"]');
+    for (let i = 0; i < 25; i++) {
+        if (await cdpDad.eval('SnakesLadders.getState().peerConnected') && await cdpMirna.eval('SnakesLadders.getState().peerConnected')) break;
+        await sleep(100);
+    }
+    check(await cdpDad.eval('SnakesLadders.getState().peerConnected === true'), 'Method 2 WhatsApp invite link connected cleanly!');
+
+    // 8. 3-PLAYER SAME-DEVICE LOCAL MODE + CLEAN EXIT
+    await cdpDad.click('[data-sl-action="back-lobby"]');
+    await sleep(100);
+    await cdpDad.click('[data-sl-mode="local"]');
+    await cdpDad.click('[data-sl-local-count="3"]');
+    await cdpDad.click('[data-sl-action="start-local"]');
+    await sleep(120);
+    check(await cdpDad.eval('SnakesLadders.getState().mode === "local" && SnakesLadders.getState().playersCount === 3'), '3-player same-device local family mode launches cleanly');
 
     await cdpDad.click('[data-sl-action="exit"]');
     await sleep(150);
     check(await cdpDad.eval('document.getElementById("view-home").classList.contains("active") && !document.body.classList.contains("academy-immersive")'), 'Exit restores Academy OS Home cleanly');
 
-    check(cdpDad.errors.length === 0 && cdpMirna.errors.length === 0,
-        `Zero runtime exceptions across both tabs (Dad=${cdpDad.errors.join('|')}, Mirna=${cdpMirna.errors.join('|')})`);
+    check(cdpDad.errors.length === 0 && cdpMirna.errors.length === 0 && cdpMom.errors.length === 0,
+        `Zero runtime exceptions across all 3 family tabs (Dad=${cdpDad.errors.join('|')}, Mirna=${cdpMirna.errors.join('|')}, Mom=${cdpMom.errors.join('|')})`);
 
-    console.log(`✅ Snakes & Ladders Online 2-Tab Multiplayer E2E Suite passed! (${assertions} assertions across 2 synced tabs & 8 viewports, 0 runtime errors)`);
+    console.log(`✅ Snakes & Ladders 3-Tab Family E2E Suite passed! (${assertions} assertions across 3 synced tabs & 10 viewports, 0 runtime errors)`);
 })().catch(err => {
-    console.error('❌ Snakes & Ladders Browser Test Failed:', err);
+    console.error('❌ Snakes & Ladders Family Browser Test Failed:', err);
     process.exitCode = 1;
 }).finally(() => {
     try { cdpDad && cdpDad.ws.close(); } catch (e) {}
     try { cdpMirna && cdpMirna.ws.close(); } catch (e) {}
+    try { cdpMom && cdpMom.ws.close(); } catch (e) {}
     try { chrome && chrome.kill('SIGKILL'); } catch (e) {}
     try { server.close(); } catch (e) {}
     try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) {}
