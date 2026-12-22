@@ -2,9 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const AcademyCatalog = require('../js/data/academycatalog.js');
 
-test('AcademyCatalog defines 8 faculties and 46 unique courses with valid faculty links and launchers', () => {
+test('AcademyCatalog defines 8 faculties and 47 unique courses with valid faculty links and launchers', () => {
     assert.equal(AcademyCatalog.FACULTIES.length, 8);
-    assert.equal(AcademyCatalog.COURSES.length, 46);
+    assert.equal(AcademyCatalog.COURSES.length, 47);
 
     const facIds = new Set(AcademyCatalog.FACULTIES.map(f => f.id));
     const courseIds = new Set();
@@ -56,6 +56,12 @@ test('searchCourses supports normalized Arabic, multi-word queries, English keyw
 
     const slEn = AcademyCatalog.searchCourses('Snakes');
     assert.ok(slEn.some(c => c.id === 'snakesLadders'), 'English search "Snakes" finds Snakes & Ladders Online');
+
+    const c4Ar = AcademyCatalog.searchCourses('أربع كرات');
+    assert.ok(c4Ar.some(c => c.id === 'connect4Online'), 'Arabic search finds Connect 4 Online');
+
+    const c4En = AcademyCatalog.searchCourses('Connect 4');
+    assert.ok(c4En.some(c => c.id === 'connect4Online'), 'English search "Connect 4" finds Connect 4 Online');
 
     const empty = AcademyCatalog.searchCourses('كلمةغيرموجودة12345');
     assert.equal(empty.length, 0);

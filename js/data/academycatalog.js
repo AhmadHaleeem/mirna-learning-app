@@ -417,7 +417,19 @@ const AcademyCatalog = (function () {
             keywords: 'علوم حيوانات صغار طبيعة طيور كنغر اعشاش'
         },
 
-        // ── 4. LOGIC & PUZZLES FACULTY (7) ──
+        // ── 4. LOGIC & PUZZLES FACULTY (8) ──
+        {
+            id: 'connect4Online',
+            faculty: 'logic',
+            tier: 'flagship',
+            icon: '🔴',
+            title: 'أربع كرات في صف أونلاين (Connect 4 مع بابا!)',
+            subtitle: 'أسقِطا الكرات المضيئة بضغطة واحدة لصنع ٤ كرات متتالية أونلاين مع بابا وتحدّثا باللاسلكي الصوتي الفوري 🎙️ مع نتيجة متتالية و٣ ألوان للوحة!',
+            tag: 'أونلاين + صوت 🎙️',
+            duration: '١٠ د',
+            launch: { fn: 'startConnect4Online', args: [] },
+            keywords: 'أربع كرات اربع كرات في صف كونكت فور كرات اونلاين بابا ميرنا العاب جماعية ذكاء صوت لاسلكي connect 4 connect4 four in a row online voice walkie'
+        },
         {
             id: 'snakesLadders',
             faculty: 'logic',
