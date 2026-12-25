@@ -80,6 +80,7 @@
     <link rel="stylesheet" href="css/tunnelbreaker.css?v=20261219tb1" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/snakesladders.css?v=20261222fam1" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/connect4online.css?v=20261222fam1" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/bingoduel.css?v=20261225bg1" media="print" onload="this.media='all'">
 
     <!-- Critical Academy OS Design System (kept last in cascade so its overrides always win) -->
     <link rel="stylesheet" href="css/academyos.css?v=20261219tb1">
@@ -209,7 +210,7 @@
                 <div class="aos-search-wrap">
                     <span class="aos-search-ico" aria-hidden="true">🔍</span>
                     <input type="search" id="home-search-input" class="aos-search-input"
-                        placeholder="ابحثي في ٤٧ مغامرة: أربع كرات، سلم وثعبان، جملة، ضرب، هندسة..."
+                        placeholder="ابحثي في ٤٨ مغامرة: بينغو الأرقام، أربع كرات، سلم وثعبان، جملة، ضرب..."
                         aria-label="البحث الشامل في أكاديمية ميرنا"
                         oninput="app.searchHomeGames(this.value)">
                     <button type="button" id="home-search-clear" class="aos-search-clear hidden"
@@ -769,6 +770,11 @@
             <section id="view-connect4-online" class="view hidden">
                 <div id="connect4-online-container"></div>
             </section>
+
+            <!-- Mirna's Secret BINGO Duel Online Studio (بينغو الأرقام السري أونلاين) -->
+            <section id="view-bingo-duel" class="view hidden">
+                <div id="bingo-duel-container"></div>
+            </section>
         </main>
         </div><!-- /.aos-main-col -->
 
@@ -803,14 +809,15 @@
     </div>
 
     <!-- Core Academy Shell Scripts (Boot Home OS immediately ~215 KB before game modules parse) -->
-    <script defer src="js/data/academycatalog.js?v=20261222fam1"></script>
+    <script defer src="js/data/academycatalog.js?v=20261225bg1"></script>
     <script defer src="js/learning.js"></script>
     <script defer src="js/utils.js"></script>
-    <script defer src="js/academyos.js?v=20261222c41"></script>
+    <script defer src="js/academyos.js?v=20261225bg1"></script>
     <script defer src="js/pwa.js?v=20261216pwa1"></script>
-    <script defer src="js/app.js?v=20261222fam1"></script>
+    <script defer src="js/app.js?v=20261225bg1"></script>
 
     <!-- Flagship Studios (Deferred — load smoothly without blocking First Paint) -->
+    <script defer src="js/games/bingoduel.js?v=20261225bg1"></script>
     <script defer src="js/games/connect4online.js?v=20261222fam1"></script>
     <script defer src="js/games/snakesladders.js?v=20261222fam1"></script>
     <script defer src="js/games/tunnelbreaker.js?v=20261219tb1"></script>
