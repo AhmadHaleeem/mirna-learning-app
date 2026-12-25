@@ -16,7 +16,8 @@ const AcademyOS = (function () {
         'view-song-garden',
         'view-tunnel-breaker',
         'view-snakes-ladders',
-        'view-connect4-online'
+        'view-connect4-online',
+        'view-bingo-duel'
     ]);
 
     const VIEW_TITLES = {
@@ -45,6 +46,7 @@ const AcademyOS = (function () {
         'view-fraction-kitchen': 'طبّاخة الكسور',
         'view-number-cannon': 'رامية الأرقام',
         'view-number-builder': 'بنّاءة الأرقام',
+        'view-bingo-duel': 'بينغو الأرقام السري أونلاين',
         'view-connect4-online': 'أربع كرات في صف أونلاين',
         'view-snakes-ladders': 'السلم والثعبان أونلاين',
         'view-tunnel-breaker': 'مغامرة نفق المكعبات المضيء',

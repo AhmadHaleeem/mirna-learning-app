@@ -103,6 +103,7 @@ const app = {
         { key: 'tunnelBreaker',  label: 'مغامرة نفق المكعبات المضيء', icon: '🕳️💎', action: () => app.startTunnelBreaker() },
         { key: 'snakesLadders',  label: 'السلم والثعبان أونلاين', icon: '🪜🎲', action: () => app.startSnakesLadders() },
         { key: 'connect4Online', label: 'أربع كرات في صف أونلاين', icon: '🔴🟡', action: () => app.startConnect4Online() },
+        { key: 'bingoDuel',      label: 'بينغو الأرقام السري أونلاين', icon: '🎯✨', action: () => app.startBingoDuel() },
     ],
 
     bootShell: () => {
@@ -244,6 +245,8 @@ const app = {
             app.startSnakesLadders(urlParams.get('room') || '');
         } else if (gameParam === 'connect4' || gameParam === 'connect4Online' || gameParam === 'connect-4' || gameParam === 'four' || gameParam === 'c4') {
             app.startConnect4Online(urlParams.get('room') || '');
+        } else if (gameParam === 'bingo' || gameParam === 'bingoDuel' || gameParam === 'bingo-duel') {
+            app.startBingoDuel(urlParams.get('room') || '');
         } else if (gameParam === 'puzzle' || gameParam === 'puzzleStudio' || gameParam === 'jigsaw' || gameParam === 'laserMaze') {
             app.startPuzzleStudio();
         } else if (gameParam === 'french' || gameParam === 'frenchClub' || gameParam === 'fr' || gameParam === 'frenchNumbers' || gameParam === 'frenchLetters' || gameParam === 'alphabet') {
@@ -1894,6 +1897,38 @@ const app = {
 
     exitConnect4Online: () => {
         const mod = (typeof Connect4Online !== 'undefined') ? Connect4Online : (typeof window !== 'undefined' ? window.Connect4Online : null);
+        if (mod && typeof mod.cleanup === 'function') {
+            mod.cleanup();
+        }
+        app.activeGameInstance = null;
+        app.goHome();
+    },
+
+    // --- Mirna's Secret BINGO Duel Online Studio (بينغو الأرقام السري أونلاين) ---
+    startBingoDuel: (initialRoomCode = '') => {
+        app._cleanupActiveGame();
+        app.trackLastPlayed('bingoDuel', false);
+        const bgCss = document.querySelector('link[href*="bingoduel.css"]');
+        if (bgCss && bgCss.media !== 'all') bgCss.media = 'all';
+        const globalTopBar = document.querySelector('.top-bar');
+        if (globalTopBar) globalTopBar.style.display = 'none';
+        const globalProgress = document.querySelector('.progress-container');
+        if (globalProgress) globalProgress.style.display = 'none';
+
+        app.switchView('view-bingo-duel');
+        const container = document.getElementById('bingo-duel-container');
+        const mod = (typeof BingoDuel !== 'undefined') ? BingoDuel : (typeof window !== 'undefined' ? window.BingoDuel : null);
+        if (mod && typeof mod.init === 'function') {
+            mod.init(container, initialRoomCode);
+            app.activeGameInstance = mod;
+        } else {
+            console.error('BingoDuel module not found!');
+        }
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    },
+
+    exitBingoDuel: () => {
+        const mod = (typeof BingoDuel !== 'undefined') ? BingoDuel : (typeof window !== 'undefined' ? window.BingoDuel : null);
         if (mod && typeof mod.cleanup === 'function') {
             mod.cleanup();
         }

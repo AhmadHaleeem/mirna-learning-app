@@ -417,7 +417,19 @@ const AcademyCatalog = (function () {
             keywords: 'علوم حيوانات صغار طبيعة طيور كنغر اعشاش'
         },
 
-        // ── 4. LOGIC & PUZZLES FACULTY (8) ──
+        // ── 4. LOGIC & PUZZLES FACULTY (9) ──
+        {
+            id: 'bingoDuel',
+            faculty: 'logic',
+            tier: 'flagship',
+            icon: '🎯',
+            title: 'بينغو الأرقام السري أونلاين (B·I·N·G·O · ١–٢٥)',
+            subtitle: 'لكل لاعب لوحة سرّية مختلفة (٥×٥ أو ٤×٤)! اختاروا رقماً بالدور وأكملوا ٥ خطوط لإضاءة كلمة BINGO مع العائلة (٢–٤ لاعبين) + اللاسلكي الصوتي 🎙️ وكشف اللوحات بالنهاية!',
+            tag: '٢–٤ لاعبين + صوت 🎙️',
+            duration: '٨ د',
+            launch: { fn: 'startBingoDuel', args: [] },
+            keywords: 'بينغو بنغو ارقام سري لوحة سرية خطوط اونلاين بابا ماما ميرنا عائلة العاب جماعية صوت لاسلكي bingo duel 1-25 online family voice walkie'
+        },
         {
             id: 'connect4Online',
             faculty: 'logic',
